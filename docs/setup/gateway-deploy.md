@@ -23,7 +23,7 @@ $ uv run ansible-playbook ansible/site.yml --limit fpgas.online \
 
 `ansible.cfg` supplies the inventory and `become`; the vault holds welland's switch communities. Pin the root
 image with `-e img_nfsroot_image=…` (how to choose the digest: [Updating the NFS
-root](netboot-update-root.md#1-choose-the-image-and-pin-it)); without it the run pulls the rolling tag.
+root](netboot-update-root.md#2-choose-the-image-and-pin-it)); without it the run pulls the rolling tag.
 Ansible reaches tweed as `gw.welland.fpgas.online` over IPv6, as the `ansible` user.
 
 The web tier alone, without the server roles or the root:
