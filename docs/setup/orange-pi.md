@@ -1,10 +1,8 @@
 # Orange Pi H3 hosts
 
-**You operate the welland fleet and want to know how its Orange Pi boards boot and which is where; to read
-one's console, recover one or add one, use the pages listed under [The tasks](#the-tasks).** From
-fpgas.online-infra main, read 2026-10-07 (`sunxi_boards` in `host_vars/fpgas.online.yml`, the `fixpi` tasks
-`sunxi.yml` and `sunxi-image.yml`, `templates/boot/default-arm-sunxi.j2`, `verify-pi.yml`) and
-fpgas.online-setup-pi main (`README.md`), unless a line names another source. The Orange Pis carry no FPGA.
+**You operate the welland fleet and want to know how its Orange Pi boards boot and which board is on which
+port.** To read a board's console, recover one or add one, use the pages under [The tasks](#the-tasks). The
+Orange Pis carry no FPGA.
 
 ## The tasks
 
@@ -58,6 +56,7 @@ the same NFS root as the Raspberry Pis, read-only with a tmpfs over it.
 The command line has no `netconsole=` (the network driver is a module in the initrd, so the kernel's
 netconsole cannot bind), and its `console=ttyS0` is the H3's debug UART header, which is not wired.
 
+(board-mapping)=
 ## Which board is where
 
 Each board is identified by its Digilent Pmod HAT's UUID (`hat_uuid`, read from the HAT's ID EEPROM) and its
@@ -84,3 +83,9 @@ did not.
 jobs: FEL-booting any Allwinner board that appears (`fpgas-felboot@.service`), and capturing each board's
 kernel log from the USB serial console into `/var/log/fpgas-usb-console/<usb path>.log` from the first byte
 (`fpgas-usb-console-log@.service`). If it is down, no Orange Pi can boot.
+
+## Sources
+
+fpgas.online-infra main, read 2026-10-07: `sunxi_boards` in `host_vars/fpgas.online.yml`, the `fixpi` tasks
+`sunxi.yml` and `sunxi-image.yml`, `templates/boot/default-arm-sunxi.j2`, `verify-pi.yml`. fpgas.online-setup-pi
+main: `README.md`.
