@@ -287,7 +287,7 @@ that taught them, are in
 
 Video never passes through Django. Each Pi with a camera pushes RTMP to the
 gateway and the gateway republishes it as HLS under `/live/`: the capture side
-is [Camera](pi.md#camera), and the `cam/stream-server` role that does the
+is [Camera](pi-camera.md), and the `cam/stream-server` role that does the
 republishing is listed under
 [What runs on the gateway](gateway.md#what-runs-on-the-gateway). Fragments are
 written to a `tmpfs` mount and served with `Cache-Control: no-cache`, and the

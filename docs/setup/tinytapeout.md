@@ -54,7 +54,7 @@ Four properties of that picture matter more than the boxes:
 until a board appears, so a Pi whose board is unplugged simply waits. The device
 node is a udev symlink for the demo board's RP2040/RP2350 USB-CDC port; the rule
 that creates it ships in the same package and is described under
-[Serial consoles](pi.md#serial-consoles). What the daemon holding that port open
+[Serial consoles](pi-models.md#serial-consoles). What the daemon holding that port open
 means for anything else that wants it — and how to take it back, and why to give
 it straight back — is under
 [Serial port ownership](../boards/tt-fpga.md#serial-port-ownership) and
@@ -154,7 +154,7 @@ Pi would write into the tmpfs overlay above that read-only root and be gone at
 the next reboot, and enabling the unit by hand would only duplicate what Ansible
 already manages. What the two packages contain, how the install is gated, and
 how `fpgas-tt.service` is invoked are in the [package](pi.md#packages) and
-[service](pi.md#services) tables on [What runs on a Pi host](pi.md).
+[service](pi-services.md) tables on [What runs on a Pi host](pi.md).
 
 ## The board catalogue
 

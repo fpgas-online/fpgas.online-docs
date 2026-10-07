@@ -33,7 +33,7 @@ UART](#kernel-console-on-the-fpga-uart)), so the Pi 5s use
 `console=ttyAMA10`, the dedicated debug connector, via `[pi5]
 cmdline=cmdline-pi5.txt`. The Welland NFS root sets both, and its
 `verify-pi.yml --tags uart` play checks them; see also [Raspberry
-Pi 5](../../../setup/pi.md#raspberry-pi-5).
+Pi 5](../../../setup/pi-models.md#raspberry-pi-5).
 
 ```{include} gpio-contention.inc
 ```

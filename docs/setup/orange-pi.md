@@ -133,7 +133,7 @@ Gadget` (`fpgas.online usb-console`) to the hub host with two CDC-ACM ports.
 is a login getty. The hub host's `fpgas-usb-console-log@ttyACM*.service` appends
 the log port to `/var/log/fpgas-usb-console/<hub port>.log` from the moment the
 gadget enumerates. Both units are described under [Pi
-services](pi.md#services); here they are the only console the boards have.
+services](pi-services.md); here they are the only console the boards have.
 
 Every path below is keyed by the board's **hub port**, not by its hostname or
 its switch port, so start from the [board mapping](#board-mapping) to turn the
@@ -344,7 +344,7 @@ boot-time Oops; the next hang will be on the captured consoles.
 **A two-minute `udevadm settle`.** `ifupdown-pre.service` sat through its full
 two-minute settle on an H3 while the rest of userspace took about 14 s. It is
 masked to `/dev/null` in the root along with `networking.service`, described
-under [boot-time configuration](pi.md#boot-time-configuration); the underlying
+under [boot-time configuration](pi-services.md#boot-time-configuration); the underlying
 stuck udev event was never identified.
 
 ## Board mapping
