@@ -1,34 +1,31 @@
 # The camera on a Pi host
 
-**You want to know how a fleet Pi's camera reaches the board's page, to fix or change a feed.**
+**You operate the fleet and want to know how a Pi's camera reaches the board's page, to fix or change a
+feed.** From `gst-libcam.sh` and `cam.service` in [fpgas.online-cam](https://github.com/fpgas-online/fpgas.online-cam)
+(main 0c974d5) and the gateway roles `stream_server` and `webrtc` in fpgas.online-infra (main, read 2026-10-07).
 
-## Camera
+## On the Pi
 
-`fpgas-cam.service` runs `/usr/local/bin/fpgas-gst-libcam.sh` on every host
-that has a camera, restarting always. The script builds one GStreamer pipeline:
-`libcamerasrc` at 6 fps, a `clockoverlay`, then H.264 — `v4l2h264enc` where the
-hardware encoder exists, `x264enc` where it does not, which on the Pi 5 means
-software. It publishes to `rtmp://<default gateway>/pib/<short hostname>`,
-finding the gateway from `ip -json route show default` rather than from a
-configured variable.
+`fpgas-cam.service` runs `/usr/local/bin/fpgas-gst-libcam.sh`, which:
 
-The gateway's `cam/stream-server` role runs nginx-rtmp, which repackages the
-stream as HLS under `/live`, served with `Cache-Control: no-cache` because a
-cached live playlist is stale by definition. The board pages embed that
-playlist, and each one also offers the direct URL for a desktop player:
+1. finds a camera: a CSI camera through libcamera first, else a USB (UVC) capture device, such as the HDMI
+   grabbers on the NeTV2 hosts;
+2. if it finds neither after a few tries, exits with status 78. The unit does not restart on 78
+   (`RestartPreventExitStatus=78`): a CSI camera can only be connected with the board off. After plugging in a
+   USB grabber: `sudo systemctl restart fpgas-cam`;
+3. encodes H.264, with the hardware encoder where there is one and `x264enc` where there is not (a Pi 5),
+   with one keyframe per second, and a clock drawn over the picture;
+4. publishes to `rtmp://<the Pi's default gateway>/pib/<the Pi's short name>`.
 
-```console
-$ vlc https://<site>/live/pi<N>.m3u8
-```
+Any other failure (the stream server restarting, say) is retried every second.
 
-Latency is a deliberate trade. nginx-rtmp can only cut an HLS fragment at a
-keyframe, so the GOP length is the floor on fragment length, and the player
-starts three fragments behind the newest. A 60-frame GOP at 6 fps meant 10-second
-fragments and about 40 seconds glass-to-glass, measured 2026-08-30; one keyframe
-per second plus a 900 ms server fragment brings that to roughly 5 seconds.
+## On the gateway
 
-Which hosts have cameras is a site fact, not a platform one. At Welland the
-Arty, Fomu, Tiny Tapeout and Acorn hosts all carry an ov5647 and publish a feed — see
-the per-board tables on the [Welland page](../sites/welland-boards.md).
-At PS1 the Arty hosts are the ones with cameras and no compute blade has one
-([PS1 hosts and boards](../sites/ps1-boards.md)).
+`stream_server` runs nginx-rtmp, which takes the Pi's stream and serves it as HLS under `/live`
+(`https://<site>/live/<name>.m3u8`, which a desktop player such as VLC opens). Where `webrtc_additional_hosts`
+is set (welland), `webrtc` runs mediamtx, which serves the same streams over WebRTC (WHEP) with less delay.
+
+## Which Pis have a camera
+
+No list is kept per Pi. On a Pi, `systemctl status fpgas-cam` says: running, or stopped with status 78 where
+there is no camera.

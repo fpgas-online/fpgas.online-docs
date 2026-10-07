@@ -79,7 +79,7 @@ login and were read again ([Acorns at ps1: what was read on each
 blade](../boards/acorn/installations/ps1-reads.md)): every one boots with the kernel console on the serial
 port `ttyAMA0` (`console=ttyAMA0,115200`), with a login on that port, and `pinctrl` showed GPIO14 and GPIO15
 as that port's TXD0 and RXD0. What differs between a CM4 and a CM5 is under [Compute Module 4 versus Compute Module
-5](../setup/pi-models.md#compute-module-4-versus-compute-module-5).
+5](../setup/pi-models.md#the-models).
 
 **Known wrong with a blade:**
 
