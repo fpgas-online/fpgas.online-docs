@@ -16,7 +16,7 @@ switch](../sites/ps1-gateway.md)).
 - [Deploying to a gateway](gateway-deploy.md): the whole playbook, and checking it after.
 
 (checking-and-reconnecting)=
-- [Checking and reconnecting](gateway-deploy.md#checking-a-deploy): `verify-server.yml`, `verify-pi.yml`, a
+- [Checking and reconnecting](gateway-deploy.md#4-check): `verify-server.yml`, `verify-pi.yml`, a
   reinstalled host's new key.
 
 (the-tags-do-not-match-the-role-names)=

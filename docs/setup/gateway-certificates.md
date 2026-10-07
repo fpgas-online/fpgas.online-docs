@@ -1,49 +1,57 @@
 # Certificates and the web at welland
 
-**You are changing how welland's web names reach tweed, or renewing or adding a TLS certificate there, and
-want to avoid breaking IPv6 clients.** From fpgas.online-infra main, read 2026-10-07: the `site` role's
-`tasks/certbot.yml` and `tasks/nginx.yml`, and `docs/superpowers/runbooks/2026-08-23-tweed-web-deploy.md`.
+**You operate welland's gateway, tweed, and want to check, renew or add a TLS certificate there without
+breaking the site for IPv6 visitors.** You need a login with `sudo` on tweed. From fpgas.online-infra main,
+read 2026-10-07: the `site` role's `tasks/certbot.yml` and its comment, and
+`docs/superpowers/runbooks/2026-08-23-tweed-web-deploy.md`.
 
+## How the names reach tweed
 
-Tweed has no public IPv4 address. The site's upstream gateway, which is managed
-separately and is not part of fpgas.online, is the public IPv4 edge: its nginx
-reverse-proxies port 80 to tweed and passes port 443 through by SNI, so **tweed
-terminates TLS itself** with its own Let's Encrypt certificates, obtained by the
-webroot method — the HTTP-01 challenges arrive through the upstream gateway's
-`/.well-known/` passthrough. The names it routes to tweed come from tweed's
-alias entry in
-the site's network sheet: `welland.fpgas.online`, `*.welland.fpgas.online` and
-`welland.fpgas.mithis.com`. `tinytapeout.fpgas.online` is a CNAME to
-`welland.fpgas.online` and had to be added to that alias list, and the upstream
-gateway's nginx redeployed, before its certificate could be issued at all.
-Tweed is also reachable directly over IPv6 (`2404:e80:a137:2100::1`), which is
-how operators get to it from outside the site.
+tweed has no public IPv4 address. The site's upstream gateway, which is managed separately and is not part of
+fpgas.online, is the public IPv4 edge: it passes port 80 to tweed and port 443 through by name (SNI), so
+**tweed terminates TLS itself**, with Let's Encrypt certificates got by the webroot method; the HTTP-01
+challenges reach tweed through the upstream gateway's port 80. The names the upstream gateway sends to tweed
+(from the runbook): `welland.fpgas.online`, `*.welland.fpgas.online` and `welland.fpgas.mithis.com`.
+`tinytapeout.fpgas.online` is a CNAME to `welland.fpgas.online`; it had to be added to the upstream gateway's
+list, and that gateway's proxy redeployed, before its certificate could be issued. A new name needs the same:
+ask the upstream gateway's owner first. tweed also answers on IPv6 directly (its global address
+`2404:e80:a137:2100::1`, `host_vars/fpgas.online.yml`).
+
+## The rules
 
 :::{warning}
-Three rules keep certbot away from the nginx configuration:
-
-- Obtain certificates with `certbot certonly --webroot` only. Never
-  `certbot --nginx`.
-- Never install `python3-certbot-nginx`. The plugin is the thing that rewrites
-  nginx config, and nothing on the host should be able to.
-- Repoint any certificate lineage that was created by the old `--nginx` path at
-  the webroot authenticator. Renewal otherwise runs the nginx installer again
-  and undoes the Ansible-owned vhost.
+- Get certificates with `certbot certonly --webroot` only. Never `certbot --nginx`.
+- Never install `python3-certbot-nginx`: it is the plugin that rewrites nginx configuration.
+- A certificate lineage first made by `certbot --nginx` must be switched to the webroot authenticator, or the
+  next renewal runs the nginx installer again and undoes the vhost Ansible owns.
 :::
 
-The reason is a two-stage failure. `certbot --nginx` does not merely fetch a
-certificate: it rewrites the nginx server blocks, copying the `listen`
-directives it finds in the port-80 block into the HTTPS block it generates. The
-port-80 template had its IPv6 line commented out, so certbot emitted an
-IPv4-only `listen 443 ssl` for `welland.fpgas.online`. That was invisible while
-nothing else listened on `[::]:443` — IPv6 clients were refused and fell back to
-IPv4. When the `ttsite` role added the first `listen [::]:443 ssl` on the box on
-2026-08-23, its vhost became the only, and therefore default, server on that
-socket, and every IPv6 client asking for `welland.fpgas.online` was handed the
-`tinytapeout.fpgas.online` certificate and dropped the connection. It was fixed
-on 2026-08-30 by moving to the webroot method with the vhost rendered and owned
-by Ansible.
+Why: on 2026-08-23 a `certbot --nginx` vhost without an IPv6 `listen` line left the Tiny Tapeout vhost as the
+only, and so the default, server on `[::]:443`, and every IPv6 visitor to `welland.fpgas.online` was handed
+the wrong certificate (the role's comment; fixed 2026-08-30).
 
-Tweed runs the snap build of certbot, whose renewal configurations an older
-Debian package cannot read, so the role installs Debian's `certbot` only when no
-`/usr/bin/certbot` already exists.
+## Check
+
+```console
+$ sudo certbot certificates          # each lineage, its names, its expiry
+$ sudo certbot renew --dry-run       # a renewal against the test server; changes nothing
+```
+
+tweed runs the snap build of certbot, and the role installs Debian's only when no `/usr/bin/certbot` exists,
+because Debian's older one cannot read the snap's renewal files. Renewal is certbot's own timer.
+
+## Renew or add a name
+
+The `site` role gets the certificate for the gateway's own name, only when none exists, with:
+
+```console
+$ sudo certbot certonly --webroot -w /var/www/html -d welland.fpgas.online \
+    --email <the account email in host_vars> --agree-tos --non-interactive
+```
+
+and the `ttsite` role does the same for `tinytapeout.fpgas.online`. To renew one now:
+`sudo certbot renew --cert-name <name>`. To add a name, first have it routed by the upstream gateway (above),
+then run the `certonly --webroot -w /var/www/html` form for it, then deploy the web tier
+(`uv run ansible-playbook ansible/web.yml --limit fpgas.online`, [Deploying to a
+gateway](gateway-deploy.md)) so the vhost uses it. Check from outside over both IPv4 and IPv6 that each name
+is served with its own certificate.
