@@ -40,86 +40,48 @@ Camera <pi-camera>
 
 ## Packages
 
-The `fpgas-apt` role adds the fpgas.online APT repository
-(`https://fpgas.online/apt bookworm main`, keyring dearmoured into
-`/usr/share/keyrings/fpgas-online.gpg`) before anything else runs. How that
-repository is built and what else it serves is on [Packages](../packages.md).
+From fpgas.online-infra main, read 2026-10-07: the roles `fpgas_apt` (the repositories), `onpi` (`tasks/apt.yml`,
+`main.yml`, `fpga_verify.yml`, `litepcie.yml`, `tt.yml`, `stale_root.yml`) and `cam_pi`. They run in the CI
+build of the root, never on a running Pi.
 
-From it:
+**The fpgas.online repositories.** `fpgas_apt` adds `https://fpgas.online/apt` (suite `bookworm`; its key is
+refused unless its fingerprint is `878EC72910E22EA0E989EAA9BEB0EC3124E538E4`), the
+[fpgas.online-fpga-tools](https://github.com/fpgas-online/fpgas.online-fpga-tools) archive, the rpi-hwid
+archive and the nfsroot-watchdog archive, through the gateway's apt cache where there is one. How the main
+repository is built is on [Packages](../packages.md).
 
-| Package | Installed by | Purpose |
+| Package | Role, task | What it is |
 | --- | --- | --- |
-| `fpgas-online-setup-pi` | `onpi/tasks/main.yml` | The pistat and Arty units, the USB gadget console, the FEL-boot host, the `.link` interface names, the `/etc/profile.d` banner scripts, the zsh/tmux skeleton and the sshd drop-in. |
-| `fpgas-online-tt` | `onpi/tasks/tt.yml` | The `fpgas-tt` daemon: it owns `/dev/ttboard` and fans it out as a WebSocket on port 8765. See [The Tiny Tapeout stack](tinytapeout.md). |
-| `fpgas-online-tt-demos` | `onpi/tasks/tt.yml` | The demo bitstream set under `/usr/share/fpgas-tt/demos` (`index.json` plus one `.bin` per design), which the daemon syncs onto an `fpga` board. |
-| `fpgas-online-cam` | `cam/pi` role | `/usr/local/bin/fpgas-gst-libcam.sh` and `fpgas-cam.service`. See [Camera](pi-camera.md). |
+| `fpgas-online-setup-pi` | `onpi`, `main.yml` | The Pi's own units and files: the USB gadget console, the `.link` interface names, the login banner scripts, the shell skeleton, the sshd drop-in. |
+| `fpgas-online-all-boards` | `onpi`, `fpga_verify.yml` | The boot check, `fpgas-verify`, for every board kind, and the test images it checks against ([Checking a board: fpgas-verify](../verify/fpgas-verify.md)). |
+| `fpgas-online-acorn-litepcie-common`, `-utils`, and the driver for each Pi 5 kernel in the root | `onpi`, `litepcie.yml` | The LitePCIe driver and tools for an Acorn on a Pi 5; the build stops if the root has no Pi 5 kernel the driver is packaged for. |
+| `fpgas-online-tt`, `fpgas-online-tt-demos` | `onpi`, `tt.yml` | The Tiny Tapeout daemon `fpgas-tt`, which owns `/dev/ttboard` and offers it as a WebSocket on port 8765, and the demo bitstreams under `/usr/share/fpgas-tt/demos`, which the daemon keeps on the Pi and loads into an FPGA board when asked ([The Tiny Tapeout stack](tinytapeout.md)). Every Pi runs the daemon; one without a board waits for one. |
+| `fpgas-online-cam` | `cam_pi` | `fpgas-cam.service`, the camera stream ([Camera](pi-camera.md)). |
+| `nfsroot-watchdog` | `onpi`, `stale_root.yml` | Reboots the Pi on its own after a root update ([Updating the NFS root](netboot-update-root.md)). |
+| `openfpgaloader-fpgasonline-git`, `openocd-fpgasonline-git` | `onpi`, `apt.yml` | openFPGALoader and OpenOCD with the fpgas.online patches: the `rp1pio` cable (JTAG through the Pi 5's and CM5's RP1 PIO), the NeTV2 and Tiny Tapeout FPGA boards, `--flash-info`, and an upstream new enough for `--read-dna`. They replace the retired `openfpgaloader-rp1pio` and `openocd-rp1pio` from mithro/rp1-jtag. |
+| `python3-rpi-hwid` | `onpi`, `apt.yml` | The hardware identity probe the boot check uses (for example to tell a Tiny Tapeout ASIC host from an FPGA one). |
 
-`fpgas-online-setup-pi` also drags in four packages that `apt.yml` never names,
-through `depends:` in its `nfpm.yaml`: `sunxi-tools` for `sunxi-fel`, `expect`
-for the Arty detection script, `zsh` for the shell it ships a skeleton for, and
-`python3`. `expect` in particular has no other route onto a Pi — the only
-explicit `apt install` of it is in the orphaned `arty_here.yml` task file. The
-other two `depends:` entries, `tmux` and `vim`, are installed by `apt.yml`
-itself and appear in the Debian table below.
+The fpgas.online packages and the two JTAG tools are installed `state: latest`: they are rolling releases, and
+a root build takes the newest. Which versions a given root holds is read in the root itself; the welland root
+of 6 October 2026 is on [The welland gateway](../sites/welland-gateway.md).
 
-Both Tiny Tapeout packages are installed with `state: latest`, deliberately —
-they are rolling releases, so re-running the Pi play picks up a newer daemon
-and demo set. Their install is gated on
-`tt_install | default(tt_boards is defined)`, so a site with TT boards gets them
-automatically and a build with none — the CI nfsroot build — can force them in
-by setting `tt_install: true`. That is the point of the split: the daemon and
-demos are generic fleet content, and a Pi with no `/dev/ttboard` simply waits
-for one. The *site catalogue* (`/etc/fpgas-online/tt-boards.yaml`) and the
-*enablement* of `fpgas-tt.service` are gated on `tt_boards` alone, because a
-service enabled without its catalogue would change behaviour on a non-TT site.
+**From Debian** (`onpi`, `tasks/apt.yml`, and `cam_pi`):
 
-From Debian, by `onpi/tasks/apt.yml`:
-
-| Package | Why it is there |
+| Packages | Why |
 | --- | --- |
-| `overlayroot` | Provides the tmpfs upper layer that makes the read-only NFS root writable at runtime (`overlayroot=tmpfs` on the kernel command line). |
-| `lldpd` | Advertises this Pi's hostname on its link, so the switch's LLDP neighbour table names which Pi is on which port — that confirms the assumed cabling instead of trusting it. A running Pi only picks this up after a reboot, because the NFS root is a read-only lower layer. |
-| `atftpd`, `atftp` | A TFTP server and client on the Pi itself. `onpi/tasks/tftpd.yml` then rewrites the port in both `atftpd.socket` and `/etc/default/atftpd` from 69 to `tftpd_port` (6069 in the inventory) and makes `/srv/tftp` writable by the `pi` user. |
-| `openfpgaloader-rp1pio` | Bitstream loading: openFPGALoader 1.1.1 with the `rp1pio` and `libgpiod` cables, from [mithro/rp1-jtag](https://github.com/mithro/rp1-jtag) — see the note below. |
-| `openocd-rp1pio` | JTAG for the boards openFPGALoader does not drive, notably the Pi 3 NeTV2 path (OpenOCD 0.12, same source). |
-| `fxload`, `openwince-jtag` | Older USB firmware-loading and JTAG tooling. |
-| `uhubctl` | Per-port USB power control. |
-| `tio`, `minicom`, `picocom`, `screen` | Serial terminals. |
-| `tmux`, `vim`, `git`, `tree`, `ack`, `rsync`, `sshfs` | Interactive shell environment for someone SSHed into a node. |
-| `nmap`, `tcpdump` | Network diagnosis from inside a per-port VLAN. |
-| `ssh-import-id` | Installed, but nothing in the root uses it any more: the site writes the `pi` and `root` `authorized_keys` from the gateway (see [Accounts and logins](access.md)). |
-| `software-properties-common` | `add-apt-repository` and friends. |
-| `python3-full`, `python3-venv`, `python3-pip`, `python3-dev`, `pipx` | The Python toolchain the test scripts run on. |
-| `python3-serial`, `python3-rpi.gpio`, `python3-numpy`, `python3-tqdm` | The libraries those scripts import: serial ports, GPIO, arrays, progress bars. |
-| `build-essential`, `dkms`, `libfreetype6-dev`, `libjpeg-dev` | Compiler and headers, so a `pip install` of something with a C extension works on the node. |
+| `overlayroot` | The tmpfs layer over the read-only root (`overlayroot=tmpfs` on the kernel command line). |
+| `lldpd` | Advertises the Pi's name on its link, so the switch's LLDP table says which Pi is on which port. |
+| `atftpd`, `atftp` | A TFTP server and client on the Pi. |
+| `fxload`, `openwince-jtag`, `uhubctl`, `i2c-tools` | USB firmware loading, older JTAG tools, USB port power, I²C (the identity probe uses it). |
+| `tio`, `minicom`, `picocom`, `screen`, `tmux`, `vim`, `git`, `tree`, `ack`, `rsync`, `sshfs` | Serial terminals and a shell to work in. |
+| `nmap`, `tcpdump` | Network diagnosis. |
+| `ssh-import-id`, `software-properties-common` | Installed; nothing in the root uses `ssh-import-id` now ([Accounts and logins](access.md)). |
+| `python3-full`, `python3-venv`, `python3-pip`, `python3-dev`, `pipx`, `python3-serial`, `python3-rpi.gpio`, `python3-numpy`, `python3-tqdm` | Python and the libraries the test scripts use. |
+| `build-essential`, `dkms`, `libfreetype6-dev`, `libjpeg-dev` | So a `pip install` with a C extension builds on the Pi. |
+| `jq`, the GStreamer 1.0 tools and plugins, `gstreamer1.0-libcamera`, `rpicam-apps-lite` | The camera pipeline (`cam_pi`). |
 
-Two of those tasks are corrections rather than installs. `vim-tiny` is removed
-explicitly, because `dpkg-divert` refuses to rename
-`/usr/share/vim/vim82/doc/help.txt.vim-tiny` over the full `vim`'s copy. And
-`mpremote` and `uv` are installed through `pipx` with `PIPX_HOME=/opt/pipx` and
-`PIPX_BIN_DIR=/usr/local/bin` pinned in the environment: a bare `pipx install`
-puts the venv wherever the invoking environment points it and the binaries on
-no user's `PATH`, which made the chroot-built and CI-built roots disagree.
-
-:::{note}
-On the Welland Pi 5s neither openFPGALoader cable works out of the box. The
-`libgpiod` cable opens `/dev/gpiochip0`, but the header is `gpiochip15`, so it
-needs the link described under [P1: JTAG](../boards/acorn/wiring/rpi-5-host.md#jtag-from-the-pi).
-The `rp1pio` cable needs `/dev/pio0`, which the check's `rp1-pio` test opens. `rp1-pio` passed on the Pi 5 then at sw2 p47 on 2 October 2026 (on 6 October 2026 that port had acorn-holly, device DNA `0x00200c8664b04854`, on the Pi 5 2 GB `285df3f84af242d0`) and on all four welland Pi 5s that carry an Acorn on 6 October 2026 (bootloader 2026/09/25 on the two read that day); on 3 October 2026 it was recorded failing on the two Pi 5s then at sw2 p47 and p48 with bootloader 2024/11/05. Whether the bootloader decides it is not confirmed: [test-designs issue #151](https://github.com/fpgas-online/fpgas.online-test-designs/issues/151). `--read-dna`, `--read-xadc` and
-`--read-register` are all there.
-:::
-
-:::{todo}
-One decision is still open in `fpgas.online-infra`: whether `core_freq=500` is
-set. Its `TECHDEBT.md` entry leaves the PoE-versus-camera trade-off undecided,
-so one of the two failure modes stays possible either way (see
-[boot-time configuration](pi-services.md#boot-time-configuration)).
-:::
-
-The `cam/pi` role adds the streaming stack on top: `gstreamer1.0-tools`, the
-`base`, `good`, `bad`, `ugly`, `base-apps` and `libcamera` plugin sets,
-`rpicam-apps-lite`, `jq` (the publisher script reads the default route out of
-`ip -json route`) and `lm-sensors`.
+`vim-tiny` is removed first: `dpkg-divert` refuses to rename its help file over the full `vim`'s. `mpremote`
+and `uv` are installed with `pipx` into `/opt/pipx`, with their commands in `/usr/local/bin`.
 
 ## Sources
 
