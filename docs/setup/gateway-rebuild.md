@@ -4,8 +4,9 @@
 lessons are from welland's three rebuilds of tweed on 2026-08-25 and 2026-08-26, recorded entry by entry in
 `docs/rebuilds/2026-08-25-tweed-rebuild.md` in fpgas.online-infra (the entry is named after each item).
 
-The operating-system install itself is served by the site's upstream network over PXE: its menus and its
-Debian preseed are not part of fpgas.online, and no fpgas.online repository holds them. What follows is what
+The operating-system install itself is served by the site's upstream network over PXE (the record's setup
+lines), and is run by whoever manages that network: ask them before a rebuild. Its menus and preseed are not in
+fpgas.online-infra. What follows is what
 fpgas.online's side needs, in the order you meet it.
 
 ## 1. Firmware settings (in the BIOS)
@@ -29,8 +30,14 @@ fpgas.online's side needs, in the order you meet it.
 - **Run `refresh-known-hosts.yml`.** A reinstalled host has new SSH keys, and the old ones pinned in the
   automation's `known_hosts` make it unreachable ([Deploying to a gateway](gateway-deploy.md#4-check)).
 - **The vault password file that decrypts the inventory** (B1-2). A converge was lost to three candidate
-  password files; only one decrypted. CI has no vaulted variables, so only a production run finds this. Check
-  with a `--check` run before the real one.
+  password files; on 2026-08-25 the one that decrypted was not the README's documented path. CI has no vaulted
+  variables, so only a production run finds this. The record asks for a decrypt test first; this one prints
+  only the length of one vaulted value:
+
+  ```console
+  $ uv run ansible localhost -i ansible/inventory -m ansible.builtin.debug \
+      -a 'msg={{ hostvars["fpgas.online"].vault_switch1_snmp_rw_community | length }}'
+  ```
 
 ## 4. The converge
 

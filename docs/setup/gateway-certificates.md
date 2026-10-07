@@ -38,7 +38,7 @@ $ sudo certbot renew --dry-run       # a renewal against the test server; change
 ```
 
 tweed runs the snap build of certbot, and the role installs Debian's only when no `/usr/bin/certbot` exists,
-because Debian's older one cannot read the snap's renewal files. Renewal is certbot's own timer.
+because Debian's older one cannot read the snap's renewal files. The role writes no renewal timer of its own; renewal is left to the installed certbot.
 
 ## Renew or add a name
 
@@ -46,12 +46,12 @@ The `site` role gets the certificate for the gateway's own name, only when none 
 
 ```console
 $ sudo certbot certonly --webroot -w /var/www/html -d welland.fpgas.online \
-    --email <the account email in host_vars> --agree-tos --non-interactive
+    --email <letsencrypt_account_email, group_vars/all/site.yml> --agree-tos --non-interactive
 ```
 
 and the `ttsite` role does the same for `tinytapeout.fpgas.online`. To renew one now:
-`sudo certbot renew --cert-name <name>`. To add a name, first have it routed by the upstream gateway (above),
-then run the `certonly --webroot -w /var/www/html` form for it, then deploy the web tier
-(`uv run ansible-playbook ansible/web.yml --limit fpgas.online`, [Deploying to a
-gateway](gateway-deploy.md)) so the vhost uses it. Check from outside over both IPv4 and IPv6 that each name
+`sudo certbot renew --cert-name <name>`. A new name is more than a certificate: the vhosts serve only the gateway's `domain_name` and the Tiny Tapeout
+site's `ttsite_domain`, so a third name needs a change to the `site` or `ttsite` role (a pull request to
+fpgas.online-infra), after the upstream gateway routes the name (above). Deploying that change
+([Deploying to a gateway](gateway-deploy.md)) then gets its certificate the same way. Check from outside over both IPv4 and IPv6 that each name
 is served with its own certificate.

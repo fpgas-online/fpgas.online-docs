@@ -71,7 +71,7 @@ In the order `site.yml` applies the roles.
 
 - `nfs`: `nfs-kernel-server`, exporting the root read-only to the Pi network.
 - `apt_cache`: the site's package cache, where enabled.
-- `pxe`: `dnsmasq` (DHCP, DNS, TFTP, with `bind-dynamic` and the lease file at an absolute path) and `chrony`
+- `pxe`: `dnsmasq` (DHCP, DNS, TFTP, with `bind-dynamic` and the lease file at an absolute path) and `chrony` (its task "Install chrony (LAN NTP server)")
   (NTP for the Pis, which have no route out) ([Netboot and the NFS root](netboot.md)).
 
 **Web tier** (`pig`, `web.yml`):
