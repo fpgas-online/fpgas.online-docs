@@ -23,7 +23,11 @@ Any other failure (the stream server restarting, say) is retried every second.
 
 `stream_server` runs nginx-rtmp, which takes the Pi's stream and serves it as HLS under `/live`
 (`https://<site>/live/<name>.m3u8`, which a desktop player such as VLC opens). Where `webrtc_additional_hosts`
-is set (welland), `webrtc` runs mediamtx, which serves the same streams over WebRTC (WHEP) with less delay.
+is set (in `host_vars/fpgas.online.yml`, so on tweed), `webrtc` runs mediamtx, which serves the same streams
+over WebRTC (WHEP).
+
+On the gateway, `systemctl status nginx mediamtx` and `journalctl -u nginx` show whether a stream arrives; on
+the Pi, `journalctl -u fpgas-cam` shows the pipeline's own messages.
 
 ## Which Pis have a camera
 

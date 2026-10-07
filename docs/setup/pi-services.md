@@ -17,7 +17,7 @@ gateway and switch](../sites/ps1-gateway.md)). What is installed is on [What run
 | `fpgas-hostname-hosts.service` | `fixpi` | Writes the Pi's DHCP name into `/etc/hosts`, so `sudo` does not wait on DNS | every Pi |
 | `ssh.service` | `fixpi` | Remote login | every Pi |
 | `systemd-timesyncd.service` | `fixpi` (a drop-in) | Time from the gateway | every Pi |
-| `atftpd.socket` | `onpi`, `tftpd.yml` | TFTP on the Pi, moved off port 69 | every Pi |
+| `atftpd.socket` | the Debian package; `onpi`, `tftpd.yml`, moves its port off 69 | TFTP on the Pi | every Pi |
 | `lldpd.service` | the Debian package | Names the Pi to its switch over LLDP | every Pi |
 
 `fixpi` also masks the first-boot wizard (`userconfig.service`), which would block the boot because it cannot

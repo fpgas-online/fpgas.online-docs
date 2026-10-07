@@ -25,6 +25,9 @@ logins](access.md)).
 (compute-module-4-versus-compute-module-5)=
 - [Compute Module 4 versus Compute Module 5](pi-models.md#the-models).
 
+(raspberry-pi-3-and-3b)=
+- [Raspberry Pi 3 and 3B+](pi-models.md#the-models).
+
 (serial-consoles)=
 - [Serial consoles](pi-models.md#freeing-the-header-uart-for-a-board).
 
@@ -73,13 +76,13 @@ of 6 October 2026 is on [The welland gateway](../sites/welland-gateway.md).
 | `overlayroot` | The tmpfs layer over the read-only root (`overlayroot=tmpfs` on the kernel command line). |
 | `lldpd` | Advertises the Pi's name on its link, so the switch's LLDP table says which Pi is on which port. |
 | `atftpd`, `atftp` | A TFTP server and client on the Pi. |
-| `fxload`, `openwince-jtag`, `uhubctl`, `i2c-tools` | USB firmware loading, older JTAG tools, USB port power, I²C (the identity probe uses it). |
+| `fxload`, `openwince-jtag`, `uhubctl`, `i2c-tools` | USB firmware loading, older JTAG tools, USB hub port control, I²C (the identity probe uses it). |
 | `tio`, `minicom`, `picocom`, `screen`, `tmux`, `vim`, `git`, `tree`, `ack`, `rsync`, `sshfs` | Serial terminals and a shell to work in. |
 | `nmap`, `tcpdump` | Network diagnosis. |
-| `ssh-import-id`, `software-properties-common` | Installed; nothing in the root uses `ssh-import-id` now ([Accounts and logins](access.md)). |
+| `ssh-import-id`, `software-properties-common` | Installed by `apt.yml`; the Pis' keys are written by the gateway instead ([Accounts and logins](access.md)). |
 | `python3-full`, `python3-venv`, `python3-pip`, `python3-dev`, `pipx`, `python3-serial`, `python3-rpi.gpio`, `python3-numpy`, `python3-tqdm` | Python and the libraries the test scripts use. |
 | `build-essential`, `dkms`, `libfreetype6-dev`, `libjpeg-dev` | So a `pip install` with a C extension builds on the Pi. |
-| `jq`, the GStreamer 1.0 tools and plugins, `gstreamer1.0-libcamera`, `rpicam-apps-lite` | The camera pipeline (`cam_pi`). |
+| `jq`, `lm-sensors`, the GStreamer 1.0 tools and plugins, `gstreamer1.0-libcamera`, `rpicam-apps-lite` | The camera pipeline (`cam_pi`). |
 
 `vim-tiny` is removed first: `dpkg-divert` refuses to rename its help file over the full `vim`'s. `mpremote`
 and `uv` are installed with `pipx` into `/opt/pipx`, with their commands in `/usr/local/bin`.
