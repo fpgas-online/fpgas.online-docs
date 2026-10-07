@@ -36,7 +36,7 @@ with `--limit` (fpgas.online-infra issue #157 removed the tags on 2 October 2026
 $ uv run ansible-playbook ansible/site.yml --limit fpgas.online
 ```
 
-[Deploying to a gateway](gateway.md#deploying) has the whole procedure (vault password, pinned root, what
+[Deploying to a gateway](gateway-deploy.md) has the whole procedure (vault password, pinned root, what
 to check after).
 
 ## By hand, on the gateway

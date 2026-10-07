@@ -195,7 +195,7 @@ accepts.
 The application is installed on the gateway by the infra `site` role, which runs
 in the `pig` play — see
 [What runs on the gateway](gateway.md#what-runs-on-the-gateway) for the
-surrounding services and [Deploying](gateway.md#deploying) for the command
+surrounding services and [Deploying](gateway-deploy.md) for the command
 lines. The role installs `fpgas-online-site` and `fpgas-online-poe[cli]` into
 `/srv/www/pib/venv` straight from their git repositories with pip, at
 `state: forcereinstall`. The role does not say why that flag is there; the
@@ -245,7 +245,7 @@ but not by the `DOMAIN_NAME`, `PI_PW` or `STATIC_ROOT` lines, nor by the
 generated `manage.py`, so a change to any of those is not picked up until
 something else restarts the services. What the handler is for, and the
 `--tags django` rollback path, are under
-[Deploying](gateway.md#deploying).
+[Deploying](gateway-deploy.md).
 
 nginx routes to the application through per-app location includes rendered by
 the same role — one file each for `pibfpgas`, `pistat`, `pibup` and
@@ -280,7 +280,7 @@ a run or an upload, which needs bundle 0.2.0 or newer.
 TLS is obtained by the webroot method and the vhost stays Ansible-owned. The
 rules that keep certbot away from the nginx configuration, and the IPv6 outage
 that taught them, are in
-[Web topology at Welland](gateway.md#web-topology-at-welland); do not run
+[Web topology at Welland](gateway-certificates.md); do not run
 `certbot --nginx` against this host.
 
 ## Camera streams
