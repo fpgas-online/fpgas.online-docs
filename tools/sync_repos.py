@@ -72,6 +72,7 @@ pins one commit for them.
 """
 import argparse
 import collections
+import hashlib
 import json
 import posixpath
 import re
@@ -87,6 +88,9 @@ import yaml
 DOCS = Path(__file__).resolve().parent.parent
 ORG = "fpgas-online"
 SOURCE = "SOURCE"
+# The checksum of every file this tool copied, as `sha256sum` writes them. A copied file that somebody changes here
+# by hand goes back to its old text with the next sync, without a word: tools/test_copied_files.py finds it first.
+SUMS = DOCS / "docs" / "copied-files.sha256"
 # Where this site is published: a link to it from a pulled page is turned into a link inside the site.
 PUBLISHED = "https://docs.fpgas.online/en/latest/"
 WRAPPER_REVIEW = "2026-11-10"  # the review date in a wrapper page's front matter
@@ -1477,6 +1481,25 @@ def changes_for(repo, ref, wanted):
     return changes
 
 
+def read_sums(text):
+    """{path from the top of this repository: checksum} of a SUMS file."""
+    return {path: digest for digest, path in (line.split("  ", 1) for line in text.splitlines())}
+
+
+def sums_text(old, taken):
+    """SUMS after a sync: `old` (a SUMS text) with what `taken` ([(repository, {path: bytes})]) writes. A repository
+    that could not be synced keeps its lines. Not listed: a wrapper page, whose words are a row of this file and which
+    tools/test_sync_repos.py compares with that row."""
+    sums = {path: digest for path, digest in read_sums(old).items() if (DOCS / path).exists()}
+    for repo, wanted in taken:
+        wrappers = {w.dest for w in repo.WRAPPERS}
+        for path, data in wanted.items():
+            rel = path.relative_to(DOCS).as_posix()
+            if rel not in wrappers:
+                sums[rel] = hashlib.sha256(data).hexdigest()
+    return "".join(f"{sums[path]}  {path}\n" for path in sorted(sums))
+
+
 def stale_files(repos=None):
     """{repository name or "?": [paths]}: files in docs/ that carry this tool's comment, and SOURCE files of
     it, that no row of any repository accounts for. A file in an owned directory is accounted for (the sync
@@ -1562,6 +1585,7 @@ def main(argv=None):
                 for dest in repo.owned_dirs():
                     (DOCS / dest).mkdir(parents=True, exist_ok=True)
                     (DOCS / dest / SOURCE).write_text(source_text(repo, ref, commit))
+        SUMS.write_text(sums_text(SUMS.read_text() if SUMS.exists() else "", [(r[0], r[3]) for r in results]))
     if failures:
         for name, reasons in failures.items():
             for reason in reasons:

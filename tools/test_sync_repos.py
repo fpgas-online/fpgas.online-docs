@@ -6,8 +6,10 @@
 import contextlib
 import io
 import shutil
+import tempfile
 import unittest
 import unittest.mock
+from pathlib import Path
 
 import sync_repos as s
 
@@ -29,6 +31,15 @@ def copied(text, names=(), **kw):
 def repos_with(**infra):
     """REPOS with the infra entry given these tables (for a test)."""
     return unittest.mock.patch.dict(s.REPOS, {"infra": s.Repo("infra", **infra)})
+
+
+def setUpModule():
+    """The runs below write repositories that do not exist: their checksums go to a file of their own."""
+    folder = tempfile.TemporaryDirectory()
+    unittest.addModuleCleanup(folder.cleanup)
+    sums = unittest.mock.patch.object(s, "SUMS", Path(folder.name) / "sums")
+    sums.start()
+    unittest.addModuleCleanup(sums.stop)
 
 
 class RewriteLinks(unittest.TestCase):

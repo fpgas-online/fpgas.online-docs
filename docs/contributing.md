@@ -20,7 +20,7 @@ no access to our repositories. A new page also needs [How to add a page](develop
 (find-the-file)=
 
 1. Find the file to change. Many pages here are copies from the repository they are about, and a change made to a copy
-   is undone by the next copy. A line at the foot of the page, above the links to the previous and the next
+   is refused by a test, because the next copy would undo it. A line at the foot of the page, above the links to the previous and the next
    page, tells you which kind you have:
 
    | The line at the foot | Change |
