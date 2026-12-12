@@ -9,8 +9,7 @@ find out why a Pi does not boot, go to the pages listed under [The tasks](#the-t
 
 A fleet Pi boots from the network, not from an SD card. (The Orange Pis boot the same root by another route, through a hub host: [Orange Pi H3 hosts](orange-pi.md).) Its boot ROM asks for DHCP,
 fetches its firmware and kernel over TFTP, and mounts one shared, read-only NFS root from the site's gateway,
-with a tmpfs on top that is thrown away at every reboot. This page describes what fpgas.online-infra builds
-(main, read 2026-10-07). ps1's gateway was not built by it as it stands. The [ps1 site
+with a tmpfs on top that is thrown away at every reboot. This page describes what fpgas.online-infra builds. ps1's gateway was not built by it as it stands. The [ps1 site
 page](../sites/ps1.md) describes what ps1 provides.
 
 ## The tasks
@@ -72,7 +71,7 @@ On a MAC-table gateway, `/srv/tftp` holds one link per Pi serial number pointing
 (`roles/fixpi/tasks/netboot.yml`); adding a Pi means adding its entry to `switch.nos` in the gateway's
 `host_vars` and converging, so its link is made. `/srv/tftp` also holds a `bootcode.bin` link at the top, to the
 root's `boot/bootcode.bin`, because (the task's comment in `netboot.yml`) "pi netboot not too smart".
-Each entry in `switch.nos` is `{port, mac, sn, model, loc, cable_color}` (the shape in `host_vars/ps1.fpgas.online.yml`, main, read 2026-10-07).
+Each entry in `switch.nos` is `{port, mac, sn, model, loc, cable_color}`, as in `host_vars/ps1.fpgas.online.yml`.
 
 ## The kernel command line
 
@@ -133,7 +132,7 @@ It also puts the Pi 4's and Pi 5's USB-C port in gadget mode
 boot.
 
 The PS1 Compute Blades boot a separate trixie root and have `console=tty1` with `serial-getty@ttyAMA0` inactive:
-[Compute blades](../sites/ps1.md) (from the earlier docs page, not re-checked).
+[the ps1 site page](../sites/ps1.md).
 
 (the-network-after-boot)=
 ## The network after boot: systemd-networkd
@@ -270,10 +269,7 @@ including anything copied to `/home/pi`. A bitstream that loaded a minute ago fa
 because the file is not there any more: openFPGALoader prints `Open file … FAIL`. Copy it again.
 :::
 
-Automation has to account for this. The hardware verification script in `fpgas.online-test-designs` power-cycles a
-Pi to recover a Fomu whose DFU bootloader has timed out, and after the Pi comes back (roughly two minutes) it
-re-uploads every file, because the tmpfs is empty again, and re-runs its pre-test, because the `serial-getty` mask
-is lost too (from the earlier docs page, not re-checked).
+A script that power-cycles a Pi has to copy its files again and repeat its setup when the Pi is back.
 
 A Pi that booted before the root was replaced keeps file handles into the old files: every replaced file
 answers `Stale file handle` (`ESTALE`). That broke `dpkg-query`, and, since `authorized_keys` was among the
@@ -281,17 +277,11 @@ replaced files, key-based SSH, on every board at once (measured on `pi-sw2-p33` 
 `roles/nfsroot_generation/README.md`). A Pi has to reboot to use a new root: [Updating the NFS
 root](netboot/update-root.md) is how that happens.
 
-An earlier case: on 2026-08-30 an upgrade of `fpgas-online-cam` took the cameras off air on eleven boards with
-`ESTALE` on the replaced files, and days later the Tiny Tapeout hosts still had `dpkg-query` reporting a stale file
-handle. Only a reboot clears it. See [Known
-faults](../sites/welland.md) on the Welland page (from the earlier docs page, not re-checked).
-
 ## EEPROM write protect
 
-Users have root on the fleet Pis, on purpose (from the earlier docs page, not re-checked). Everything a user
+Users have root on the fleet Pis, on purpose. Everything a user
 changes on a fleet Pi's root is gone at the next reboot, but not the bootloader EEPROM: the flash holding the
-Pi's second-stage bootloader and its settings (`BOOT_ORDER`, `NET_INSTALL_*` and the rest; the earlier docs
-page called it the one piece of a Pi's state outside the NFS root, not re-checked). A user with root could
+Pi's second-stage bootloader and its settings (`BOOT_ORDER`, `NET_INSTALL_*` and the rest). A user with root could
 rewrite it with `rpi-eeprom-update`, `rpi-eeprom-config` or `flashrom` and change how the board boots
 for good. (A board's own flash, an Acorn's for example, is a separate matter, on its board's pages.) So the
 served `config.txt` carries `eeprom_write_protect=1` (`roles/fixpi/tasks/tweeks.yml`), which tells the
@@ -301,25 +291,21 @@ bootloader to set the flash's Write Status Register to protect the whole chip, a
 How much that protects depends on the model (the role's own comment, and Raspberry Pi's `config.txt`
 documentation, section `eeprom_write_protect`):
 
-- **Raspberry Pi 5:** by Raspberry Pi's description the flash's `/WP` pin is pulled low by default, so the
-  setting alone stops the standard tools and is a hardware lock: clearing it needs the `TP14` and `TP1` pads
-  joined. Whether root on the Pi can clear it anyway has not been tried: the W25Q16JV datasheet says the `/WP`
-  function is disabled when `QE=1`, which these flashes have, so it may be possible. Treat the lock as
-  protection against accident and the standard tools, not as proven against a determined user (both from
-  [Not yet known](bootloader-eeprom.md#not-yet-known),
-  fpgas.online-docs `docs/setup/bootloader-eeprom.md` lines 152-161 at 62ec741, read 2026-10-07).
-- **Raspberry Pi 4:** `/WP` (`TP5`) is not pulled low by default, so the setting stops the standard tools,
-  but a root user could clear the register; pulling `TP5` low makes it a hardware lock.
-- **Compute Module 4:** `/WP` is the module's `EEPROM_nWP` pin (Raspberry Pi's documentation), and what it is
-  tied to depends on the carrier board. For a Compute Module 5 no source is recorded here: [Compute
-  Module](bootloader-eeprom-compute-module.md) has what was measured.
+- **Raspberry Pi 5:** Raspberry Pi holds the flash's `/WP` pin low, and says that the protection can then be
+  cleared only with the `TP14` and `TP1` pads joined. Count on the lock against accidents and the standard tools,
+  not against a visitor who sets out to break it
+  ([infra issue #198](https://github.com/fpgas-online/fpgas.online-infra/issues/198)).
+- **Raspberry Pi 4:** `/WP` (`TP5`) is not held low, so the setting stops the standard tools, but a root user
+  could clear the register; pulling `TP5` low makes it a hardware lock.
+- **Compute Module 4 and 5:** `/WP` is the module's `EEPROM_nWP` pin, and what it is tied to depends on the carrier
+  board.
 
 The setting takes effect from the `config.txt` a board boots with: the fleet's served one for a netbooted Pi,
 `/boot/firmware/config.txt` on a board that boots its own storage.
 
 Values: `1` protects the whole flash, `0` clears the protection, `-1` (the default) does nothing. How to check
 a board and how to upgrade a locked one: [a Raspberry Pi 5](bootloader-eeprom-pi5.md), [a Compute
-Module](bootloader-eeprom-compute-module.md), and [what was measured](bootloader-eeprom.md).
+Module](bootloader-eeprom-compute-module.md), and [how the lock works](bootloader-eeprom-lock.md).
 
 (verify)=
 (legitimately-updating-an-eeprom-later)=
