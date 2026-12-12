@@ -61,7 +61,7 @@ module to the FPGA's pins, and a pin list, which says which pin is which.
 4. Set the clock, if your design uses `clk`. An upload starts at 100 Hz, so a design that needs a faster clock looks
    dead until you set one. It is 100 Hz again each time the upload is loaded. In the Commander, the panel beside the camera, open the
    **Config** tab, type the clock in **Clock speed (Hz)** and press **Set**. Stay below the frequency that
-   `nextpnr-ice40` printed. The most the board can make is 125 MHz.
+   `nextpnr-ice40` printed.
 5. In the Commander's **Interact** tab, press **Reset (R)**: it resets your design through `rst_n`, so it starts from
    the beginning with the clock you set.
 
