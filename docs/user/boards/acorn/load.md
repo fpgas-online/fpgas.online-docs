@@ -82,6 +82,7 @@ a converted card already runs from its flash, so after that load the LEDs look a
 |---|---|---|
 | The terminal drops during the load, and the host reboots | the card was still on the PCIe bus | wait for the host to come back (press Reset, as on [How to reset a board](../reset.md), if it does not), then follow the steps again from step 1: the reboot emptied `Uploads` |
 | your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
+| the page shows no picture | the host sends none | wait a minute, then press **reset video player**. You can load a design without the picture: the terminal shows the load's result |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for the card the page names |
 
 More causes are on [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](../../../boards/acorn/checks/pcie-by-hand.md#if-it-fails).

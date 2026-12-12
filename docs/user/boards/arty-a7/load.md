@@ -50,6 +50,7 @@ are for welland only: the ps1 list shows host names, not board types ([the board
 |---|---|---|
 | no `/dev/ttyUSB*` device at all | the Arty's USB chip is not on the host's USB | run `lsusb` in the terminal. If it does not list `0403:6010`, the FT2232H, the host cannot reach the board, and a visitor cannot fix that: the cause is the USB cable between the board and its host |
 | your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
+| the page shows no picture | the host sends none | wait a minute, then press **reset video player**. You can load a design without the picture: the terminal shows the load's result |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for an Arty A7 |
 
 More causes are on [How to load a design onto an Arty A7](../../../boards/arty-a7/setup/load-design.md#if-it-fails).
