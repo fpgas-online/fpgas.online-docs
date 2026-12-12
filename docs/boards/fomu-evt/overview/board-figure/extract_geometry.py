@@ -26,10 +26,14 @@ SOURCE = {
     "revision": "EVT2",
     "licence": "BSD 3-Clause, Copyright 2018 Sean Cross: LICENSE.fomu-hardware beside this file",
     "changed": "only the outline, the pads of some parts and some of the printing are taken from it",
+    "also": "this file also keeps the nets of some parts (circuit) and more of the printing, for the tests",
 }
 # The parts the figure names or draws whole; every other fitted part is drawn as its footprint's extent.
 NAMED = ("U9", "U5", "U4", "U10", "SW2", "SW4", "SW3", "SW1", "J3", "J1", "D1")
 PRINTED = ("PMOD", "Raspberry Pi", "GND", "3.3V")  # gr_text of the top printing that the figure shows
+NAMES = ("Pwr", "1", "2", "3", "4", "G", "3V")  # more of it, which only the tests read
+# The parts that a test follows to their signals: those of the key, the FPGA, and the resistor of the power LED.
+CIRCUIT = ("SW1", "SW2", "SW3", "SW4", "D1", "R2", "U10", "J1", "J3", "U5")
 
 
 def parse(text):
@@ -103,7 +107,7 @@ def outline(board):
 
 
 def geometry(board):
-    parts, others, printing = {}, [], []
+    parts, others, printing, names, circuit = {}, [], [], [], {}
     for module in every(board, "module"):
         texts = {t[1]: t for t in every(module, "fp_text") if t[1] != "user"}
         name, value = texts["reference"][2], texts["value"][2]
@@ -115,6 +119,8 @@ def geometry(board):
             if name in ("SW1", "SW2", "SW3", "SW4") and shown and text[1] != "reference":
                 at, angle = position(text)
                 printing.append([text[2], *rounded([place(at, origin, turn)])[0], angle % 180])
+        if name in CIRCUIT:
+            circuit[name] = {p[1]: every(p, "net")[0][-1].lstrip("/") for p in pads if p[1] and every(p, "net")}
         if name in NAMED:
             parts[name] = {
                 "value": value,
@@ -130,6 +136,8 @@ def geometry(board):
         if words in PRINTED or words.startswith("Tomu FPGA"):
             at, angle = position(text)
             printing.append([words, *at, angle % 180])
+        elif words in NAMES and every(text, "layer")[0][1] == "F.SilkS":
+            names.append([words, *position(text)[0]])
     bare = {every(p, "layer")[0][1]: rounded([map(float, c[1:]) for c in every(p, "pts")[0][1:]]) for p in every(board, "gr_poly")}
     missing = set(NAMED) - set(parts)
     if missing or set(bare) != {"F.Mask", "B.Mask"}:
@@ -141,13 +149,15 @@ def geometry(board):
         "others": sorted(others),
         "printing": printing,
         "bare pads": {"3.3V, above": bare["F.Mask"], "GND, below": bare["B.Mask"]},
+        "names": sorted(names),
+        "circuit": circuit,
     }
 
 
 def written(data, depth=0):
-    """JSON with one pad, one part's box or one line of printing to a line, so that a change can be read."""
+    """JSON with one pad, one part's box or nets or one line of printing to a line, so that a change can be read."""
     inner, outer = " " * (depth + 1), " " * depth
-    if isinstance(data, dict):
+    if isinstance(data, dict) and (depth < 2 or not all(isinstance(value, str) for value in data.values())):
         rows = [f"{inner}{json.dumps(key)}: {written(value, depth + 1)}" for key, value in data.items()]
         return "{\n" + ",\n".join(rows) + f"\n{outer}}}"
     if isinstance(data, list) and any(isinstance(x, list) and isinstance(x[0], str) for x in data):
