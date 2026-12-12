@@ -68,7 +68,7 @@ this section, live in the documentation repository.
 
 A workflow copies these pages into the documentation repository every day, and opens a pull request there when one
 changed. A change to a copied page is made in its own repository. It travels in the same pull request as the code change that
-made the page wrong. It appears here once the next copy is merged. The last line of a copied page names its source, and
+made the page wrong. It appears here once the next copy is merged. A line at the foot of a copied page names its source, and
 [How to change these docs](../../contributing.md#steps) says which file to change.
 
 A moved or renamed page needs a redirect. Readers arrive from search and from old links, so an address that once worked

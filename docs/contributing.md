@@ -20,11 +20,12 @@ no access to our repositories. A new page also needs [How to add a page](develop
 (find-the-file)=
 
 1. Find the file to change. Many pages here are copies from the repository they are about, and a change made to a copy
-   is undone by the next copy. The last line of the page tells you which kind you have:
+   is undone by the next copy. A line at the foot of the page, above the links to the previous and the next
+   page, tells you which kind you have:
 
-   | The last line of the page | Change |
+   | The line at the foot | Change |
    |---|---|
-   | there is none | the page's file in [fpgas.online-docs](https://github.com/fpgas-online/fpgas.online-docs), under `docs/` |
+   | there is none | the page's file in [fpgas.online-docs](https://github.com/fpgas-online/fpgas.online-docs). Its path under `docs/` is that of the page's address: `packages.html` is `docs/packages.md` |
    | "This page is copied from ..." | the file that the line links to, in that repository |
    | "Part of this page is copied from ..." | for that part, the file or the repository that the line links to; for the rest, the page's file in fpgas.online-docs |
    | "This page is generated from ..." | the file in that repository that holds the words. Search the repository for them. The title and the first paragraph are in [`tools/sync_repos.py`](https://github.com/fpgas-online/fpgas.online-docs/blob/main/tools/sync_repos.py): change them there and in the page alike, because a test compares the two |
@@ -35,7 +36,7 @@ no access to our repositories. A new page also needs [How to add a page](develop
 
 2. For a fix of a few words, press the pencil at the top of the page. GitHub opens the right file and makes your own
    copy of the repository, a fork. Change the words, press **Commit changes...**, then **Propose changes**, and go on
-   with step 7. A generated page has no pencil.
+   with step 7. Where a part or the whole page is made from another file, open that file on GitHub and press the pencil there.
 
 3. For anything larger, press **Fork** on the repository's page on GitHub. Then clone your fork and make a branch. The
    address here is for fpgas.online-docs:
@@ -51,8 +52,8 @@ no access to our repositories. A new page also needs [How to add a page](develop
    [What a page contains](developer/about-these-docs/page-contents.md#6-words).
 
 5. For a file in fpgas.online-docs, install the tools once, then run the two commands that the check of your pull request
-   runs. For a file in another repository, that repository's README says how to check a change, and GitHub's
-   **Preview** tab shows you the page.
+   runs. For a file in another repository, GitHub's **Preview** tab is enough for a change of words, and that repository
+   runs its own checks on your pull request.
 
    ```console
    $ python3.12 -m venv .venv && . .venv/bin/activate
@@ -63,15 +64,21 @@ no access to our repositories. A new page also needs [How to add a page](develop
 
    The tests end with `OK`, the build with `build succeeded`. With `-W` a warning is an error, as it is for us.
 
-6. Look at your page as a reader sees it, at `http://localhost:8000`. Then commit, and push the branch to your fork:
+6. Start a web server, and look at your page as a reader sees it at `http://localhost:8000`. Stop the server with Ctrl+C:
 
    ```console
    $ python -m http.server -d docs/_build/html
-   $ git commit -a -m "<what was wrong>"
+   ```
+
+   Then commit, and push the branch to your fork:
+
+   ```console
+   $ git add docs
+   $ git commit -m "<what was wrong>"
    $ git push -u origin fix-<what>
    ```
 
-7. Open a pull request against `main`. Say what was wrong and how you know. That is all a
+7. Open a pull request against `main` of the repository you forked. Say what was wrong and how you know. That is all a
    [small fix](developer/about-these-docs/review.md#a-small-fix) needs.
 
 ## Check
