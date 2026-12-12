@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 432" width="600" height="432" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="600" height="432" fill="#ffffff"/>
+<text x="14" y="27" font-size="13" letter-spacing="1" fill="#57606a">TOOL</text>
+<rect x="14" y="36" width="572" height="70" rx="8" fill="#dbeafe"/>
+<text x="300" y="65" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">openFPGALoader</text>
+<text x="300" y="87" font-size="16" text-anchor="middle" fill="#1b1f24">or OpenOCD: the boot check on a Raspberry Pi 3 or 4</text>
+<path d="M300 106V133" stroke="#57606a" stroke-width="2.5"/>
+<path d="M294 131h12l-6 9z" fill="#57606a"/>
+<text x="14" y="131" font-size="13" letter-spacing="1" fill="#57606a">CONNECTION</text>
+<rect x="14" y="140" width="572" height="70" rx="8" fill="#fde8d4"/>
+<text x="300" y="169" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">GPIO pins</text>
+<text x="300" y="191" font-size="16" text-anchor="middle" fill="#1b1f24">on the Pi's 40-pin header</text>
+<path d="M300 210V237" stroke="#57606a" stroke-width="2.5"/>
+<path d="M294 235h12l-6 9z" fill="#57606a"/>
+<text x="14" y="235" font-size="13" letter-spacing="1" fill="#57606a">PROTOCOL</text>
+<rect x="14" y="244" width="572" height="48" rx="8" fill="#e6dff7"/>
+<text x="300" y="273" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">JTAG</text>
+<path d="M153 292V319" stroke="#57606a" stroke-width="2.5"/>
+<path d="M147 317h12l-6 9z" fill="#57606a"/>
+<path d="M447 292V319" stroke="#57606a" stroke-width="2.5"/>
+<path d="M441 317h12l-6 9z" fill="#57606a"/>
+<text x="14" y="317" font-size="13" letter-spacing="1" fill="#57606a">LANDS IN</text>
+<rect x="14" y="326" width="278" height="92" rx="8" fill="#d8f0de"/>
+<text x="153" y="355" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">FPGA SRAM</text>
+<text x="153" y="377" font-size="16" text-anchor="middle" fill="#1b1f24">a plain load</text>
+<text x="153" y="399" font-size="16" text-anchor="middle" fill="#1b1f24">lost without power</text>
+<rect x="308" y="326" width="278" height="92" rx="8" fill="#d8f0de"/>
+<text x="447" y="355" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">SPI flash</text>
+<text x="447" y="377" font-size="16" text-anchor="middle" fill="#1b1f24">with --write-flash</text>
+<text x="447" y="399" font-size="16" text-anchor="middle" fill="#1b1f24">kept without power</text>
+</svg>

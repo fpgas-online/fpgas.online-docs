@@ -11,11 +11,17 @@ review: 2026-11-10
 
 This page keeps the protocol, the connection and the tool apart. The commands are on [How to load a design into a NeTV2 on a Raspberry Pi 3B+](../setup/load-pi-3b-plus.md) and [on a Raspberry Pi 5](../setup/load-pi-5.md).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{image} ../../programming-figures/netv2.svg
+:alt: openFPGALoader or OpenOCD, GPIO pins on the Pi's header, JTAG, then FPGA SRAM or, with --write-flash, the SPI flash
+:width: 100%
+:class: only-light
+```
 
-The three layers of programming a NeTV2: JTAG as the protocol, the Pi's GPIO header as the connection, openFPGALoader and OpenOCD as the tools. Tracked in [test-designs issue #245](https://github.com/fpgas-online/fpgas.online-test-designs/issues/245).
-:::
+```{image} ../../programming-figures/netv2-dark.svg
+:alt: openFPGALoader or OpenOCD, GPIO pins on the Pi's header, JTAG, then FPGA SRAM or, with --write-flash, the SPI flash
+:width: 100%
+:class: only-dark
+```
 
 ## The protocol
 
