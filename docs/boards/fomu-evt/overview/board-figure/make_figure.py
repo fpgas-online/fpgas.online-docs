@@ -23,7 +23,6 @@ PALETTE = {
     "words": ("#1b1f24", "#e3e6ea"),
     "board": ("#2f456b", "#2a3f63"),  # the layout's own note: "Soldermask: Dark Blue"
     "edge": ("#1b2a45", "#5f7499"),
-    "bare-board": ("#8496b5", "#6d7f9e"),
     "small": ("#465c84", "#41567d"),
     "printing": ("#f1f3f5", "#f1f3f5"),
     "gold": ("#e2b33c", "#e2b33c"),
@@ -57,23 +56,21 @@ CALLOUTS = {
         5: ("touch pads", (49.0, 24.4), None),
         6: ("user buttons", (83.0, 24.4), None),
         7: ("Reset button", (38.2, 60.0), (34.0, 60.0)),
-        8: ("PMODa", (112.2, 75.4), None),
-        9: ("PMODb", (52.7, 48.2), (49.7, 44.5)),
-        10: ("Raspberry Pi header", (50.87, 85.6), None),
-        11: ("power LED", (83.0, 85.6), (83.0, 78.0)),
-        12: ("3.3 V pad", (21.8, 70.0), (26.6, 70.0)),
+        8: ("PMOD", (112.0, 77.0), None),
+        9: ("Raspberry Pi header", (50.87, 85.6), None),
+        10: ("power LED", (83.0, 85.6), (83.0, 78.0)),
+        11: ("3.3 V pad", (21.8, 70.0), (26.6, 70.0)),
     },
     "below": {
-        8: ("PMODa", (112.2, 75.4), None),
-        9: ("PMODb", (52.7, 48.2), (49.7, 44.5)),
-        10: ("Raspberry Pi header", (50.87, 85.6), None),
-        12: ("GND pad", (21.8, 50.5), (26.6, 50.5)),
+        8: ("PMOD", (112.0, 77.0), None),
+        9: ("Raspberry Pi header", (50.87, 85.6), None),
+        11: ("GND pad", (21.8, 50.5), (26.6, 50.5)),
     },
 }
 # a bracket along several parts: number: (first mm, last mm, the height of its line, which way its ends and disc go)
 BRACKETS = {
-    "above": {5: (26.0, 72.0, 28.3, -1), 6: (75.4, 90.6, 28.3, -1), 10: (25.9, 75.9, 81.7, 1)},
-    "below": {10: (25.9, 75.9, 81.7, 1)},
+    "above": {5: (26.0, 72.0, 28.3, -1), 6: (75.4, 90.6, 28.3, -1), 9: (25.9, 75.9, 81.7, 1)},
+    "below": {9: (25.9, 75.9, 81.7, 1)},
 }
 RINGED = {4}  # too small to point into: its line ends at a ring around it
 
@@ -145,7 +142,7 @@ def from_above(view, colour):
     out += [view.polygon(corners, colour["small"]) for _, corners in BOARD["others"]]
     out += pads(view, "SW2", colour["gold"]) + pads(view, "U9", colour["gold"])
     out.append(view.polygon(BOARD["bare pads"]["3.3V, above"], colour["gold"], ' clip-path="url(#above)"'))
-    for name in ("J1", "J2", "J3"):
+    for name in ("J1", "J3"):
         out += holes(view, name, colour)
     for name in ("SW1", "SW3", "SW4"):
         out += pads(view, name, colour["metal"])
@@ -169,12 +166,8 @@ def from_above(view, colour):
         size, anchor = WORDS - 1 if angle else WORDS, "middle"
         if text.isdigit():
             size = 15
-        elif text == "PMODb":
-            x, anchor = 39.0, "end"
         elif text == "Raspberry Pi":
             x, anchor = 33.5, "start"
-        elif text == "GND":
-            y += 1.8
         elif text.startswith("Tomu"):  # the first of five lines, 2.2 mm apart, set from the right
             y, size, anchor = y - 2 * 2.2, 11.5, "end"
         x, y = view.at((x, y))
@@ -187,11 +180,9 @@ def from_below(view, colour):
     clip = f'<clipPath id="below"><polygon points="{points(view, BOARD["outline"])}"/></clipPath>'
     inside = ' clip-path="url(#below)"'
     out = [clip, view.polygon(BOARD["outline"], colour["board"])]
-    out.append(view.polygon(BOARD["bare tongue, below"], colour["bare-board"], inside))
     out.append(view.polygon(BOARD["bare pads"]["GND, below"], colour["gold"], inside))
     out.append(view.polygon(BOARD["outline"], "none", edge))
-    for name in ("J2", "J3"):
-        out += holes(view, name, colour)
+    out += holes(view, "J3", colour)
     pins = [middle(corners) for _, _, corners in PARTS["J1"]["pads"]]
     out.append(view.box(middle(pins), (50.8, 5.08), colour["body"], 1, f' stroke="{colour["metal"]}"'))
     out += [view.box(pin, (1, 1), colour["metal"], 0.5) for pin in pins]
@@ -237,13 +228,14 @@ def callouts(view, colour):
 def svg(theme):
     colour = {name: pair[theme] for name, pair in PALETTE.items()}
     source = BOARD["source"]
+    licence = (HERE / "LICENSE.fomu-hardware").read_text()  # its notice has to go with every copy of the drawing
     above, below = View("above"), View("below")
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{SHOWN}" '
         f'height="{SHOWN * HEIGHT / WIDTH:.0f}" '
         f'font-family="DejaVu Sans, Verdana, Arial, sans-serif">',
-        f'<!-- Adapted from {source["path"]} of {source["repository"]} at {source["commit"]}, by the Fomu project. '
-        f'Changed: {source["changed"]}. Licence: {source["licence"]}. -->',
+        f'<!-- Adapted from {source["path"]} of {source["repository"]} at {source["commit"]}. '
+        f'Changed: {source["changed"]}. The licence of that layout:\n\n{licence}-->',
         f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{colour["paper"]}"/>',
         words(MARGIN, 14, "From above", TITLE, colour["words"], "start"),
         *from_above(above, colour),

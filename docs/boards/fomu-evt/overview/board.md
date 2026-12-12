@@ -14,16 +14,18 @@ The Fomu is a tiny FPGA board that fits inside a USB Type-A port, designed by th
 The EVT itself is a larger board than the Fomu it was made to test, 90 mm by 50 mm. Its USB plug is a tongue cut into one corner.
 
 ```{image} board-figure/fomu-evt-board.svg
-:alt: The Fomu EVT from above and from below, its USB contacts, chips, lights, pads, buttons and headers numbered 1 to 12
+:alt: The Fomu EVT from above and from below, its USB contacts, chips, lights, pads, buttons and headers numbered 1 to 11
 :class: only-light
 ```
 
 ```{image} board-figure/fomu-evt-board-dark.svg
-:alt: The Fomu EVT from above and from below, its USB contacts, chips, lights, pads, buttons and headers numbered 1 to 12
+:alt: The Fomu EVT from above and from below, its USB contacts, chips, lights, pads, buttons and headers numbered 1 to 11
 :class: only-dark
 ```
 
-The drawing is revision EVT3b, which has **Tomu FPGA EVT3** printed on it. Each row gives a number of the drawing, the part it marks and what the part is for. The words in bold are printed on the board.
+The drawing is revision EVT2, which has **Tomu FPGA EVT2** printed on it. A board with EVT3 printed on it has a second row of holes, **PMODb**, beside the touch pads and on their signals.
+
+Each row gives a number of the drawing, the part it marks and what the part is for. The words in bold are printed on the board.
 
 | Number | Part | What it is for |
 | ------ | ---- | -------------- |
@@ -31,16 +33,15 @@ The drawing is revision EVT3b, which has **Tomu FPGA EVT3** printed on it. Each 
 | 2      | FPGA | The Lattice iCE40UP5K that runs the design. |
 | 3      | SPI flash | Stores the bitstream, and keeps it without power. |
 | 4      | RGB LED | One red, green and blue light, 1 mm square, driven by the design. |
-| 5      | Touch pads **1**, **3**, **4** | Four inputs that sense a finger. The second pad has no number printed. |
+| 5      | Touch pads **1** to **4** | Four inputs that sense a finger. |
 | 6      | Buttons **5** and **6** | Two push buttons for the design to read: BTN0 is **5** and BTN1 is **6**. |
 | 7      | Button **Reset** | Holds the FPGA in reset while it is pressed. |
-| 8      | **PMODa** | Holes for a half-PMOD: four signals, ground (**G**) and 3.3 V (**3V**). Pin 1 is the square one. |
-| 9      | **PMODb** | Holes for a second half-PMOD. Its four signals are the touch pads' own. |
-| 10     | **Raspberry Pi** header | The socket underneath goes on the Pi's 40-pin header. It carries power, reset, CDONE, the SPI flash, the UART and the six debug signals. Pin 1 is the square one. |
-| 11     | Power LED **Pwr** | Lit while the board has power. |
-| 12     | **3.3V** and **GND** pads | Bare metal to measure the supply on: 3.3 V on the upper face, ground on the lower one, behind the printed box. |
+| 8      | **PMOD** | Holes for a half-PMOD: four signals, ground (**G**) and 3.3 V (**3V**). Pin 1 is the square one. |
+| 9      | **Raspberry Pi** header | The socket underneath goes on the Pi's 40-pin header. It carries power, reset, CDONE, the SPI flash, the UART and the six debug signals. Pin 1 is the square one. |
+| 10     | Power LED **Pwr** | Lit while the board has power. |
+| 11     | **3.3V** and **GND** pads | Bare metal to measure the supply on: 3.3 V on the upper face, ground on the lower one, behind the printed box. |
 
-The drawing is adapted from the [Fomu EVT board layout](https://github.com/im-tomu/fomu-hardware/blob/9fdebede731c1d963335d65d25c7663cb934f925/archive/evt/pcb/tomu-fpga.kicad_pcb) by the Fomu project, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It was changed: redrawn in flat colours with the tracks left out, some printing left out and the rest enlarged. The drawing is under the same licence.
+The drawing is adapted from the [EVT2 board layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb) of the Fomu project, copyright 2018 Sean Cross, under the [BSD 3-Clause licence](https://github.com/im-tomu/fomu-hardware/blob/evt2/LICENSE). It was changed: redrawn in flat colours with the tracks left out, some printing left out and the rest enlarged.
 
 ## How it sits on its Raspberry Pi
 

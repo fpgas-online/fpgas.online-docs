@@ -46,7 +46,7 @@ class FomuBoardFigure(unittest.TestCase):
 
     def test_a_number_is_the_same_part_in_both_views(self):
         above, below = self.figure.CALLOUTS["above"], self.figure.CALLOUTS["below"]
-        for number in set(above) & set(below) - {12}:  # 12 is the pair of supply pads, one on each side
+        for number in set(above) & set(below) - {11}:  # 11 is the pair of supply pads, one on each side
             self.assertEqual(above[number][0], below[number][0], number)
 
     def test_the_discs_are_on_the_sheet_and_clear_of_each_other(self):
