@@ -21,14 +21,14 @@ The SDK selects the project inside the chip, drives its clock and reset, and bri
 
 ## Which demo board you have
 
-Read the revision printed on the demo board, the larger of the two boards.
+Read the revision printed on the demo board, the larger of the two boards. Its first number is the generation.
 If you cannot see it, hold the board with the PMOD sockets at the bottom edge and use the last column.
 
 | Demo board | Printed on it | Shuttles | Controller | What to look for |
 | ---------- | ------------- | -------- | ---------- | ---------------- |
-| [v3](#demo-board-v3) | **Tiny Tapeout**, **v3.2** | TT09 and later | RP2350 | Two large corner holes, at the upper left and the lower right. **BOOT** is at the right edge of the board. |
-| [v2](board-v1-v2.md#demo-board-v2) | **TinyTapeout 06+**, **v2.0.1** to **v2.1.2** | TT06 to TT08 | RP2040 | Four large corner holes. The USB-C connector is right of the middle, and **CLOCK** and **RESET** are below the DIP switches. |
-| [v1](board-v1-v2.md#demo-board-v1) | **TinyTapeout 4+**, **v1.2.1** to **v1.2.3** | TT03p5 to TT05 | RP2040 | Four large corner holes. The USB-C connector is at the left, and **CLOCK** and **RESET** are between the breakout and the PMOD sockets. |
+| [v3](#demo-board-v3) | **Tiny Tapeout**, a revision that starts with **v3** | TT09 and later | RP2350 | Two large corner holes, at the upper left and the lower right. **BOOT** is at the right edge of the board. |
+| [v2](board-v1-v2.md#demo-board-v2) | **TinyTapeout 06+**, a revision that starts with **v2** | TT06 to TT08 | RP2040 | Four large corner holes. The USB-C connector is right of the middle, and **CLOCK** and **RESET** are below the DIP switches. |
+| [v1](board-v1-v2.md#demo-board-v1) | **TinyTapeout 4+**, a revision that starts with **v1** | TT03p5 to TT05 | RP2040 | Four large corner holes. The USB-C connector is at the left, and **CLOCK** and **RESET** are between the breakout and the PMOD sockets. |
 
 ## Demo board v3
 
@@ -43,6 +43,7 @@ If you cannot see it, hold the board with the PMOD sockets at the bottom edge an
 ```
 
 The drawing is demo board revision **v3.2**, seen from above, with revision **v3.2** of the breakout that carries a sky130 chip.
+A demo board with another **v3** revision can differ from it in details.
 To match the drawing, turn the board until the USB-C connector is at the upper right and the PMOD sockets are at the bottom edge.
 The upper view is the board as it is used.
 The lower view is the same demo board without the breakout, which covers the microcontroller.
