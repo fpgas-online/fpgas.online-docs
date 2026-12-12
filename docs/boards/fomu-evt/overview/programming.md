@@ -9,11 +9,17 @@ review: 2026-11-10
 
 **You want to know how a design reaches a Fomu EVT.** After a test design loads, the board leaves USB. The commands are on [How to load a design onto a Fomu EVT with openFPGALoader](../setup/load-design.md); the pins are on [Fomu EVT specifications](specifications.md).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{image} ../../programming-figures/fomu-evt.svg
+:alt: openFPGALoader over the USB plug and USB DFU to the SPI flash; afterwards two GPIO pins carry the design's UART
+:width: 100%
+:class: only-light
+```
 
-The three layers of programming a Fomu EVT side by side. They are the protocol (USB DFU), the connection (the USB-A plug, then two GPIO header pins) and the tool (openFPGALoader). Tracked in [docs issue #141](https://github.com/fpgas-online/fpgas.online-docs/issues/141).
-:::
+```{image} ../../programming-figures/fomu-evt-dark.svg
+:alt: openFPGALoader over the USB plug and USB DFU to the SPI flash; afterwards two GPIO pins carry the design's UART
+:width: 100%
+:class: only-dark
+```
 
 ## The protocol: USB DFU
 

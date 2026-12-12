@@ -12,11 +12,17 @@ the tool. It does not give the commands. Loading is on [How to run JTAG by hand 
 [How to install the fpgas.online images on an Acorn](../setup/install-images.md). The card's own hardware is on
 [Acorn specifications](specifications.md).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{image} ../../programming-figures/acorn.svg
+:alt: Two paths: openFPGALoader over GPIO and JTAG to FPGA SRAM, and spi_flash.py over PCIe to the SPI flash
+:width: 100%
+:class: only-light
+```
 
-The three layers: JTAG as the protocol, the host's GPIO pins to P1 or PCIe as the connection, openFPGALoader, OpenOCD and `spi_flash.py` as the tools. Tracked in [docs issue #122](https://github.com/fpgas-online/fpgas.online-docs/issues/122).
-:::
+```{image} ../../programming-figures/acorn-dark.svg
+:alt: Two paths: openFPGALoader over GPIO and JTAG to FPGA SRAM, and spi_flash.py over PCIe to the SPI flash
+:width: 100%
+:class: only-dark
+```
 
 ## The protocol: JTAG
 
