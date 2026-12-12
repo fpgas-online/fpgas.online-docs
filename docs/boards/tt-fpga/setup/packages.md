@@ -11,5 +11,9 @@ review: 2026-11-10
 
 The daemon that owns the board's serial port is a different package, described on [The Tiny Tapeout stack](../../../setup/tinytapeout.md).
 
+These steps are for a Pi that starts from its own SD card or disk. A Pi that boots from the site's shared root loses an installed package at its next reboot, as [Installation](../../../setup/tinytapeout.md#installation) explains; there the package is part of the root.
+
+Before the check in the last step, connect the three ribbons and set the DIP switches off: [Tiny Tapeout FPGA demo board wiring to a Raspberry Pi](wiring.md).
+
 ```{include} ../../generated/install-tt-fpga.md
 ```

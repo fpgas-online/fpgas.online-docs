@@ -89,7 +89,7 @@ The connectors, the standard PMOD layouts built on them and the controller GPIO 
 
 ## How the board reaches its Raspberry Pi
 
-Each board is wired to its Raspberry Pi two ways: USB to the controller, and a Digilent Pmod HAT ribbon for GPIO-level access.
+Each board is wired to its Raspberry Pi two ways: USB to the controller, and three ribbons to a Digilent Pmod HAT for GPIO-level access.
 The USB link carries the controller's serial console, the MicroPython REPL.
 A daemon on the Raspberry Pi, `fpgas-tt`, holds that serial port open and republishes it as a WebSocket for the web Commander.
 Anything else that needs the port must stop the daemon first.
@@ -109,3 +109,8 @@ The public site for these boards is <https://tinytapeout.fpgas.online>.
 ## Checks
 
 The check that runs on the host for the Tiny Tapeout demo boards is [fpgas-verify: the Tiny Tapeout demo boards](../../../verify/tt-fpga.md). On a chip board it runs the `sdk` test and then the `wiring` test of the three Pmod ribbons, and it loads nothing.
+
+The package is the FPGA board's, `fpgas-online-tt-fpga`: install it as in [How to install the Tiny Tapeout FPGA packages](../../tt-fpga/setup/packages.md).
+Connect the ribbons and set the DIP switches off first, as on [Tiny Tapeout chip demo board wiring to a Raspberry Pi](../setup/wiring.md).
+Then run `sudo fpgas-tt-fpga-verify --no-publish`; `--no-publish` sends no result to the site.
+The check asks the board what it carries, and a board with a chip gets the two tests above.
