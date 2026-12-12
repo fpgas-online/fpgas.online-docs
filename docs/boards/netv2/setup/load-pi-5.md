@@ -26,8 +26,19 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 
 ## Steps
 
-1. On the Pi, run `lspci -D -s 0001:01:00.0`, the Pi 5's PCIe slot. A line there is an endpoint to detach; no line, go to step 3.
-2. On the Pi, detach it with `echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove`. Run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.
+1. On the Pi, run `lspci -D -nn -s 0001:01:00.0`, and go by what it prints:
+
+   - No line: there is nothing to detach. Go to step 3.
+   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on.
+   - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older than 6.12 can number it so. Run `sudo apt update && sudo apt full-upgrade`, restart the Pi, and do this step again.
+
+2. On the Pi, detach it. The command acts only on a Xilinx device, and prints its ID `0x10ee` first. Then run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.
+
+   ```console
+   $ CARD=/sys/bus/pci/devices/0001:01:00.0
+   $ grep -x 0x10ee $CARD/vendor && echo 1 | sudo tee $CARD/remove
+   ```
+
 3. On the Pi, run `sudo openFPGALoader --cable rp1pio --pins 27:22:4:17 design.bit` to load the bitstream through the RP1's PIO peripheral.
 4. On the Pi, run `echo 1 | sudo tee /sys/bus/pci/rescan` to bring the endpoint back. If `ls /sys/bus/platform/drivers/brcm-pcie/` lists no `1000110000.pcie`, the host bridge removed itself at boot, with no link. Bind it again, with no unbind first: `echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind`. Give the link a few seconds before the Check. This bind waits for its run on a Pi 5 (test-designs issue #246).
 

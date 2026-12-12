@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # How to recover an Acorn with a bad image
 
-**You have an Acorn on a Raspberry Pi 5 whose golden image is bad, and want to write a good one back over JTAG.**
+**You have an Acorn CLE-215+ on a Raspberry Pi 5 whose golden image is bad, and want to write a good one back over JTAG.**
 
 The images and the flash layout are on [the fpgas.online Acorn design](../overview/design.md). A bad operational image at 0x400000 needs nothing from you. The watchdog fires, the FPGA reloads from 0x0, the golden image brings PCIe up, and the host rewrites the operational slot. A Compute Blade is recovered only once the site operator has taken it out of service. There, use `--pins 2:3:4:14` and the card's address from `lspci` ([how to run JTAG on a Compute Blade](../checks/compute-blade-jtag-by-hand.md)).
 
@@ -24,9 +24,8 @@ This procedure is waiting for its run: [test-designs issue #228](https://github.
 - JTAG wired and answering `--detect` on the Pi (step 1). A card whose JTAG does not answer cannot be rescued, and its golden slot must not be written. The cards known not to answer: [test-designs issue #209](https://github.com/fpgas-online/fpgas.online-test-designs/issues/209) and [test-designs issue #214](https://github.com/fpgas-online/fpgas.online-test-designs/issues/214).
 - The JTAG wiring left connected on every deployed board. Without JTAG a bad golden image bricks the board until JTAG is reconnected.
 - `openFPGALoader` with the `libgpiod` cable, and the flash tool `fpgas-acorn-flash` from [How to install the Acorn packages](../setup/packages.md).
-- `golden.bit`, the golden build's `.bit` (`acorn_pcie_soc.py --variant <v> --golden --build`, [a Vivado build](../overview/design.md#images)); the packages carry only the operational `.bit`. In the design's release it is `acorn-cle-215p-golden-sqrl_acorn.bit` for a CLE-215+.
-- `sqrl_acorn_fallback.bin` and `sqrl_acorn_operational.bin`, the golden and operational flash images.
-- A copy of every file on the Pi after each reboot, because files under `/home/pi` do not survive one.
+- The package `fpgas-online-acorn-bitstreams`. It puts three files for a CLE-215+ in `/usr/share/fpgas-online/acorn-pcie/images/`: the operational design as a `.bit` for SRAM, and the golden and operational flash images.
+- `tmux` on the Pi (`sudo apt install tmux`). Run the steps in it, so that a lost ssh connection does not stop a write.
 - Power to the board until step 4 completes: the SRAM-loaded design is volatile.
 
 ## Steps
@@ -40,14 +39,15 @@ This procedure is waiting for its run: [test-designs issue #228](https://github.
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 --detect
    ```
 
-2. On the Pi, detach the endpoint and load `golden.bit` into SRAM. With a corrupt golden image nothing is enumerated, so the detach reports `No such file or directory`: carry on.
+2. On the Pi, detach the endpoint and load the operational design into SRAM. With a corrupt golden image there is no card on the bus: `lspci` prints nothing, and the detach reports `No such file or directory`. Then carry on.
 
-   ```console
-   $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
+   ```{include} ../inc/detach-pi5.inc
    ```
 
    ```console
-   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 golden.bit
+   $ cd /usr/share/fpgas-online/acorn-pcie/images
+   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 acorn-cle-215p-sqrl_acorn.bit
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
 
 3. On the Pi, bring the card back and list it; it enumerates as the design. If step 2's detach found the card, rescan:
@@ -64,17 +64,21 @@ This procedure is waiting for its run: [test-designs issue #228](https://github.
    $ lspci -nn -s 0001:01:00.0
    ```
 
-4. On the Pi, write the golden image to 0x0, then the operational one to 0x400000; both writes complete.
+4. On the Pi, write the golden image to 0x0, then the operational one to 0x400000. Each prints `RESULT: PASS`.
 
-   ```console
-   $ sudo fpgas-acorn-flash write sqrl_acorn_fallback.bin 0x0 --idcode 0x3636093 --i-know-this-writes-golden
+   ```bash
+   cd /usr/share/fpgas-online/acorn-pcie/images
+   lspci -nn -s 0001:01:00.0 | grep 10ee:7021 &&
+   sudo fpgas-acorn-flash write acorn-cle-215p-golden-sqrl_acorn_fallback.bin \
+     0x0 --idcode 0x3636093 --i-know-this-writes-golden &&
+   sudo fpgas-acorn-flash write acorn-cle-215p-sqrl_acorn_operational.bin \
+     0x400000 --idcode 0x3636093
    ```
 
-   ```console
-   $ sudo fpgas-acorn-flash write sqrl_acorn_operational.bin 0x400000 --idcode 0x3636093
-   ```
+5. Take the card's power away; the golden image then boots from flash and chain-loads the operational one.
 
-5. At the switch, PoE-cycle the host's port; the golden image boots from flash and chain-loads the operational one.
+   ```{include} ../inc/power-cycle.inc
+   ```
 
 ## Check
 
@@ -88,7 +92,6 @@ Memory controller [0580]: Xilinx Corporation Device [10ee:7021]
 
 - **Step 1 lists no `idcode` line, or prints nothing:** this board cannot be rescued over JTAG; stop and repair the JTAG wiring.
 - **Step 3 shows the SQRL ID `1e24:021f`, or no device:** the JTAG load did not take; go back to step 2 rather than writing flash.
-- **`Open file … FAIL` after a reboot:** the bitstream is gone, because `/home/pi` is a memory overlay (`overlayroot=tmpfs`); copy it again before each attempt.
 - **The board lost power before step 4 completed:** the flash still holds the corrupt golden image; start again from step 2.
 - **The bind in step 3 reports `No such device`:** the card still has no link; go back to step 2.
 - **The rescan in step 3 finds nothing on a Pi that booted with the card:** re-probe the slot's root complex. The re-probe commands are under "If it fails" on [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](../checks/pcie-by-hand.md#if-it-fails).

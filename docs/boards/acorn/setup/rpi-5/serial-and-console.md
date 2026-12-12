@@ -17,7 +17,7 @@ The RP1 chip of a Pi 5 offers its hardware UART0 only as GPIO14 = `TXD0` and GPI
 
 ## The overlay
 
-A Pi 5 needs an explicit overlay for this UART. The file `bcm2712-rpi-5-b.dtb` ships the RP1 header UART (`serial0`) disabled. The `dtoverlay=disable-bt` line only touches Bluetooth on a Pi 5. Without `[pi5] dtoverlay=uart0-pi5` in `config.txt` there is no `/dev/ttyAMA0`. The Welland NFS root ([Raspberry Pi 5](../../../../setup/pi.md#raspberry-pi-5)) sets this and the console setting below, and its `verify-pi.yml --tags uart` play checks both.
+A Pi 5 needs an explicit overlay for this UART. The file `bcm2712-rpi-5-b.dtb` ships the RP1 header UART (`serial0`) disabled. The `dtoverlay=disable-bt` line only touches Bluetooth on a Pi 5. Without `[pi5] dtoverlay=uart0-pi5` in `config.txt` there is no `/dev/ttyAMA0`. The Welland NFS root ([Raspberry Pi 5](../../../../setup/pi.md#raspberry-pi-5)) sets this and the console setting below, and the fleet's playbook `verify-pi.yml` checks both.
 
 ## The kernel console
 
@@ -30,3 +30,5 @@ The FPGA drives K2 at its own baud rate, 1200 for pin-ID and 115200 for the UART
 JTAG uses the Pi's SPI0 pins. On a Pi 5 `pinctrl` shows GPIO8-11 unclaimed even with the SPI modules loaded, so they do not have to be unloaded.
 
 The 40-pin header's chip is the one `gpiodetect` lists as `pinctrl-rp1`, `/dev/gpiochip15` under kernel 6.12. The `libgpiod` cable always opens `/dev/gpiochip0`. Without a link between the two, openFPGALoader fails with `JTAG init failed with: Unable to open gpio chip`. The link is made in devtmpfs, so it goes in again at each reboot. The `rp1pio` cable drives JTAG from the RP1's PIO block instead and needs `/dev/pio0`, which the check's `rp1-pio` test opens.
+
+Making that link needs `sudo`, and `openFPGALoader` does not. Raspberry Pi OS gives the GPIO chips to the group `gpio` ([its udev rule](https://github.com/RPi-Distro/raspberrypi-sys-mods/blob/pios/trixie/usr/lib/udev/rules.d/99-com.rules)). It puts its first user in that group.
