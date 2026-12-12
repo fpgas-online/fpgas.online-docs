@@ -18,7 +18,7 @@ Where the numbers are from:
   The slots and the jumpers: measured in the photograph of Digilent's Pmod HAT Adapter Reference Manual, Rev. B,
   straightened with the four mounting holes. In that photograph the ports are within 1.5 mm of the figures above.
   The Raspberry Pi: raspberry_pi/boards.py of fpgas.online-mechanical, the Raspberry Pi 5.
-  The plugs: ten wires, so that pins 6 and 12 stay free (docs/wiring/tt-fpga of fpgas.online-test-designs).
+  The plugs: ten wires, so that pins 6 and 12 stay free (docs/wiring/tt-fpga in fpgas.online-test-designs PR 387).
 """
 
 import json

@@ -134,7 +134,7 @@ Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same
 | JB       | JB      | **BIDIR** (`uio`)       |
 | JC       | JC      | **OUTPUT** (`uo_out`)   |
 
-The Arty A7 uses 12-pin PMOD cables. The ribbons of a Tiny Tapeout board leave pins 6 and 12 free: [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling) has a figure of them, with the ports of the HAT and pin 1 of each.
+The Arty A7 uses 12-pin PMOD cables. The ribbons of a Tiny Tapeout board have to leave pins 6 and 12 free: [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling) has a figure of them, with the ports of the HAT and pin 1 of each.
 
 Pin 1 to pin 1 is the design, not a guarantee for any individual cable. The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. Arty JC pins 1 and 2 read in the reverse of the documented order there, which follows the Arty's connector and not a cable.
 
