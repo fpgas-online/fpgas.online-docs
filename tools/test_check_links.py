@@ -22,6 +22,13 @@ class Broken(unittest.TestCase):
             "https://docs.fpgas.online/en/latest/nowhere.html",
             "https://apt.fpgas.online/trixie/",
             "https://fpgas.online/fpgas.online-fpga-tools/",
+            "https://www.github.com/fpgas-online/fpgas.online-infra",
+            "https://raw.githubusercontent.com/mithro/apt-repo-action/main/action.yml",
+            "https://fpgas-online.github.io/apt/",
+            "https://ghcr.io/fpgas-online/rpi-qemu",
+            # shaped like a board's live page, but on a host that has none
+            "https://docs.fpgas.online/board/tt-fpga/",
+            "https://docs.fpgas.online/fpgas/pi3.html",
         ):
             ours, others, _ = c.broken([line(uri)])
             self.assertEqual((len(ours), others), (1, []), uri)
@@ -32,6 +39,9 @@ class Broken(unittest.TestCase):
             "https://digilent.com/reference/pmod/start",
             "https://github.com/enjoy-digital/litex",
             "https://notfpgas.online/x",
+            "https://raw.githubusercontent.com/enjoy-digital/litex/master/README.md",
+            "https://notmithro.github.io/x",
+            "https://ghcr.io/somebody/mithro/x",
             "https://example.org/github.com/fpgas-online/x",
         ):
             self.assertEqual(c.broken([line(uri)])[0], [], uri)
