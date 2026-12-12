@@ -19,11 +19,48 @@ The PCB carries an RP2 microcontroller running the Tiny Tapeout MicroPython SDK.
 The SDK selects the project inside the chip, drives its clock and reset, and bridges the board to USB.
 The controller is an **RP2040** on demo board **v2** (TT06 to TT08) and an **RP2350** on **v3** (TT09 and later).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{image} board-figure/tt-asic-board-v3.2.svg
+:alt: Demo board v3.2 from above, with a sky130 chip and without it, to scale. The table below names each part that has a letter
+:class: only-light
+```
 
-The whole demo board with its chip and each part numbered, top and bottom. Tracked in [test-designs issue #261](https://github.com/fpgas-online/fpgas.online-test-designs/issues/261).
-:::
+```{image} board-figure/tt-asic-board-v3.2-dark.svg
+:alt: Demo board v3.2 from above, with a sky130 chip and without it, to scale. The table below names each part that has a letter
+:class: only-dark
+```
+
+The drawing is demo board revision **v3.2**, seen from above, with revision **v3.2** of the breakout that carries a sky130 chip.
+The upper view is the board as it is used.
+The lower view is the same demo board without the breakout, which covers the microcontroller.
+Pin 1 of each PMOD socket is the ringed one, at the right end of the upper row.
+
+Each row gives a letter of the drawing, the part it marks and what the part is for. The words in bold are printed on the board.
+
+| Letter | Part | What it is for |
+| ------ | ---- | -------------- |
+| A      | USB-C connector | Powers the board and connects the controller to the Pi. |
+| B      | 7-segment display | Shows `uo_out`: one output for each segment and one for the point. |
+| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. |
+| D      | Button **CLOCK** | Gives the design a clock edge by hand, when the controller is not driving the clock. |
+| E      | Button **RESET** | Pulls the reset of the design low while it is pressed. |
+| F      | Button **BOOT** | Held while the board gets power, it starts the controller in its USB boot loader. |
+| G      | PMOD socket **INPUT** | Carries `ui_in`. |
+| H      | PMOD socket **BIDIR** | Carries `uio`. |
+| J      | PMOD socket **OUTPUT** | Carries `uo_out`. |
+| K      | Chip breakout **QFN breakout** | The board with the chip, plugged into the demo PCB. |
+| L      | Chip **ASIC** | The Tiny Tapeout chip with all the designs of its shuttle. |
+| M      | Holes **GND** to **VDDA** | No header is fitted. They carry the supplies of the chip, and the **MUX** signals that select a design. |
+| N      | Microcontroller **RP2350B** | Selects the design in the chip, drives its clock and reset and connects the board to USB. |
+| P      | SPI flash | Stores the firmware and the files of the controller, and keeps them without power. |
+| Q      | Breakout sockets | The two sockets that the breakout plugs into. |
+
+The breakout is blue on some boards and yellow-green on others.
+Its revision v3.1 has the same parts in the same places, and **TT Sky25A** printed on it.
+The breakout of a GlobalFoundries chip (a TTGF shuttle) is green and has its parts in other places; the demo board under it is the same.
+
+The drawing is adapted from two board layouts of Tiny Tapeout, copyright 2025 Pat Deegan and Tiny Tapeout: the [demo board v3.2](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/tinytapeout-demo.kicad_pcb) and the [sky130 breakout v3.2](https://github.com/TinyTapeout/breakout-pcb/blob/6e3725f7fc5707d0cbe7632c39b867da740d10d7/breakout-sky-qfn/breakout-sky-qfn.kicad_pcb).
+Both are under the [Apache License 2.0](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/LICENSE).
+They were changed: redrawn in flat colours with the tracks left out, some printing left out and some enlarged.
 
 ## The chip's connectors
 
