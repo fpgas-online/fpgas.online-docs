@@ -24,7 +24,7 @@ A letter marks the same part in all these drawings, except for M, which each boa
 ```
 
 The drawing is demo board revision **v2.1.0**, seen from above, with revision **v1.1** of the breakout that carries the TT07 chip.
-To match the drawing, turn the board until the PMOD sockets are at the bottom edge. The USB-C connector is then at the top, right of the middle.
+To match the drawing, turn the board until the USB-C connector is at the top edge and the PMOD sockets are at the bottom edge.
 The upper view is the board as it is used.
 The lower view is the same demo board without the breakout, which covers the microcontroller.
 Pin 1 of each PMOD socket is the ringed one, at the right end of the upper row.
@@ -49,7 +49,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | P      | SPI flash | Stores the firmware and the files of the controller, and keeps them without power. |
 | Q      | Breakout connectors | The two pin headers that the breakout plugs onto. |
 
-The three yellow LEDs at **POWER GOOD** are each lit while the supply printed beside them is on: **1V8**, **3V3** and **5V**.
+The three yellow LEDs at **POWER GOOD** are each lit while the supply printed below them is on: **1V8**, **3V3** and **5V**.
 
 Revisions v2.0.1 (TT06) and v2.1.2 (TT08) have the same parts in the same places, to about 1 mm.
 v2.0.1 has no **ui_in**, **uio** and **uo_out** printed at the PMOD sockets.
