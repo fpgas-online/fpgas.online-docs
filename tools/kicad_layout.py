@@ -176,6 +176,25 @@ def nets(footprint):
     return out
 
 
+def circuit(board, names):
+    """{part: {pad: net}} of the named parts, and of what stands between them and the nets that have a name.
+
+    A button or a LED is seldom on its signal itself: a resistor or a transistor is between them, on a net that KiCad
+    names "Net-(...)". So every resistor and transistor on such a net is added, until none is left.
+    """
+    every_part = {name(f): {pad: net for pad, net, *_ in nets(f)} for f in every(board, "footprint")}
+    found = {part: every_part[part] for part in names}
+    todo = list(names)
+    while todo:
+        for net in every_part[todo.pop()].values():
+            if net.startswith("Net-("):
+                new = [p for p in every_part if re.fullmatch(r"[QR]\d+", p) and net in every_part[p].values()]
+                new = [p for p in new if p not in found]
+                found |= {part: every_part[part] for part in new}
+                todo += new
+    return found
+
+
 def corners(pads):
     """The corners of every pad of pads()."""
     return [
