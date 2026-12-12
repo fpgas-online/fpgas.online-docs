@@ -56,9 +56,5 @@ Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/Fi
    Pis, an EEPROM service port. A Pi plugged in there is never locked: not
    that port.)
 
-:::{warning}
-Leave the Pi alone for two minutes now. It starts from the network and locks
-its flash again while it starts; do not pull the cable during that time. (The
-two Pis we read after an upgrade on 6 October 2026 were already locked when
-read, 40 and 100 seconds after they started.)
-:::
+6. Wait two minutes and leave the cable in. The Pi starts from the network and
+   locks its flash again while it starts.
