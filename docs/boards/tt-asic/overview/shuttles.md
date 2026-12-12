@@ -51,6 +51,9 @@ Which release a board can run depends on both the controller and the shuttle.
 | TT09, TTSKY25b, TTGF0p2 | RP2350 | 3.0.x or 3.1.x |
 | TTGF0p3 | RP2350 | 3.1.x |
 
+TTSKY25a has no row, and neither has the variant of TTGF0p2 with power gating: no release is known to support them, so the
+`sdk` test fails such a board.
+
 The TT03p5 chip is not supported by SDK 2.0 or later.
 It has no chip ROM to identify itself from, so its board identifies the shuttle from `/shuttles/tt03p5.json` and `rom_fallback.txt` on its file system.
 The web Commander's current release does not drive demo-board firmware 1.2.x. While such a board passes its boot check, its page shows the [legacy Commander](https://github.com/fpgas-online/tt-commander-app/releases/tag/legacy-embed-v0.1.0) instead.
