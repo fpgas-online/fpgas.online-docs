@@ -25,13 +25,11 @@ version = ""
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "_ext"))
 
 extensions = [
-    "open_items",               # {open-items}: the open items page, one line per {todo} box
     "table_code",               # the code in a message column of a table may wrap at its spaces
     "myst_parser",              # Markdown
     "sphinx_copybutton",        # copy button on code blocks -- these docs are
                                 # full of commands meant to be pasted
     "sphinx.ext.intersphinx",
-    "sphinx.ext.todo",
 ]
 
 source_suffix = {
@@ -63,8 +61,6 @@ exclude_patterns = [
 # that into a failed build. nitpicky would additionally warn on every
 # unresolved Sphinx role, which the code-reference-free pages here do not use.
 nitpicky = False
-
-todo_include_todos = True
 
 # -- MyST -------------------------------------------------------------------
 
@@ -116,11 +112,6 @@ intersphinx_mapping = {
 # page itself is still checked. tools/check_links.py then fails the build for a
 # broken link into our own repositories and sites.
 linkcheck_anchors_ignore_for_url = [r"https://github\.com/.*"]
-
-# -- the open items page ------------------------------------------------------
-# docs/open-items.md lists every {todo} box with {open-items} (docs/_ext/open_items.py): one line
-# for each, not Sphinx's {todolist}, which copies every box whole and printed 11 A4 sheets.
-
 
 # -- old anchors kept on a landing page ---------------------------------------
 # When a page is split, its landing page keeps each old heading's anchor as a

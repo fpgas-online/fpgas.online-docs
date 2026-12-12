@@ -139,8 +139,7 @@ already be on the chosen paper, or the run stops. The tool needs
 numbers), `pdfinfo` (also poppler-utils) to find a wide picture's sheet, and
 `pdfunite` and `pdfinfo` for `--append`.
 
-## Open items
+## Something you could not settle
 
-Every unresolved question found while writing these pages is a `{todo}` on
-the page it belongs to. They are collected on their own page: [Open items on
-these pages](open-items.md).
+A page holds no open questions. File each one as an issue in the repository that owns the page, and say in it what
+would settle the question. The `{todo}` directive is not loaded, so a page that uses it does not build.

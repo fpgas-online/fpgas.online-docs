@@ -20,6 +20,7 @@ under [Sites](sites/index.md).
 - More Fomu hosts: [infra issue #280](https://github.com/fpgas-online/fpgas.online-infra/issues/280).
 - HDMI, HDCP and USB on the NeTV2 boards: [test-designs issue #234](https://github.com/fpgas-online/fpgas.online-test-designs/issues/234).
 - Designs to use from a board's page, with nothing to build: [test-designs issue #236](https://github.com/fpgas-online/fpgas.online-test-designs/issues/236).
+- Linux on the KianV demo, Verilog compiled for the visitor, and designs that use the Pmod HAT, on the Tiny Tapeout boards: [tt issue #28](https://github.com/fpgas-online/fpgas.online-tt/issues/28).
 - A check for other PCIe Xilinx cards: [test-designs issue #238](https://github.com/fpgas-online/fpgas.online-test-designs/issues/238).
 
 ## The check of each board

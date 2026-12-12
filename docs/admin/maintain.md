@@ -10,7 +10,7 @@ review: 2026-11-10
 - [Accounts and logins at welland](../setup/access.md): who may log in, where, and with which keys.
 - [Bootloader EEPROM: upgrade and lock](../setup/bootloader-eeprom.md): check, upgrade and lock a host's bootloader.
 - [Orange Pi H3 hosts](../setup/orange-pi.md): the hosts that boot over USB, and bringing one back.
-- [Verifying a deployment](../setup/verification.md): what to change when a host is added, and how it is checked.
+- [fpgas-verify: checking an FPGA board from its Raspberry Pi](../verify/fpgas-verify.md): check the board on a host, and read the result.
 
 ```{toctree}
 :hidden:
@@ -18,5 +18,4 @@ review: 2026-11-10
 ../setup/access
 ../setup/bootloader-eeprom
 ../setup/orange-pi
-../setup/verification
 ```
