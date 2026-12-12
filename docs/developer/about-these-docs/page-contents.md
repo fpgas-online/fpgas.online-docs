@@ -23,10 +23,8 @@ rule by that number. Later rules take the next free number in their section, so 
 | **1.1** Type | one of tutorial, how-to, reference, explanation; `landing` for an index page |
 | **1.2** Opening | one to three sentences: what the page covers, for whom, what it leaves out |
 | **1.3** Front matter | type, owner, reader, review date |
-| **1.4** Last modified | the date, linked to the commit |
 | **1.5** After a move or rename | a redirect from the old address |
 | **1.6** Smallest size | more than links alone; more than two sentences |
-| **1.7** Feedback | a "was this useful" control, routed to the issue tracker |
 
 ## 2. Content with another home
 
@@ -165,28 +163,17 @@ Its rows are rules of section 9 too.
 
 ## 10. What the build checks
 
-| Check | Result |
-|---|---|
-| **10.1** A banned word or a forbidden phrase on a reader page | fails |
-| **10.2** A title over 65 characters | fails |
-| **10.3** A title that is not unique | fails |
-| **10.4** A step sentence over 25 words | fails |
-| **10.5** A how-to with a heading missing | fails |
-| **10.6** A how-to with an extra heading | fails |
-| **10.7** A bench step with no figure | fails |
-| **10.8** Missing alt text | fails |
-| **10.9** A light and dark pair outside a switched figure | fails |
-| **10.10** A sidebar group over seven | fails |
-| **10.11** More than five heading levels | fails |
-| **10.12** A link-only page | fails |
-| **10.13** A rename without a redirect | fails |
-| **10.14** Missing front matter | fails |
-| **10.15** Generated reference older than its source data | fails |
-| **10.16** A broken internal link | fails |
-| **10.17** A bench page whose print splits a step | fails |
-| **10.18** One figure used twice with the same view | warns |
-| **10.19** More than 15 links on a page | warns |
-| **10.20** More than two callouts on a page | warns |
-| **10.21** An expired review date | warns |
-| **10.22** A broken external link | checked on a schedule, not on each change |
+These run on every pull request, in [`docs.yml`](https://github.com/fpgas-online/fpgas.online-docs/blob/main/.github/workflows/docs.yml).
+A reviewer checks every other rule on this page. Check says what fails the pull request, and By names the file that looks for it.
 
+| Check | By |
+|---|---|
+| **10.2** A title over 65 characters, on a page that the sync generates | `tools/test_sync_repos.py` |
+| **10.3** A title that is not unique, among the pages that the sync generates | `tools/test_sync_repos.py` |
+| **10.9** A drawing without its dark twin, or a pair that the theme does not switch | `tools/test_dark_twins.py` |
+| **10.16** A link to a page or a heading of these docs that does not exist | the build, which makes every warning an error |
+| **10.22** A broken link into our own repositories and sites. A broken link to another site is listed in the run and fails nothing | `tools/check_links.py` |
+| **10.23** A page in no `toctree` | the build |
+| **10.24** A link to a target that two pages define | `tools/test_labels.py` |
+| **10.25** A drawing made by a script in `tools/` that is not what the script writes | the `tools/test_*_figure.py` of that drawing |
+| **10.26** A renamed page whose entry in `tools/moved_pages.json` names a page that is not there | `tools/test_moved_pages.py` |

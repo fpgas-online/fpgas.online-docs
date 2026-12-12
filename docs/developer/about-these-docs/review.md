@@ -7,10 +7,16 @@ review: 2026-11-10
 
 # Review and verification of a page
 
-This page explains what happens to a docs.fpgas.online page between "written" and "merged". It covers the
-review, the bench run, the build checks and the merge gate. It is for an author who wants to know what will be
-asked of a page, and for a reviewer. It does not list the rules a page is checked against. Those are on
-[What a page contains](page-contents.md).
+This page explains what happens to a docs.fpgas.online page between "written" and "merged". It is for an author who
+wants to know what will be asked, and for a reviewer. It does not list the rules a page is checked against. Those are
+on [What a page contains](page-contents.md).
+
+## A small fix
+
+A wrong word, number, command or link needs a pull request that says what was wrong and how you know. The checks must be
+green, and a maintainer reviews it. [How to change these docs](../../contributing.md) has the steps.
+
+The rest of this page is for a new page, or a page whose steps change.
 
 ## What the reviewer is given
 
@@ -20,7 +26,7 @@ reader will see. Markup alone is not enough, because a wrong highlight cannot be
 - The pull request. Its body names the reader and type of each page, the views used and missing, and the photos wanted.
 - Every fact left out of the page, each with its issue, also in that body.
 - The rendered page as screenshots of each step, at desktop and phone width, in light and dark, with the image files.
-- The hardware fact sheet for the board on the page.
+- For a page about a board, a few lines that say what the board is and which hosts it can physically work with.
 
 ## A review in two passes
 
@@ -29,8 +35,7 @@ row for each step. Each row answers three questions. Could I do it from the pict
 guess, and what did I look for and not find?
 
 The second pass audits the page. Before judging a figure, the reviewer says what it shows. The reviewer then
-marks each hardware statement as measured, as taken from the vendor's document, or as without a source. A review
-that returns only the audit is sent back, because truth without use is half a review.
+marks each hardware statement as measured, as taken from the vendor's document, or as without a source.
 
 The review covers the change, as rendered. A problem outside the change is filed as an issue, not fixed in the
 same pull request. Every finding ends in one of two places: fixed in the pull request, or filed as an issue
@@ -39,18 +44,6 @@ that the pull request names. A finding that a page breaks a rule cites the rule'
 
 The review record holds the table of steps, the audit, and every stop of the bench run. None of it goes onto
 the page. Generator or tooling code in the same change gets a code review as well.
-
-## The shortcuts a reviewer hunts for
-
-Every reviewer is given one sentence in so many words: "Hunt for places where a shortcut was taken and the work
-was not completed". A shortcut passes a fact check, which is why a fact check alone never finds one. The list
-names the shortcuts a reviewer hunts for.
-
-- The overview figure reused as a step view; the same figure repeated.
-- A figure narrated in words; the wrong item highlighted; a part shown without the whole; no before and after.
-- A `Sources:` line; `Future:` or `not yet` content; parts or tools we do not use; protocol, connection and tool confused.
-- Light and dark offered as links; "What you need" as a block of text; a building diagram drawn as laid.
-- Variants without pictures; a step that cannot be done from its picture and one line; a page that mixes types.
 
 ## The bench run
 
@@ -62,9 +55,10 @@ difference between a page that is true and a page that can be followed.
 
 ## The build checks
 
-The build fails a pull request on anything a machine can decide, so that reviewers spend their time on what it
-cannot. A warning does not stop a merge, but the author explains it or removes its cause. Each check is listed
-under [what the build checks](page-contents.md#10-what-the-build-checks).
+The checks fail a pull request on broken links, on warnings of the build, and on drawings without a dark version, among
+others. They do not read the text. The reviewer checks the words, the lengths and the headings against
+[What a page contains](page-contents.md). Each check is listed under
+[what the build checks](page-contents.md#10-what-the-build-checks).
 
 ## The merge gate
 
@@ -77,8 +71,8 @@ wrong carries the page's fix in the same pull request. Unrelated pages never sha
 
 ## Staying true after the merge
 
-A merged page is kept true by machinery, not by better prose. Reference generated from source data fails the
-build when the data changed and the page did not. An expired review date opens an issue to the page's owner.
+A copied page follows its repository: a workflow compares every copy with its source each day, and opens a pull request when
+one changed. A page written here has no such check, so the pull request that makes it wrong has to correct it.
 
 What is no longer true is removed, not marked. Deprecated content is deleted. A procedure that nobody has
 executed is removed. Content that appears twice becomes one source and a link to it.
