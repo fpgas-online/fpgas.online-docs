@@ -57,8 +57,8 @@ The bootloader reads `eeprom_write_protect` from `config.txt` at every start.
 | `eeprom_write_protect=0` | the `config.txt` the gateway serves | stayed locked in four starts |
 | `eeprom_write_protect=0` | an SD card with `recovery.bin`, the two pads joined | unlocks the flash and writes the card's bootloader |
 
-So a locked Pi 5 is upgraded with a card and by hand. It locks itself again the
-first time it starts on a normal switch port.
+So a locked Pi 5 is upgraded with a card and by hand. It reads locked
+again after it starts on a normal switch port.
 
 ## Updates a locked Pi ignores
 
@@ -66,10 +66,11 @@ A locked Pi 5 that is offered a new bootloader over the network downloads it, wr
 nothing and starts. **Nothing reports the failed update.** Read the
 bootloader's date after any upgrade.
 
-Raspberry Pi's tools `rpi-eeprom-update -a` and `rpi-eeprom-config --apply` hand
-the same kind of update to the bootloader. `flashrom` [does not support clearing the
-protection](https://www.raspberrypi.com/documentation/computers/config_txt.html#eeprom_write_protect)
-and fails.
+`flashrom` [does not clear the
+protection](https://www.raspberrypi.com/documentation/computers/config_txt.html#eeprom_write_protect),
+so it fails to update a locked flash. Do not count on `rpi-eeprom-update -a` or
+`rpi-eeprom-config --apply` either: [what they do on a locked
+Pi](https://github.com/fpgas-online/fpgas.online-docs/issues/232) is an open question.
 
 ## Compute Modules
 

@@ -45,6 +45,7 @@ Pi 5 has [its own page](bootloader-eeprom-pi5.md).
    :class: only-dark
    ```
 
+(does-this-blade-need-anything)=
 ## Check
 
 The blade needs nothing in either of these cases:
@@ -55,6 +56,7 @@ The blade needs nothing in either of these cases:
 The bootloader's date does not matter, and neither does `UPDATE AVAILABLE` from
 `rpi-eeprom-update`.
 
+(why-there-are-no-upgrade-steps)=
 ## If it fails
 
 - **You see** no `2` in `BOOT_ORDER`, on a blade that must start from the network.
@@ -62,8 +64,9 @@ The bootloader's date does not matter, and neither does `UPDATE AVAILABLE` from
   blade it is. For an fpgas.online blade, [open an issue](https://github.com/fpgas-online/fpgas.online-docs/issues)
   with the output above. On your own blade, follow Raspberry Pi's [Compute Module
   EEPROM bootloader](https://www.raspberrypi.com/documentation/computers/compute-module.html#compute-module-eeprom-bootloader).
-  It writes the bootloader over USB, and the [Dev model of the blade](https://docs.computeblade.com/blade/getting-started/image)
-  has the USB port and button for that.
+  It writes the bootloader over USB. The [Dev model of the blade](https://docs.computeblade.com/blade/getting-started/image)
+  has the USB port and the button for that. [What locks a Compute Module's
+  bootloader](bootloader-eeprom-lock.md#compute-modules) depends on the carrier board.
 
 ## Next
 
