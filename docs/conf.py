@@ -23,6 +23,10 @@ version = ""
 
 # docs/_ext: this site's own Sphinx extensions
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "_ext"))
+# tools/: raw_file(), for the link check
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+
+from check_links import raw_file  # noqa: E402
 
 extensions = [
     "table_code",               # the code in a message column of a table may wrap at its spaces
@@ -109,7 +113,8 @@ intersphinx_mapping = {
 # -- link check -------------------------------------------------------------
 # GitHub builds a document's heading anchors in the browser, so the link check
 # cannot see them and reports every `blob/main/x.md#heading` as broken. The
-# page itself is still checked. tools/check_links.py then fails the build for a
+# page itself is still checked: a file through raw.githubusercontent.com, see
+# raw_file() in tools/check_links.py. That script then fails the build for a
 # broken link into our own repositories and sites.
 linkcheck_anchors_ignore_for_url = [r"https://github\.com/.*"]
 
@@ -131,6 +136,7 @@ def _targets_as_slugs(app, env):
 
 def setup(app):
     app.connect("env-check-consistency", _targets_as_slugs)
+    app.connect("linkcheck-process-uri", lambda app, uri: raw_file(uri))
     # The environment is saved before the consistency check, so a rebuild that reads no page would load it
     # without these slugs and skip that check: add them again on every build. Doing it twice is harmless.
     app.connect("env-updated", lambda app, env: _targets_as_slugs(app, env) or [])

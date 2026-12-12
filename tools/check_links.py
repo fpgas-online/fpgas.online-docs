@@ -22,6 +22,13 @@ link of ours does.
 Not ours to fail on, although on our sites: any link the check could not judge
 because the server limited the rate of requests (429).
 
+The link check does not ask github.com for a file's page (`/blob/`): it asks
+raw.githubusercontent.com for the file itself (raw_file() below, called from
+docs/conf.py). github.com limits the rate of page requests, and told the check to
+wait for most of its run. So a broken link to a file is reported by its raw
+address, and once only: at the first page and line that link the file. Search
+docs/ for its name to find the others.
+
 github.com answers the Actions runner's page requests with 500s and 429s that
 say nothing about the link (docs #216 lost 22 links of ours to 500s in one
 run). So a link into github.com/fpgas-online or github.com/mithro that the
@@ -52,10 +59,25 @@ RATE_LIMITED = re.compile(r"^429\b")  # the info starts with the status: "429 Cl
 NOT_JUDGED = re.compile(r"^(429|5\d\d)\b")  # "500 Server Error: ...": the server did not say whether the link works
 OUR_GITHUB = re.compile(r"^https?://github\.com/(fpgas-online|mithro)(/|$)", re.I)
 
+GITHUB_FILE = re.compile(r"^https://github\.com/([^/?#]+)/([^/?#]+)/blob/([^?#]+)")
+RAW_FILE = re.compile(r"^https://raw\.githubusercontent\.com/([^/?#]+)/([^/?#]+)/([^?#]+)")
+
 API = "https://api.github.com/"
 WAITS = (10, 30, 90)  # seconds before each retry of a GitHub API request that got no answer
 NO_ANSWER = re.compile(r"^(429|5\d\d)$")
 SILENT = "broken (GitHub API gave no answer"
+
+
+def raw_file(uri):
+    """The address of the file that a github.com/.../blob/... link shows, or None for any other link."""
+    m = GITHUB_FILE.match(uri)
+    return f"https://raw.githubusercontent.com/{m[1]}/{m[2]}/{m[3]}" if m else None
+
+
+def github_page(uri):
+    """raw_file() turned round: the github.com page of a raw address. Any other link stays as it is."""
+    m = RAW_FILE.match(uri)
+    return f"https://github.com/{m[1]}/{m[2]}/blob/{m[3]}" if m else uri
 
 
 def api_path(uri):
@@ -163,8 +185,9 @@ def broken(lines):
             continue
         where = f"{entry['filename']}:{entry['lineno']}: {entry['uri']} ({entry['info']})"
         uri = entry["uri"]
-        if entry["status"] == "broken" and OUR_GITHUB.match(uri) and NOT_JUDGED.search(entry["info"]):
-            ask.append((where, uri))
+        page = github_page(uri)
+        if entry["status"] == "broken" and OUR_GITHUB.match(page) and NOT_JUDGED.search(entry["info"]):
+            ask.append((where, page))
             continue
         fails = OURS.match(uri) and not RATE_LIMITED.search(entry["info"])
         if entry["status"] == "timeout" and not fails:
