@@ -75,8 +75,8 @@ class Pages(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
 
-    def context(self, dependencies=()):
-        env = SimpleNamespace(all_docs={"p"}, dependencies={"p": set(dependencies)},
+    def context(self, dependencies=(), images=None):
+        env = SimpleNamespace(all_docs={"p"}, dependencies={"p": set(dependencies)}, images=images or {},
                               doc2path=lambda _: str(self.src / "p.md"))
         context = {}
         c._context(SimpleNamespace(env=env, srcdir=str(self.src)), "p", "page.html", context, object())
@@ -111,6 +111,24 @@ class Pages(unittest.TestCase):
         self.assertEqual(list(context), ["copied_notice"])
         self.assertRegex(context["copied_notice"], "Part of this page .* files in .* and .*docs/a.md")
 
+    def test_a_page_written_here_names_where_its_copied_picture_is_from(self):
+        self.write("p.md", "# T\n")
+        self.write("drawings/SOURCE", sync.source_text(INFRA, "main", "c0ffee"))
+        images = {"drawings/a.svg": ({"p", "q"}, "a.svg"), "ours/b.svg": ({"p"}, "b.svg")}
+        self.assertRegex(self.context(images=images)["copied_notice"], "Part of this page .* files in .*fpgas.online-infra")
+
+    def test_a_copied_picture_of_another_page_is_left_alone(self):
+        self.write("p.md", "# T\n")
+        self.write("drawings/SOURCE", sync.source_text(INFRA, "main", "c0ffee"))
+        self.assertEqual(self.context(images={"drawings/a.svg": ({"q"}, "a.svg")}), {"copied_notice": ""})
+
+    def test_braces_in_a_path_survive_the_theme(self):
+        """The theme runs str.format() on the two addresses."""
+        self.write("p.md", sync.marker(INFRA, "docs/{a}.md", "This page", "main") + "# T\n")
+        context = self.context()
+        for link in ("theme_source_view_link", "theme_source_edit_link"):
+            self.assertIn("/docs/{a}.md", context[link].format(filename="p.md"))
+
     def test_an_unknown_form_of_a_source_file_stops_the_build(self):
         self.write("p.md", "# T\n")
         self.write("files/table.md", "| a |\n")
@@ -130,17 +148,22 @@ class Build(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         src, out = Path(tmp.name, "src"), Path(tmp.name, "out")
         pages = {
-            "index.md": "# Home\n\n```{toctree}\ncopied\ncontributing\n```\n\n```{include} part.inc\n```\n",
+            "index.md": "# Home\n\n```{toctree}\ncopied\nshows\ncontributing\n```\n\n```{include} part.inc\n```\n",
             "part.inc": sync.marker(INFRA, "docs/a.md", 'This section ("A")', "main") + "\nText.\n",
+            "shows.md": "# Shows\n\n```{figure} drawings/a.svg\n:alt: A drawing\n```\n",
+            "drawings/SOURCE": sync.source_text(INFRA, "main", "c0ffee"),
+            "drawings/a.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
             "copied.md": sync.marker(INFRA, "docs/a&b.md", "This page", "main") + "\n# Copied\n",
             "contributing.md": "# How to change these docs\n",
         }
         src.mkdir()
         for name, text in pages.items():
+            (src / name).parent.mkdir(exist_ok=True)
             (src / name).write_text(text, encoding="utf-8")
         Sphinx(src, DOCS, out, Path(tmp.name, "trees"), "html", status=io.StringIO(), warning=io.StringIO(),
                confoverrides={"intersphinx_mapping": {}}).build()
-        cls.html = {name: (out / f"{name}.html").read_text(encoding="utf-8") for name in ("index", "copied", "contributing")}
+        cls.html = {name: (out / f"{name}.html").read_text(encoding="utf-8") for name in
+                    ("index", "copied", "shows", "contributing")}
 
     def test_a_copied_page_says_so_below_the_article(self):
         article, foot = self.html["copied"].split("</article>")
@@ -154,6 +177,9 @@ class Build(unittest.TestCase):
 
     def test_a_page_that_includes_a_copied_file_says_so(self):
         self.assertIn("Part of this page is copied from", self.html["index"])
+
+    def test_a_page_that_shows_a_copied_picture_says_so(self):
+        self.assertIn("Part of this page is copied from", self.html["shows"])
 
     def test_a_page_written_here_has_no_line(self):
         self.assertNotIn("copied-notice", self.html["contributing"])
