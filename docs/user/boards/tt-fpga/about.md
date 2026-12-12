@@ -24,8 +24,19 @@ the serial number too, under **About this board**.
 ## The board's page
 
 The page has a status pill, the camera, the Tiny Tapeout Commander and a status log. The button Power-cycle board
-restarts the board and its Pi ([How to reset a board](../reset.md)). Under the Commander, **Designs on this board** lists the
+restarts the board and its Pi ([How to reset a board](../reset.md)). **Ping** asks whether the Pi answers, and the
+status log shows the replies. Under the Commander, **Designs on this board** lists the
 bundled designs and your uploads, each with a **Run** button. An upload form takes your own bitstream.
+
+**Accessing directly** has the camera's address for your own player and the command for
+[your own ssh client](../../own-ssh-client.md). Its last command gives the designs on the board, and which one is
+running, as JSON:
+
+```console
+$ curl https://tinytapeout.fpgas.online/api/board/BOARD/designs
+```
+
+`BOARD` is the last part of the page's address. The page shows the command with it filled in.
 
 Everyone who opens the page drives the same board. A design one visitor runs is the design every visitor sees.
 
