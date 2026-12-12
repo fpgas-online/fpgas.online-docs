@@ -44,8 +44,8 @@ designs. The next load replaces it, and the bootloader itself is untouched.
 
 A check that passes ends by resetting the Fomu into its bootloader, which is on USB as `1209:5bf0`. About 3 minutes later
 the bootloader starts the design in the user image, which is the last test design that the check loaded. That design
-has no USB core, so the Fomu is off USB from then on. This is expected, not a fault. The design sends one line as it starts, over two pins of
-the Pi's header that the Pi opens as `/dev/serial0`, and nothing after it
+has no USB core, so the Fomu is off USB from then on. This is expected, not a fault. As it starts, the design prints the ID of its flash
+chip over two pins of the Pi's header, which the Pi opens as `/dev/serial0`. After that it is silent
 ([Programming a Fomu EVT](../../../boards/fomu-evt/overview/programming.md)).
 
 ## Designs on the host
