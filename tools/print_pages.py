@@ -752,7 +752,9 @@ def own_pictures(body: Tag, soup: BeautifulSoup) -> None:
     (div.picture.again, those blocks over the picture; a picture with nothing before it stays as it is), and
     fit_steps and check_steps treat it as the step's own. What comes after the last picture stays where it is.
     A numbered paragraph with no picture of its own becomes a step, with the blocks up to its first picture as
-    its words. A step without a number that follows no numbered step (a section's own pictures) stays a step."""
+    its words. A step without a number that follows no numbered step (a section's own pictures) stays a step.
+    A numbered step owns only what is beside it, in the same section or box: steps inside a note box own the
+    pictures in that box, and a picture after the box is a step of its own, checked as one."""
     parents = {id(part.parent): part.parent for part in body.find_all(owns)}
     for parent in parents.values():
         children = [child for child in parent.children if isinstance(child, Tag)]
