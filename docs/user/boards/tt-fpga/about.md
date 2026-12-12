@@ -23,10 +23,17 @@ the serial number too, under **About this board**.
 
 ## The board's page
 
-The page has a status pill, the camera, the Tiny Tapeout Commander and a status log. The button Power-cycle board
-restarts the board and its Pi ([How to reset a board](../reset.md)). **Ping** asks whether the Pi answers, and the
-status log shows the replies. Under the Commander, **Designs on this board** lists the
-bundled designs and your uploads, each with a **Run** button. An upload form takes your own bitstream.
+The page has a status pill, the camera, the Tiny Tapeout Commander and a status log. **Power-cycle board** restarts
+the board and its Pi ([How to reset a board](../reset.md)). **Ping** asks whether the Pi answers, and the
+status log shows the replies. **Designs on this board** lists the
+bundled designs and visitors' uploads, each with a **Run** button. An upload form takes your own bitstream.
+
+The tab **Linux shell**, beside **Commander**, is a terminal on the Pi that carries the board. Do not open the board's
+serial port in it. The Commander uses that port, for everyone on the page. **Restart the shell** ends the terminal and
+opens another.
+
+A board has these controls only while its boot check passed. Otherwise its page says why not, and what helps
+([When a board cannot be used](../tt-asic/about.md#when-a-board-cannot-be-used)).
 
 **Accessing directly** has the camera's address for your own player and the command for
 [your own ssh client](../../own-ssh-client.md). Its last command gives the designs on the board, and which one is

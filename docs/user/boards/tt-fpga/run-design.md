@@ -50,8 +50,9 @@ outputs change as you set the inputs.
 |---|---|---|
 | `another task is running` | the board was busy with another load | wait a moment, then press Run again |
 | `board not present` | the board is not on its Pi's USB | press **Power-cycle board** ([How to reset a board](../reset.md)), then try again |
-| `Pi unreachable`, or `HTTP 502` | the board's Pi is restarting or off | wait two minutes, then reload the page |
-| `Could not reach the Pi` | your browser's connection to the site failed | check your connection, then reload the page |
+| a line that starts `Pi unreachable`, or `HTTP 502` | the board's Pi is restarting or off | wait two minutes, then reload the page |
+| no Commander and no designs, and "This board is not ready" or "This board is not offered" | the board's boot check is still running, or it did not pass | do what the page says, or choose another board ([When a board cannot be used](../tt-asic/about.md#when-a-board-cannot-be-used)) |
+| a line that starts `Could not reach the Pi` | your browser's connection to the site failed | check your connection, then reload the page |
 
 ## Next
 
