@@ -13,22 +13,26 @@ This page says what a stranger can do and reach on an fpgas.online site of your 
 
 Anybody who knows the address. A site has no accounts, and a board's page opens [a terminal on its Pi](../user/boards/board-page.md) without a login. The site cannot tell you a visitor's name.
 
+There is a second way in, if your network lets it through. Each Pi has [two ports on the gateway](upstream-gateway/ipv4.md#inbound-ipv4), so that a visitor can use [their own ssh client](../user/own-ssh-client.md). The board's page shows the password, so everybody has it.
+
 On that Pi a visitor may do everything, as root. Two visitors can use the same Pi at the same moment.
 
 ## What a visitor's Pi can reach
 
-Each row is a place that a program on a Pi might try to reach.
+Each row is a place that a program on a Pi might try to reach. The table holds for a site whose switch gives each port its own VLAN, which is the kind that these pages describe.
 
 | From a Pi to | Today | Decided, not live |
 |---|---|---|
 | The internet | yes | yes |
-| The gateway, at the addresses it has for the Pis | yes | yes |
+| The gateway | every port over IPv4; ssh and the web and video ports over IPv6 | the same |
 | Another board's Pi, [each port in its own VLAN](network.md#why-per-port) | no | no |
-| Your own network above the gateway | **yes** | no |
+| Your own network above the gateway, with the switch's management | **yes** | no |
 
-**Keep your own machines out of reach.** Give the gateway [a separate network](new-site-network.md#what-to-ask-for), with no way from it to yours. The gateway's firewall does not do this for you. A rule for it is decided, and [infra issue #371](https://github.com/fpgas-online/fpgas.online-infra/issues/371) says when a site has it. Keep the separate network even then: the rule protects you if a mistake is made in the other.
+**Keep your own machines out of reach.** Give the gateway [a separate network](new-site-network.md#what-to-ask-for), with no way from it to yours. The gateway's firewall does not do this for you: today it lets a Pi go everywhere on that side. A rule for it is decided, and [infra issue #371](https://github.com/fpgas-online/fpgas.online-infra/issues/371) says when a site has it. Keep the separate network even then: the rule protects you if a mistake is made in the other.
 
-**What a visitor sends comes from you.** On IPv4 it leaves with the gateway's own address. On IPv6 it leaves with the Pi's address, from your prefix. If somebody complains about it, they write to whoever the address belongs to. Tell that person about the site before it opens. The gateway sets no limit on how much a Pi sends.
+**Protect the switch's management.** A program on a Pi can reach its address too, as long as the gateway can. Whoever guesses its password or its SNMP community can switch off every board and undo the VLANs that keep the Pis apart. So [replace both](new-site-network.md#before-you-connect-the-switch) with long random ones.
+
+**What a visitor sends comes from you.** On IPv4 it leaves with the gateway's own address. On IPv6 it leaves with the Pi's address, from your prefix. If somebody complains about it, they write to whoever the address belongs to. Tell that person about the site before it opens. The gateway filters nothing on the way to the internet, by port or by address, and it sets no limit on how much a Pi sends. If your network has rules about mail or scans, set them in front of the gateway.
 
 ## What stays after a visitor
 
@@ -55,17 +59,17 @@ Somebody who is at the site can always do this, without a login:
 
 | To stop | Do this |
 |---|---|
-| One board | Pull its Pi's cable out of the switch. The Pi gets its power through it. |
+| One board | Pull its Pi's network cable out of the switch. With PoE that cuts the Pi's power too. |
 | All visitors | Pull the cable between the gateway and the network around it. The Pis stay on, and nobody outside reaches them. |
 
-Do not stop a board with its page or at the switch's menu: the Reset button on its page switches the power on again.
+Do not rely on switching the port's power off instead: the Reset button on the board's page ends with switching it on.
 
 Label both cables, and tell the person who runs your network where they are.
 
 ## Before you open the site
 
 - The gateway and the switch's management are in a network that has no way to your own machines.
-- Nobody can reach the switch's management from the internet, and [its factory passwords are replaced](new-site-network.md#before-you-connect-the-switch).
+- Nobody can reach the switch's management from the internet. Programs on the Pis can, so [its factory passwords are replaced](new-site-network.md#before-you-connect-the-switch).
 - The open issues under [What is not ready](new-site.md#what-is-not-ready) are closed, or you know what each one means for you. The first one gives the project's own people a login on your gateway.
 - The person whose addresses the gateway uses knows what it is for and whom to call.
 - You have pulled both cables once, and a board's page stopped working.
