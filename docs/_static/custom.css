@@ -5,6 +5,17 @@ article[role=main] table.docutils {
   overflow-x: auto;
 }
 
+/* A table that goes on past the edge of its box has a shadow at that edge, so a
+   reader on a phone can see there is more. The first two layers move with the
+   text and cover the shadow once that end is reached. */
+article[role=main] table.docutils {
+  background:
+    linear-gradient(90deg, var(--color-background-primary) 40%, transparent) left / 2.5em 100% no-repeat local,
+    linear-gradient(270deg, var(--color-background-primary) 40%, transparent) right / 2.5em 100% no-repeat local,
+    linear-gradient(90deg, rgba(128, 128, 128, .55), transparent) left / 1em 100% no-repeat scroll,
+    linear-gradient(270deg, rgba(128, 128, 128, .55), transparent) right / 1em 100% no-repeat scroll;
+}
+
 /* Host inventory tables are dense identifier data: MAC, DNA, serial, model.
    Letting those cells wrap shreds every column to a few characters, so the
    tables marked `{rst-class} nowrap` keep each cell on one line and scroll
