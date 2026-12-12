@@ -103,10 +103,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD: ${{ steps.pr.outputs.pull-request-head-sha }}
         run: |
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/docs.yml/runs?event=workflow_dispatch&head_sha=${HEAD:?}" --jq .total_count)
-          echo "commit $HEAD has $runs runs of docs.yml"
-          if [ "$runs" = 0 ]; then
-            gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f context="build (started by the sync)" -f state=pending -f description="waiting for docs.yml"
+          context="build (started by the sync)"
+          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/${HEAD:?}/status" --jq "[.statuses[] | select(.context == \"$context\") | .state][0] // \"none\"")
+          echo "commit $HEAD: $state"
+          # Still pending a day later: that run was cancelled, or could not say how it ended. Another one is started.
+          if [ "$state" = none ] || [ "$state" = pending ]; then
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f context="$context" -f state=pending -f description="waiting for docs.yml"
             gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref sync/repos
           fi
 

@@ -61,7 +61,7 @@ jobs:
   # one to pending before it starts the run.
   report:
     needs: build
-    if: always() && github.event_name == 'workflow_dispatch'
+    if: always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/sync/repos'
     runs-on: ubuntu-latest
     permissions:
       statuses: write
