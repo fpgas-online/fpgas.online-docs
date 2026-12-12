@@ -1,3 +1,10 @@
+---
+type: landing
+owner: documentation maintainers
+reader: someone who looks after a fleet Raspberry Pi and has a question about its bootloader
+review: 2027-01-12
+---
+
 # Bootloader EEPROM: upgrade and lock
 
 Every Raspberry Pi since the Pi 4 keeps its bootloader and the bootloader's

@@ -17,13 +17,13 @@ button swaps it for a slower stream with a window you can scroll back through, a
 swaps back. If the low-latency view gives no picture, the slower stream stays. The page tries the fast view a few times, then stops; reload the page to try again.
 
 ```{figure} screenshots/camera-live.png
-:alt: The low-latency view of a Tiny Tapeout FPGA board: the purple board with a green LED lit, above a blue board. A clock is burned into the top left corner, and a rewind button sits at the top right.
+:alt: The low-latency view of a Tiny Tapeout FPGA board: a clock is at the top left of the picture, and a rewind button at the top right
 
 The low-latency view, with its **rewind** button. A Tiny Tapeout FPGA board, 11 Oct 2026.
 ```
 
 ```{figure} screenshots/camera-rewind.png
-:alt: The same board in the slower view after rewind was pressed, with the clock in the top left corner and a live button at the top right in place of rewind.
+:alt: The slower view of the same board after rewind: a live button is at the top right, in the place of rewind
 
 The slower view after **rewind**, with its **live** button.
 ```

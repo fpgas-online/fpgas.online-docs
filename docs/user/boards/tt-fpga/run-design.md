@@ -17,7 +17,7 @@ and to drive it**.
 Everyone on the page drives the same board, so a design you run replaces the one another visitor was using.
 
 ```{figure} ../screenshots/tt-board-page.png
-:alt: The top of a Tiny Tapeout FPGA board's page. The heading reads TT FPGA emulation board 1, under the site's Under construction banner and its menu bar, with an FPGA emulation tag, a board present, 1 viewer status pill, and the Power-cycle board and Reset video buttons. Below, the camera is on the left. On the right is the Commander, with Shuttle FPGA and Firmware 3.1.0, a Reconnect button, and the Config, Interact, Pinout and REPL tabs. The Config tab shows the Project field with 7-Segment Hex Counter, Load design, Clock speed, Preset and Set, and the Project docs and Repo links, above the board's log.
+:alt: The top of a board's page: the camera on the left, the Tiny Tapeout Commander on the right, and the Power-cycle board button above them
 
 The top of a Tiny Tapeout FPGA board's page, 11 Oct 2026. **Designs on this board** and its **Run** buttons are
 below this part of the page.
@@ -32,7 +32,7 @@ below this part of the page.
    press the ones the design uses.
 
    ```{figure} ../screenshots/tt-commander-interact.png
-   :alt: The Commander's Interact tab, with Shuttle FPGA, Firmware 3.1.0 and Reconnect above the tabs. The ui_in checkbox has buttons 0 to 7 and a settings gear beside it; the buttons are greyed because it is not ticked. Under it is the uo_out checkbox, also not ticked. Below are the Reset (R) and Clock once (C) buttons, then the board's log.
+   :alt: The Commander's Interact tab: a ui_in tick box with the buttons 0 to 7 beside it, greyed, and a uo_out tick box below
 
    The Commander's **Interact** tab as step 3 opens it, before **ui_in** and **uo_out** are ticked.
    ```

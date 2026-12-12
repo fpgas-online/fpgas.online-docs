@@ -1,3 +1,10 @@
+---
+type: how-to
+owner: documentation maintainers
+reader: someone who looks after a fleet Raspberry Pi 5 and is upgrading its bootloader
+review: 2027-01-12
+---
+
 # Bootloader EEPROM on a Raspberry Pi 5: step 3, join the two FLASH WP pads
 
 **You are upgrading a locked Raspberry Pi 5 and now join the two FLASH WP pads

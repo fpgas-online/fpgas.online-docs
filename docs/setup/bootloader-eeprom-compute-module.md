@@ -1,3 +1,10 @@
+---
+type: explanation
+owner: documentation maintainers
+reader: someone with a Compute Module in a Compute Blade who wonders whether its bootloader needs anything
+review: 2027-01-12
+---
+
 # Bootloader EEPROM on a Compute Module in a Compute Blade: does it need anything?
 
 **You have a Compute Module 4 or 5 in a Compute Blade** (at ps1, each Acorn
