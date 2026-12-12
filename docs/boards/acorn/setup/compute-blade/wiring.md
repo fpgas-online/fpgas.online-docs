@@ -27,8 +27,8 @@ Each row of the table is a header of the blade and the pin numbers it prints. Th
 
 | Header | Printed pins |
 |--------|--------------|
-| Extension Port (printed "Extention Port") | 1 to 5 down the left column, 6 to 10 down the right ([docs issue #130](https://github.com/fpgas-online/fpgas.online-docs/issues/130) is the picture that fixes which is which) |
-| UART header (the vendor's "UART Back") | 1 to 4 from the top |
+| Extension Port (printed "Extention Port") | One column is printed `3.3V`, `IO2`, `IO3`, `IO4`, `GND`: pins 1 to 5 in that order. The other is printed `5V`, `5V`, `GND`, `IO14`, `IO15`: pins 6 to 10 |
+| UART header (the vendor's "UART Back") | Printed `5V`, `GND`, `TX`, `RX`: pins 1 to 4 in that order |
 
 ## P1: JTAG, on the Extension Port
 
