@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # How to put a NeTV2 on its Raspberry Pi
 
-**You have a NeTV2 and a Raspberry Pi, and want the board sitting on the Pi's 40-pin header.** It covers the fit only. The wires it makes are on [NeTV2 wiring to a Raspberry Pi](wiring.md), and the parts of the board are on [The NeTV2 board](../overview/board.md).
+**You have a NeTV2 and a Raspberry Pi, and want the board sitting on the Pi's 40-pin header.** It covers fit and power. The wires it makes are on [NeTV2 wiring to a Raspberry Pi](wiring.md), and the parts of the board are on [The NeTV2 board](../overview/board.md).
 
 ```{figure} ../overview/board-figure/netv2-board.svg
 :figclass: only-light
@@ -27,6 +27,7 @@ Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard
 
 - A NeTV2.
 - A Raspberry Pi 3B+ or a Raspberry Pi 5, with its 40-pin header.
+- One power supply: which one is in [Power: one supply, never two](#power-one-supply-never-two).
 
 ## Steps
 
