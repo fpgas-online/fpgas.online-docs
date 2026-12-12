@@ -42,7 +42,8 @@ prov path: CI ─build▶ root image ─pull▶ gateway ─▶ NFS root, before 
 One VLAN per port is the Welland scheme, and the gateway link is a VLAN trunk
 only there; PS1 is one flat network with a MAC table. `fpgas-tt` runs only on
 the Tiny Tapeout hosts, and only some hosts carry a camera. The pages below
-take that picture apart:
+take that picture apart. To build a site of your own, start with [what you need to
+set up your own fpgas.online site](new-site.md).
 
 - [Netboot and the NFS root](netboot.md) — how a Pi with no SD card and no
   local storage gets a kernel and a root filesystem, and what it costs you
