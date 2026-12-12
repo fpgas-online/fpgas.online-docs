@@ -40,12 +40,16 @@ On a CLE-101 do steps 2 and 3 only. The load of step 4 takes that card off the P
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 --detect
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
+
+   `openFPGALoader` leaves the JTAG pins driven; the second line makes them inputs again, here and in step 4.
 
 4. On the Pi, load the design into SRAM, which takes about 16 s for a 1.6 MB XC7A200T bitstream over `libgpiod`.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 $SOC
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
 
 5. On the Pi, bring the endpoint back with `echo 1 | sudo tee /sys/bus/pci/rescan`; the card is enumerated again.
