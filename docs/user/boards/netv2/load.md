@@ -126,6 +126,7 @@ output, not the board. Which hosts have one is not settled ([docs issue #189](ht
 | The host crashes or drops off during the load on a Pi 5 | the endpoint was still enumerated | wait for the host to come back (press Reset, as on [How to reset a board](../reset.md), if it does not), then follow the steps again from step 1. If the host rebooted or you pressed Reset, `Uploads` is empty: upload the file again |
 | openFPGALoader does not know the `rp1pio` cable | the host's openFPGALoader build lacks it; only the fpgas.online build of openFPGALoader has the cable | choose another NeTV2 from the list: this host cannot load over `rp1pio` |
 | The Pi 3B+ drops off when the design starts | the design drives the serial TX line while the kernel console and SysRq are on | make both checks of step 1 before loading again |
+| your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for the board's FPGA |
 
 More causes are on [How to load a design into a NeTV2 on a Raspberry Pi 5](../../../boards/netv2/setup/load-pi-5.md#if-it-fails)

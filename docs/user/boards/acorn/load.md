@@ -73,13 +73,15 @@ card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/
 
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
 STAT register printed under it says why. Then watch the card's LEDs on the page's camera. The ready design is the one that
-a converted card already runs from its flash, so after that load the LEDs look as they did before.
+a converted card already runs from its flash, so after that load the LEDs look as they did before:
+`done 1` and the `10ee:7021` of step 6 are the proof.
 
 ## If it fails
 
 | What you see | Likely cause | Fix |
 |---|---|---|
 | The terminal drops during the load, and the host reboots | the card was still on the PCIe bus | wait for the host to come back (press Reset, as on [How to reset a board](../reset.md), if it does not), then follow the steps again from step 1: the reboot emptied `Uploads` |
+| your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for the card the page names |
 
 More causes are on [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](../../../boards/acorn/checks/pcie-by-hand.md#if-it-fails).

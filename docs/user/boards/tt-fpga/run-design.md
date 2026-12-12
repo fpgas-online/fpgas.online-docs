@@ -25,8 +25,8 @@ below this part of the page.
 
 ## Steps
 
-1. Under **Designs on this board**, choose a design. [The bundled designs](designs.md) says what each one does and
-   which inputs it uses.
+1. Under **Designs on this board**, choose a design. For a first time, take **7-Segment Hex Counter**: the board's display
+   counts from 0 to F, and input 7 stops it. [The bundled designs](designs.md) says what each one does and which inputs it uses.
 2. Press its **Run** button. The page shows `Loading <design>…`, then `<design> is running`.
 3. In the Commander, open the **Interact** tab and tick **ui_in**. The buttons 0 to 7 are the design's inputs `ui[0]` to `ui[7]`:
    press the ones the design uses.
@@ -52,6 +52,7 @@ outputs change as you set the inputs.
 | `board not present` | the board is not on its Pi's USB | press **Power-cycle board** ([How to reset a board](../reset.md)), then try again |
 | a line that starts `Pi unreachable`, or `HTTP 502` | the board's Pi is restarting or off | wait two minutes, then reload the page |
 | no Commander and no designs, and "This board is not ready" or "This board is not offered" | the board's boot check is still running, or it did not pass | do what the page says, or choose another board ([When a board cannot be used](../tt-asic/about.md#when-a-board-cannot-be-used)) |
+| no picture from the camera | the board's Pi sends none | you can go on without it: the **uo_out** row shows the outputs. Or [see what the camera does](../camera.md) |
 | a line that starts `Could not reach the Pi` | your browser's connection to the site failed | check your connection, then reload the page |
 
 ## Next
