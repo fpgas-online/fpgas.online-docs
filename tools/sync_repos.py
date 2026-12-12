@@ -299,6 +299,8 @@ TEST_DESIGNS = Repo(
                 "acorn-cable-pi5-fit-2-dark.png",
                 "acorn-cable-blade-shell-check.png",
                 "acorn-cable-blade-shell-check-dark.png",
+                "acorn-cable-blade-shell-control.png",
+                "acorn-cable-blade-shell-control-dark.png",
                 "acorn-cable-pi5-shell-check.png",
                 "acorn-cable-pi5-shell-check-dark.png",
                 "acorn-build-blade-bench.md",
