@@ -33,8 +33,10 @@ PICTURE = {"figure", "image"}
 ALT = re.compile(r"^[ >]*:alt:(.*)$")
 OPTION_OR_END = re.compile(r"^[ >]*(?::[\w-]+:.*)?$")
 IMAGE = re.compile(r"!\[((?:[^\[\]]|\[[^\]]*\])*)\]\(")
-HTML_IMAGE = re.compile(r"<img\b[^>]*>")
-HTML_ALT = re.compile(r"""\balt=(?:"([^"]*)"|'([^']*)')""")
+HTML_IMAGE = re.compile(r"<img\b[^>]*>?")
+# Ways to show a picture whose text this file does not read. No page uses one.
+UNREAD = re.compile(r"!\[[^\]]*\]\[|<img\b[^>]*$|^[ >]*\.\. (?:image|figure)::")
+HTML_ALT = re.compile(r"""\balt=(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""")
 
 
 def front_matter_faults(text: str) -> list[str]:
@@ -46,12 +48,12 @@ def front_matter_faults(text: str) -> list[str]:
     values = {key: value.strip() for key, value in values.items()}
     faults = [f"no {key}" for key in KEYS if not values.get(key)]
     if values.get("type") and values["type"] not in TYPES:
-        faults.append(f"type {values['type']}")
+        faults.append(f"type {values['type']} is none of {', '.join(sorted(TYPES))}")
     if values.get("review"):
         try:
             datetime.date.fromisoformat(values["review"])
         except ValueError:
-            faults.append(f"review {values['review']}")
+            faults.append(f"review {values['review']} is no date like 2027-01-31")
     return faults
 
 
@@ -82,15 +84,36 @@ def alternative_texts(text: str) -> list[tuple[int, str]]:
             found[-1][1] += " " + line.strip(" >")
         else:
             in_alt = False
+            if UNREAD.search(line):
+                raise ValueError(f"line {number}: write the picture as a {{figure}} or {{image}}, or as ![text](file), "
+                                 "so that its alternative text can be checked")
             found += [[number, m[1]] for m in IMAGE.finditer(line)]
             for m in HTML_IMAGE.finditer(line):
                 alt = HTML_ALT.search(m[0])
-                found.append([number, (alt[1] or alt[2] or "") if alt else ""])
+                found.append([number, (alt[1] or alt[2] or alt[3] or "") if alt else ""])
     return [(number, " ".join(alt.split())) for number, alt in found]
 
 
-def pages() -> list[Path]:
-    return [p for p in sorted(DOCS.rglob("*.md")) if not NOT_PAGES & set(p.relative_to(DOCS).parts)]
+def picture_faults(path: Path) -> list[str]:
+    """What is wrong with the alternative texts of a file, in words."""
+    name = path.relative_to(DOCS)
+    try:
+        texts = alternative_texts(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        return [f"{name}: {error}"]
+    return [f"{name}:{line}: " + (f"the alternative text has {len(alt)} characters; the limit is {ALT_LIMIT}" if alt else
+                                  "the picture has no alternative text")
+            for line, alt in texts if not 0 < len(alt) <= ALT_LIMIT]
+
+
+def files(*patterns: str) -> list[Path]:
+    """The files under docs/ that a page is made of."""
+    return sorted(p for pattern in patterns for p in DOCS.rglob(pattern) if not NOT_PAGES & set(p.relative_to(DOCS).parts))
+
+
+def copied(text: str) -> bool:
+    """Whether the sync wrote this file: its comment stands at the top, after the front matter and not in the text."""
+    return bool(sync.OUR_COMMENT.search(re.split(r"(?m)^# ", text, maxsplit=1)[0]))
 
 
 class FrontMatter(unittest.TestCase):
@@ -103,11 +126,16 @@ class FrontMatter(unittest.TestCase):
     def test_each_fault_is_found(self):
         self.assertEqual(front_matter_faults("# T\n\n---\n"), ["no front matter"])
         self.assertEqual(front_matter_faults(self.GOOD.replace("a visitor", "")), ["no reader"])
-        self.assertEqual(front_matter_faults(self.GOOD.replace("how-to", "guide")), ["type guide"])
-        self.assertEqual(front_matter_faults(self.GOOD.replace("2027-01-12", "12 Jan 2027")), ["review 12 Jan 2027"])
+        self.assertEqual(front_matter_faults(self.GOOD.replace("how-to", "guide")), ["type guide is none of explanation, how-to, landing, reference, tutorial"])
+        self.assertEqual(front_matter_faults(self.GOOD.replace("2027-01-12", "12 Jan 2027")), ["review 12 Jan 2027 is no date like 2027-01-31"])
+
+    def test_a_page_that_shows_the_sync_s_comment_is_not_taken_for_a_copy(self):
+        comment = sync.marker(sync.INFRA, "docs/a.md", "This page", "main")
+        self.assertTrue(copied(comment + "# T\n"))
+        self.assertFalse(copied("# T\n\n" + comment))
 
     def test_every_page_written_here_has_it(self):
-        ours = [p for p in pages() if not sync.OUR_COMMENT.search(p.read_text(encoding="utf-8")[:1500])]
+        ours = [p for p in files("*.md") if not copied(p.read_text(encoding="utf-8"))]
         self.assertTrue(ours)
         found = [f"{p.relative_to(DOCS)}: {', '.join(faults)}" for p in ours
                  if (faults := front_matter_faults(p.read_text(encoding="utf-8")))]
@@ -133,14 +161,20 @@ class AlternativeText(unittest.TestCase):
         self.assertEqual(alternative_texts(one + "\n" + one.replace("Light", "Dark") + "\n```text\n![](b.png)\n```\n![](c.png)\n"),
                          [(1, "Light"), (6, "Dark"), (14, "")])
 
+    def test_a_way_to_show_a_picture_that_is_not_read_is_refused(self):
+        for text in ("![a][r]\n", "<img\n src=\"a.svg\" alt=\"A\">\n", "```{eval-rst}\n.. image:: a.svg\n```\n"):
+            with self.assertRaisesRegex(ValueError, "write the picture as"):
+                alternative_texts(text)
+        self.assertEqual(alternative_texts("<img src=a.svg alt=A>\n"), [(1, "A")])
+
     def test_a_picture_inside_a_note_is_read(self):
         self.assertEqual(alternative_texts("````{note}\n```{figure} a.png\n```\n![](b.png)\n````\n"), [(2, ""), (4, "")])
 
     def test_every_picture_has_one_that_is_short_enough(self):
-        texts = [(p, line, alt) for p in pages() for line, alt in alternative_texts(p.read_text(encoding="utf-8"))]
-        self.assertTrue(texts)
-        self.assertEqual([f"{p.relative_to(DOCS)}:{line}: {len(alt)} characters" for p, line, alt in texts
-                          if not 0 < len(alt) <= ALT_LIMIT], [])
+        parts = files("*.md", "*.inc")
+        self.assertTrue(any(alternative_texts(p.read_text(encoding="utf-8")) for p in parts if p.suffix == ".md"))
+        self.assertTrue(any(alternative_texts(p.read_text(encoding="utf-8")) for p in parts if p.suffix == ".inc"))
+        self.assertEqual([fault for p in parts for fault in picture_faults(p)], [])
 
 
 if __name__ == "__main__":
