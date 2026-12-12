@@ -25,7 +25,8 @@ At welland the Fomu EVT is on a Raspberry Pi, with a USB analyser between the bo
 ## What the board page offers
 
 A Fomu's page is the page every board has: a terminal, an upload, the camera and a Reset
-([the board page](../board-page.md)).
+([the board page](../board-page.md)). The camera shows the Fomu's upper face, with its RGB LED
+([The camera on a board](../camera.md)).
 
 ## Loading a design: not possible today
 
