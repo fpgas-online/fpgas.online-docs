@@ -32,17 +32,87 @@ PALETTE = bf.PALETTE | {
     "FPGA breakout parts": ("#83619a", "#7f5d96"),
     "sky130 breakout": ("#27476b", "#254467"),
     "sky130 breakout parts": ("#56779c", "#527398"),
+    "TT04 breakout": ("#5d3a72", "#59376e"),  # purple as its demo board: the camera at a TT03p5 board
+    "TT04 breakout parts": ("#83619a", "#7f5d96"),
     "display": ("#3a3d42", "#34373c"),
     "segment": ("#d9dde2", "#d9dde2"),
+    "led": bf.PALETTE["gold"],
 }
-WIDTH, SHOWN, SCALE, MARGIN = 480, 560, 4.7, 40
-LEFT, TOP, ACROSS, DOWN = 67, 17.5, 85, 80  # the demo board: the corner of its layout and its size, mm
-WITH, WITHOUT = 48, 530  # where the top edge of the board is in each view
-HEIGHT = 958
+# The boards of TT07 are dark green with pink printing and silver pads: the camera at one, and the picture in
+# tt-demo-pcb, doc/img/tt07-demoboard.jpg. The small round sockets of its breakout are white with a gold pin.
+TT07 = {
+    "board": ("#23413f", "#22403e"),
+    "edge": ("#122523", "#6f9490"),
+    "board parts": ("#4f716e", "#4b6d6a"),
+    "TT07 breakout": ("#31544f", "#2f514c"),
+    "TT07 breakout parts": ("#5f827d", "#5b7e79"),
+    "silk": ("#efb7e3", "#efb7e3"),
+    "gold": ("#c9ced6", "#c9ced6"),
+}
+SCALE, MARGIN = 4.7, 40
+SHOWN = 560 / 480  # px on the page to a drawing unit, the same in every figure, so that the letters are as large
 
-# Where a breakout sits: its own layout's mm plus this are the demo board's mm. Both of its plugs (J1 and J2, or J1 and
-# J3) then fall on both sockets of the demo board, and its outline on the one printed there (BREAKOUT).
-PLACES = {"fpga-breakout-v2.0": (52.225, -6.7), "sky130-breakout-v3.2": (-25.775, -24.7)}
+# A demo board: the parts of its layout that the drawing treats in the same way on every board.
+#   corner, size  of the board, in the layout's mm
+#   tops          where its top edge is on the sheet: with the breakout and without it (or None), and the sheet's height
+#   holes         the headers and the places for one
+#   words         the type size of a printed word that would otherwise be too small or too large
+DEMOS = {
+    "demo-board-v1.2.1": {
+        "corner": (56.5, 53.5),
+        "size": (104.5, 81),
+        "tops": (74, None, 502),
+        "holes": "J9 J14 J13 J12 J10 J2 J17 J8 J1 J3 J5 J6",
+        "mounts": "MT1 MT2 MT3 MT4",
+        "sockets": {"G": "J3", "H": "J5", "J": "J6"},
+        "usb": "J15",
+        "dip": "SW4",
+        "buttons": "SW1 SW2 SW3",
+        "display": "U1",
+        "leds": "D1 D2 D3 D4",
+        "chips": "U6 U5 U7 U4",
+        "words": {"v1.2.1": 6, "TinyTapeout 4+": 10},
+    },
+    "demo-board-v2.1.0": {
+        "corner": (59.5, 53.5),
+        "size": (99.5, 78),
+        "tops": (74, 546, 962),
+        "holes": "J9 J14 J13 J12 J10 J2 J17 J8 J1 J3 J5 J6",
+        "mounts": "MT1 MT2 MT3 MT4",
+        "sockets": {"G": "J3", "H": "J5", "J": "J6"},
+        "usb": "J20",
+        "dip": "SW4",
+        "buttons": "SW1 SW2 SW3",
+        "display": "U1",
+        "leds": "D1 D2 D3",
+        "chips": "U6 U5",
+        "words": {"v2.1.0": 10, "ui_in": 7, "uio": 6, "uo_out": 7},
+    },
+    "demo-board-v3.2": {
+        "corner": (67, 17.5),
+        "size": (85, 80),
+        "tops": (48, 530, 958),
+        "holes": "J14 J16 J8 J7 J10 J9 J6 J4 J11 J12 J13",
+        "mounts": "MT1 MT2",
+        "sockets": {"G": "J11", "H": "J12", "J": "J13"},
+        "usb": "J1",
+        "dip": "SW1",
+        "buttons": "SW2 SW3 SW4",
+        "display": "U2",
+        "leds": "D3 D4 D5",
+        "chips": "U1 U4 U3",
+        "words": {"v3.2": 10, "RP2350B": 8, "ui_in": 9, "uio": 9, "uo_out": 9, "RUN": 8, "ADC": 8},
+    },
+}
+
+# Where a breakout sits: its own layout's mm plus this are the demo board's mm. Both of its plugs (J1 and J2, J1 and
+# J3, or CON1 and CON2) then fall on both connectors of the demo board, and its outline on the one printed there.
+PLACES = {
+    "fpga-breakout-v2.0": (52.225, -6.7),
+    "sky130-breakout-v3.2": (-25.775, -24.7),
+    "tt07-breakout-v1.1": (46.5, 47.5),
+    "tt04-breakout-v3.3": (47.92, 42.6),
+}
 
 # letter: (what it marks, where its disc is, the point its line leads to), in the demo board's mm. A letter stands for
 # the same part in the figures of all demo boards. No I and no O, which read as digits.
@@ -58,11 +128,10 @@ DEMO = {
     "J": ("OUTPUT", (128.92, 101.5), None),
 }
 UNDER = {
-    "N": ("RP2350B", (99.0, 63.5), (106.5, 63.5)),
+    "N": ("microcontroller", (99.0, 63.5), (106.5, 63.5)),
     "P": ("flash", (101.8, 45.4), (110.4, 45.4)),
-    "Q": ("breakout sockets", (108.5, 31.6), None),
+    "Q": ("breakout connectors", (108.5, 31.6), None),
 }
-SOCKETS = {"Q": ((93.2, 37.0), (131.2, 53.0))}  # the points on the two sockets that the lines of Q lead to
 FIGURES = {
     "tt-fpga/overview/board-figure/tt-fpga-board": {
         "demo": "demo-board-v3.2",
@@ -77,6 +146,7 @@ FIGURES = {
         },
         "ringed": {"M"},
         "under": UNDER,
+        "connectors": ((93.2, 37.0), (131.2, 53.0)),  # the points that the two lines of Q lead to
     },
     "tt-asic/overview/board-figure/tt-asic-board-v3.2": {
         "demo": "demo-board-v3.2",
@@ -91,6 +161,7 @@ FIGURES = {
         },
         "ringed": set(),
         "under": UNDER,
+        "connectors": ((93.2, 37.0), (131.2, 53.0)),
     },
 }
 
@@ -99,9 +170,23 @@ def read(name):
     return json.loads((HERE / f"{name}.json").read_text())
 
 
-def view(top, shift=(0, 0)):
+def view(demo, top, shift=(0, 0)):
     """A view whose board starts at `top`, for a layout that lies `shift` mm away from the demo board's."""
-    return bf.View(ACROSS, SCALE, (MARGIN, top), (LEFT - shift[0], TOP - shift[1]))
+    (left, up), (across, _) = DEMOS[demo]["corner"], DEMOS[demo]["size"]
+    return bf.View(across, SCALE, (MARGIN, top), (left - shift[0], up - shift[1]))
+
+
+def sheet(figure):
+    """Width and height of the sheet of a figure, in drawing units."""
+    demo = DEMOS[figure["demo"]]
+    return round(demo["size"][0] * SCALE + 2 * MARGIN), demo["tops"][2]
+
+
+def views(figure):
+    """[(view, marks)] of a figure: with the breakout, and without it where the demo board has parts under it."""
+    tops = DEMOS[figure["demo"]]["tops"]
+    out = [(view(figure["demo"], tops[0]), figure["marks"])]
+    return out + [(view(figure["demo"], tops[1]), figure["under"])] if figure["under"] else out
 
 
 class Board:
@@ -110,6 +195,7 @@ class Board:
     def __init__(self, name, view, ink, mask):
         self.data = read(name)
         self.parts, self.view, self.ink, self.mask = self.data["parts"], view, ink, mask
+        self.silk = ink.get("silk", ink["printing"])  # the colour of the printing on the board
 
     def pads(self, name, colour="metal"):
         return self.view.several(corners(self.parts[name]["pads"]), self.ink[colour])
@@ -119,12 +205,12 @@ class Board:
 
     def base(self):
         edge = f' stroke="{self.ink["edge"]}" stroke-width="1.5" stroke-linejoin="round"'
-        white = f'fill="none" stroke="{self.ink["printing"]}" stroke-width=".9"'
+        white = f'fill="none" stroke="{self.silk}" stroke-width=".9"'
         lines = "".join("M" + self.view.points(p).replace(" ", "L") for p in self.data["printed lines"])
         return [
             self.view.polygon(self.data["outline"], self.ink[self.mask], edge),
             f'<path d="{lines}" {white}/>',
-            self.view.several(self.data["printed shapes"], self.ink["printing"]),
+            self.view.several(self.data["printed shapes"], self.silk),
             self.view.several(self.data["others"], self.ink[f"{self.mask} parts"]),
         ]
 
@@ -150,7 +236,7 @@ class Board:
         out = []
         for text, x, y, width, tall, angle, cut in self.data["printed words"]:
             size = sizes.get(text) or round(min(width / len(text) / 0.72, tall * 1.3) * SCALE, 1)
-            colour = self.ink["printing"]
+            colour = self.silk
             if cut:  # a word cut out of a filled box
                 long, high = max(width + 0.8, 0.72 * size * len(text) / SCALE + 0.8), 1.1 * size / SCALE
                 box = [(i * long / 2, j * high / 2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
@@ -160,16 +246,52 @@ class Board:
         return out
 
 
+def connectors(board):
+    """What the breakout plugs into: two fine sockets on v3, two pin headers with two rows of 20 pins on v1 and v2."""
+    view, ink, parts = board.view, board.ink, board.parts
+    if "J5" in parts and "second body" in parts["J5"]:
+        bodies = [view.polygon(parts["J5"][socket], ink["board parts"]) for socket in ("body", "second body")]
+        return [*bodies, board.pads("J5", "gold")]
+    out = [board.pads("J4")]
+    for header in ("J16", "J18"):
+        (x, y), pitch = board.centre(header), 2.54
+        pins = [(x + i * pitch / 2, y + (n - 9.5) * pitch) for i in (-1, 1) for n in range(20)]
+        out.append(view.polygon(parts[header]["body"], ink["body"]))
+        out.append("".join(view.box(pin, (0.64, 0.64), ink["metal"]) for pin in pins))
+    return out
+
+
+def dip_switches(board, name):
+    """The body and a lever for each switch.
+
+    v2 and v3: the levers are beside the pads of the left side, with the size and the place that the layout of v3.2
+    draws. On is the lever down, towards the board: the arrow at ON in the maker's drawings of both parts that the
+    layouts name, the 193-8MSR (CTS, series 193 data sheet) and the DSPV08LSGET (Kangshen, drawing KE-DSPV-008-S-A).
+    v1: the levers slide on the top, left for OFF and right for ON, which is printed above them. They are drawn off,
+    as in the picture of the board in tt-demo-pcb (doc/img/tt04-demoboard-render.jpg); their size is a sign.
+    """
+    part, ink, view = board.parts[name], board.ink, board.view
+    middle = board.centre(name)[0]
+    left = [at for *_, centres in part["pads"] for at in centres if at[0] < middle]
+    slide = max(x for x, _ in part["body"]) - min(x for x, _ in part["body"]) < 7
+    levers = [((middle - 0.8, y), (1.5, 1.3)) if slide else ((x - 0.1, y), (3.0, 1.8)) for x, y in left]
+    return [
+        board.pads(name),
+        view.polygon(part["body"], ink["body"]),
+        "".join(view.box(at, size, ink["printing"], 1) for at, size in levers),
+    ]
+
+
 def demo_board(name, view, ink):
     """A demo board without its breakout."""
-    board = Board(name, view, ink, "board")
+    board, spec = Board(name, view, ink, "board"), DEMOS[name]
     parts = board.parts
     out = board.base()
-    out += board.holes("J14", "J16", "J8", "J7", "J10", "J9", "J6", "J4", "J11", "J12", "J13")
-    for hole in ("MT1", "MT2"):
+    out += board.holes(*spec["holes"].split())
+    for hole in spec["mounts"].split():
         (_, across, _, _, (at,)), *_ = parts[hole]["pads"]
         out.append(view.circle(at, across / 2 * SCALE, ink["gold"]) + view.circle(at, 1.6 * SCALE, ink["hole"]))
-    for socket in ("J11", "J12", "J13"):  # right-angled: the pins bend over the edge of the board into the body
+    for socket in spec["sockets"].values():  # right-angled: the pins bend over the edge of the board into the body
         pins = [at for *_, centres in parts[socket]["pads"] for at in centres]
         (x1, y1), (x2, y2) = min(parts[socket]["body"]), max(parts[socket]["body"])
         y1, y2 = min(y1, y2), max(y1, y2)
@@ -179,26 +301,22 @@ def demo_board(name, view, ink):
         x, y = pins[0]
         out.append(view.circle((x, y), 5.6, "none", f' stroke="{ink["disc"]}" stroke-width="1.8"'))
         out.append(view.words((x2 - 0.4, y1 + 4.4), "pin 1", 11, ink["printing"], anchor="end"))
-    out += [board.pads("J1"), view.polygon(parts["J1"]["body"], ink["metal"], f' stroke="{ink["body"]}"')]
-    # the DIP switches: a lever beside each pad of the left side, with the size and the place the layout draws. On is the
-    # lever down, towards the board: the arrow at ON in the maker's drawings of both parts that the layout names, the
-    # 193-8MSR (CTS, series 193 data sheet) and the DSPV08LSGET (Kangshen, drawing KE-DSPV-008-S-A)
-    out += [board.pads("SW1"), view.polygon(parts["SW1"]["body"], ink["body"])]
-    levers = [at for *_, centres in parts["SW1"]["pads"] for at in centres if at[0] < board.centre("SW1")[0]]
-    out.append("".join(view.box((x - 0.1, y), (3.0, 1.8), ink["printing"], 1) for x, y in levers))
-    for button in ("SW2", "SW3", "SW4"):
+    usb, display = spec["usb"], spec["display"]
+    out += [board.pads(usb), view.polygon(parts[usb]["body"], ink["metal"], f' stroke="{ink["body"]}"')]
+    out += dip_switches(board, spec["dip"])
+    for button in spec["buttons"].split():
         out += [board.pads(button), view.polygon(parts[button]["body"], ink["metal"])]
         out.append(view.circle(board.centre(button), 1.0 * SCALE, ink["body"]))  # a sign for the button, not its size
-    out += [board.pads("U2"), view.polygon(parts["U2"]["body"], ink["display"])]
-    out.append(view.several(parts["U2"]["segments"], ink["segment"]))
-    out.append(view.circle((145.1, 77.3), 0.3 * SCALE, ink["segment"]))  # the point: a 0.6 mm box in the layout
-    out += [board.pads(led) + view.polygon(parts[led]["body"], ink["gold"]) for led in ("D3", "D4", "D5")]
-    out += board.chip("U1") + board.chip("U4") + board.chip("U3")
+    out += [board.pads(display), view.polygon(parts[display]["body"], ink["display"])]
+    out.append(view.several(parts[display]["segments"], ink["segment"]))
+    x, y = board.centre(display)
+    out.append(view.circle((x + 2.6, y + 3.3), 0.3 * SCALE, ink["segment"]))  # the point: a 0.6 mm box in the layout
+    out += [board.pads(led) + view.polygon(parts[led]["body"], ink["led"]) for led in spec["leds"].split()]
+    for chip in spec["chips"].split():
+        out += board.chip(chip)
     out += [board.pads("Y1"), view.polygon(parts["Y1"]["body"], ink["metal"])]
-    for socket in ("body", "second body"):
-        out.append(view.polygon(parts["J5"][socket], ink["board parts"]))
-    out.append(board.pads("J5", "gold"))
-    out += board.printed({"v3.2": 10, "RP2350B": 8, "ui_in": 9, "uio": 9, "uo_out": 9, "RUN": 8, "ADC": 8})
+    out += connectors(board)
+    out += board.printed(spec["words"])
     return ["".join(out)]
 
 
@@ -226,17 +344,37 @@ def sky130_breakout(name, view, ink, mask):
     return ["".join(out)]
 
 
-BREAKOUTS = {"fpga-breakout-v2.0": fpga_breakout, "sky130-breakout-v3.2": sky130_breakout}
+def tt07_breakout(name, view, ink, mask):
+    board = Board(name, view, ink, mask)
+    out = board.base() + board.holes("J1") + board.chip("U1")
+    for socket in (f"J{n}" for n in range(2, 14)):
+        centre = board.centre(socket)
+        out += [board.pads(socket), view.polygon(board.parts[socket]["body"], ink["printing"])]
+        out += [view.circle(centre, 0.95 * SCALE, ink["metal"]), view.circle(centre, 0.4 * SCALE, ink["led"])]
+    out += board.printed({"CTRL": 7, "v1.1": 7, "tinytapeout.com": 7.5, "QFN and analog breakout": 8.5})
+    return ["".join(out)]
 
 
-def lines_of(marks, view, ink):
-    """The two lines of the disc that stands for both sockets; its disc is drawn over them."""
-    out = []
-    for letter, ends in marks.items():
-        for end in ends:
-            out.append(view.line([UNDER[letter][1], end], ink["line-rim"], 4))
-            out.append(view.line([UNDER[letter][1], end], ink["line"], 1.8))
-            out.append(view.circle(end, 2.6, ink["disc"], f' stroke="{ink["disc-ink"]}" stroke-width="1.2"'))
+def tt04_breakout(name, view, ink, mask):
+    board = Board(name, view, ink, mask)
+    return ["".join(board.base() + board.chip("U1") + board.printed({"v3.3": 8, "tinytapeout.com": 8}))]
+
+
+BREAKOUTS = {
+    "fpga-breakout-v2.0": fpga_breakout,
+    "sky130-breakout-v3.2": sky130_breakout,
+    "tt07-breakout-v1.1": tt07_breakout,
+    "tt04-breakout-v3.3": tt04_breakout,
+}
+
+
+def lines_of(figure, view, ink):
+    """The two lines of the disc that stands for both connectors; its disc is drawn over them."""
+    out, (_, disc, _) = [], figure["under"]["Q"]
+    for end in figure["connectors"]:
+        out.append(view.line([disc, end], ink["line-rim"], 4))
+        out.append(view.line([disc, end], ink["line"], 1.8))
+        out.append(view.circle(end, 2.6, ink["disc"], f' stroke="{ink["disc-ink"]}" stroke-width="1.2"'))
     return out
 
 
@@ -250,20 +388,24 @@ def notices(figure):
 
 
 def draw(figure, theme):
-    ink = bf.colours(PALETTE, theme)
-    above, below = view(WITH), view(WITHOUT)
-    breakout = figure["breakout"]
+    ink = bf.colours(PALETTE | figure.get("ink", {}), theme)
+    breakout, (width, height) = figure["breakout"], sheet(figure)
+    (above, _), *below = views(figure)
+    tops = DEMOS[figure["demo"]]["tops"]
     body = [
-        bf.words(MARGIN, WITH - 24, figure["titles"][0], bf.TITLE, ink["words"], "start"),
+        bf.words(MARGIN, 24, figure["titles"][0], bf.TITLE, ink["words"], "start"),
         *demo_board(figure["demo"], above, ink),
-        *BREAKOUTS[breakout](breakout, view(WITH, PLACES[breakout]), ink, figure["colour"]),
+        *BREAKOUTS[breakout](breakout, view(figure["demo"], tops[0], PLACES[breakout]), ink, figure["colour"]),
         *bf.callouts(above, ink, figure["marks"], ringed=figure["ringed"]),
-        bf.words(MARGIN, WITHOUT - 24, figure["titles"][1], bf.TITLE, ink["words"], "start"),
-        *demo_board(figure["demo"], below, ink),
-        *lines_of(SOCKETS, below, ink),
-        *bf.callouts(below, ink, figure["under"]),
     ]
-    return bf.svg(WIDTH, HEIGHT, SHOWN, ink, notices(figure), body)
+    for lower, marks in below:
+        body += [
+            bf.words(MARGIN, tops[1] - 24, figure["titles"][1], bf.TITLE, ink["words"], "start"),
+            *demo_board(figure["demo"], lower, ink),
+            *lines_of(figure, lower, ink),
+            *bf.callouts(lower, ink, marks),
+        ]
+    return bf.svg(width, height, round(SHOWN * width), ink, notices(figure), body)
 
 
 def files():
