@@ -94,7 +94,7 @@ The Pi 5 steps are still waiting for their first run on a host: [test-designs is
    $ sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --detect
    ```
 
-3. Load the design into SRAM. The effective JTAG clock is about 5 MHz, so a load is slow. The pin order is
+3. Load the design into SRAM. The `libgpiod` cable bit-bangs the pins, so a load is slow. The pin order is
    `TDI:TDO:TCK:TMS`.
 
    ```console
@@ -114,7 +114,7 @@ $ lspci -D -s 0001:01:00.0
 $ sudo lspci -vv -s 0001:01:00.0 | grep LnkSta
 ```
 
-On a Pi 3B+, the detect step lists an XC7A35T board as `idcode 0x0362d093` with IR length 6.
+On a Pi 3B+, the detect step lists an XC7A35T board as `idcode 0x362d093` with `irlength 6`. An XC7A100T board prints `idcode 0x3631093`.
 
 What the design does shows only where the host has a USB HDMI grabber. The page's camera then shows the board's HDMI
 output, not the board. Which hosts have one is not settled ([docs issue #189](https://github.com/fpgas-online/fpgas.online-docs/issues/189)).
@@ -124,7 +124,7 @@ output, not the board. Which hosts have one is not settled ([docs issue #189](ht
 | What you see | Likely cause | Fix |
 |---|---|---|
 | The host crashes or drops off during the load on a Pi 5 | the endpoint was still enumerated | wait for the host to come back (press Reset, as on [How to reset a board](../reset.md), if it does not), then follow the steps again from step 1. If the host rebooted or you pressed Reset, `Uploads` is empty: upload the file again |
-| openFPGALoader does not know the `rp1pio` cable | the host's openFPGALoader build lacks it; only the `openfpgaloader-fpgasonline-git` package has the cable | choose another NeTV2 from the list: this host cannot load over `rp1pio` |
+| openFPGALoader does not know the `rp1pio` cable | the host's openFPGALoader build lacks it; only the fpgas.online build of openFPGALoader has the cable | choose another NeTV2 from the list: this host cannot load over `rp1pio` |
 | The Pi 3B+ drops off when the design starts | the design drives the serial TX line while the kernel console and SysRq are on | make both checks of step 1 before loading again |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for the board's FPGA |
 

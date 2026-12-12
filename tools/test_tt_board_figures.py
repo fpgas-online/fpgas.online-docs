@@ -1,21 +1,37 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """The figures of the Tiny Tapeout demo boards are what their make_figures.py writes, each has the key of its page,
-its sockets and switches are the ones that the nets of the layout say, and a breakout lies where its plugs are over the
+its sockets, switches, buttons and LEDs are the ones that the nets of the layout say, and a breakout lies where its plugs are over the
 sockets of the demo board.
 
 Run: python -m unittest discover -s tools -p 'test_*.py'
 """
 
 import importlib.util
+import math
 import re
 import unittest
 from pathlib import Path
 
 import board_figure as bf
+from board_nets import nearest, rows, signals, through
 
 BOARDS = Path(__file__).resolve().parent.parent / "docs" / "boards"
 FOLDER = BOARDS / "tt-asic" / "overview" / "board-figure"
+# letter: what is printed at the button, the net it moves (v1 and v2, v3), and the one it ties that to while pressed
+BUTTONS = {
+    "D": ("CLOCK", {"project_clk", "man_clk"}, "+3V3"),
+    "E": ("RESET", {"~{project_rst}"}, "GND"),
+    "F": ("BOOT", {"boot_mode", "BOOT"}, "GND"),
+}
+# demo board: {what is printed at the LED: the net that lights it}
+LEDS = {
+    "demo-board-v1.2.1": {"1V8": "+1V8", "3V3": "+3V3", "5V": "+5V"},
+    "demo-board-v2.1.0": {"1V8": "+1V8", "3V3": "+3V3", "5V": "+5V"},
+    "demo-board-v3.2": {"USB": "VBUS", "3v3": "+3V3", "RP2": "RPLED"},
+}
+# mm between a printed number and its DIP switch. v1 and v2 space the numbers by eye: 7 is 0.61 off on v1 and 2 is 0.48 off on v2.
+OFF = {"demo-board-v1.2.1": 0.65, "demo-board-v2.1.0": 0.5, "demo-board-v3.2": 0.05}
 
 
 def load():
@@ -31,9 +47,17 @@ def signal_of(net):
 
 
 def page_of(name):
-    """The page with the figure `name`, and the text from the figure on."""
+    """The text under the figure `name`, up to the next figure of its page."""
     (text,) = [p.read_text() for p in (BOARDS / name).parent.parent.glob("*.md") if Path(name).name in p.read_text()]
-    return text.split(f"board-figure/{Path(name).name}-dark.svg", 1)[1]
+    return text.split(f"board-figure/{Path(name).name}-dark.svg", 1)[1].split("board-figure/", 1)[0]
+
+
+def low(*points):
+    return [min(v) for v in zip(*points)]
+
+
+def high(*points):
+    return [max(v) for v in zip(*points)]
 
 
 class TinyTapeoutBoardFigures(unittest.TestCase):
@@ -110,7 +134,94 @@ class TinyTapeoutBoardFigures(unittest.TestCase):
             inputs = {net[-1]: y for _, net, _, y in switches["nets"] if signal_of(net).startswith("ui_in")}
             self.assertEqual(set(digits), set("01234567"))
             for digit, y in digits.items():
-                self.assertLess(abs(inputs[digit] - y), 1, f"{demo}: switch {digit}")
+                self.assertLess(abs(inputs[digit] - y), OFF[demo], f"{demo}: switch {digit}")
+
+    def test_each_button_disc_is_at_the_button_with_its_name_and_its_signal(self):
+        f = self.figures
+        for name, figure in f.FIGURES.items():
+            board, key = f.read(figure["demo"]), rows(page_of(name))
+            places = {b: bf.middle(board["parts"][b]["body"]) for b in f.DEMOS[figure["demo"]]["buttons"].split()}
+            words = {row[0]: row[1:3] for row in board["printed words"] if row[0] in ("CLOCK", "RESET", "BOOT")}
+            for letter, (printed, moved, level) in BUTTONS.items():
+                part, _, target = figure["marks"][letter]
+                button = nearest(target, places)
+                (left, top), (right, bottom) = (corner(*board["parts"][button]["body"]) for corner in (low, high))
+                self.assertTrue(left < target[0] < right and top < target[1] < bottom, f"{name} {letter}: beside it")
+                one, other = (through(board["circuit"], button, pad) for pad in ("1", "2"))
+                if not one & moved:
+                    one, other = other, one
+                self.assertTrue(one & moved, f"{name} {letter}: {button} is not on {moved}")
+                self.assertIn(level, other, f"{name} {letter}")
+                self.assertEqual(nearest(places[button], words), printed, f"{name} {letter}")
+                self.assertEqual(part, printed)
+                self.assertTrue(key[letter].startswith(f"Button **{printed}** |"), f"{name} {letter}: {key[letter]}")
+
+    def test_a_dip_switch_that_is_on_puts_3v3_on_its_input_and_the_page_says_which_way_on_is(self):
+        f = self.figures
+        for name, figure in f.FIGURES.items():
+            board, dip = f.read(figure["demo"]), f.DEMOS[figure["demo"]]["dip"]
+            row = rows(page_of(name))["C"]
+            self.assertIn("high while it is on", row)
+            for pad, net in board["circuit"][dip].items():
+                if signal_of(net).startswith("ui_in"):
+                    self.assertIn("+3V3", through(board["circuit"], dip, str(17 - int(pad))), f"{name} {net}")
+            words = {text: (x, y) for text, x, y, *_ in board["printed words"] if text in ("ON", "OFF")}
+            if not words:
+                self.assertIn("On is the lever pushed down, towards the board", row, name)
+                continue
+            (left, top), (right, _) = low(*board["parts"][dip]["body"]), high(*board["parts"][dip]["body"])
+            for x, y in words.values():  # printed above the switches
+                self.assertTrue(left - 1 < x < right + 1 and top - 2 < y < top, name)
+            way = "right" if words["ON"][0] > words["OFF"][0] else "left"
+            self.assertIn(f"On is the lever slid to the {way}, towards **ON**", row, name)
+            for (x, _), _ in f.levers(board["parts"][dip]):
+                self.assertLess(abs(x - words["OFF"][0]), abs(x - words["ON"][0]), f"{name}: drawn on, not off")
+
+    def test_each_word_at_an_led_names_what_lights_it(self):
+        f = self.figures
+        for name, figure in f.FIGURES.items():
+            board, page = f.read(figure["demo"]), page_of(name)
+            places = {led: bf.middle(board["parts"][led]["body"]) for led in f.DEMOS[figure["demo"]]["leds"].split()}
+            at = {}
+            for word, net in LEDS[figure["demo"]].items():
+                spots = {i: row[1:3] for i, row in enumerate(board["printed words"]) if row[0] == word}
+                led, spot = min(
+                    ((led, spot) for led in places for spot in spots.values()),
+                    key=lambda pair: math.dist(places[pair[0]], pair[1]),
+                )
+                self.assertLess(math.dist(places[led], spot), 3, f"{name}: {word} is not at an LED")
+                self.assertIn(net, signals(board["circuit"], led), f"{name}: {word} is printed at {led}")
+                at[led] = spot
+            self.assertEqual(len(at), 3, name)
+            if figure["demo"] == "demo-board-v3.2":
+                self.assertRegex(page, r"\*\*USB\*\* is lit while the USB-C connector supplies 5 V")
+                self.assertRegex(page, r"\*\*3v3\*\* while the 3\.3 V supply is on")
+                self.assertRegex(page, r"The firmware of the controller switches \*\*RP2\*\*")
+                continue
+            self.assertIn("the supply printed below them is on: **1V8**, **3V3** and **5V**.", page)
+            self.assertTrue(all(y > places[led][1] for led, (_, y) in at.items()), f"{name}: printed below the LEDs")
+
+    def test_the_fourth_led_of_v1_is_lit_while_gpio_is_low(self):
+        board = self.figures.read("demo-board-v1.2.1")
+        circuit, places = board["circuit"], {d: bf.middle(board["parts"][d]["body"]) for d in ("D1", "D2", "D3", "D4")}
+        self.assertEqual(circuit["D4"]["1"], "gpio")  # pad 1 of an LED is its cathode
+        self.assertIn("+3V3", through(circuit, "D4", "2"))
+        self.assertGreater(places["D4"][1], max(places[led][1] for led in ("D1", "D2", "D3")))
+        page = page_of("tt-asic/overview/board-figure/tt-asic-board-v1.2.1")
+        self.assertIn("The LED under them is on the `gpio` pin of the chip and is lit while that pin is low.", page)
+
+    def test_the_leds_of_the_fpga_breakout_are_what_the_page_says(self):
+        f, name = self.figures, "tt-fpga/overview/board-figure/tt-fpga-board"
+        board, page, figure = f.read("fpga-breakout-v2.0"), page_of(name), f.FIGURES[name]
+        places = {part: bf.middle(board["parts"][part]["body"]) for part in ("D1", "D3", "U1")}
+        (x, y), (dx, dy) = figure["marks"]["M"][2], f.PLACES["fpga-breakout-v2.0"]
+        self.assertEqual(nearest((x - dx, y - dy), places), "D3")
+        self.assertLessEqual({f"FPGA/RGB_{c}" for c in "RGB"}, signals(board["circuit"], "D3"))
+        self.assertTrue(rows(page)["M"].startswith("RGB LED |"))
+        self.assertEqual(board["circuit"]["D1"]["1"], "FPGA/CDONE")  # the cathode: lit while CDONE is low
+        self.assertIn("+3V3", through(board["circuit"], "D1", "2"))
+        self.assertTrue(places["D1"][0] > places["U1"][0] and places["D1"][1] < places["U1"][1])
+        self.assertRegex(page, r"one more LED, at the upper right of the FPGA.* lit while the FPGA holds no design")
 
     def test_the_discs_are_on_the_sheet_and_clear_of_each_other(self):
         f = self.figures

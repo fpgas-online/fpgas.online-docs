@@ -147,7 +147,8 @@ HEADING_TOP_MM = {"h2": 7.0}
 SOURCE_MM = 2 * 8 * 1.4 * PT_MM + 5.6
 # Below a picture's image: its paragraph's margin and the line's descent (a figure: its margin and caption).
 PICTURE_BELOW_MM, FIGURE_BELOW_MM = 5.0, 3.5
-CONTINUED_MM = 2 * 10 * 1.4 * PT_MM + 2.5  # the line naming the step whose pictures go on, up to two lines
+# The line naming the step whose pictures go on: two lines of 10 pt and its margin. continued_mm measures it.
+CONTINUED_MM = 2 * 10 * 1.4 * PT_MM + 2.5
 # The paragraphs ending a section after a step's last picture are kept on its sheet when they are no taller.
 TAIL_MAX_MM = 60.0
 # The estimate errs tall, and for a step with a tail it does so by more than STEP_SPARE_MM: the words over a
@@ -808,6 +809,12 @@ def text_mm(text: str, width: float, size: float = 10.0, line: float = 1.4, char
     return max(1, math.ceil(len(" ".join(text.split())) / per_line)) * size * line * PT_MM
 
 
+def continued_mm(line: str, width: float) -> float:
+    """How tall the bold line over a step's continued pictures prints, with its margin: never counted as less
+    than CONTINUED_MM, and more when the names of the chapter, heading and step make it a third line."""
+    return max(CONTINUED_MM, text_mm(line, width / BOLD) + 2.5)
+
+
 def line_runs(node: Tag) -> list[int]:
     """How many average characters each line run of node's own text holds: a <br> starts a new run, and a
     block inside node (a list in a list item, say) is left out, for words_mm counts it on its own. A code span
@@ -1139,8 +1146,9 @@ def fit_steps(body: Tag, soup: BeautifulSoup, paper: str, name: str, no_trial: f
         sheets = [(first_room, pictures[:len(placed)], placed)]
         rest = pictures[len(placed):]
         while rest:
-            placed = place_pictures(rest, room - CONTINUED_MM, width, True)
-            sheets.append((room - CONTINUED_MM, rest[:len(placed)], placed))
+            continued_room = room - continued_mm(line, width)
+            placed = place_pictures(rest, continued_room, width, True)
+            sheets.append((continued_room, rest[:len(placed)], placed))
             rest = rest[len(placed):]
         anchor = pictures[-1] if len(pictures) > 1 else step  # the first picture is inside the step
         # What ends the chapter after the step, or else its section, goes on the sheet of its last picture.

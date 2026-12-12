@@ -55,7 +55,7 @@ The 8-bit output bus. The FPGA drives these, and the Raspberry Pi reads them thr
 
 ## uio
 
-The 8-bit bidirectional bus, connected through the third PMOD header of the demo PCB to PMOD HAT port JB.
+The 8-bit bidirectional bus, connected through the **BIDIR** PMOD socket of the demo PCB to PMOD HAT port JB.
 
 | Bit    | iCE40 Pin | RP2350 GPIO | PMOD HAT Pin | RPi GPIO |
 | ------ | --------- | ----------- | ------------ | -------- |
