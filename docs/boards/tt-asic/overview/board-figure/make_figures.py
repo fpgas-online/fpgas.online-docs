@@ -191,6 +191,30 @@ FIGURES = {
         },
         "connectors": ((98.3, 108.0), (135.7, 108.0)),
     },
+    "tt-asic/overview/board-figure/tt-asic-board-v1.2.1": {
+        "demo": "demo-board-v1.2.1",
+        "breakout": "tt04-breakout-v3.3",
+        "colour": "TT04 breakout",
+        "titles": ("With the TT04 chip in place", None),
+        "marks": {
+            "A": ("USB-C", (95.0, 49.0), (87.6, 55.0)),
+            "B": ("display", (165.6, 111.5), (149.9, 111.5)),
+            "C": ("DIP switches", (78.5, 98.4), (78.5, 92.9)),
+            "D": ("CLOCK", (107.2, 118.2), (99.6, 120.4)),
+            "E": ("RESET", (129.6, 118.2), (122.0, 120.4)),
+            "F": ("BOOT", (51.9, 81.9), (60.8, 81.9)),
+            "G": ("INPUT", (81.0, 137.5), None),
+            "H": ("BIDIR", (103.9, 137.5), None),
+            "J": ("OUTPUT", (126.8, 137.5), None),
+            "K": ("breakout", (103.0, 92.0), None),
+            "L": ("chip", (128.2, 93.4), (119.9, 86.1)),
+            "M": ("flash of the chip", (157.4, 83.0), (149.9, 81.0)),
+            "N": ("microcontroller", (92.0, 107.8), (84.0, 112.7)),
+            "P": ("flash", (84.6, 101.2), (76.0, 104.0)),
+        },
+        "ringed": set(),
+        "under": {},
+    },
 }
 
 

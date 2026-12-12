@@ -18,7 +18,19 @@ A Tiny Tapeout chip demo board is a fabricated Tiny Tapeout shuttle chip on a Ti
 The chip is made in the sky130 process of SkyWater or, for the TTGF shuttles, the gf180mcu process of GlobalFoundries.
 The PCB carries an RP2 microcontroller running the Tiny Tapeout MicroPython SDK.
 The SDK selects the project inside the chip, drives its clock and reset, and bridges the board to USB.
-The controller is an **RP2040** on demo boards **v1** (TT03p5 to TT05) and **v2** (TT06 to TT08), and an **RP2350** on **v3** (TT09 and later).
+
+## Which demo board you have
+
+Read the revision printed on the demo board, the larger of the two boards.
+If you cannot see it, hold the board with the PMOD sockets at the bottom edge and use the last column.
+
+| Demo board | Printed on it | Shuttles | Controller | What to look for |
+| ---------- | ------------- | -------- | ---------- | ---------------- |
+| [v3](#demo-board-v3) | **Tiny Tapeout**, **v3.2** | TT09 and later | RP2350 | Two large corner holes, at the upper left and the lower right. **BOOT** is at the right edge of the board. |
+| [v2](board-v1-v2.md#demo-board-v2) | **TinyTapeout 06+**, **v2.0.1** to **v2.1.2** | TT06 to TT08 | RP2040 | Four large corner holes. The USB-C connector is right of the middle, and **CLOCK** and **RESET** are below the DIP switches. |
+| [v1](board-v1-v2.md#demo-board-v1) | **TinyTapeout 4+**, **v1.2.1** to **v1.2.3** | TT03p5 to TT05 | RP2040 | Four large corner holes. The USB-C connector is at the left, and **CLOCK** and **RESET** are between the breakout and the PMOD sockets. |
+
+## Demo board v3
 
 ```{image} board-figure/tt-asic-board-v3.2.svg
 :alt: Demo board v3.2 from above, with a sky130 chip and without it, to scale. The table below names each part that has a letter
