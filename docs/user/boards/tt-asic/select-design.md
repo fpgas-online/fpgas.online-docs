@@ -47,11 +47,11 @@ Everyone on the page drives the same board, so a project you select replaces the
 
 ## Try it with a chip's own test
 
-On the Tiny Tapeout 7 board, project 1 is the chip's factory test. It counts, so you can see that your inputs arrive:
+On a Tiny Tapeout 7 board, project 1 is the chip's factory test. It counts, so you can see that your inputs arrive:
 
 1. In **Config**, choose "TinyTapeout 7 Factory Test" and press **Select**.
 2. In **Interact**, tick **ui_in** and **uo_out**, and press the input button **0**. **uo_out** goes to 0.
-3. Press **Clock once (C)** a few times. **uo_out** counts up: 0, 1, 2.
+3. Press **Clock once (C)** a few times. **uo_out** counts up: 0, 1, 2. The first press may leave it at 0.
 4. Press **Reset (R)**. **uo_out** is 0 again.
 
 ## Check
