@@ -699,16 +699,20 @@ class FitSteps(unittest.TestCase):
                          r"from \d+ mm \(0\.\d\d of the column's width\)$")
 
     def test_a_continued_line_of_three_lines_gets_the_room_of_three(self):
-        width, height = p.TEXT_MM["Letter"]
+        width = p.TEXT_MM["Letter"][0]
         short, long = "x" * 40, "x" * int(2.5 * width / (p.CHAR_MM * p.BOLD))
         self.assertEqual(p.continued_mm(short, width), p.CONTINUED_MM)
         self.assertAlmostEqual(p.continued_mm(long, width) - p.CONTINUED_MM, 10 * 1.4 * p.PT_MM)
-        # the picture under such a line is made smaller by that third line
-        pages = "<section><p>The two cavity pictures:</p>" + picture(1560, 2116) + picture(1560, 2144) + "</section>"
-        name = "N" * int(2.5 * width / (p.CHAR_MM * p.BOLD))
-        image = self.fit(pages, name=name).select("div.step")[1].find("img")
-        self.assertLessEqual(self.height(image) + p.PICTURE_BELOW_MM + p.CONTINUED_MM + 10 * 1.4 * p.PT_MM,
-                             height - p.STEP_SPARE_MM + 0.06)
+        # the picture between such a line and the words that end the section is made smaller by as much as the line is longer
+        ending = "".join(f"<p>{words(180)}</p>" for _ in range(3))
+        pages = ("<section><p>The two cavity pictures:</p>" + picture(1560, 2116) + picture(1560, 2144) + ending
+                 + "</section>")
+        blocks = [self.fit(pages, name=name).select("div.step")[1]
+                  for name in ("Fitting", "N" * int(2.5 * width / (p.CHAR_MM * p.BOLD)))]
+        lines = [p.continued_mm(block.select_one(".continued-line").get_text(), width) for block in blocks]
+        heights = [self.height(block.find("img")) for block in blocks]
+        self.assertGreater(lines[1], lines[0])
+        self.assertAlmostEqual(heights[0] - heights[1], lines[1] - lines[0], delta=0.11)  # rounded to 0.1 mm
 
     def test_a_step_that_fits_says_nothing(self):
         self.fit("<p>1. Cut.</p>" + picture(1560, 1118))
