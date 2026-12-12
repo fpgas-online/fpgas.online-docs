@@ -23,10 +23,10 @@ Parameter names a property of the board, and Value gives it.
 | System clock         | 50 MHz (pin J19, LVCMOS33)                        |
 | DDR3 SDRAM           | 512 MB (32-bit wide, 4 byte lanes)                |
 | Ethernet             | RMII PHY, 100Base-T (independent of host network) |
-| HDMI                 | 2x HDMI In + 2x HDMI Out (TMDS_33)                |
+| HDMI                 | 2x HDMI In + 2x HDMI Out (TMDS_33); output 1 is a micro (Type D) socket, the others Type A |
 | PCIe                 | x1 / x2 / x4                                      |
-| SD Card              | Full-size SD slot (SPI and 4-bit modes)           |
-| SPI Flash            | Quad SPI                                          |
+| SD Card              | Micro-SD slot (SPI and 4-bit modes)               |
+| SPI Flash            | Quad SPI, 8 MB (64 Mbit)                          |
 | User LEDs            | 6 (M21, N20, L21, AA21, R19, M16)                 |
 
 ## FPGA device variants
@@ -190,7 +190,7 @@ The on-board quad SPI flash holds a bitstream across power cycles, and the `spif
 
 ## SD card in SPI mode
 
-The full-size SD slot works in SPI mode or in 4-bit mode. The two modes share the clock pin and use the data pins differently. Signal is the SD signal and FPGA pin its ball.
+The micro-SD slot works in SPI mode or in 4-bit mode. The two modes share the clock pin and use the data pins differently. Signal is the SD signal and FPGA pin its ball.
 
 | Signal | FPGA Pin       |
 | ------ | -------------- |

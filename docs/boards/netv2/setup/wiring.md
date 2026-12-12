@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You want to know which NeTV2 signal goes to which Raspberry Pi pin.**
 
-The NeTV2 stacks on the Pi's 40-pin header, so these connections are direct GPIO wires. The board's own pins are on [NeTV2 specifications](../overview/specifications.md).
+The NeTV2's 20-pin socket goes on pins 1 to 20 of the Pi's 40-pin header, so these connections are direct GPIO wires. The board's own pins are on [NeTV2 specifications](../overview/specifications.md).
 
 ## JTAG
 
@@ -32,9 +32,28 @@ Signal is the NeTV2's serial signal, FPGA pin its ball, and RPi GPIO and RPi hea
 | NeTV2 | FPGA TX | E14      | GPIO15 (RXD) | Pin 10         |
 | NeTV2 | FPGA RX | E13      | GPIO14 (TXD) | Pin 8          |
 
+## Other pins of the header
+
+Signal is the net on the NeTV2's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/master/netv2mvp-pvt1.pdf), sheet 2. FPGA pin is its ball, and RPi GPIO and RPi header pin are where it lands. SRST in the JTAG table is the FPGA's PROGRAM_B.
+
+| Signal | FPGA Pin | RPi GPIO | RPi Header Pin |
+| ------ | -------- | -------- | -------------- |
+| DONE   | G11      | GPIO18   | Pin 12         |
+| INIT_B | U12      | GPIO23   | Pin 16         |
+| INT0   | D15      | GPIO2    | Pin 3          |
+| INT1   | G13      | GPIO3    | Pin 5          |
+| 5 V    |          |          | Pins 2 and 4   |
+| Ground |          |          | Pins 6, 9, 14 and 20 |
+
+Pins 1, 17 and 19 have no connection on the NeTV2. Pins 21 to 40 are beyond its socket.
+
+These are the Pi's pin numbers. **The numbers printed on the NeTV2 beside its socket are others.** In each pair the two change places: its 1 is the Pi's 2, and its 2 is the Pi's 1. [The NeTV2 board](../overview/board.md) shows where the Pi lies under it.
+
+The NeTV2 makes its 5 V itself, from its power socket or the PCIe slot. The same wire goes to the Pi's 5 V pins. A NeTV2 with power therefore feeds the Pi, and a Pi with power feeds the NeTV2's 5 V.
+
 ## Secondary UART on the PCIe hax pins
 
-Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are LVCMOS33. These pins give a second serial channel and are reachable only over the PCIe connector, so only on a Raspberry Pi 5.
+Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are LVCMOS33. These pins give a second serial channel. On a Raspberry Pi 5 they are reachable over the PCIe connector. They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8.
 
 | Signal | FPGA Pin | PCIe Hax Pin |
 | ------ | -------- | ------------ |

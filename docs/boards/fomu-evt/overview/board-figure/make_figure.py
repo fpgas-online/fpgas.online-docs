@@ -10,34 +10,23 @@ docs/boards/fomu-evt/overview/board.md: change CALLOUTS and the table together (
 """
 import json
 import pathlib
-from xml.sax.saxutils import escape
+import sys
 
-HERE = pathlib.Path(__file__).parent
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[4] / "tools"))
+import board_figure as bf  # noqa: E402
+
 BOARD = json.loads((HERE / "geometry.json").read_text())
 PARTS = BOARD["parts"]
-NAME = "fomu-evt-board"
 
-# (light, dark); the gold, the discs and the words on the board are the same in both
-PALETTE = {
-    "paper": ("#ffffff", "#131416"),
-    "words": ("#1b1f24", "#e3e6ea"),
+PALETTE = bf.PALETTE | {
     "board": ("#2f456b", "#2a3f63"),  # the layout's own note: "Soldermask: Dark Blue"
     "edge": ("#1b2a45", "#5f7499"),
     "small": ("#465c84", "#41567d"),
-    "printing": ("#f1f3f5", "#f1f3f5"),
-    "gold": ("#e2b33c", "#e2b33c"),
-    "hole": ("#1d1f23", "#131416"),
-    "body": ("#1d1f23", "#15171a"),
-    "metal": ("#c9ced6", "#b4bac3"),
-    "disc": ("#ffffff", "#ffffff"),
-    "disc-ink": ("#15181d", "#15181d"),
-    "line": ("#15181d", "#ffffff"),
-    "line-rim": ("#ffffff", "#131416"),
 }
 SCALE = 4.7  # drawing units to a millimetre, in both views
 WIDTH, MARGIN = 480, 28.5
 LEFT, TOP = 25.0, 30.0  # the layout's corner of the board, mm
-RADIUS, LETTER, WORDS, TITLE = 12, 15, 13, 16
 ABOVE, BELOW = 68, 394  # where the top edge of the board is in each view
 HEIGHT = 676
 SHOWN = 560  # how wide a page shows it where there is room, in px
@@ -76,39 +65,8 @@ BRACKETS = {
 RINGED = {"D"}  # too small to point into: its line ends at a ring around it
 
 
-class View:
-    """One side of the board: from above as the layout is drawn, from below turned over like a page."""
-
-    def __init__(self, side):
-        self.side = side
-        self.top = ABOVE if side == "above" else BELOW
-
-    def at(self, point):
-        x, y = point
-        x = (x - LEFT) * SCALE
-        if self.side == "below":
-            x = 90 * SCALE - x
-        return round(MARGIN + x, 2), round(self.top + (y - TOP) * SCALE, 2)
-
-    def polygon(self, points, fill, more=""):
-        path = " ".join(f"{x:g},{y:g}" for x, y in map(self.at, points))
-        return f'<polygon points="{path}" fill="{fill}"{more}/>'
-
-    def box(self, centre, size, fill, radius=0.0, more=""):
-        x, y = self.at(centre)
-        w, h = size[0] * SCALE, size[1] * SCALE
-        return (
-            f'<rect x="{x - w / 2:.5g}" y="{y - h / 2:.5g}" width="{w:.4g}" height="{h:.4g}" rx="{radius:g}" '
-            f'fill="{fill}"{more}/>'
-        )
-
-    def circle(self, centre, radius, fill, more=""):
-        x, y = self.at(centre)
-        return f'<circle cx="{x:g}" cy="{y:g}" r="{radius:g}" fill="{fill}"{more}/>'
-
-
-def middle(corners):
-    return [sum(v) / len(corners) for v in zip(*corners)]
+def view(side):
+    return bf.View(90, SCALE, (MARGIN, ABOVE if side == "above" else BELOW), (LEFT, TOP), side)
 
 
 def pads(view, name, fill):
@@ -118,27 +76,12 @@ def pads(view, name, fill):
 
 
 def holes(view, name, colour):
-    """The plated holes of a header: pin 1 is the square one."""
-    out = []
-    for _, shape, corners in PARTS[name]["pads"]:
-        centre = middle(corners)
-        out.append(view.box(centre, (1.7, 1.7), colour["gold"], 0 if shape == "rect" else 0.85 * SCALE))
-        out.append(view.circle(centre, 0.5 * SCALE, colour["hole"]))
-    return out
-
-
-def words(x, y, text, size, fill, anchor="middle", turned=False, bold=True):
-    turn = f' transform="rotate(-90 {x:g} {y:g})"' if turned else ""
-    weight = ' font-weight="700"' if bold else ""
-    return (
-        f'<text x="{x:g}" y="{y:g}" dy=".36em" font-size="{size}" text-anchor="{anchor}"{weight}{turn} '
-        f'fill="{fill}">{escape(text)}</text>'
-    )
+    return bf.holes(view, [(shape == "rect", bf.middle(corners)) for _, shape, corners in PARTS[name]["pads"]], colour)
 
 
 def from_above(view, colour):
     edge = f' stroke="{colour["edge"]}" stroke-width="1.5" stroke-linejoin="round"'
-    clip = f'<clipPath id="above"><polygon points="{points(view, BOARD["outline"])}"/></clipPath>'
+    clip = f'<clipPath id="above"><polygon points="{view.points(BOARD["outline"])}"/></clipPath>'
     out = [clip, view.polygon(BOARD["outline"], colour["board"], edge)]
     out += [view.polygon(corners, colour["small"]) for _, corners in BOARD["others"]]
     out += pads(view, "SW2", colour["gold"]) + pads(view, "U9", colour["gold"])
@@ -152,7 +95,7 @@ def from_above(view, colour):
     for name in ("U4", "U5"):
         out += pads(view, name, colour["metal"])
         out.append(view.box(PARTS[name]["at"], BODIES[name], colour["body"], 1.5))
-        pin = middle(next(corners for number, _, corners in PARTS[name]["pads"] if number == "1"))
+        pin = bf.middle(next(corners for number, _, corners in PARTS[name]["pads"] if number == "1"))
         corner = [c + (0.36 if p > c else -0.36) * BODIES[name][0] for c, p in zip(PARTS[name]["at"], pin)]
         out.append(view.circle(corner, 1.8, colour["metal"]))
     out += pads(view, "D1", colour["metal"])
@@ -164,7 +107,7 @@ def from_above(view, colour):
     )
     # The words are drawn larger than they are printed, so that they can be read: some move a little to stay clear.
     for text, x, y, angle in BOARD["printing"]:
-        size, anchor = WORDS - 1 if angle else WORDS, "middle"
+        size, anchor = bf.WORDS - 1 if angle else bf.WORDS, "middle"
         if text.isdigit():
             size = 15
         elif text == "Raspberry Pi":
@@ -172,85 +115,42 @@ def from_above(view, colour):
         elif text.startswith("Tomu"):  # the first of five lines, 2.2 mm apart, set from the right
             y, size, anchor = y - 2 * 2.2, 11.5, "end"
         x, y = view.at((x, y))
-        out.append(words(x, y, text, size, colour["printing"], anchor, bool(angle), bold=not text.isdigit()))
+        out.append(bf.words(x, y, text, size, colour["printing"], anchor, angle and 90, bold=not text.isdigit()))
     return out
 
 
 def from_below(view, colour):
     edge = f' stroke="{colour["edge"]}" stroke-width="1.5" stroke-linejoin="round"'
-    clip = f'<clipPath id="below"><polygon points="{points(view, BOARD["outline"])}"/></clipPath>'
+    clip = f'<clipPath id="below"><polygon points="{view.points(BOARD["outline"])}"/></clipPath>'
     inside = ' clip-path="url(#below)"'
     out = [clip, view.polygon(BOARD["outline"], colour["board"])]
     out.append(view.polygon(BOARD["bare pads"]["GND, below"], colour["gold"], inside))
     out.append(view.polygon(BOARD["outline"], "none", edge))
     out += holes(view, "J3", colour)
-    pins = [middle(corners) for _, _, corners in PARTS["J1"]["pads"]]
-    out.append(view.box(middle(pins), (50.8, 5.08), colour["body"], 1, f' stroke="{colour["metal"]}"'))
+    pins = [bf.middle(corners) for _, _, corners in PARTS["J1"]["pads"]]
+    out.append(view.box(bf.middle(pins), (50.8, 5.08), colour["body"], 1, f' stroke="{colour["metal"]}"'))
     out += [view.box(pin, (1, 1), colour["metal"], 0.5) for pin in pins]
     return out
 
 
-def points(view, corners):
-    return " ".join(f"{x:g},{y:g}" for x, y in map(view.at, corners))
-
-
-def discs(side):
-    """{letter: (x, y)} of the middle of each disc of a view, in drawing units."""
-    return {letter: View(side).at(disc) for letter, (_, disc, _) in CALLOUTS[side].items()}
-
-
-def callouts(view, colour):
-    lines, rings = [], []
-    for letter, (first, last, height, way) in BRACKETS[view.side].items():
-        (x1, y), (x2, _), (x, end) = map(view.at, ((first, height), (last, height), CALLOUTS[view.side][letter][1]))
-        lines.append(f"M{x1:g} {y - 5 * way:g}V{y:g}H{x2:g}V{y - 5 * way:g}M{x:g} {y:g}V{end:g}")
-    for letter, (_, disc, target) in CALLOUTS[view.side].items():
-        (x, y) = view.at(disc)
-        ink = f' stroke="{colour["disc-ink"]}"'
-        if letter in RINGED:
-            tx, ty = view.at(target)
-            away = 6 / ((x - tx) ** 2 + (y - ty) ** 2) ** 0.5
-            lines.append(f"M{x:g} {y:g}L{tx + (x - tx) * away:.5g} {ty + (y - ty) * away:.5g}")
-            rings.append(view.circle(target, 6, "none", f' stroke="{colour["disc"]}" stroke-width="2"'))
-        elif target:
-            lines.append("M{:g} {:g}L{:g} {:g}".format(x, y, *view.at(target)))
-            rings.append(view.circle(target, 2.6, colour["disc"], ink + ' stroke-width="1.2"'))
-        rings.append(view.circle(disc, RADIUS, colour["disc"], ink + ' stroke-width="1.5"'))
-        rings.append(words(x, y, letter, LETTER, colour["disc-ink"]))
-    path = "".join(lines)
-    # with its rim, a line shows on the paper, on the board and on the gold
-    return [
-        f'<path d="{path}" fill="none" stroke="{colour["line-rim"]}" stroke-width="4"/>',
-        f'<path d="{path}" fill="none" stroke="{colour["line"]}" stroke-width="1.8"/>',
-        *rings,
-    ]
-
-
-def svg(theme):
-    colour = {name: pair[theme] for name, pair in PALETTE.items()}
-    source = BOARD["source"]
+def draw(theme):
+    colour = bf.colours(PALETTE, theme)
     licence = (HERE / "LICENSE.fomu-hardware").read_text()  # its notice has to go with every copy of the drawing
-    above, below = View("above"), View("below")
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{SHOWN}" '
-        f'height="{SHOWN * HEIGHT / WIDTH:.0f}" '
-        f'font-family="DejaVu Sans, Verdana, Arial, sans-serif">',
-        f'<!-- Adapted from {source["path"]} of {source["repository"]} at {source["commit"]}. '
-        f'Changed: {source["changed"]}. The licence of that layout:\n\n{licence}-->',
-        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{colour["paper"]}"/>',
-        words(MARGIN, 14, "From above", TITLE, colour["words"], "start"),
+    above, below = view("above"), view("below")
+    body = [
+        bf.words(MARGIN, 14, "From above", bf.TITLE, colour["words"], "start"),
         *from_above(above, colour),
-        *callouts(above, colour),
-        words(MARGIN, BELOW - 18, "From below", TITLE, colour["words"], "start"),
+        *bf.callouts(above, colour, CALLOUTS["above"], BRACKETS["above"], RINGED),
+        bf.words(MARGIN, BELOW - 18, "From below", bf.TITLE, colour["words"], "start"),
         *from_below(below, colour),
-        *callouts(below, colour),
+        *bf.callouts(below, colour, CALLOUTS["below"], BRACKETS["below"], RINGED),
     ]
-    return "\n".join(out) + "\n</svg>\n"
+    return bf.svg(WIDTH, HEIGHT, SHOWN, colour, [bf.notice(BOARD["source"], licence)], body)
 
 
 def files():
     """{file name: contents} of the figure in both themes."""
-    return {f"{NAME}{end}.svg": svg(theme) for theme, end in enumerate(("", "-dark"))}
+    return bf.files("fomu-evt-board", draw)
 
 
 if __name__ == "__main__":
