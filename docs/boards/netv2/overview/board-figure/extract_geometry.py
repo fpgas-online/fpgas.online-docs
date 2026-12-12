@@ -27,6 +27,8 @@ SOURCE = {
     "sha256": "0686deeb21c6898c94db566b3d7eceb00920978a3815ad75431cf65fbd9d45bf",
     "revision": "PVT1B",
     "licence": "CERN OHL v1.2, Copyright 2018 Alphamax LLC: LICENSE.netv2-mainboard beside this file",
+    "notices": "Copyrights: CERN OHL v1.2. Patents: Apache 2.0. (printed on the board) The layout and geometry.json are "
+    "provided as is, without any express or implied warranty: section 5 of the licence",
     "changed": "12 December 2026: only the outline, the pads of some parts and some of the printing are taken from it",
 }
 # The parts the figure names or draws whole; every other part on the upper face is drawn as its pads' extent.
@@ -90,17 +92,17 @@ def outline(board):
 
 
 def pads(data):
-    """(part's number, pad's name, layer, x, y, width, height, hole, shape, angle) of every pad."""
+    """(part's and net's number, pad's name, layer, x, y, width, height, hole, shape, angle) of every pad."""
     out, at = [], 0
     while at < len(data):
         assert data[at] == 2, f"no pad record at {at}"
         (name, _, _, _, main, _), at = blocks(data, at + 1, 6)
-        (part,) = struct.unpack_from("<H", main, 7)
+        (net,), (part,) = struct.unpack_from("<H", main, 3), struct.unpack_from("<H", main, 7)
         x, y, w, h = struct.unpack_from("<4i", main, 13)
         (hole,) = struct.unpack_from("<i", main, 45)
         (angle,) = struct.unpack_from("<d", main, 52)
         label = name[1 : 1 + name[0]].decode("latin-1")
-        out.append((part, label, main[0], *map(mm, (x, y, w, h, hole)), main[49], round(angle % 360, 1)))
+        out.append((part, net, label, main[0], *map(mm, (x, y, w, h, hole)), main[49], round(angle % 360, 1)))
     return out
 
 
@@ -148,9 +150,17 @@ def main(path):
     while at + 4 <= len(components):
         (text,), at = blocks(components, at, 1)
         names.append(fields(text)["SOURCEDESIGNATOR"])
-    others = {}
-    for part, label, layer, x, y, w, h, hole, shape, angle in pads(data("Pads6")):
+    nets, at, records = [], 0, data("Nets6")
+    while at + 4 <= len(records):
+        (text,), at = blocks(records, at, 1)
+        nets.append(fields(text)["NAME"])
+    others, mounting, socket = {}, [], {}
+    for part, net, label, layer, x, y, w, h, hole, shape, angle in pads(data("Pads6")):
         name = names[part] if part != NO_PART else None
+        if name is None and hole >= 2.4:
+            mounting.append([x, y, hole])
+        if name == "P11C":
+            socket[label] = nets[net] if net != NO_PART else None
         if name in CORNERS and label not in CORNERS[name]:
             continue
         if name in NAMED:
@@ -170,6 +180,8 @@ def main(path):
         "source": SOURCE,
         "outline": outline(fields(data("Board6"))),
         "parts": parts,
+        "nets of P11C": socket,
+        "holes": sorted(mounting),
         "printed outlines": printed_outlines(data("Tracks6"), names),
         "others": sorted(boxes),
         "printing": sorted(printing(data("Texts6"))),

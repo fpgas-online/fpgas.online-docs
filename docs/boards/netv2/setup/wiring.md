@@ -47,6 +47,10 @@ Signal is the net on the NeTV2's [schematic](https://github.com/AlphamaxMedia/ne
 
 Pins 1, 17 and 19 have no connection on the NeTV2. Pins 21 to 40 are beyond its socket.
 
+These are the Pi's pin numbers. **The numbers printed on the NeTV2 beside its socket are others.** In each pair the two change places: its 1 is the Pi's 2, and its 2 is the Pi's 1. [The NeTV2 board](../overview/board.md) shows where the Pi lies under it.
+
+The NeTV2 makes its 5 V itself, from its power socket or the PCIe slot. The same wire goes to the Pi's 5 V pins. A NeTV2 with power therefore feeds the Pi, and a Pi with power feeds the NeTV2's 5 V.
+
 ## Secondary UART on the PCIe hax pins
 
 Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are LVCMOS33. These pins give a second serial channel. On a Raspberry Pi 5 they are reachable over the PCIe connector. They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8.

@@ -37,7 +37,7 @@ ABOVE = {
     "B": ("DDR3 memory", (159.47, 153.1), None),
     "C": ("SPI flash", (124.5, 158.6), (124.5, 164.0)),
     "D": ("PCIe card edge", (162.0, 95.0), (162.0, 101.6)),
-    "E": ("Raspberry Pi socket", (182.0, 126.5), (176.6, 126.5)),
+    "E": ("Raspberry Pi socket", (147.8, 120.6), (153.0, 125.0)),
     "F": ("HDMI output 0", (106.0, 148.0), None),
     "G": ("HDMI output 1", (133.6, 184.0), (133.6, 177.0)),
     "H": ("HDMI input 0", (106.0, 124.0), None),
@@ -62,6 +62,10 @@ BELOW = {
     "D": ("PCIe card edge", (162.0, 95.0), (162.0, 101.6)),
     "E": ("Raspberry Pi socket", (165.2, 126.5), None),
 }
+# A Raspberry Pi with a 40-pin header, from its mechanical drawing, in mm: its size, and how far a mounting hole is from
+# the two edges of its corner. The board has the same four holes, 58 x 49 mm apart, so they say where the Pi lies.
+PI_SIZE, PI_HOLE = (85, 56), 3.5
+PI_HOLES = ((123.5, 126.5), (181.5, 175.5))  # two opposite ones: at the USB end, and at the end with the SD card
 BODIES = {"U10F": (23, 23), "U11D": (9, 14), "U10D": (9, 14)}  # mm, along the first two corner balls and across
 # word of the printing: (where its middle is drawn, mm, and its turn), near the printed one and clear of the parts
 PLACES = {
@@ -72,6 +76,19 @@ PLACES = {
     "TX1": (133.6, 167.4, 0),
     "OVERLAY": (153.0, 163.6, 0),
 }
+
+
+def pi_pin(label):
+    """The Pi's number of a hole of the socket. The layout numbers the socket from the other side: pairs change places."""
+    number = int(label)
+    return number + 1 if number % 2 else number - 1
+
+
+def pi_outline():
+    """left, bottom, right and top of the Pi under the board: its header's edge is at the bottom, the SD card right."""
+    (_, low), (right, _) = PI_HOLES
+    right, bottom = right + PI_HOLE, low - PI_HOLE
+    return right - PI_SIZE[0], bottom, right, bottom + PI_SIZE[1]
 
 
 def view(side):
@@ -144,6 +161,7 @@ def base(side, ink):
     return [
         side.polygon(BOARD["outline"], ink["board"], f' stroke="{ink["edge"]}" stroke-width="1.5"'),
         many(side, fingers, ink["gold"]),
+        *[side.circle((x, y), hole / 2 * SCALE, ink["paper"], f' stroke="{ink["gold"]}" stroke-width="2"') for x, y, hole in BOARD["holes"]],
     ]
 
 
@@ -180,9 +198,22 @@ def from_below(side, ink):
     out.append(side.box(*middle_and_size(OUTLINES["P11C"]), ink["body"], 1, f' stroke="{ink["metal"]}"'))
     pins = {label: (x, y) for label, x, y, *_ in PARTS["P11C"]}
     out += [side.box(pin, (1, 1), ink["metal"], 0.5) for pin in pins.values()]
-    # The layout numbers the socket mirrored, because it faces down: its odd pin n is the Pi's pin n + 1.
-    for label, pi, up in (("1", "2", -3.6), ("2", "1", 3.6), ("19", "20", -3.6), ("20", "19", 3.6)):
-        out.append(side.words((pins[label][0], pins[label][1] + up), pi, WORDS, ink["printing"]))
+    for label in ("1", "2", "19", "20"):
+        up = 3.6 if label in ("2", "20") else -3.6
+        out.append(side.words((pins[label][0], pins[label][1] + up), str(pi_pin(label)), WORDS, ink["printing"]))
+    left, bottom, right, top = pi_outline()
+    out.append(
+        side.box(
+            *middle_and_size((left, bottom, right, top)), "none", 3 * SCALE,
+            f' stroke="{ink["printing"]}" stroke-width="1.5" stroke-dasharray="7 5"',
+        )
+    )
+    for point, text, turn in (
+        ((151.5, 171.5), "The Raspberry Pi lies here", 0),
+        ((right - 3, 150), "its SD card end", 90),
+        ((left + 3, 150), "its USB end", 90),
+    ):
+        out.append(side.words(point, text, WORDS, ink["printing"], angle=turn))
     return out
 
 
@@ -190,7 +221,7 @@ def notices():
     """What the CERN OHL v1.2 wants with every copy; its text is in LICENSE.netv2-mainboard."""
     return bf.notice(
         BOARD["source"],
-        "Copyright 2018 Alphamax LLC. Licensed under the CERN OHL v.1.2. You may redistribute and modify this drawing "
+        "Copyright 2018 Alphamax LLC. Copyrights: CERN OHL v1.2. Patents: Apache 2.0. (both printed on the board) You may redistribute and modify this drawing "
         "under the terms of the CERN OHL v.1.2 (https://cern.ch/cernohl). It is distributed WITHOUT ANY EXPRESS OR "
         "IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. "
         "Documentation Location of this drawing: https://github.com/fpgas-online/fpgas.online-docs, "
