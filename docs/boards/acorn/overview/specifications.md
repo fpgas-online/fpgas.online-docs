@@ -107,17 +107,17 @@ Parameter names a property of the memory and Value is its figure.
 | PHY                                | 7-series DDR PHY (A7DDRPHY)   |
 | Rate in the fpgas.online Acorn design | 800 MT/s                   |
 
-Signal is the DDR3 line and FPGA pins are the balls behind it, as in the LiteX platform file `sqrl_acorn.py`.
+Signal is the DDR3 line and FPGA pins are the balls behind it, from the lowest bit to the highest, as in the LiteX platform file `sqrl_acorn.py`.
 
 | Signal       | FPGA pins |
 | ------------ | --------- |
-| A[15:0]      | M15 L21 M16 L18 K21 M18 M21 N20 M20 N19 J21 M22 K22 N18 N22 J22 |
-| BA[2:0]      | L19 J20 L20 |
-| DQ[7:0]      | D19 B20 E19 A20 F19 C19 F20 C18 |
-| DQ[15:8]     | E22 G21 D20 E21 C22 D21 B22 D22 |
-| DM[1:0]      | A19 G22 |
-| DQS_P[1:0]   | F18 B21 |
-| DQS_N[1:0]   | E18 A21 |
+| A0 to A15    | M15 L21 M16 L18 K21 M18 M21 N20 M20 N19 J21 M22 K22 N18 N22 J22 |
+| BA0 to BA2   | L19 J20 L20 |
+| DQ0 to DQ7   | D19 B20 E19 A20 F19 C19 F20 C18 |
+| DQ8 to DQ15  | E22 G21 D20 E21 C22 D21 B22 D22 |
+| DM0, DM1     | A19 G22 |
+| DQS_P0, DQS_P1 | F18 B21 |
+| DQS_N0, DQS_N1 | E18 A21 |
 | CLK_P / CLK_N | K17 / J17 |
 | CKE          | H22 |
 | ODT          | K19 |

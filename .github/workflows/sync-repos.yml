@@ -19,8 +19,9 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
-  # to start docs.yml on the pull request's branch
+  # to start docs.yml on the pull request's branch, and to show on the pull request that it has not ended
   actions: write
+  statuses: write
 
 concurrency:
   group: sync-repos
@@ -91,12 +92,25 @@ jobs:
 
       # GitHub holds the pull_request run of a pull request opened with GITHUB_TOKEN until a person approves it,
       # so the pull request would have no checks. A workflow_dispatch run may be started with that token. Its
-      # check is on the branch's head commit, which is the pull request's.
+      # check is on the branch's head commit, which is the pull request's. Asked of that commit and not of what the
+      # step above did, so that a start that failed is tried again the next day, when nothing has changed.
+      # GitHub does not list that check on the pull request, so a commit status says it there: pending from here on, and
+      # the result from the last job of docs.yml.
       - name: Start the pull request's checks
-        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        id: checks
+        if: steps.pr.outputs.pull-request-number
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref sync/repos
+          HEAD: ${{ steps.pr.outputs.pull-request-head-sha }}
+        run: |
+          context="build (started by the sync)"
+          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/${HEAD:?}/status" --jq "[.statuses[] | select(.context == \"$context\") | .state][0] // \"none\"")
+          echo "commit $HEAD: $state"
+          # Still pending a day later: that run was cancelled, or could not say how it ended. Another one is started.
+          if [ "$state" = none ] || [ "$state" = pending ]; then
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f context="$context" -f state=pending -f description="waiting for docs.yml"
+            gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref sync/repos
+          fi
 
       # The published pages stay old for as long as the pull request waits, and nothing else says so.
       - name: Fail the run when the pull request has waited two days
@@ -122,6 +136,7 @@ jobs:
           SYNC: ${{ steps.sync.outputs.status }}
           BUILD: ${{ steps.build.outcome }}
           PR: ${{ steps.pr.outcome }}
+          CHECKS: ${{ steps.checks.outcome }}
           WAITED: ${{ steps.waited.outcome }}
         run: |
           # The repositories the sync names as failing: every stop prints "sync: FAILED. <repository>: <reason>".
@@ -133,7 +148,8 @@ jobs:
           if [ "$SYNC" != 0 ]; then what="Copying failed${repos:+ for $repos} (the reasons are the 'sync: FAILED.' lines below); the other repositories were synced. Or the sync did not run to its end (exit status ${SYNC:-none})."
           elif [ "$BUILD" = failure ]; then what="The files copied, but the docs do not build with them."
           elif [ "$PR" = failure ]; then what="The files copied and the docs build, but the pull request could not be opened (is 'Allow GitHub Actions to create and approve pull requests' on?)."
-          elif [ "$WAITED" = failure ]; then what="The sync's pull request has waited two days or more. docs.fpgas.online does not change until it is merged."
+          elif [ "$CHECKS" = failure ]; then what="The pull request is open, but its checks could not be started."
+          elif [ "$WAITED" = failure ]; then title="The sync's pull request waits to be merged"; what="The sync's pull request has waited two days or more. docs.fpgas.online does not change until it is merged."
           else what="A step failed."; fi
           { echo "$what"; echo; echo "Run: $RUN_URL"; echo; echo '```'; if [ -f sync.log ]; then grep -E '^sync: FAILED\. ' sync.log || true; echo; tail -40 sync.log; fi; echo '```'; } > body.md
           number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
