@@ -14,14 +14,14 @@ Its pins and figures are on [NeTV2 specifications](specifications.md). Its wires
 The NeTV2 is a Xilinx Artix-7 video overlay and processing board produced by Alphamax (Kosagi). It stacks on the first 20 pins of a Raspberry Pi's 40-pin header. These pages cover it on a Raspberry Pi 3B+ and on a Raspberry Pi 5.
 
 ```{figure} board-figure/netv2-board.svg
-:figclass: light-only
+:figclass: only-light
 :alt: The NeTV2 from above and from below, to scale. The table below names each part that has a letter
 
 Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard) © 2018 Alphamax LLC, [CERN OHL v1.2](https://cern.ch/cernohl).
 ```
 
 ```{figure} board-figure/netv2-board-dark.svg
-:figclass: dark-only
+:figclass: only-dark
 :alt: The NeTV2 from above and from below, to scale. The table below names each part that has a letter
 
 Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard) © 2018 Alphamax LLC, [CERN OHL v1.2](https://cern.ch/cernohl).
