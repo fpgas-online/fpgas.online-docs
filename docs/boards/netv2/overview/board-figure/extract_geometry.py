@@ -38,7 +38,7 @@ PRINTED = ("NeTV2 MVP", "PVT1B - 07/18", "TX0", "RX0", "TX1", "OVERLAY", "FAN (1
 # Of a ball grid only the corner balls are kept: they give the place and the turn of the chip.
 CORNERS = {"U10F": ("A1", "A22", "AB22", "AB1"), "U11D": ("A1", "A9", "T9", "T1"), "U10D": ("A1", "A9", "T9", "T1")}
 NO_PART = 0xFFFF
-UPPER, LOWER, UPPER_PRINTING, EVERY_LAYER = 1, 32, 33, 74
+UPPER, UPPER_PRINTING, LOWER_PRINTING, EVERY_LAYER = 1, 33, 34, 74
 
 
 def mm(units):
@@ -104,6 +104,22 @@ def pads(data):
     return out
 
 
+def printed_outlines(tracks, names):
+    """{part: [left, bottom, right, top]} of the lines that the layout prints around each named part."""
+    corners, at = {}, 0
+    while at < len(tracks):
+        assert tracks[at] == 4, f"no track record at {at}"
+        (line,), at = blocks(tracks, at + 1, 1)
+        (part,) = struct.unpack_from("<H", line, 7)
+        if part != NO_PART and names[part] in NAMED and line[0] in (UPPER_PRINTING, LOWER_PRINTING):
+            x1, y1, x2, y2 = map(mm, struct.unpack_from("<4i", line, 13))
+            corners.setdefault(names[part], []).extend([(x1, y1), (x2, y2)])
+    return {
+        name: [round(f(v), 2) for f, v in zip((min, min, max, max), (*zip(*found), *zip(*found)))]
+        for name, found in corners.items()
+    }
+
+
 def printing(data):
     out, at = [], 0
     while at < len(data):
@@ -154,6 +170,7 @@ def main(path):
         "source": SOURCE,
         "outline": outline(fields(data("Board6"))),
         "parts": parts,
+        "printed outlines": printed_outlines(data("Tracks6"), names),
         "others": sorted(boxes),
         "printing": sorted(printing(data("Texts6"))),
     }
