@@ -7,17 +7,17 @@ review: 2026-11-10
 
 # What you need to set up your own fpgas.online site
 
-This page lists the machines, the network and the accounts that a site takes. It is for someone at a makerspace or a university. With it you can write a shopping list and talk to the person who runs your network. It does not say how to set anything up, and it ends with [what is not ready](#what-is-not-ready).
+This page lists what to buy and which accounts and skills a site takes. It is for someone at a makerspace or a university. What to ask of the person who runs your network is on a page of its own: [What to ask your network for](new-site-network.md). Neither page says how to set anything up, and this one ends with [what is not ready](#what-is-not-ready).
 
 A site is FPGA boards that anybody can use from a web page. Each board sits on its own Raspberry Pi. A PC called the gateway starts the Pis over the network and serves the web pages. A switch with Power over Ethernet (PoE) gives each Pi its network and its power on one cable.
 
 ```{image} new-site-figure/smallest-site.svg
-:alt: Your network joined to a gateway PC, the gateway to a PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
+:alt: A separate network joined to a gateway PC and to the switch's management, the gateway joined to the PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
 :class: only-light
 ```
 
 ```{image} new-site-figure/smallest-site-dark.svg
-:alt: Your network joined to a gateway PC, the gateway to a PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
+:alt: A separate network joined to a gateway PC and to the switch's management, the gateway joined to the PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
 :class: only-dark
 ```
 
@@ -33,9 +33,10 @@ Each row is a thing to buy or borrow, and how many a site takes. The sections be
 | Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3 |
 | Raspberry Pi | 1 for each board |
 | PoE HAT that fits that Pi | 1 for each Pi |
+| Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi) |
 | FPGA board, with the cables that its page lists | at least 1 |
-| Camera | 1 for each board you want visitors to see |
-| Network cable | 1 for each Pi, 2 for the gateway, 1 for the switch's management |
+| Camera, with the cable that fits the Pi | 1 for each board you want visitors to see |
+| Network cable | 1 for each Pi, 2 for the gateway, 1 for the switch's management, and what the board's page lists |
 | microSD card and card reader | 1, to prepare the Pis |
 
 ## The gateway
@@ -45,7 +46,7 @@ Each row is a property of the PC. Two network ports are a requirement. The other
 | Property | What to have |
 |---|---|
 | Processor and system | A 64-bit x86 PC with Debian. [Welland's gateway](../sites/welland-gateway.md) and the project's test both run Debian 13. |
-| Network ports | Two wired ports: one to your network, one to the switch. |
+| Network ports | Two wired ports: one to the network around the site, one to the switch. |
 | Memory and disk | The project's test gateway is a [virtual machine with 8 GB of memory and a 20 GB disk](https://github.com/fpgas-online/fpgas.online-infra/blob/main/tests/vm/vm_manager.py). |
 
 Have a screen and a keyboard at the PC for the first run. That run renames both network ports and restarts the PC, so a mistake in an address cuts off a remote login. Ansible sets up all the rest, as [The gateway host](gateway.md) describes.
@@ -56,32 +57,50 @@ The switch does three jobs: it powers the Pis, keeps them apart, and lets the si
 
 | Requirement | Why |
 |---|---|
-| Power over Ethernet, IEEE 802.3at (PoE+) | It serves every Pi model and every HAT below. |
+| Power over Ethernet, IEEE 802.3at (PoE+) | A Pi 5 needs it. A port of the older 802.3af kind is enough for most other Pis. |
 | A VLAN of its own for each port | Each Pi is [alone in its VLAN](network.md#why-per-port), so one visitor's Pi cannot reach another's. |
 | SNMP version 2c, with a community that may write | The gateway sets the VLANs and the power this way. |
-| Frames of [1504 bytes or more](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/vlan_ports/templates/eth-local.network.j2) on the gateway's port | A VLAN tag makes a full frame 4 bytes longer. If the switch drops such frames, the Pis do not start. |
+| Frames with [1504 bytes](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/vlan_ports/templates/eth-local.network.j2) of payload, on the gateway's port and between switches | That is 1522 bytes where a data sheet counts the whole frame. If the switch drops such frames, the Pis do not start. |
 
-Two models are known to work: the **Netgear GSM7252PS** and the **Netgear S3300-52X-PoE+**. Both have 48 PoE ports. [Converging the switches](network/switches.md) shows them in use. The software speaks to Netgear switches only, and the small Netgear "Plus" models have no SNMP.
+Two models are known to work, and both have 48 PoE ports. The power is the total for all ports together, and the names link to the data sheets.
+
+| Model | 802.3at ports (PoE+) | Power |
+|---|---|---|
+| [Netgear GSM7252PS](https://www.manualslib.com/manual/399656/Netgear-Prosafe-Gsm7228ps.html) | the first 8; the others are 802.3af | 384 W |
+| [Netgear S3300-52X-PoE+](https://www.downloads.netgear.com/files/GDC/datasheet/en/S3300_GS728TX_GS728TXP_GS752TX_GS752TXP.pdf) | all 48 | 390 W |
+
+On a GSM7252PS, put each Pi 5, and each Pi with an Arty A7, on one of ports 1 to 8. The software speaks to Netgear switches only, and the small Netgear "Plus" models have no SNMP.
 
 **Ports.** Count one for each Pi, one for the gateway, and one for the switch's own management. One more switch takes one more port on the switch before it.
 
-**Power.** An 802.3at port gives [up to 30 W](https://en.wikipedia.org/wiki/Power_over_Ethernet), and a switch has a limit for all its ports together. Find that total in its data sheet and divide it by the number of Pis: that is what each Pi may draw. As a measure of real use, a Pi 5 with an Acorn [draws about 8 W](../boards/acorn/troubleshooting/rpi-5-wiring.md).
+**Power.** Divide the switch's total by the number of Pis. That is what each Pi may draw, and never more than its port gives: up to 30 W on an 802.3at port. As a measure of real use, a Pi 5 with an Acorn [draws about 8 W](../boards/acorn/troubleshooting/rpi-5-wiring.md).
 
 ## The Raspberry Pis
 
-Each row is a Pi model. Boards names the boards that the project [runs on it](pi/models.md). PoE is [what its network jack takes](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html). Start from the network says where that ability is.
+Each row is a Pi model. Boards names the boards that the project [runs on it](pi/models.md). PoE is [what its network jack takes](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html).
 
-| Model | Boards | PoE | Start from the network |
-|---|---|---|---|
-| Raspberry Pi 3B+ | NeTV2, Fomu EVT, Arty A7, Tiny Tapeout chip board | 802.3af | In the Pi's chip: [switch it on once](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#network-booting) if the Pi does not try it |
-| Raspberry Pi 4 | Arty A7, both Tiny Tapeout boards | 802.3af | In the Pi's bootloader: [its boot order](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#BOOT_ORDER) must include the network, which the default does not |
-| Raspberry Pi 5 | Acorn, NeTV2 | 802.3at | As on a Pi 4: [check it and set it](bootloader-eeprom-pi5.md) |
+| Model | Boards | PoE |
+|---|---|---|
+| Pi 3B+ | NeTV2, Fomu EVT, Arty A7, Tiny Tapeout chip board | 802.3af |
+| Pi 4 | Arty A7, both Tiny Tapeout boards | 802.3af |
+| Pi 5 | Acorn | 802.3at |
+
+**Start from the network.** The Pis have no SD card, so each must look for its system on the network:
+
+- **Pi 3B+:** its chip can do it. [Switch it on once](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#network-booting) if the Pi does not try.
+- **Pi 4 and Pi 5:** the [boot order](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#BOOT_ORDER) in the bootloader must include the network. The factory setting does not, so set it once, with the microSD card.
+
+### Power for each Pi
 
 The network jack takes power only through a HAT, and a HAT is made for certain models:
 
-- **Pi 3B+ and Pi 4:** [Raspberry Pi's PoE+ HAT](https://www.raspberrypi.com/products/poe-plus-hat/) fits both.
+- **Pi 3B+ and Pi 4:** [Raspberry Pi's PoE+ HAT](https://www.raspberrypi.com/products/poe-plus-hat/) fits both. It is an 802.3at HAT. An Arty A7 takes [up to 5 W](../boards/arty-a7/setup/connect.md#power) through its Pi, so choose an 802.3at HAT for it, and an 802.3at port.
 - **Pi 5 with an Acorn:** the [Waveshare PoE M.2 HAT+ (B)](https://www.waveshare.com/poe-m.2-hat-plus-b.htm) has the PoE and the M.2 slot for the card. The [Acorn cable guide](../boards/acorn/setup/rpi-5/index.md) is written for it.
-- **Boards that use the Pi's header:** the NeTV2, the Fomu EVT and the [PMOD HAT](../boards/pmod/rpi-hat.md) sit on the same 40 pins as a PoE HAT. Check that yours leaves those pins free before you buy.
+
+**Some boards need the header too.** A NeTV2, a Fomu EVT and a [PMOD HAT](../boards/pmod/rpi-hat.md) sit on the same 40 pins as the PoE HAT. Choose one of two ways:
+
+- **An extra-tall header under the PoE HAT.** This is a set of two: one for the 40 pins and one for the 4 PoE pins. The 40 pins must reach through the HAT to the board above it. Take a set whose seller names your PoE HAT, because a set for another HAT may not fit.
+- **A PoE splitter, for a Pi 4.** This box sits in the network cable and feeds the Pi's own USB-C socket. The header stays free. [Waveshare's 25 W splitter](https://www.waveshare.com/poe-splitter-25w-type-c.htm) is made for a Pi 4.
 
 **Do not use a borrowed Pi 4 or Pi 5 without asking.** The site tells its Pis to [write-protect their bootloader](netboot.md#eeprom-write-protect) when they start. To undo that on a Pi 5, you join two pads on the board.
 
@@ -89,33 +108,10 @@ The network jack takes power only through a HAT, and a HAT is made for certain m
 
 [Boards](../boards/index.md) lists every type that the software knows, with its maker and its page. A board's setup pages name its cables and adapters. Two of them change your list:
 
-- The [Arty A7](../boards/arty-a7/setup/connect.md) and the Tiny Tapeout boards need a PMOD HAT and three ribbons for their check. The Arty A7 needs a USB Ethernet adapter too.
-- A [NeTV2](../boards/netv2/setup/put-on-pi.md#power-one-supply-never-two) shares its 5 V with its Pi. One supply runs both, so nothing goes in the NeTV2's power socket while the Pi has PoE.
+- The [Arty A7](../boards/arty-a7/setup/connect.md) and the Tiny Tapeout boards need a PMOD HAT and three ribbons for their check. The Arty A7 needs a USB Ethernet adapter and one more network cable too.
+- A NeTV2 and its Pi share one 5 V supply, so only one of them may have power connected. On a site that is the Pi, through PoE, because the site [switches a Pi off and on at the switch](network/power-cycle.md). Leave the NeTV2's power socket empty. [Its own page](../boards/netv2/setup/put-on-pi.md#power-one-supply-never-two) describes the other way for a Pi 3B+, 12 V into the NeTV2, which suits a bench. **Never connect both.**
 
-A camera is optional. [The camera on a Pi host](pi/camera.md) describes the two kinds: a camera module on the Pi's ribbon connector, or a USB video device.
-
-## For the person who runs your network
-
-These are the things to ask for. [What a site needs from its upstream network](upstream-gateway.md) has every port and address.
-
-| Ask for | Detail |
-|---|---|
-| A fixed IPv4 address for the gateway | It must not change. It can be public, or private behind a router. |
-| A public name | One DNS name for the site, and a second one if it has Tiny Tapeout pages. |
-| Ports from the internet to the gateway | TCP 80 and 443 for the web pages. Two more TCP ports [for each Pi](upstream-gateway/ipv4.md#inbound-ipv4) if visitors may use their own `ssh`. |
-| The way out to the internet | Web, time, and DNS to `8.8.8.8`. The gateway downloads its packages and the Pis' system, which is several gigabytes. |
-| An IPv6 prefix | Required: the Ansible playbook that sets up the gateway stops without one. It needs a [/64 for each switch](upstream-gateway/ipv6-dns.md#ipv6). |
-| The addresses `10.21.0.0` to `10.21.255.255` | The site uses them for its Pis. Your network must not use them too. |
-| A management address for the switch | One that the gateway can reach, in another VLAN than VLAN 1. |
-
-The gateway gets its certificates from Let's Encrypt by itself, through port 80. The name and the port must work before the first run.
-
-Two facts belong in that talk:
-
-- **Visitors need no login.** Anybody who opens a board's page [has a terminal on its Pi](webapp.md), with full rights on that Pi. What they change there is gone when the Pi restarts.
-- **The gateway needs a network of its own.** Strangers run their own programs on the Pis behind it. Ask for a separate network for the gateway, with no way from it to your own machines.
-
-The gateway also answers DHCP in VLAN 1 of the switch. Keep the switch's cable to your network out of VLAN 1, or the gateway gives addresses to your own machines.
+A camera is optional. [The camera on a Pi host](pi/camera.md) describes the two kinds: a camera module on the Pi's ribbon connector, or a USB video device. The ribbon connector of a Pi 5 is the small one with 22 contacts, so a camera module needs the [Standard-Mini cable](https://www.raspberrypi.com/products/camera-cable/).
 
 ## Accounts and skills
 
@@ -123,14 +119,14 @@ The gateway also answers DHCP in VLAN 1 of the switch. Keep the switch's cable t
 - **Linux:** you can install Debian, use `sudo`, and read a service's log.
 - **ssh:** you can make a key pair and log in with it.
 - **Ansible:** you can run a playbook, edit an inventory and keep a secret in a vault. A site is an inventory for [fpgas.online-infra](https://github.com/fpgas-online/fpgas.online-infra).
-- **The switch:** you can give it an address and an SNMP community in its own menus.
+- **The switch:** you can work in its own menus. There you give it an address, move its management and one port to another VLAN, and allow longer frames. You also [replace its factory passwords](new-site-network.md#before-you-connect-the-switch).
 - **A computer to deploy from**, with `git` and `uv`, that reaches the gateway by ssh. [Deploying to a gateway](gateway/deploy.md#what-you-need) shows what welland's operators use.
 
 ## What is not ready
 
 No guide takes you from these parts to a running site: [docs issue #128](https://github.com/fpgas-online/fpgas.online-docs/issues/128) tracks that. These open issues stand in the way of a site of your own:
 
-- [infra issue #359](https://github.com/fpgas-online/fpgas.online-infra/issues/359): the shared settings give the project's own people a login on your gateway and your Pis.
+- [infra issue #359](https://github.com/fpgas-online/fpgas.online-infra/issues/359): the shared settings give the project's own people a login on your gateway and your Pis. They also leave the gateway open to password logins from the internet.
 - [infra issue #360](https://github.com/fpgas-online/fpgas.online-infra/issues/360): a site without an IPv6 prefix cannot be deployed.
 - [infra issue #361](https://github.com/fpgas-online/fpgas.online-infra/issues/361): if a certificate cannot be issued, the first run stops before any Pi can start.
 - [infra issue #362](https://github.com/fpgas-online/fpgas.online-infra/issues/362): the Pis' address range and the DNS server `8.8.8.8` look like settings, but are fixed.
