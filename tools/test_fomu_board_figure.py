@@ -6,11 +6,11 @@ Run: python -m unittest discover -s tools -p 'test_*.py'
 """
 
 import importlib.util
-import math
 import re
 import unittest
-from itertools import combinations
 from pathlib import Path
+
+import board_figure
 
 OVERVIEW = Path(__file__).resolve().parent.parent / "docs" / "boards" / "fomu-evt" / "overview"
 FIGURE = OVERVIEW / "board-figure"
@@ -51,12 +51,8 @@ class FomuBoardFigure(unittest.TestCase):
 
     def test_the_discs_are_on_the_sheet_and_clear_of_each_other(self):
         f = self.figure
-        for side in f.CALLOUTS:
-            discs = f.discs(side)
-            for letter, (x, y) in discs.items():
-                self.assertTrue(f.RADIUS < x < f.WIDTH - f.RADIUS and f.RADIUS < y < f.HEIGHT - f.RADIUS, (side, letter))
-            for (a, at), (b, bt) in combinations(discs.items(), 2):
-                self.assertGreater(math.dist(at, bt), 2 * f.RADIUS + 2, (side, a, b))
+        views = [(f.view(side), marks) for side, marks in f.CALLOUTS.items()]
+        self.assertEqual(board_figure.misplaced(f.WIDTH, f.HEIGHT, views), [])
 
 
 if __name__ == "__main__":

@@ -28,8 +28,8 @@ A NeTV2's page is the page every board has, with a terminal, an upload, the came
 ([the board page](../board-page.md)). The page does not load a design for you. You load it from the terminal, as on
 [How to load a design onto a NeTV2 from its board page](load.md).
 
-A host with a USB HDMI grabber sends the picture of the board's HDMI output as its camera feed. It is not a view of
-the board ([The camera on a board](../camera.md)).
+The video is the picture of the board's HDMI output, through a USB grabber on the host. It is not a view of the board,
+and it is black until a design drives that output ([The camera on a board](../camera.md)).
 
 A load goes into the FPGA's SRAM and is lost at power-off. A visitor never writes the board's flash.
 
