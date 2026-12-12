@@ -19,7 +19,7 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 
 ## What you need
 
-- A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with its PCIe link in the Pi 5's PCIe connector.
+- A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with its PCIe link in the Pi 5's PCIe connector. Connect the link while the Pi is shut down and unplugged.
 - The fpgas.online build of openFPGALoader, which carries the `rp1pio` cable ([What runs on a Pi host](../../../setup/pi.md)). `dpkg -l 'openfpgaloader*'` lists it as `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git`. The apt repository is added as on [fpgas-verify: installing it](../../../verify/installing.md).
 - The Pi set up as on [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md).
 - A bitstream, here `design.bit`. The test bitstreams that the NeTV2 packages install are a first one to try ([A NeTV2 on fpgas.online](../../../user/boards/netv2/about.md#designs-on-the-host)).

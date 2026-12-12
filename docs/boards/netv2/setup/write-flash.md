@@ -15,8 +15,9 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
 
 ## What you need
 
-- A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with openFPGALoader on the Pi. The pins are `27:22:4:17`, in the order `TDI:TDO:TCK:TMS`.
-- The cable for your Pi: `-c rp1pio` on a Raspberry Pi 5, from the `openfpgaloader-fpgasonline-git` package; `--cable libgpiod` on a Raspberry Pi 3B+.
+- A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with the Pi [set up for it](pi-settings.md). The pins are `27:22:4:17`, in the order `TDI:TDO:TCK:TMS`.
+- The cable for your Pi: `-c rp1pio` on a Raspberry Pi 5, `--cable libgpiod` on a Raspberry Pi 3B+.
+- On a Raspberry Pi 5, and on any Pi that runs Debian bookworm: the fpgas.online build of openFPGALoader. Bookworm's own build cannot read back an XC7A35T board's flash, as step 4 does ([How to install the NeTV2 packages](packages.md)).
 - The FPGA's part and the size of its bitstream region in bytes. An XC7A35T board is `xc7a35tfgg484` and `2228224`; an XC7A100T board is `xc7a100tfgg484` and `3866624`. Step 3 says which of the two your board is.
 - A bitstream, here `design.bit`, no larger than the region. The test bitstreams that the NeTV2 packages install are a first one to try ([A NeTV2 on fpgas.online](../../../user/boards/netv2/about.md#designs-on-the-host)).
 

@@ -9,8 +9,8 @@ review: 2026-11-10
 
 ## Set the Pi up, in this order
 
-1. [How to put a NeTV2 on its Raspberry Pi](put-on-pi.md): the fit, with the view from below.
-2. [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md): the overlay, the console and SysRq.
+1. [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md): the overlay, the console and SysRq, before the board is on the Pi.
+2. [How to put a NeTV2 on its Raspberry Pi](put-on-pi.md): the fit, with the view from below, and the one power supply.
 3. [How to install the NeTV2 packages](packages.md): the fpgas.online packages for the board, and the check.
 
 ## Use the board
@@ -24,8 +24,8 @@ review: 2026-11-10
 ```{toctree}
 :hidden:
 
-put-on-pi
 pi-settings
+put-on-pi
 packages
 wiring
 load-pi-3b-plus

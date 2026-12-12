@@ -26,12 +26,12 @@ Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard
 ## What you need
 
 - A NeTV2.
-- A Raspberry Pi 3B+ or a Raspberry Pi 5, with its 40-pin header.
+- A Raspberry Pi 3B+ or a Raspberry Pi 5, with its serial port already [set up for a NeTV2](pi-settings.md). On a Pi that is not, the board's first design can reboot the Pi.
 - One power supply: which one is in [Power: one supply, never two](#power-one-supply-never-two).
 
 ## Steps
 
-1. Unplug every power supply from both boards. Lay the Pi on a flat surface, face up, with its SD card end on the side where the NeTV2's Ethernet jack (K) will be.
+1. Shut the Pi down, and unplug every power supply from both boards. Lay the Pi on a flat surface, face up, with its SD card end on the side where the NeTV2's Ethernet jack (K) will be.
 2. Hold the NeTV2 over the Pi with its Ethernet jack (K) over the Pi's SD card end. Its sockets **TX0** and **RX0** are then over the Pi's USB end, and the Pi lies wholly under the board.
 3. Move the board until four of its holes are over the Pi's four mounting holes. Its socket (E, on the lower face) is then over the first 20 pins of the Pi's header, the half at the SD card end.
 4. Lower the board so that the socket goes onto pins 1 to 20 of the header, and press until the socket is seated.
@@ -43,14 +43,17 @@ The NeTV2 and the Pi share one 5 V wire, the Pi's pins 2 and 4, so one supply ru
 
 | Pi | Connect | Leave unconnected |
 | -- | ------- | ----------------- |
-| Raspberry Pi 3B+ | The 12 V, 12 W supply with a 2.1 mm x 5.5 mm plug that the maker's drawings name, in the NeTV2's power socket (M) | The Pi's own supply |
+| Raspberry Pi 3B+ | A 12 V DC, 12 W supply with a 2.1 mm x 5.5 mm plug, **plus on the inner contact**, in the NeTV2's power socket (M) | The Pi's own supply |
 | Raspberry Pi 5 | The Pi's own supply, 5 V and 5 A | The NeTV2's power socket (M) |
 
+- **The 12 V supply is the one that the maker's drawings name.** The 12 W are for both boards, so connect no USB device to the Pi that needs much power.
+- **Check the plug first.** The socket has no protection against a plug with plus on the outside, which can destroy the board.
 - **Why a Pi 5 uses its own supply:** the NeTV2's 5 V converter gives at most 3 A for both boards ([its data sheet](https://www.ti.com/lit/ds/symlink/tps54327.pdf)).
-- **A PCIe slot that gives 12 V is a supply too.** Its 12 V and the power socket are the same wire.
+- **A PCIe slot or adapter that gives 12 V is a supply too.** Its 12 V and the power socket are the same wire.
 
 ## Check
 
+- With the supply on, the NeTV2's LED **PWR** (Y) is lit.
 - The Pi lies wholly under the board, and the Pi's four mounting holes are under four holes of the board.
 - The socket covers the first 20 pins of the header, and pins 21 to 40 are free ([NeTV2 wiring to a Raspberry Pi](wiring.md#other-pins-of-the-header)).
 - The numbers printed on the NeTV2 beside its socket are not the Pi's. In each pair they change places, so its 1 is the Pi's 2 and its 2 is the Pi's 1. The view from below shows the Pi's numbers.
@@ -65,6 +68,6 @@ The NeTV2 and the Pi share one 5 V wire, the Pi's pins 2 and 4, so one supply ru
 
 ## Next
 
-- [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md)
+- [How to install the NeTV2 packages](packages.md)
 - [NeTV2 wiring to a Raspberry Pi](wiring.md)
 - [The NeTV2 board](../overview/board.md)
