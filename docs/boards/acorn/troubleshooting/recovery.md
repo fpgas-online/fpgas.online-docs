@@ -11,12 +11,12 @@ review: 2026-11-10
 
 The images and the flash layout are on [the fpgas.online Acorn design](../overview/design.md). A bad operational image at 0x400000 needs nothing from you. The watchdog fires, the FPGA reloads from 0x0, the golden image brings PCIe up, and the host rewrites the operational slot. A Compute Blade is recovered only once the site operator has taken it out of service. There, use `--pins 2:3:4:14` and the card's address from `lspci` ([how to run JTAG on a Compute Blade](../checks/compute-blade-jtag-by-hand.md)).
 
-**This procedure is for a CLE-215+.** On a CLE-101 in a Pi 5 it stops at step 3: the design loaded into SRAM does not come up on PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)), so step 4 cannot reach the flash. A CLE-101's flash has been written over JTAG instead, once. The steps for that are still to be written: [test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206).
+**This procedure is for a CLE-215+.** On a CLE-101 in a Pi 5 it stops at step 3: the design loaded into SRAM does not come up on PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)), so step 4 cannot reach the flash through PCIe. Leave the card on the image it has. A CLE-101's flash has been written over JTAG instead, once; there are no steps for it ([test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206)).
 
 This procedure is waiting for its run: [test-designs issue #228](https://github.com/fpgas-online/fpgas.online-test-designs/issues/228).
 
 :::{danger}
-**Never write flash address 0x0 during normal operation.** The golden image there is the recovery mechanism. Overwrite it badly and the only way back is the SRAM bootstrap below. On a board whose JTAG does not answer, there is no way back at all. `fpgas-acorn-flash` refuses 0x0 without `--i-know-this-writes-golden`; `litepcie_util` does not check. Use 0x400000 for operational updates.
+**Never write flash address 0x0 during normal operation.** The golden image there is the recovery mechanism. Overwrite it badly and the way back is the procedure below. On a board whose JTAG does not answer, there is no way back at all. `fpgas-acorn-flash` refuses 0x0 without `--i-know-this-writes-golden`; `litepcie_util` does not check. Use 0x400000 for operational updates.
 :::
 
 ## What you need

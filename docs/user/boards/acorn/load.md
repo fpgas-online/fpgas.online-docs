@@ -43,7 +43,7 @@ see it**. The load goes into the FPGA's SRAM, so a reset brings back the image i
    ```
 
 6. Rescan the bus and list the card again. A design with a PCIe endpoint shows one line. A design without one shows none,
-   and the card stays off the bus until a Reset loads its flash image again.
+   and neither does the fpgas.online design on a CLE-101. Then the card stays off the bus until a Reset loads its flash image again.
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/rescan

@@ -9,7 +9,7 @@ review: 2026-11-10
 
 You have an Acorn on a Raspberry Pi 5 whose JTAG answers. You want its flash to hold the fpgas.online golden and operational images. This page covers a Raspberry Pi 5. A card on a Compute Blade is not covered: its conversion was begun and stopped, as [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213) describes.
 
-**These steps are for a CLE-215+.** They do not work on a CLE-101: on a Pi 5 its design is not on the PCIe bus after the load of step 1, and the later steps reach the flash through PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). A CLE-101's flash has been written over JTAG instead, once. The steps for that are still to be written: [test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206).
+**These steps are for a CLE-215+.** They do not work on a CLE-101: on a Pi 5 its design is not on the PCIe bus after the load of step 1, and the later steps reach the flash through PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). Leave the card on the image it has. A CLE-101's flash has been written over JTAG instead, once; there are no steps for it ([test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206)).
 
 What the two images are is on [the fpgas.online Acorn design](../overview/design.md). What to do when an image is bad is on [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
 

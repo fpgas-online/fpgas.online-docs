@@ -25,8 +25,8 @@ A JTAG load works whatever the card has loaded.
 
 Anything persistent has to go into the SPI flash. The fpgas.online tools write it through PCIe. Writing it over the GPIO
 JTAG wiring, with openFPGALoader's JTAG-to-flash bridge, has worked once, on a CLE-101: both images read back
-identical. It has not been run on a CLE-215+, and there is no how-to yet
-([test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206)).
+identical. There are no steps for it, and it has not been run on a CLE-215+: [test-designs issue
+#206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206).
 
 ## The connection: GPIO pins to P1, or PCIe
 
@@ -69,13 +69,14 @@ PCIe programming only works on a board that is running a LiteX design with PCIe.
 running, the flash is written over PCIe BAR0 with `spi_flash.py`. That moves a board onto the golden and operational images, and updates the operational image. The steps are on
 [How to install the fpgas.online images on an Acorn](../setup/install-images.md).
 
-A board on the SQRL factory firmware or the vendor XDMA image first needs the design loaded into SRAM over JTAG. Which
+A CLE-215+ on the SQRL factory firmware or the vendor XDMA image first needs the design loaded into SRAM over JTAG. On a
+CLE-101 in a Raspberry Pi 5 that does not bring PCIe up ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). Which
 bitstreams to use, and which prebuilt ones not to, is under [Images](design.md#images).
 
 ## The tools: openFPGALoader, OpenOCD and spi_flash.py
 
 openFPGALoader bit-bangs JTAG through libgpiod; a full XC7A200T bitstream of 1.6 MB takes about 16 s. OpenOCD loads the
-2.3 MB fpgas.online SoC over the same wiring in about 24 s. Both load to SRAM only, which is what makes it safe to
+2.3 MB fpgas.online SoC over the same wiring in about 24 s. The loads on these pages go to SRAM only, which is what makes them safe to
 experiment with.
 
 `spi_flash.py` is standard-library Python over BAR0 and needs no kernel module. It reads the 32 MiB flash in 58 s and
