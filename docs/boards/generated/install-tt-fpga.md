@@ -6,6 +6,7 @@
 ## What you need
 
 - a Raspberry Pi with the Tiny Tapeout demo board on one of its USB ports
+- if the Pi has a Digilent Pmod HAT: three 10-wire ribbon cables from the demo board to the HAT, six 2×5 strips of pin header, and a multimeter with a continuity buzzer. The check tests these wires. A Pi with no Pmod HAT needs none
 - the fpgas.online apt repository added on the Pi ([fpgas-verify: installing it, step 1](../../../verify/installing.md#installing))
 - a network that reaches `mith.ro`, where rpi-hwid's apt repository is, and on bookworm `deb.debian.org`
 
@@ -70,7 +71,9 @@ sudo apt install -t bookworm-backports micropython-mpremote
 sudo apt install fpgas-online-tt-fpga
 ```
 
-**5.** Check the board. Nothing is sent to the site: `--no-publish` makes sure.
+**5.** On a Pi with a Pmod HAT, connect the three ribbons: INPUT to JA, BIDIR to JB and OUTPUT to JC, pin 1 to pin 1 ([picture](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/wiring/tt-fpga/generated/tt-fpga-pmod-cables.png)). First shut the Pi down and unplug its power, and its network cable if that powers it (PoE). Unplug the demo board's USB-C cable. Then do the steps under [Which cable goes where](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/wiring/tt-fpga/generated/tt-fpga-cables.md): no ribbon may have a wire on pins 6 and 12. Plug the USB-C cable and the Pi's power back in, and wait for the Pi to start.
+
+**6.** Check the board. Nothing is sent to the site: `--no-publish` makes sure.
 
 ```bash
 sudo fpgas-tt-fpga-verify --no-publish
