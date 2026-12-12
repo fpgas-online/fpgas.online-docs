@@ -7,7 +7,9 @@ review: 2026-11-10
 
 # A Compute Blade's pins and settings for an Acorn
 
-This page is for someone with an Acorn wired to a Compute Blade with a CM4 or CM5. It lists what each pin of the two headers is and what the blade must have set for the serial pair. It also says where the kernel console must not be.
+This page is for someone with an Acorn wired to a Compute Blade. It lists what each pin of the two headers is and what the blade must have set for the serial pair. It also says where the kernel console must not be. To set a blade up, follow [How to set up a Compute Blade for an Acorn](set-up-blade.md).
+
+The wiring has been run on a Compute Module 5. A Compute Module 4 has the same pins there by Uptime Lab's [GPIO table](https://docs.computeblade.com/blade/guides/gpio), and has not been run with an Acorn's JTAG.
 
 Why JTAG and the serial pair share a line is on [The line JTAG and the serial port share on a Compute Blade](shared-line.md).
 

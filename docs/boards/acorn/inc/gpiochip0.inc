@@ -7,6 +7,7 @@ $ sudo gpiodetect
 $ ls -l /dev/gpiochip0
 ```
 
+The link needs `sudo`. `openFPGALoader` does not, for a user in the group `gpio`, as Raspberry Pi OS's first user is.
 Skip the link if `ls -l` shows `-> gpiochipN` with N the number of `pinctrl-rp1`, or `gpiodetect` lists `gpiochip0`
 itself as `pinctrl-rp1`. If `/dev/gpiochip0` is missing or another chip, link it. The line below is for `gpiochip15`: put your chip's number in
 place of 15.

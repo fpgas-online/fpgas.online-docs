@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # Acorn wiring on a Compute Blade
 
-This page is for someone with an Acorn in a [Compute Blade](https://computeblade.com/) with a CM4 or CM5, which has no 40-pin header. It lists which wire of the card's two connectors goes to which pin of the blade's Extension Port and UART header. The blade's settings are on [the blade's pins and settings](blade-settings.md).
+This page is for someone with an Acorn in a [Compute Blade](https://computeblade.com/) with a Compute Module 5, which has no 40-pin header. It lists which wire of the card's two connectors goes to which pin of the blade's Extension Port and UART header. The blade's settings are on [the blade's pins and settings](blade-settings.md).
 
 Why JTAG and the serial pair share a line is on [The line JTAG and the serial port share on a Compute Blade](shared-line.md). An Acorn on a Raspberry Pi 5 is wired differently and has [its own page](../rpi-5/wiring.md). To build and fit the cables, follow [The two cables on a Compute Blade](cables.md).
 
