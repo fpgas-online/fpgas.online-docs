@@ -13,11 +13,49 @@ Its pins and figures are on [NeTV2 specifications](specifications.md). Its wires
 
 The NeTV2 is a Xilinx Artix-7 video overlay and processing board produced by Alphamax (Kosagi). It stacks on the first 20 pins of a Raspberry Pi's 40-pin header. These pages cover it on a Raspberry Pi 3B+ and on a Raspberry Pi 5.
 
-:::{admonition} Figure to come
-:class: placeholder
+```{figure} board-figure/netv2-board.svg
+:figclass: light-only
+:alt: The NeTV2 from above and from below, to scale. The table below names each part that has a letter
 
-The whole NeTV2 from above and from below, with each part named on the page numbered on the board. Tracked in [test-designs issue #244](https://github.com/fpgas-online/fpgas.online-test-designs/issues/244).
-:::
+Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard) © 2018 Alphamax LLC, [CERN OHL v1.2](https://cern.ch/cernohl).
+```
+
+```{figure} board-figure/netv2-board-dark.svg
+:figclass: dark-only
+:alt: The NeTV2 from above and from below, to scale. The table below names each part that has a letter
+
+Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard) © 2018 Alphamax LLC, [CERN OHL v1.2](https://cern.ch/cernohl).
+```
+
+The drawing is revision PVT1B, the one the maker published. Its name is printed above the FPGA.
+
+Each row gives a letter of the drawing, the part it marks and what the part is for. The words in bold are printed on the board.
+
+| Letter | Part | What it is for |
+| ------ | ---- | -------------- |
+| A | FPGA | The Xilinx Artix-7 that runs the design. |
+| B | DDR3 memory | Two chips of 256 MB, one on each face. |
+| C | SPI flash | Stores the bitstream, and keeps it without power. |
+| D | PCIe card edge | Up to four lanes, to a Raspberry Pi 5 or a PC. |
+| E | Raspberry Pi socket | On the lower face. Goes on pins 1 to 20 of the Pi's header, whose numbers the view from below shows. |
+| F | HDMI output 0, **TX0** | Type A socket. |
+| G | HDMI output 1, **TX1** | Micro (Type D) socket. |
+| H | HDMI input 0, **RX0** | Type A socket. |
+| J | HDMI input 1, **OVERLAY** | Type A socket. |
+| K | Ethernet jack | The FPGA's own 100Base-T network port. |
+| L | Micro-SD slot | A card for the design to use. |
+| M | Power socket | 6 V to 18 V at 12 W, centre positive. |
+| N | Micro USB socket, **FUSB** | Its data wires go to the FPGA's pins C14 and C15. |
+| P | Button **PROG** | Clears the FPGA, which then loads from its flash again. |
+| Q | LEDs 0 and 1 | Driven by the design, one red and one green. |
+| R | LEDs 2 and 3 | The same. |
+| S | LEDs 4 and 5 | The same. |
+| T | Serial port pins | **3V**, **RX**, **TX** and **GND**: the serial port that the Pi also has. |
+| U | Pins **GND**, **HAX7** and **HAX8** | The [second serial port](../setup/wiring.md#secondary-uart-on-the-pcie-hax-pins). |
+| V | Jumpers **SNOOP** and **SOURCE** | Join output 0's display data lines (DDC) to input 0's (**SNOOP**) or to the FPGA (**SOURCE**). |
+| W | Jumper **JTAG MODE** | With it fitted, the FPGA does not load from its flash and waits for JTAG. |
+| X | Fan plug, **FAN (12V)** | A fan that the FPGA switches from pin L14. |
+| Y | LED **PWR** | Lit while the board has its 5 V supply. |
 
 ## What is on the board
 
