@@ -177,3 +177,6 @@ A reviewer checks every other rule on this page. Check says what fails the pull 
 | **10.24** A link to a target that two pages define | `tools/test_labels.py` |
 | **10.25** A drawing made by a script in `tools/` that is not what the script writes | the `tools/test_*_figure*.py` of that drawing |
 | **10.26** A renamed page whose entry in `tools/moved_pages.json` names a page that is not there | `tools/test_moved_pages.py` |
+| **10.27** A page written here without its type, owner, reader or review date, or with a type or a date in another form | `tools/test_page_rules.py` |
+| **10.28** A picture without alternative text, or with more than 150 characters of it | `tools/test_page_rules.py` |
+| **10.29** A placeholder such as `<serial>` outside code, which a browser does not show | `tools/test_swallowed_words.py` |

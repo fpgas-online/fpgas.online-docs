@@ -25,7 +25,7 @@
 <rect x="670" y="332" width="260" height="76" rx="8" fill="#3d1c1c" stroke="#ff7b7b" stroke-width="3"/>
 <text x="800" y="378" font-size="22" font-weight="bold" fill="#e3e6ea" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">SR1 0x0</text>
 <text x="20" y="458" font-size="19" font-weight="bold" fill="#5fd27a" text-anchor="start">All three DONE: finished.</text>
-<text x="20" y="485" font-size="19" font-weight="bold" fill="#e3e6ea" text-anchor="start">Anything else: the chart at the end of this step.</text>
+<text x="20" y="485" font-size="19" font-weight="bold" fill="#e3e6ea" text-anchor="start">Anything else: the table at the end of this step.</text>
 <text x="20" y="512" font-size="19" font-weight="bold" fill="#ff7b7b" text-anchor="start">A NEWER date, another SR1 value, or a jedec line that is not ef4015:</text>
 <text x="20" y="539" font-size="19" font-weight="bold" fill="#ff7b7b" text-anchor="start">STOP. This page does not cover that Pi; change nothing on it.</text>
 </svg>

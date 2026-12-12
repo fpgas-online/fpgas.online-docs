@@ -1,3 +1,10 @@
+---
+type: how-to
+owner: documentation maintainers
+reader: someone who looks after a fleet Raspberry Pi 5 and is about to upgrade its bootloader
+review: 2027-01-12
+---
+
 # Bootloader EEPROM on a Raspberry Pi 5: upgrade a locked Pi, what you need
 
 **You have a Raspberry Pi 5 whose [check](bootloader-eeprom-pi5-check.md) says
@@ -5,19 +12,26 @@ NOT DONE, and want to give it the fleet's bootloader and lock it again, with
 the Pi in your hands.**
 
 ```{image} bootloader-eeprom/kit.svg
-:alt: What you need: the Pi 5 with its underside reachable, a microSD card, a Linux computer with a card reader, something to bridge two pads, the Pi's network cable on its switch port
+:alt: The things to have on the bench, each drawn with its name, from the Pi 5 to a multimeter. The list below names them
 :width: 100%
 :class: only-light
 ```
 
 ```{image} bootloader-eeprom/kit-dark.svg
-:alt: What you need: the Pi 5 with its underside reachable, a microSD card, a Linux computer with a card reader, something to bridge two pads, the Pi's network cable on its switch port
+:alt: The things to have on the bench, each drawn with its name, from the Pi 5 to a multimeter. The list below names them
 :width: 100%
 :class: only-dark
 ```
 
-One fleet Pi has been upgraded with a card. A card exactly as step 1 makes it has
-not been tried on a Pi: [what is not known](https://github.com/fpgas-online/fpgas.online-docs/issues/232).
+- The Pi 5, out of its case, with its underside in reach.
+- A microSD card of 128 GB or less. Everything on it is erased.
+- A Linux computer with a card reader, internet, `git`, `python3` and `sha256sum`.
+- A soldering iron and solder. Or fine tweezers, or a short wire, to hold on two pads.
+- If you solder: desoldering braid to take the bridge off again, and a multimeter to check the bridge before power.
+- The Pi's own network cable, on its switch port. It also powers the Pi.
+
+Three fleet Pis have been upgraded with a card, none of them with one made exactly as step 1
+makes it: [what is not known](https://github.com/fpgas-online/fpgas.online-docs/issues/232).
 
 The six steps, one page each, in this order:
 

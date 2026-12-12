@@ -331,78 +331,6 @@ def sr1_bits():
     write("sr1-bits.svg", 910, 430, body)
 
 
-def dip():
-    """The Dev blade's three DIP switches as the maker's table gives them."""
-    rows = [("1", "Write protection", "Disabled", "Enabled"), ("2", "Wi-Fi", "Enabled", "Disabled"),
-            ("3", "Bluetooth", "Enabled", "Disabled")]
-    body = []
-    text(body, 20, 34, "Dev model Compute Blade: the DIP switches", 24, "bold")
-    text(body, 420, 76, "LEFT", 20, "bold", "ink", "middle")
-    text(body, 660, 76, "RIGHT", 20, "bold", "ink", "middle")
-    for i, (n, what, left, right) in enumerate(rows):
-        y = 92 + i * 74
-        text(body, 20, y + 36, f"{n}  {what}", 21, "bold")
-        box(body, 300, y, 480, 56, "switch", "ink", 2, 10)
-        lever = "lever-on" if i == 0 else "lever"
-        box(body, 308, y + 7, 224, 42, lever, "ink", 0, 7)
-        text(body, 420, y + 35, left, 20, "bold", "on-lever", "middle", on=lever)
-        text(body, 660, y + 35, right, 20, "normal", "switch-text", "middle", on="switch")
-    text(body, 20, 338, "Switch 1 at LEFT for a bootloader upgrade: that is our reading of the", 19, "bold", "alert")
-    text(body, 20, 364, "two makers' documents. Untested by us.", 19, "bold", "alert")
-    text(body, 20, 400, "Drawn with every switch at LEFT. Which way is left on the board is the", 18)
-    text(body, 20, 424, "maker's wording; we have not held one. The maker: change switch", 18)
-    text(body, 20, 448, "positions only when the blade is unplugged from power.", 18)
-    write("blade-dip.svg", 800, 470, body)
-
-
-def blade():
-    """A Dev model Compute Blade, in outline, with the three parts a USB bootloader flash needs."""
-    body = []
-    text(body, 20, 32, "Compute Blade, Dev model, component side (drawn from the maker's picture)", 24, "bold")
-    box(body, 20, 70, 1160, 230, "board", "ink", 2, 14)
-
-    def part(x, y, w, h, words, fill="part", size=15, edge=None, on="on-part"):
-        box(body, x, y, w, h, fill, edge or "part-edge", 5 if edge else 1.5, 5)
-        lines = words.split("\n")
-        for k, line in enumerate(lines):
-            text(body, x + w / 2, y + h / 2 + size * 0.35 + (k - (len(lines) - 1) / 2) * (size + 4), line, size,
-                 fill=on, anchor="middle", on=fill)
-
-    part(30, 190, 110, 100, "Ethernet\n(PoE)", size=17)
-    part(150, 84, 44, 44, "DIP", "part-dip", 15, "part-dip-edge")
-    part(205, 84, 60, 90, "HDMI", size=17)
-    part(150, 232, 110, 58, "WP WL BT\n(printed)", "part-wp", 13)
-    part(275, 84, 200, 206, "Compute Module\n(under its\nconnectors)", "part-module", 17, on="on-board")
-    part(500, 84, 80, 80, "SD card", size=17)
-    part(590, 118, 80, 46, "USB-A", size=17)
-    part(690, 84, 44, 110, "M.2", size=17)
-    part(760, 84, 400, 100, "M.2 SSD positions", "part-module", 17, on="on-board")
-    part(760, 205, 110, 80, "Extension\nPort", size=17)
-    part(880, 205, 46, 80, "UART", size=14)
-    part(945, 215, 78, 62, "1", "part-1", 26, "part-1-edge")
-    part(1040, 196, 110, 36, "2", "part-2", 24, "part-2-edge")
-    part(1052, 240, 62, 52, "3", "part-3", 24, "part-3-edge")
-    # the corner with the three parts, enlarged
-    body.append(f'<rect x="932" y="186" width="232" height="112" fill="none" stroke="{c("board-mark")}" stroke-width="3" stroke-dasharray="8 6"/>')
-    body.append(f'<path d="M932 298 L30 350 M1164 298 L650 350" stroke="{c("leader")}" stroke-width="2" stroke-dasharray="6 6" fill="none"/>')
-    box(body, 30, 350, 620, 290, "board", "ink", 2, 10)
-    part(60, 420, 210, 170, "1\nUSB Type-C\nport", "part-1", 26, "part-1-edge")
-    part(320, 372, 300, 96, "2\nUSB switch", "part-2", 26, "part-2-edge")
-    part(350, 496, 170, 130, "3\nnRPIBOOT\nbutton", "part-3", 26, "part-3-edge")
-    for y, words, colour in ((385, "1  USB Type-C port: the cable to the", "callout-1"),
-                             (411, "    computer that runs rpiboot", "callout-1"),
-                             (455, "2  USB switch: moved to the", "callout-2"), (481, "    USB Type-C position", "callout-2"),
-                             (525, "3  nRPIBOOT button: held down while", "callout-3"),
-                             (551, "    the cable is connected", "callout-3"),
-                             (600, "DIP (top left, beside HDMI): 1 write", "warn-text"),
-                             (626, "    protection, 2 Wi-Fi, 3 Bluetooth", "warn-text")):
-        text(body, 680, y, words, 22, "bold", colour, space=True)
-    text(body, 30, 682, "How to tell a Dev model: it has the USB Type-C socket and, beside it,", 22, "bold")
-    text(body, 30, 710, "the small nRPIBOOT button.", 22, "bold")
-    text(body, 30, 744, "A drawing from documentation, not from a board in hand: positions are approximate.", 19)
-    write("blade-dev.svg", 1200, 764, body)
-
-
 def check_card(name, verdicts):
     """The three things to read, each with the wanted value beside what is not wanted."""
     body = []
@@ -451,7 +379,7 @@ def kit():
     body = []
     text(body, 20, 36, "What you need on the bench", 26, "bold")
     items = [("1  The Pi 5", "out of its case, underside reachable"),
-             ("2  A microSD card", "any size; everything on it is erased"),
+             ("2  A microSD card", "128 GB or less; everything on it is erased"),
              ("3  A Linux computer", "card reader, internet, git, python3, sha256sum"),
              ("4  A soldering iron and solder", "OR fine tweezers or a short wire to hold"),
              ("5  Desoldering braid", "if you solder: to take the bridge off again"),
@@ -512,41 +440,11 @@ def cable(name, title, plug_in, lines):
     write(name, 950, 360, body)
 
 
-def outcomes():
-    """What step 6 can read, and what to do for each."""
-    body = []
-    text(body, 20, 36, "Step 6: your result. Take the FIRST row that fits.", 26, "bold")
-    rows = [("good-fill", "good", ["2026/09/25, BOOT_ORDER=0xf2", "and SR1 0xbc"],
-             ["DONE. The Pi is back in service.", "Keep the card for the next Pi."]),
-            ("bad-fill", "bad", ["an older date", "(whatever the rest says)"],
-             ["Nothing was written. Go back to step 2. Check that the", "bridge is on both pads and the card holds the four files."]),
-            ("bad-fill", "bad", ["2026/09/25, but BOOT_ORDER", "is not 0xf2"],
-             ["The card's boot.conf was wrong. Make the card again", "(step 1, and check what it prints), then from step 2."]),
-            ("warn-fill", "warn", ["2026/09/25 and 0xf2,", "but SR1 0x0"],
-             ["Not locked. Pull the network cable, plug it in again on", "the Pi's normal port, wait 2 minutes, read again.", "Still 0x0: unplug the Pi and tell whoever runs the site."]),
-            ("bad-fill", "bad", ["no answer: the Pi is not back", "on the network after 5 minutes"],
-             ["Go back to step 2, with a card whose pieeprom.bin you", "have checked prints BOOT_ORDER=0xf2 (step 1)."])]
-    for i, (fill, stroke, read, do) in enumerate(rows):
-        y = 60 + i * 114
-        box(body, 20, y, 340, 100, fill, stroke, 3)
-        for k, line in enumerate(read):
-            text(body, 190, y + 43 + k * 28, line, 19, "bold", "ink", "middle", on=fill)
-        body.append(f'<path d="M364 {y + 50} L396 {y + 50}" stroke="{c("ink")}" stroke-width="4"/>')
-        body.append(f'<path d="M408 {y + 50} l-16 -10 l0 20 z" fill="{c("ink")}"/>')
-        box(body, 412, y, 568, 100, "box", "ink", 2)
-        top = y + (43 if len(do) == 2 else 32)
-        for k, line in enumerate(do):
-            text(body, 426, top + k * 27, line, 19, on="box")
-    write("outcomes.svg", 1000, 640, body)
-
-
 def diagrams():
     """{file name: diagram with tokens} for every diagram; fails if any text is short of its contrast."""
     DRAWINGS.clear()
     TEXTS.clear()
     sr1_bits()
-    dip()
-    blade()
     stop = [("A NEWER date, another SR1 value, or a jedec line that is not ef4015:", "bold", "bad"),
             ("STOP. This page does not cover that Pi; change nothing on it.", "bold", "bad")]
     check_card("check-card.svg", [
@@ -557,7 +455,7 @@ def diagrams():
         ("Still 0x0: unplug the Pi and tell whoever runs the site.", "bold", "warn-text")] + stop)
     check_card("check-card-after.svg", [
         ("All three DONE: finished.", "bold", "good"),
-        ("Anything else: the chart at the end of this step.", "bold", "ink")] + stop)
+        ("Anything else: the table at the end of this step.", "bold", "ink")] + stop)
     boot_order("boot-order.svg", (("f2", "0xf2: the fleet's Pi 5 setting. Network only.", "good-fill"),
                                   ("f12", "0xf12: network, then an SD card. Not the fleet's.", "bad-fill"),
                                   ("f2461", "0xf2461: SD card, NVMe, USB, then network. Not the fleet's.", "bad-fill")),
@@ -572,7 +470,6 @@ def diagrams():
            "pull that too."])
     cable("cable-in.svg", "Plug the network cable in: the Pi is now on", True,
           ["Network cable IN", "Same switch port as before.", "The Pi starts by itself."])
-    outcomes()
     errors = contrast_errors()
     if errors:
         raise SystemExit("make_figures: text without enough contrast on the dark page:\n  " + "\n  ".join(errors))

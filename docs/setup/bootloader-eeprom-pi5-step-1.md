@@ -1,3 +1,10 @@
+---
+type: how-to
+owner: documentation maintainers
+reader: someone who looks after a fleet Raspberry Pi 5 and is upgrading its bootloader
+review: 2027-01-12
+---
+
 # Bootloader EEPROM on a Raspberry Pi 5: step 1, make the card
 
 **You are upgrading a locked Raspberry Pi 5 ([what you need](bootloader-eeprom-pi5-upgrade.md))

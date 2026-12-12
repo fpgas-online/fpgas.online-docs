@@ -1,3 +1,10 @@
+---
+type: how-to
+owner: documentation maintainers
+reader: someone who looks after a fleet Raspberry Pi 5 and is upgrading its bootloader
+review: 2027-01-12
+---
+
 # Bootloader EEPROM on a Raspberry Pi 5: step 4, card in, network cable in, wait for the green light
 
 **You are upgrading a locked Raspberry Pi 5, its FLASH WP pads joined
@@ -87,5 +94,5 @@ Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/Fi
    Whether the write worked is checked in
    [step 6](bootloader-eeprom-pi5-step-6.md), after the Pi has started again:
    the new bootloader date there means it was written; the old date means the
-   new bootloader was not written, and the chart in step 6 sends you back to
+   new bootloader was not written, and the table in step 6 sends you back to
    step 2.
