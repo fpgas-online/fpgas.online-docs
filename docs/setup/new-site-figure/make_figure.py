@@ -6,7 +6,7 @@ Run: uv run --no-project docs/setup/new-site-figure/make_figure.py
 
 It is a diagram, not to scale. What it shows is from fpgas.online-infra: the gateway's two network ports (the netif
 role), one VLAN for each Pi and all of them on the gateway's cable (ansible/filter_plugins/port_vlans.py), and the
-switch managed over the network around the site (docs/network/switches.md).
+switch managed over the network around the site, in another VLAN than VLAN 1 (docs/network/switches.md).
 """
 
 import sys
@@ -61,12 +61,12 @@ def draw(theme):
         note(144, 126, "web pages, ssh, downloads", "start"),
         note(144, 258, "one VLAN for each Pi,", "start"),
         note(144, 278, "all on this cable", "start"),
-        note(414, 180, "the switch's", "start"),
-        note(414, 200, "management", "start"),
-        note(414, 220, "address", "start"),
+        note(414, 180, "management", "start"),
+        note(414, 200, "of the switch,", "start"),
+        note(414, 220, "not in VLAN 1", "start"),
         box(ink, "yours", LEFT, 16, RIGHT, 80),
-        title(270, 40, "Your network"),
-        note(270, 62, "router, DNS name, way out to the internet"),
+        title(270, 40, "A separate network for the gateway"),
+        note(270, 62, "part of yours: router, DNS name, way out to the internet"),
         box(ink, "machine", LEFT, 150, 330, 232),
         title(171, 176, "Gateway"),
         note(171, 198, "a PC with two network ports"),
