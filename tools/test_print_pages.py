@@ -604,14 +604,14 @@ class FitSteps(unittest.TestCase):
     """A step's words and pictures on one sheet (issue #94): shrink the pictures if need be, never below
     PICTURE_MIN_SCALE, and put what still does not fit on the next sheet under a "continued" line."""
 
-    def fit(self, html_text, paper="Letter"):
+    def fit(self, html_text, paper="Letter", name="Fitting"):
         soup = p.BeautifulSoup("", "html.parser")
         article = p.BeautifulSoup(html_text, "html.parser")
         p.step_pictures(article, soup)
         p.own_pictures(article, soup)
         said = io.StringIO()
         with contextlib.redirect_stderr(said):
-            p.fit_steps(article, soup, paper, "Fitting")
+            p.fit_steps(article, soup, paper, name)
         self.said = said.getvalue().splitlines()
         return article
 
@@ -697,6 +697,18 @@ class FitSteps(unittest.TestCase):
         self.assertEqual(len(self.said), 1)
         self.assertRegex(self.said[0], r"^print_pages: Fitting, step 3: picture 'pic 1560x1560' shrunk to \d+ mm "
                          r"from \d+ mm \(0\.\d\d of the column's width\)$")
+
+    def test_a_continued_line_of_three_lines_gets_the_room_of_three(self):
+        width, height = p.TEXT_MM["Letter"]
+        short, long = "x" * 40, "x" * int(2.5 * width / (p.CHAR_MM * p.BOLD))
+        self.assertEqual(p.continued_mm(short, width), p.CONTINUED_MM)
+        self.assertAlmostEqual(p.continued_mm(long, width) - p.CONTINUED_MM, 10 * 1.4 * p.PT_MM)
+        # the picture under such a line is made smaller by that third line
+        pages = "<section><p>The two cavity pictures:</p>" + picture(1560, 2116) + picture(1560, 2144) + "</section>"
+        name = "N" * int(2.5 * width / (p.CHAR_MM * p.BOLD))
+        image = self.fit(pages, name=name).select("div.step")[1].find("img")
+        self.assertLessEqual(self.height(image) + p.PICTURE_BELOW_MM + p.CONTINUED_MM + 10 * 1.4 * p.PT_MM,
+                             height - p.STEP_SPARE_MM + 0.06)
 
     def test_a_step_that_fits_says_nothing(self):
         self.fit("<p>1. Cut.</p>" + picture(1560, 1118))
