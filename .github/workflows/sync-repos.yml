@@ -98,39 +98,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref sync/repos
 
-      - name: Report a failed sync
-        if: failure() || steps.sync.outputs.status != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          SYNC: ${{ steps.sync.outputs.status }}
-          BUILD: ${{ steps.build.outcome }}
-          PR: ${{ steps.pr.outcome }}
-        run: |
-          # The repositories the sync names as failing: every stop prints "sync: FAILED. <repository>: <reason>".
-          repos=""
-          if [ -f sync.log ]; then
-            repos=$(grep -oE '^sync: FAILED\. fpgas-online/[^: ]+' sync.log | sed 's/^sync: FAILED\. //' | sort -u | paste -sd, - || true)
-          fi
-          if [ -n "$repos" ]; then title="Sync from $repos is failing"; else title="Sync from the fpgas.online repositories is failing"; fi
-          if [ "$SYNC" != 0 ]; then what="Copying failed${repos:+ for $repos} (the reasons are the 'sync: FAILED.' lines below); the other repositories were synced. Or the sync did not run to its end (exit status ${SYNC:-none})."
-          elif [ "$BUILD" = failure ]; then what="The files copied, but the docs do not build with them."
-          elif [ "$PR" = failure ]; then what="The files copied and the docs build, but the pull request could not be opened (is 'Allow GitHub Actions to create and approve pull requests' on?)."
-          else what="A step failed."; fi
-          { echo "$what"; echo; echo "Run: $RUN_URL"; echo; echo '```'; if [ -f sync.log ]; then grep -E '^sync: FAILED\. ' sync.log || true; echo; tail -40 sync.log; fi; echo '```'; } > body.md
-          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
-          if [ -n "$number" ]; then gh issue comment "$number" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi
-
-      - name: Fail the run when a repository failed
-        if: steps.sync.outputs.status != '0'
-        env:
-          SYNC: ${{ steps.sync.outputs.status }}
-        run: |
-          echo "tools/sync_repos.py exited $SYNC: see the 'sync: FAILED.' lines in the sync step"
-          exit 1
-
       # The published pages stay old for as long as the pull request waits, and nothing else says so.
       - name: Fail the run when the pull request has waited two days
+        id: waited
         if: steps.pr.outputs.pull-request-number
         env:
           GH_TOKEN: ${{ github.token }}
@@ -143,3 +113,36 @@ jobs:
             echo "::error::Pull request $NUMBER has waited $age days. docs.fpgas.online does not change until it is merged."
             exit 1
           fi
+
+      - name: Report a failed sync
+        if: failure() || steps.sync.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SYNC: ${{ steps.sync.outputs.status }}
+          BUILD: ${{ steps.build.outcome }}
+          PR: ${{ steps.pr.outcome }}
+          WAITED: ${{ steps.waited.outcome }}
+        run: |
+          # The repositories the sync names as failing: every stop prints "sync: FAILED. <repository>: <reason>".
+          repos=""
+          if [ -f sync.log ]; then
+            repos=$(grep -oE '^sync: FAILED\. fpgas-online/[^: ]+' sync.log | sed 's/^sync: FAILED\. //' | sort -u | paste -sd, - || true)
+          fi
+          if [ -n "$repos" ]; then title="Sync from $repos is failing"; else title="Sync from the fpgas.online repositories is failing"; fi
+          if [ "$SYNC" != 0 ]; then what="Copying failed${repos:+ for $repos} (the reasons are the 'sync: FAILED.' lines below); the other repositories were synced. Or the sync did not run to its end (exit status ${SYNC:-none})."
+          elif [ "$BUILD" = failure ]; then what="The files copied, but the docs do not build with them."
+          elif [ "$PR" = failure ]; then what="The files copied and the docs build, but the pull request could not be opened (is 'Allow GitHub Actions to create and approve pull requests' on?)."
+          elif [ "$WAITED" = failure ]; then what="The sync's pull request has waited two days or more. docs.fpgas.online does not change until it is merged."
+          else what="A step failed."; fi
+          { echo "$what"; echo; echo "Run: $RUN_URL"; echo; echo '```'; if [ -f sync.log ]; then grep -E '^sync: FAILED\. ' sync.log || true; echo; tail -40 sync.log; fi; echo '```'; } > body.md
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then gh issue comment "$number" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi
+
+      - name: Fail the run when a repository failed
+        if: steps.sync.outputs.status != '0'
+        env:
+          SYNC: ${{ steps.sync.outputs.status }}
+        run: |
+          echo "tools/sync_repos.py exited $SYNC: see the 'sync: FAILED.' lines in the sync step"
+          exit 1

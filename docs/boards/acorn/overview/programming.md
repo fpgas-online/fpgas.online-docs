@@ -13,14 +13,14 @@ the tool. It does not give the commands. Loading is on [How to run JTAG by hand 
 [Acorn specifications](specifications.md).
 
 ```{image} ../../programming-figures/acorn.svg
-:alt: Two paths: openFPGALoader over GPIO and JTAG to FPGA SRAM, and spi_flash.py over PCIe to the SPI flash
-:width: 100%
+:alt: Two paths: openFPGALoader over GPIO and JTAG to SRAM, lost without power; spi_flash.py over PCIe to the SPI flash, kept
+:width: 600px
 :class: only-light
 ```
 
 ```{image} ../../programming-figures/acorn-dark.svg
-:alt: Two paths: openFPGALoader over GPIO and JTAG to FPGA SRAM, and spi_flash.py over PCIe to the SPI flash
-:width: 100%
+:alt: Two paths: openFPGALoader over GPIO and JTAG to SRAM, lost without power; spi_flash.py over PCIe to the SPI flash, kept
+:width: 600px
 :class: only-dark
 ```
 

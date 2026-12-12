@@ -139,5 +139,17 @@ class HeadersAreStillOnTheSite(unittest.TestCase):
         self.assertEqual(table_code.MESSAGE_HEADERS - headers, set())
 
 
+class OneNumber(unittest.TestCase):
+    def test_the_style_sheet_and_the_marking_use_the_same_shortest_box(self):
+        css = (DOCS / "_static" / "custom.css").read_text()
+        self.assertIn(f"grid-template-columns: minmax({table_code.WHOLE_MIN}ch, max-content)", css)
+
+    def test_marking_a_table_twice_changes_nothing(self):
+        t = table([cell(nodes.Text("It says"))], [cell(code(MESSAGE))])
+        table_code.mark_message_code(t)
+        table_code.mark_message_code(t)
+        self.assertEqual(t["classes"].count("message-table"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

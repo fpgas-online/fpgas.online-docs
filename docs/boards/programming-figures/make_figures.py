@@ -24,8 +24,8 @@ BOARDS = {
         ("On any card", "With our design running"),
         (
             (("openFPGALoader", "or OpenOCD"), ("spi_flash.py",)),
-            (("GPIO pins to P1", "a cable from the Pi"), ("PCIe", "the card's M.2 slot")),
-            (("JTAG",), ("PCIe reads and writes",)),
+            (("GPIO pins to P1", "a cable from the Pi"), ("M.2 slot", "of the Raspberry Pi")),
+            (("JTAG", "PCIe endpoint", "detached first"), ("PCIe", "reads and writes", "of BAR0")),
             (("FPGA SRAM", LOST), ("SPI flash", KEPT)),
         ),
     ),
@@ -44,15 +44,15 @@ BOARDS = {
             (("openFPGALoader", "-b fomu"), ("A serial program", "on /dev/serial0")),
             (("The USB plug", "in a USB port of the Pi"), ("Two GPIO pins", "on the Pi's header")),
             (("USB DFU", "to the bootloader"), ("UART", "to the loaded design")),
-            (("SPI flash, user image", "then started in the FPGA", KEPT), ("Nothing is loaded", "USB is gone by now")),
+            (("SPI flash", "the user image", KEPT), ("Nothing is loaded", "USB is gone by now")),
         ),
     ),
     "netv2": (
         None,
         (
-            (("openFPGALoader", "or OpenOCD: the boot check on a Raspberry Pi 3 or 4"),),
+            (("openFPGALoader", "on any Raspberry Pi"), ("OpenOCD", "the boot check", "on a Pi 3 or 4")),
             (("GPIO pins", "on the Pi's 40-pin header"),),
-            (("JTAG",),),
+            (("JTAG", "on a Pi 5 the PCIe endpoint is detached first"),),
             (("FPGA SRAM", "a plain load", LOST), ("SPI flash", "with --write-flash", KEPT)),
         ),
     ),
@@ -78,7 +78,7 @@ PALETTE = {
     "PROTOCOL": ("#e6dff7", "#3d3163"),
     "LANDS IN": ("#d8f0de", "#1d4a2c"),
 }
-WIDTH, MARGIN, GAP = 600, 14, 16
+WIDTH, MARGIN, GAP = 480, 14, 16
 BIG, SMALL, LABEL, STEP = 19, 16, 13, 22
 PAD = 13
 # The widest character of the fonts below is under this share of the size, for the mixed text used here.

@@ -51,7 +51,8 @@ def mark_message_code(table: nodes.table) -> None:
                 for literal in cells[index].findall(nodes.literal):
                     if any(c.isspace() for c in literal.astext()):
                         literal["classes"].append("message-code")
-    table["classes"].append("message-table")
+    if "message-table" not in table["classes"]:
+        table["classes"].append("message-table")
 
 
 # A whole code span (any code in a table's body that is not message-code) longer than this many characters is

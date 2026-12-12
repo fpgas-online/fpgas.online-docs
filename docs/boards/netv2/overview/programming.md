@@ -12,14 +12,14 @@ review: 2026-11-10
 This page keeps the protocol, the connection and the tool apart. The commands are on [How to load a design into a NeTV2 on a Raspberry Pi 3B+](../setup/load-pi-3b-plus.md) and [on a Raspberry Pi 5](../setup/load-pi-5.md).
 
 ```{image} ../../programming-figures/netv2.svg
-:alt: openFPGALoader or OpenOCD, GPIO pins on the Pi's header, JTAG, then FPGA SRAM or, with --write-flash, the SPI flash
-:width: 100%
+:alt: openFPGALoader or OpenOCD, GPIO pins, JTAG, then SRAM, lost without power, or the SPI flash with --write-flash, kept
+:width: 600px
 :class: only-light
 ```
 
 ```{image} ../../programming-figures/netv2-dark.svg
-:alt: openFPGALoader or OpenOCD, GPIO pins on the Pi's header, JTAG, then FPGA SRAM or, with --write-flash, the SPI flash
-:width: 100%
+:alt: openFPGALoader or OpenOCD, GPIO pins, JTAG, then SRAM, lost without power, or the SPI flash with --write-flash, kept
+:width: 600px
 :class: only-dark
 ```
 

@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 432" width="600" height="432" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
-<rect width="600" height="432" fill="#131416"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 432" width="480" height="432" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="480" height="432" fill="#131416"/>
 <text x="14" y="27" font-size="13" letter-spacing="1" fill="#a5adb8">TOOL</text>
-<rect x="14" y="36" width="572" height="70" rx="8" fill="#1e3a5f"/>
-<text x="300" y="65" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader -b tt_fpga</text>
-<text x="300" y="87" font-size="16" text-anchor="middle" fill="#e3e6ea">or the fpgas-tt daemon, for the public site</text>
-<path d="M300 106V133" stroke="#a5adb8" stroke-width="2.5"/>
-<path d="M294 131h12l-6 9z" fill="#a5adb8"/>
+<rect x="14" y="36" width="452" height="70" rx="8" fill="#1e3a5f"/>
+<text x="240" y="65" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader -b tt_fpga</text>
+<text x="240" y="87" font-size="16" text-anchor="middle" fill="#e3e6ea">or the fpgas-tt daemon, for the public site</text>
+<path d="M240 106V133" stroke="#a5adb8" stroke-width="2.5"/>
+<path d="M234 131h12l-6 9z" fill="#a5adb8"/>
 <text x="14" y="131" font-size="13" letter-spacing="1" fill="#a5adb8">CONNECTION</text>
-<rect x="14" y="140" width="572" height="70" rx="8" fill="#573418"/>
-<text x="300" y="169" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">USB-C to the RP2350</text>
-<text x="300" y="191" font-size="16" text-anchor="middle" fill="#e3e6ea">then four of the RP2350's GPIO pins to the FPGA</text>
-<path d="M300 210V237" stroke="#a5adb8" stroke-width="2.5"/>
-<path d="M294 235h12l-6 9z" fill="#a5adb8"/>
+<rect x="14" y="140" width="452" height="70" rx="8" fill="#573418"/>
+<text x="240" y="169" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">USB-C to the RP2350</text>
+<text x="240" y="191" font-size="16" text-anchor="middle" fill="#e3e6ea">then four of the RP2350's GPIO pins to the FPGA</text>
+<path d="M240 210V237" stroke="#a5adb8" stroke-width="2.5"/>
+<path d="M234 235h12l-6 9z" fill="#a5adb8"/>
 <text x="14" y="235" font-size="13" letter-spacing="1" fill="#a5adb8">PROTOCOL</text>
-<rect x="14" y="244" width="572" height="70" rx="8" fill="#3d3163"/>
-<text x="300" y="273" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">iCE40 SPI configuration</text>
-<text x="300" y="295" font-size="16" text-anchor="middle" fill="#e3e6ea">sent by the RP2350</text>
-<path d="M300 314V341" stroke="#a5adb8" stroke-width="2.5"/>
-<path d="M294 339h12l-6 9z" fill="#a5adb8"/>
+<rect x="14" y="244" width="452" height="70" rx="8" fill="#3d3163"/>
+<text x="240" y="273" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">iCE40 SPI configuration</text>
+<text x="240" y="295" font-size="16" text-anchor="middle" fill="#e3e6ea">sent by the RP2350</text>
+<path d="M240 314V341" stroke="#a5adb8" stroke-width="2.5"/>
+<path d="M234 339h12l-6 9z" fill="#a5adb8"/>
 <text x="14" y="339" font-size="13" letter-spacing="1" fill="#a5adb8">LANDS IN</text>
-<rect x="14" y="348" width="572" height="70" rx="8" fill="#1d4a2c"/>
-<text x="300" y="377" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA SRAM</text>
-<text x="300" y="399" font-size="16" text-anchor="middle" fill="#e3e6ea">lost without power</text>
+<rect x="14" y="348" width="452" height="70" rx="8" fill="#1d4a2c"/>
+<text x="240" y="377" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA SRAM</text>
+<text x="240" y="399" font-size="16" text-anchor="middle" fill="#e3e6ea">lost without power</text>
 </svg>

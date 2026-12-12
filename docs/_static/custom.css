@@ -97,6 +97,19 @@ article[role=main] table.docutils.squeezed td code.long-whole {
     radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / 0.6em 100% no-repeat scroll,
     var(--edge);
 }
+/* A path or an address in such a table is not cut: it breaks after its
+   slashes (table_fit.js wraps each part), so all of it can be read. */
+article[role=main] table.docutils.squeezed td code.long-whole.path {
+  display: inline;
+  white-space: normal;
+  background: var(--color-inline-code-background);
+}
+article[role=main] table.docutils:not(.squeezed) td code.path wbr {
+  display: none;
+}
+article[role=main] table.docutils td code.path span.part {
+  white-space: nowrap;
+}
 /* On a narrow screen a table with a message column (verifying 2 and 2b,
    the common failures) is one cell under the other, each the full width: a
    message and its meaning side by side left either a few words a line. A

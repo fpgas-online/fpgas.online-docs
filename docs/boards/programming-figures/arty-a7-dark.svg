@@ -1,30 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" width="600" height="410" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
-<rect width="600" height="410" fill="#131416"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 410" width="480" height="410" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="480" height="410" fill="#131416"/>
 <text x="14" y="27" font-size="13" letter-spacing="1" fill="#a5adb8">TOOL</text>
-<rect x="14" y="36" width="572" height="48" rx="8" fill="#1e3a5f"/>
-<text x="300" y="65" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader -b arty</text>
-<path d="M300 84V111" stroke="#a5adb8" stroke-width="2.5"/>
-<path d="M294 109h12l-6 9z" fill="#a5adb8"/>
+<rect x="14" y="36" width="452" height="48" rx="8" fill="#1e3a5f"/>
+<text x="240" y="65" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader -b arty</text>
+<path d="M240 84V111" stroke="#a5adb8" stroke-width="2.5"/>
+<path d="M234 109h12l-6 9z" fill="#a5adb8"/>
 <text x="14" y="109" font-size="13" letter-spacing="1" fill="#a5adb8">CONNECTION</text>
-<rect x="14" y="118" width="572" height="70" rx="8" fill="#573418"/>
-<text x="300" y="147" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">One USB cable</text>
-<text x="300" y="169" font-size="16" text-anchor="middle" fill="#e3e6ea">to channel A of the FTDI chip on the board</text>
-<path d="M300 188V215" stroke="#a5adb8" stroke-width="2.5"/>
-<path d="M294 213h12l-6 9z" fill="#a5adb8"/>
+<rect x="14" y="118" width="452" height="70" rx="8" fill="#573418"/>
+<text x="240" y="147" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">One USB cable</text>
+<text x="240" y="169" font-size="16" text-anchor="middle" fill="#e3e6ea">to channel A of the FTDI chip on the board</text>
+<path d="M240 188V215" stroke="#a5adb8" stroke-width="2.5"/>
+<path d="M234 213h12l-6 9z" fill="#a5adb8"/>
 <text x="14" y="213" font-size="13" letter-spacing="1" fill="#a5adb8">PROTOCOL</text>
-<rect x="14" y="222" width="572" height="48" rx="8" fill="#3d3163"/>
-<text x="300" y="251" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">JTAG</text>
-<path d="M153 270V297" stroke="#a5adb8" stroke-width="2.5"/>
-<path d="M147 295h12l-6 9z" fill="#a5adb8"/>
-<path d="M447 270V297" stroke="#a5adb8" stroke-width="2.5"/>
-<path d="M441 295h12l-6 9z" fill="#a5adb8"/>
+<rect x="14" y="222" width="452" height="48" rx="8" fill="#3d3163"/>
+<text x="240" y="251" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">JTAG</text>
+<path d="M123 270V297" stroke="#a5adb8" stroke-width="2.5"/>
+<path d="M117 295h12l-6 9z" fill="#a5adb8"/>
+<path d="M357 270V297" stroke="#a5adb8" stroke-width="2.5"/>
+<path d="M351 295h12l-6 9z" fill="#a5adb8"/>
 <text x="14" y="295" font-size="13" letter-spacing="1" fill="#a5adb8">LANDS IN</text>
-<rect x="14" y="304" width="278" height="92" rx="8" fill="#1d4a2c"/>
-<text x="153" y="333" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA SRAM</text>
-<text x="153" y="355" font-size="16" text-anchor="middle" fill="#e3e6ea">a plain load</text>
-<text x="153" y="377" font-size="16" text-anchor="middle" fill="#e3e6ea">lost without power</text>
-<rect x="308" y="304" width="278" height="92" rx="8" fill="#1d4a2c"/>
-<text x="447" y="333" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">SPI flash</text>
-<text x="447" y="355" font-size="16" text-anchor="middle" fill="#e3e6ea">with --write-flash</text>
-<text x="447" y="377" font-size="16" text-anchor="middle" fill="#e3e6ea">kept without power</text>
+<rect x="14" y="304" width="218" height="92" rx="8" fill="#1d4a2c"/>
+<text x="123" y="333" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA SRAM</text>
+<text x="123" y="355" font-size="16" text-anchor="middle" fill="#e3e6ea">a plain load</text>
+<text x="123" y="377" font-size="16" text-anchor="middle" fill="#e3e6ea">lost without power</text>
+<rect x="248" y="304" width="218" height="92" rx="8" fill="#1d4a2c"/>
+<text x="357" y="333" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">SPI flash</text>
+<text x="357" y="355" font-size="16" text-anchor="middle" fill="#e3e6ea">with --write-flash</text>
+<text x="357" y="377" font-size="16" text-anchor="middle" fill="#e3e6ea">kept without power</text>
 </svg>

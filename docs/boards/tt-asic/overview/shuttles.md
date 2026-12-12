@@ -7,21 +7,20 @@ review: 2026-11-10
 
 # Tiny Tapeout shuttles and their demo boards
 
-This page lists each Tiny Tapeout shuttle with its silicon process, the controller on its demo board, and the
-firmware that controller can run. It does not say which boards are connected: that is on
+This page lists the Tiny Tapeout shuttles whose demo boards run the MicroPython SDK, from TT03p5 on. Each has its silicon
+process, the controller on its demo board, and the firmware that controller can run. It does not say which boards are connected: that is on
 [tinytapeout.fpgas.online](https://tinytapeout.fpgas.online).
 
 ## Shuttles and controllers
 
-The shuttle fixes the demo board: version 2 (RP2040) carries TT06 to TT08, and version 3 (RP2350) carries TT09 and later.
-Shuttle links to its page on tinytapeout.com, where it has one.
+On the boards that fpgas.online has, demo board version 2 (RP2040) carries TT06 to TT08, and version 3 (RP2350) carries
+TT09 and later.
+Shuttle links to its page on tinytapeout.com; TT03p5 has none there, and links to its repository.
 Controller is the microcontroller on the demo board, with the demo board's version where it is known.
 
 | Shuttle | Silicon process | Controller |
 | ------- | --------------- | ---------- |
-| [TT02](https://tinytapeout.com/chips/tt02/) | SKY130 | RP2040 |
-| [TT03](https://tinytapeout.com/chips/tt03/) | SKY130 | RP2040 |
-| TT03p5 | SKY130 | RP2040 |
+| [TT03p5](https://github.com/TinyTapeout/tinytapeout-03p5) | SKY130 | RP2040 |
 | [TT04](https://tinytapeout.com/chips/tt04/) | SKY130 | RP2040 |
 | [TT05](https://tinytapeout.com/chips/tt05/) | SKY130 | RP2040 |
 | [TT06](https://tinytapeout.com/chips/tt06/) | SKY130 | RP2040 (v2) |
@@ -36,7 +35,7 @@ Controller is the microcontroller on the demo board, with the demo board's versi
 
 Firmware is the Tiny Tapeout MicroPython SDK flashed to the controller.
 Which release a board can run depends on both the controller and the shuttle.
-[fpgas-verify's `sdk` test](../../../verify/tt-fpga.md) holds a board to this table.
+[fpgas-verify's `sdk` test](../../../verify/tt-fpga.md) checks the release on a board.
 
 | Shuttle | Controller | SDK release |
 | ------- | ---------- | ----------- |

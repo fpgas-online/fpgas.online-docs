@@ -12,14 +12,14 @@ review: 2026-11-10
 This page keeps the protocol, the connection and the tools apart. The pins are on [Tiny Tapeout FPGA demo board specifications](specifications.md#programming-interface). The port a tool must own is explained on [Serial port ownership on a Tiny Tapeout FPGA demo board](serial-port.md).
 
 ```{image} ../../programming-figures/tt-fpga.svg
-:alt: openFPGALoader or the fpgas-tt daemon, USB-C to the RP2350, iCE40 SPI configuration, then FPGA SRAM
-:width: 100%
+:alt: openFPGALoader or the fpgas-tt daemon, USB-C to the RP2350, iCE40 SPI configuration, then SRAM, lost without power
+:width: 600px
 :class: only-light
 ```
 
 ```{image} ../../programming-figures/tt-fpga-dark.svg
-:alt: openFPGALoader or the fpgas-tt daemon, USB-C to the RP2350, iCE40 SPI configuration, then FPGA SRAM
-:width: 100%
+:alt: openFPGALoader or the fpgas-tt daemon, USB-C to the RP2350, iCE40 SPI configuration, then SRAM, lost without power
+:width: 600px
 :class: only-dark
 ```
 
