@@ -35,7 +35,7 @@ Each list gives one link per document, with a description of what it holds.
 
 ## The card and its documents
 
-- Running Linux: [Acorn CLE-215+ blog post](https://spoolqueue.com/new-design/fpga/migen/litex/2020/08/11/acorn-cle-215.html)
+- Running Linux: [Acorn CLE-215+ blog post](https://web.archive.org/web/20201101043332/https://spoolqueue.com/new-design/fpga/migen/litex/2020/08/11/acorn-cle-215.html), a copy in the Internet Archive
 - Flashing with OpenOCD: [NiteFury/Acorn flashing guide](https://github.com/Gbps/nitefury-openocd-flashing-guide)
 - NiteFury and LiteFury: [RHSResearchLLC/NiteFury-and-LiteFury](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury)
 - MultiBoot with SPI: [Xilinx XAPP1247](https://docs.amd.com/v/u/en-US/xapp1247-multiboot-spi)

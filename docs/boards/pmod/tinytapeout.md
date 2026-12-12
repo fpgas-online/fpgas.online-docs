@@ -278,7 +278,7 @@ Board is the PMOD board with its repository, Description is what it provides and
 | [VGA Clock](https://github.com/TinyTapeout/tt-vga-clock-pmod)                                 | VGA + 3 buttons                   | Input + Output   |
 | [Simon Says](https://github.com/urish/tt-simon-pmod)                                          | 4 LEDs, 4 buttons, piezo, 7-seg   | Custom           |
 | [ChipTune PWM](https://github.com/WallieEverest/pmod_pwm)                                     | PWM audio filter + USB UART       | Custom           |
-| [KianV QSPI](https://github.com/splinedrive/kianRiscV/tree/master/archive/pcb/pmod_nor_psram) | 8 MB Flash + 8 MB RAM             | Bidir            |
+| [KianV QSPI](https://github.com/splinedrive/kianRiscV/tree/d54b7d8d4040a9a1248587d49e57ac15cea8e62a/archive/pcb/pmod_nor_psram) | 8 MB Flash + 8 MB RAM             | Bidir            |
 
 More boards are listed in [awesome-tinytapeout-pmods](https://github.com/TinyTapeout/awesome-tinytapeout-pmods).
 
