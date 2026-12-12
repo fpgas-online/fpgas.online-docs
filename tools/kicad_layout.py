@@ -119,8 +119,13 @@ def drawn(board, layer, gap=0.01, steps=6):
 
 
 def outline(board):
-    """The board's edge as one closed polygon."""
+    """The board's edge as one closed polygon, with the cut-out that a part draws, such as the one for a connector."""
     paths = drawn(board, "Edge.Cuts")
+    for footprint in every(board, "footprint"):
+        origin, turn = position(footprint)
+        cut = ["footprint", *([f"gr_{x[0][3:]}", *x[1:]] for x in footprint if x[0] in ("fp_line", "fp_arc"))]
+        paths += [[place(p, origin, turn) for p in path] for path in drawn(cut, "Edge.Cuts")]
+    paths = joined(paths)
     if len(paths) != 1 or math.dist(paths[0][0], paths[0][-1]) > 0.01:
         raise SystemExit(f"the board's edge is not one closed line: it has {len(paths)} pieces")
     return rounded(paths[0][:-1])

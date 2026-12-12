@@ -42,6 +42,16 @@ class KicadLayout(unittest.TestCase):
         self.assertEqual(len(edge), 10)
         self.assertTrue(any(abs(math.dist(p, (2, 2)) - 2) < 0.01 and p[0] < 1 and p[1] < 1 for p in edge))
 
+    def test_a_part_cuts_its_notch_into_the_edge(self):
+        open_edge = BOARD.replace("(start 20 10) (end 0 10)", "(start 20 10) (end 12 10)").rstrip().removesuffix(")")
+        notch = """(gr_line (start 8 10) (end 0 10) (layer "Edge.Cuts"))
+          (footprint "usb" (layer "F.Cu") (at 10 9 180) (property "Reference" "J1")
+            (fp_line (start -2 -1) (end -2 1) (layer "Edge.Cuts")) (fp_line (start -2 1) (end 2 1) (layer "Edge.Cuts"))
+            (fp_line (start 2 1) (end 2 -1) (layer "Edge.Cuts"))))"""
+        edge = kicad.outline(kicad.parse(open_edge + notch))
+        self.assertEqual(len(edge), 14)
+        self.assertTrue({(12, 8), (8, 8), (12, 10), (8, 10)} <= {tuple(p) for p in edge})
+
     def test_an_edge_with_a_gap_is_refused(self):
         with self.assertRaises(SystemExit):
             kicad.outline(kicad.parse(BOARD.replace("(start 20 10) (end 0 10)", "(start 19 10) (end 0 10)")))
