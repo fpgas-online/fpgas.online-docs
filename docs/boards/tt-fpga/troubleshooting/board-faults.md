@@ -20,6 +20,7 @@ What you see is the symptom, Likely cause the reason, and Fix what to do.
 | `pin_indices()` returns wrong pin numbers | The firmware the boards shipped with loaded `GPIOMapTT04`, and the TTDBv3 hardware uses different GPIO assignments | All host scripts hardcode the correct GPIO pins (SPI: SCK=6, MOSI=3, SS=5, CRESET=1; UART: TX=GPIO20, RX=GPIO37) |
 | The clock output on GPIO16 is stuck high instead of oscillating | The first `PWM()` call on GPIO16 of the RP2350 produces a stuck-HIGH output | Deinit and recreate the PWM object, as the code below shows |
 | The check fails with `dip-switches fail: switch N is on` | A DIP switch on `ui_in` is on | Set all DIP switches off and run the check again: [The DIP switches](../../../verify/tt-fpga.md#the-dip-switches) |
+| The check fails with `wiring fail: …` | A ribbon to the PMOD HAT is loose, turned round, one position over or on another port, or a DIP switch is on. The message names the ribbon or the switch | Turn the Pi off and unplug the board's USB cable. Compare the ribbons with the [cabling figure](../setup/wiring.md#pmod-hat-cabling), set all DIP switches off and run the check again. The messages are under [The wiring test](../../../verify/tt-fpga.md#the-wiring-test) |
 
 ## RP2350 PWM first-call bug
 
