@@ -123,10 +123,10 @@ After fifteen minutes, look at its port in [the table of the ports](https://well
 
 | Columns PoE and Link | Meaning | What to do |
 |---|---|---|
-| ⊗ | the port's power is off | press its **⏻** once to turn it on |
-| 🔍, no link | the power is on, and nothing draws it | [stop here](#when-you-have-to-stop): somebody at the site has to look |
-| ⚡, no link | the Pi has power and does not start | power-cycle it once, as below |
-| ⚡, a link | the Pi starts, and stops on the way | [When a Pi does not boot](../setup/netboot/not-booting.md) |
+| ⊗ (a cross) | the port's power is off | press its **⏻** once to turn it on |
+| 🔍 (a magnifier), no link | the power is on, and nothing draws it | [stop here](#when-you-have-to-stop): somebody at the site has to look |
+| ⚡ (a flash), no link | the Pi has power and does not start | power-cycle it once, as below |
+| ⚡ (a flash), a link | the Pi starts, and stops on the way | [When a Pi does not boot](../setup/netboot/not-booting.md) |
 
 **To power-cycle a port there,** press **⏻** to turn it off, wait for the countdown to end, and press it again to turn it on.
 The button asks no question first, so read the port number twice: the next row is another visitor's board. The badge in
@@ -173,6 +173,8 @@ $ curl -6 -sS -o page6.html -w '%{http_code}\n' https://welland.fpgas.online/fpg
 
 - **Only the first fails:** the gateway works. The fault is in the network above it, which IPv4 visitors come through:
   [stop here](#when-you-have-to-stop).
+- **Only the second fails,** and other sites open over IPv6: the same services answer both, so this is the network too:
+  [stop here](#when-you-have-to-stop).
 - **Both fail:** log in to the gateway and look at the web services and the disk, as below.
 
 :::{warning}
@@ -186,7 +188,7 @@ $ sudo nginx -t
 $ df -h / /srv
 ```
 
-**You should see** `active` four times, `test is successful`, and no disk at 100 %.
+**You should see** `active` four times, `test is successful` in nginx's last line, and no disk at 100 %.
 [What runs on a gateway](../setup/gateway/services.md) says what each service does. `sudo journalctl -u NAME -n 50` says
 why one stopped, and `sudo systemctl restart NAME` starts it. A restart of nginx cuts every visitor's terminal and video.
 
