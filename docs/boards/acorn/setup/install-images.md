@@ -46,7 +46,9 @@ What the two images are is on [the fpgas.online Acorn design](../overview/design
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
-   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
+   $ cd /usr/share/fpgas-online/acorn-pcie/images
+   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 acorn-cle-215p-sqrl_acorn.bit
+   $ cd
    $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    $ echo 1 | sudo tee /sys/bus/pci/rescan
    $ lspci -nn -s 0001:01:00.0
@@ -71,17 +73,20 @@ What the two images are is on [the fpgas.online Acorn design](../overview/design
    Go on only when the checksum on your computer is the one of step 3. This file is the only way back to what the card held. Keep it with the card's name.
 
    :::{danger}
-   **Step 5 replaces the image the card starts from.** If a write goes wrong, JTAG is the only way back. Do not cut the power or restart the Pi until both writes print `RESULT: PASS`.
+   **Step 5 replaces the image the card starts from.** If a write goes wrong, JTAG is the only way back. Do not cut the power or restart the Pi until step 5 has printed `RESULT: PASS` four times.
    :::
 
 5. On the Pi, write the operational image, then the golden one, and check both. Each command starts only if the one before it passed, and each prints `RESULT: PASS`.
 
-   ```console
-   $ cd /usr/share/fpgas-online/acorn-pcie/images
-   $ sudo fpgas-acorn-flash write acorn-cle-215p-sqrl_acorn_operational.bin 0x400000 --idcode 0x3636093 &&
-     sudo fpgas-acorn-flash write acorn-cle-215p-golden-sqrl_acorn_fallback.bin 0x0 --idcode 0x3636093 --i-know-this-writes-golden &&
-     sudo fpgas-acorn-flash verify acorn-cle-215p-sqrl_acorn_operational.bin 0x400000 &&
-     sudo fpgas-acorn-flash verify acorn-cle-215p-golden-sqrl_acorn_fallback.bin 0x0
+   ```bash
+   cd /usr/share/fpgas-online/acorn-pcie/images
+   OPERATIONAL=acorn-cle-215p-sqrl_acorn_operational.bin
+   GOLDEN=acorn-cle-215p-golden-sqrl_acorn_fallback.bin
+   sudo fpgas-acorn-flash write $OPERATIONAL 0x400000 --idcode 0x3636093 &&
+   sudo fpgas-acorn-flash write $GOLDEN 0x0 --idcode 0x3636093 \
+     --i-know-this-writes-golden &&
+   sudo fpgas-acorn-flash verify $OPERATIONAL 0x400000 &&
+   sudo fpgas-acorn-flash verify $GOLDEN 0x0
    ```
 
 6. Take the card's power away, so that the FPGA starts from its flash.
