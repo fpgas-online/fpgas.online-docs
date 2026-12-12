@@ -18,28 +18,27 @@ The Fomu connects to the Pi in two ways. How to fit it is on [How to put a Fomu 
 
 ## The header, pin by pin
 
-Every pin of the Fomu's header is on the Pi's pin of the same number. Each row gives a pin of the Pi's header, the Pi's GPIO, the signal of the Fomu and the iCE40 pin it goes to. Pins that are not in the table reach nothing on the Fomu.
+Every pin of the Fomu's header is on the Pi's pin of the same number. Each row gives a pin of the Pi's header, the Pi's GPIO, the signal of the Fomu and the pin of the iCE40 it goes to. Pins 6, 9, 14, 20, 25, 30, 34 and 39 are ground. The other pins that are not in the table reach nothing on the Fomu.
 
-| Pi pin | Pi GPIO | Signal on the Fomu | iCE40 pin |
-| ------ | ------- | ------------------ | --------- |
-| 2, 4   |         | 5 V ([Power](put-on-pi.md#power-the-pi-gives-it-and-nothing-else-does)) | |
-| 3      | GPIO 2  | debug signal **D1** | 20 |
-| 5      | GPIO 3  | debug signal **D2** | 12 |
-| 7      | GPIO 4  | debug signal **D3** | 11 |
-| 8      | GPIO 14 | serial, Pi to Fomu  | 21 |
-| 10     | GPIO 15 | serial, Fomu to Pi  | 13 |
-| 11     | GPIO 17 | CDONE: high once the FPGA has loaded a design | 7 |
-| 12     | GPIO 18 | debug signal **D4** | 23 |
-| 13     | GPIO 27 | CRESET: low holds the FPGA in reset | 8 |
-| 15     | GPIO 22 | debug signal **D5** | 10 |
-| 18     | GPIO 24 | SPI flash, WP       | 18 |
-| 19     | GPIO 10 | SPI flash, MOSI     | 14 |
-| 21     | GPIO 9  | SPI flash, MISO     | 17 |
-| 22     | GPIO 25 | SPI flash, HOLD     | 19 |
-| 23     | GPIO 11 | SPI flash, CLK      | 15 |
-| 24     | GPIO 8  | SPI flash, CS       | 16 |
-| 26     | GPIO 7  | debug signal **D6** | 9 |
-| 6, 9, 14, 20, 25, 30, 34, 39 | | ground | |
+| Pi pin | GPIO | Signal on the Fomu | iCE40 |
+| ------ | ---- | ------------------ | ----- |
+| 2, 4   |    | 5 V ([Power](put-on-pi.md#power-the-pi-gives-it-and-nothing-else-does)) | |
+| 3      | 2  | debug signal **D1** | 20 |
+| 5      | 3  | debug signal **D2** | 12 |
+| 7      | 4  | debug signal **D3** | 11 |
+| 8      | 14 | serial, Pi to Fomu  | 21 |
+| 10     | 15 | serial, Fomu to Pi  | 13 |
+| 11     | 17 | CDONE: high once the FPGA has loaded a design | 7 |
+| 12     | 18 | debug signal **D4** | 23 |
+| 13     | 27 | CRESET: low holds the FPGA in reset | 8 |
+| 15     | 22 | debug signal **D5** | 10 |
+| 18     | 24 | SPI flash, WP       | 18 |
+| 19     | 10 | SPI flash, MOSI     | 14 |
+| 21     | 9  | SPI flash, MISO     | 17 |
+| 22     | 25 | SPI flash, HOLD     | 19 |
+| 23     | 11 | SPI flash, CLK      | 15 |
+| 24     | 8  | SPI flash, CS       | 16 |
+| 26     | 7  | debug signal **D6** | 9 |
 
 ## Serial (UART) on the GPIO header
 

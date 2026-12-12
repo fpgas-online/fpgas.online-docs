@@ -8,12 +8,18 @@ Run: python -m unittest discover -s tools -p 'test_*.py'
 
 import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
 BOARD = Path(__file__).resolve().parent.parent / "docs" / "boards" / "fomu-evt"
 FOLDER = BOARD / "setup" / "on-pi-figure"
 GROUNDS_OF_A_PI = {6, 9, 14, 20, 25, 30, 34, 39}
+# pin: GPIO, for the pins the Fomu uses
+GPIO_OF_A_PI = dict(
+    [(3, 2), (5, 3), (7, 4), (8, 14), (10, 15), (11, 17), (12, 18), (13, 27)]
+    + [(15, 22), (18, 24), (19, 10), (21, 9), (22, 25), (23, 11), (24, 8), (26, 7)]
+)
 
 
 def load():
@@ -70,6 +76,14 @@ class FomuOnPi(unittest.TestCase):
         for pin in (1, 17):
             self.assertTrue(self.header[pin].startswith("Net-(J1-Pad"), pin)
         self.assertIn("pins 1 and 17, reach nothing on the Fomu", self.page)
+
+    def test_the_wiring_page_names_every_pin_of_the_header_that_reaches_the_fpga(self):
+        page = (BOARD / "setup" / "wiring.md").read_text()
+        rows = re.findall(r"^\| (\d+) +\| (\d+) +\| .* \| (\d+) +\|$", page, re.M)
+        fpga = {net: pin for pin, net in self.layout["circuit"]["U5"].items()}
+        wanted = {pin: fpga[net] for pin, net in self.header.items() if net in fpga and net not in ("GND", "+5V")}
+        self.assertEqual({int(pin): ball for pin, _, ball in rows}, wanted)
+        self.assertEqual({int(pin): int(gpio) for pin, gpio, _ in rows}, GPIO_OF_A_PI)
 
     def test_turned_round_the_5_v_of_the_pi_is_on_a_ground_of_the_fomu(self):
         self.assertEqual(self.header[41 - 2], "GND")

@@ -96,7 +96,7 @@ The ribbons are tested by the `wiring` test of the [check](packages.md), which n
 |---|---|---|
 | LD11 is dark | No power reaches the Arty, or **5V SELECT** is on **REG** with nothing in the power socket | Check the jumper and the USB cable, then try another port of the Pi |
 | LD11 is lit, and `lsusb` does not list `0403:6010` | The cable carries power only, or the power socket feeds the board and the USB cable is not in | Use a USB cable that carries data |
-| The check ends with `no USB Ethernet adapter free for the test` | The adapter is missing, or the Pi uses it for its own network | Plug in an adapter that the Pi does not use itself |
+| The check finds no free USB Ethernet adapter | The adapter is missing, or the Pi uses it for its own network | Plug in an adapter that the Pi does not use itself |
 
 ## Next
 
