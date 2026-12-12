@@ -12,12 +12,12 @@ review: 2026-11-10
 ## Outside documents
 
 - [Fomu Workshop](https://workshop.fomu.im): the getting-started guide.
-- [Fomu hardware design files](https://github.com/im-tomu/fomu-hardware): the board's hardware repository, with the [EVT PCB](https://github.com/im-tomu/fomu-hardware/tree/evt/hardware/pcb) on the `evt` branch.
+- [Fomu hardware design files](https://github.com/im-tomu/fomu-hardware): the board's hardware repository, with the [EVT2 PCB](https://github.com/im-tomu/fomu-hardware/tree/evt2/hardware/pcb) at the `evt2` tag and the later EVT3 on the `evt` branch.
 - [Crowd Supply campaign](https://www.crowdsupply.com/sutajio-kosagi/fomu): the board's campaign page.
 
 ## LiteX and scripts
 
-- [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py): the board's pins and resources.
+- [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py): the names LiteX designs use for the board's pins. [Fomu EVT specifications](specifications.md) says where EVT2 differs.
 - [Hardware verification script](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify_hardware.py): `verify_hardware.py` in the test-designs repository, which drives programming.
 
 ## On this site
