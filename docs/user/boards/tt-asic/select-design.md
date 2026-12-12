@@ -25,6 +25,13 @@ Everyone on the page drives the same board, so a project you select replaces the
    The **Index** field shows its number, and **Clock speed (Hz)** fills in with the project's own clock.
 4. Press **Select**. A project marked with a warning icon has a reason on the icon: hover over it to read it. A project
    marked with a red error icon cannot be selected. **Select** also unticks any **ui_in** buttons you had set.
+
+   ```{figure} ../screenshots/tt-commander-chip-config.png
+   :alt: The Config tab: Project "TinyTapeout 7 Factory Test", Index 1, the Select button, and below them Clock speed, Preset and Set
+
+   The Config tab, with a chip's factory test chosen.
+   ```
+
 5. To use another clock, do it after **Select**. Type it in **Clock speed (Hz)**, or choose a **Preset**. Then press
    **Set**. **Select** sends the project's own clock, so a clock set before it is not used.
 6. Open the **Interact** tab and tick **ui_in**. The buttons 0 to 7 are the project's inputs `ui_in[0]` to `ui_in[7]`:
@@ -32,11 +39,20 @@ Everyone on the page drives the same board, so a project you select replaces the
 7. Tick **uo_out** to see the project's outputs. Press **Reset (R)** to reset the project, or **Clock once (C)** to give
    it one clock pulse.
 
-:::{admonition} Figure to come
-:class: placeholder
+   ```{figure} ../screenshots/tt-commander-chip-interact.png
+   :alt: The Interact tab: ui_in and uo_out ticked, input button 0 pressed and green, uo_out reading 2, 0x02, 0b00000010
 
-The Commander's Config and Interact tabs on a chip board's page. Tracked in [docs issue #188](https://github.com/fpgas-online/fpgas.online-docs/issues/188).
-:::
+   The Interact tab, with input 0 on and the output at 2.
+   ```
+
+## Try it with a chip's own test
+
+On the Tiny Tapeout 7 board, project 1 is the chip's factory test. It counts, so you can see that your inputs arrive:
+
+1. In **Config**, choose "TinyTapeout 7 Factory Test" and press **Select**.
+2. In **Interact**, tick **ui_in** and **uo_out**, and press the input button **0**. **uo_out** goes to 0.
+3. Press **Clock once (C)** a few times. **uo_out** counts up: 0, 1, 2.
+4. Press **Reset (R)**. **uo_out** is 0 again.
 
 ## Check
 
