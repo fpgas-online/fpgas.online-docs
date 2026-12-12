@@ -160,6 +160,17 @@ def pads(footprint, layer="F.Cu"):
     return [[*size, centres] for size, centres in sizes.items()]
 
 
+def nets(footprint):
+    """What each numbered pad of a part is connected to: [[pad, net, x, y]], without the "/" of the sheet."""
+    origin, turn = position(footprint)
+    out = []
+    for pad in every(footprint, "pad"):
+        if pad[1] and every(pad, "net"):
+            at = place(position(pad)[0], origin, turn)
+            out.append([pad[1], every(pad, "net")[0][-1].lstrip("/"), *rounded([at])[0]])
+    return out
+
+
 def corners(pads):
     """The corners of every pad of pads()."""
     return [

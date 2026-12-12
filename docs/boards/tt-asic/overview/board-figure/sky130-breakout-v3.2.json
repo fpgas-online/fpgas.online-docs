@@ -6,7 +6,7 @@
   "sha256": "b09c6a8afe251970f1b41ca8de2dcba66f3878dbfdb068be966390588a30a32c",
   "copyright": "(C) 2025 Pat Deegan, Copyright (C) 2025 Tiny Tapeout",
   "licence": "Apache License 2.0",
-  "changed": "only the outline, some parts and some of the printing are taken from it, redrawn in flat colours"
+  "changed": "12 December 2026: only the outline, some parts and some of the printing are taken from it, redrawn in flat colours"
  },
  "outline": [[161.0, 99.0], [115.0, 99.0], [114.48, 98.93], [114.0, 98.73], [113.59, 98.41], [113.27, 98.0],
    [113.07, 97.52], [113.0, 97.0], [113.0, 51.0], [113.07, 50.48], [113.27, 50.0], [113.59, 49.59],

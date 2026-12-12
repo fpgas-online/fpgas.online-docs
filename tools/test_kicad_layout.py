@@ -23,7 +23,7 @@ BOARD = r"""(kicad_pcb
     (effects (font (size 2 1)) (justify left bottom)))
   (footprint "chip" (layer "F.Cu") (at 10 5 90) (property "Reference" "U1") (attr smd)
     (fp_line (start -2 -1) (end 2 -1) (layer "F.Fab")) (fp_line (start 2 -1) (end 2 1) (layer "F.Fab"))
-    (pad "1" smd rect (at -2 0 90) (size 1 0.5) (layers "F.Cu" "F.Mask"))
+    (pad "1" smd rect (at -2 0 90) (size 1 0.5) (layers "F.Cu" "F.Mask") (net 1 "/ui_in0"))
     (pad "2" smd oval (at 2 0 90) (size 1 0.5) (layers "F.Cu" "F.Mask"))
     (pad "" thru_hole circle (at 0 0) (size 0.2 0.2) (layers "*.Cu")))
   (footprint "bare" (layer "F.Cu") (at 4 8) (property "Reference" "R1") (attr smd dnp)
@@ -51,6 +51,9 @@ class KicadLayout(unittest.TestCase):
         self.assertEqual(pads, [[1, 1.0, 0.5, 90.0, [[10.0, 7.0]]], [0, 1.0, 0.5, 90.0, [[10.0, 3.0]]]])
         corners = [p for pad in kicad.corners(pads) for p in pad]
         self.assertEqual(kicad.rounded(kicad.extent(corners))[0], [9.75, 2.5])
+
+    def test_a_pad_is_known_by_its_net(self):
+        self.assertEqual(kicad.nets(self.chip), [["1", "ui_in0", 10.0, 7.0]])
 
     def test_a_body_is_what_the_layout_draws_or_the_box_around_the_pads(self):
         self.assertEqual(kicad.extent(kicad.body(self.chip)), [(9, 3), (11, 3), (11, 7), (9, 7)])

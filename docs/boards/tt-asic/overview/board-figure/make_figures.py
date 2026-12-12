@@ -180,7 +180,9 @@ def demo_board(name, view, ink):
         out.append(view.circle((x, y), 5.6, "none", f' stroke="{ink["disc"]}" stroke-width="1.8"'))
         out.append(view.words((x2 - 0.4, y1 + 4.4), "pin 1", 11, ink["printing"], anchor="end"))
     out += [board.pads("J1"), view.polygon(parts["J1"]["body"], ink["metal"], f' stroke="{ink["body"]}"')]
-    # the DIP switches: a lever beside each pad of the left side, with the size and the place the layout draws
+    # the DIP switches: a lever beside each pad of the left side, with the size and the place the layout draws. On is the
+    # lever down, towards the board: the arrow at ON in the maker's drawings of both parts that the layout names, the
+    # 193-8MSR (CTS, series 193 data sheet) and the DSPV08LSGET (Kangshen, drawing KE-DSPV-008-S-A)
     out += [board.pads("SW1"), view.polygon(parts["SW1"]["body"], ink["body"])]
     levers = [at for *_, centres in parts["SW1"]["pads"] for at in centres if at[0] < board.centre("SW1")[0]]
     out.append("".join(view.box((x - 0.1, y), (3.0, 1.8), ink["printing"], 1) for x, y in levers))

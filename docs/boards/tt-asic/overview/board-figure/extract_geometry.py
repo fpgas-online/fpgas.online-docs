@@ -19,7 +19,7 @@ import kicad_layout as kicad  # noqa: E402
 
 DEMO = "https://github.com/TinyTapeout/tt-demo-pcb"
 BREAKOUT = "https://github.com/TinyTapeout/breakout-pcb"
-CHANGED = "only the outline, some parts and some of the printing are taken from it, redrawn in flat colours"
+CHANGED = "12 December 2026: only the outline, some parts and some of the printing are taken from it, redrawn in flat colours"
 
 SMALL = re.compile(r"(C|D|F|FB|L|R|U|Y)\d+")  # not a via, a fiducial, a solder bridge or a logo
 
@@ -28,6 +28,7 @@ SMALL = re.compile(r"(C|D|F|FB|L|R|U|Y)\d+")  # not a via, a fiducial, a solder 
 # bodies    (x1, y1, x2, y2) in the part's own frame, where the layout's drawing of the part holds more than its body:
 #           the levers of the DIP switches, the pin 1 mark of the display, the pins of a PMOD socket, two sockets in one
 #           footprint. The numbers are from that same drawing (the layer F.Fab of the footprint).
+# nets      the parts whose nets are kept, so that a test can tell one socket or switch from another
 # words     the printing that the figure shows
 BOARDS = {
     "demo-board-v3.2": {
@@ -36,8 +37,9 @@ BOARDS = {
             "path": "tinytapeout-demo.kicad_pcb",
             "commit": "d830790ca1dc9b7cfdb0bc341b329b2fcda0a943",
             "sha256": "9374f5001465dd7ef4009351f0c3963d2cb3321e313f4bb7033535036c93753f",
-            "copyright": "(C) 2025 Pat Deegan",
+            "copyright": "(C) 2025 Pat Deegan, (C) 2025 TinyTapeout",
         },
+        "nets": "J11 J12 J13 SW1",
         "named": "J1 U2 U3 U4 SW1 SW2 SW3 SW4 J5 J11 J12 J13 J14 J16 J7 J8 J10 J9 J6 J4 MT1 MT2 D3 D4 D5 Y1 U1",
         "bodies": {
             "SW1": (-4.8, -11.6, 4.6, 11.6),
@@ -49,7 +51,7 @@ BOARDS = {
             "J5 right": (36.1, 7.6, 39.9, 22.3),
         },
         "words": "Tiny Tapeout|v3.2|INPUT|CLOCK|RESET|BOOT|BIDIR|OUTPUT|ui_in|uio|uo_out|RP2350B|ANALOG|ADC|"
-        "RUN|BREAKOUT|0|1|2|3|4|5|6|7",
+        "RUN|BREAKOUT|USB|3v3|RP2|0|1|2|3|4|5|6|7",
     },
     "fpga-breakout-v2.0": {
         "source": {
@@ -94,6 +96,8 @@ def geometry(board, spec):
         name = kicad.name(footprint)
         if name in named:
             parts[name] = part = {"body": kicad.body(footprint, bodies.get(name)), "pads": kicad.pads(footprint)}
+            if name in spec.get("nets", "").split():
+                part["nets"] = kicad.nets(footprint)
             if not kicad.fitted(footprint):
                 part["not fitted"] = True
             if name == "U2" and "SW1" in named:  # the display: its seven segments
