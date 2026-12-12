@@ -38,9 +38,18 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-OURS = re.compile(r"^https?://(github\.com/(fpgas-online|mithro)(/|$)|([a-z0-9-]+\.)*fpgas\.online([:/?#]|$))", re.I)
+OURS = re.compile(
+    r"^https?://("
+    r"((www\.)?github\.com|raw\.githubusercontent\.com|ghcr\.io)/(fpgas-online|mithro)(/|$)"
+    r"|(fpgas-online|mithro)\.github\.io([:/?#]|$)"
+    r"|([a-z0-9-]+\.)*fpgas\.online([:/?#]|$))",
+    re.I,
+)
 # https://welland.fpgas.online/fpgas/pi-sw2-p34.html, https://tinytapeout.fpgas.online/board/fpga-2/
-LIVE_BOARD_PAGE = re.compile(r"^https?://[a-z0-9-]+\.fpgas\.online/(fpgas/pi[a-z0-9-]*\.html|board/[a-z0-9-]+/?)$", re.I)
+LIVE_BOARD_PAGE = re.compile(
+    r"^https?://((welland|ps1)\.fpgas\.online/fpgas/pi[a-z0-9-]*\.html|tinytapeout\.fpgas\.online/board/[a-z0-9-]+/?)$",
+    re.I,
+)
 RATE_LIMITED = re.compile(r"^429\b")  # the info starts with the status: "429 Client Error: ..."
 NOT_JUDGED = re.compile(r"^(429|5\d\d)\b")  # "500 Server Error: ...": the server did not say whether the link works
 OUR_GITHUB = re.compile(r"^https?://github\.com/(fpgas-online|mithro)(/|$)", re.I)
