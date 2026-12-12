@@ -90,8 +90,10 @@ class NeTV2Programming(unittest.TestCase):
     def test_the_alt_text_names_the_wires_and_is_the_same_in_both_themes(self):
         one, other = re.findall(r"^:alt: (.+)$", (NETV2 / "overview" / "programming.md").read_text(), re.M)
         self.assertEqual(one, other)
-        said = re.findall(r"(\w+) on (GPIO\d+), pin (\d+)", one)
-        self.assertEqual(said, [(w.signal, w.gpio, str(w.pin)) for w in self.figure.jtag()])
+        self.assertLessEqual(len(one), 150)
+        wires = self.figure.jtag()
+        self.assertEqual(re.findall(r"\d+", one), [str(w.pin) for w in wires])
+        self.assertEqual(re.findall(r"TCK|TMS|TDI|TDO|SRST", one), [w.signal for w in wires])
 
     def test_the_words_of_a_card_stay_inside_it(self):
         for _, cards in self.figure.TOOLS:
