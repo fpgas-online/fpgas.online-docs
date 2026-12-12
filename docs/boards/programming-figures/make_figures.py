@@ -24,7 +24,7 @@ BOARDS = {
         ("On any card", "With our design running"),
         (
             (("openFPGALoader", "or OpenOCD"), ("spi_flash.py",)),
-            (("GPIO pins to P1", "a cable from the Pi's header"), ("PCIe", "the card's M.2 slot")),
+            (("GPIO pins to P1", "a cable from the Pi"), ("PCIe", "the card's M.2 slot")),
             (("JTAG",), ("PCIe reads and writes",)),
             (("FPGA SRAM", LOST), ("SPI flash", KEPT)),
         ),

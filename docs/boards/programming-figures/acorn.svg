@@ -15,7 +15,7 @@
 <text x="14" y="161" font-size="13" letter-spacing="1" fill="#57606a">CONNECTION</text>
 <rect x="14" y="170" width="278" height="70" rx="8" fill="#fde8d4"/>
 <text x="153" y="199" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">GPIO pins to P1</text>
-<text x="153" y="221" font-size="16" text-anchor="middle" fill="#1b1f24">a cable from the Pi's header</text>
+<text x="153" y="221" font-size="16" text-anchor="middle" fill="#1b1f24">a cable from the Pi</text>
 <rect x="308" y="170" width="278" height="70" rx="8" fill="#fde8d4"/>
 <text x="447" y="199" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">PCIe</text>
 <text x="447" y="221" font-size="16" text-anchor="middle" fill="#1b1f24">the card's M.2 slot</text>
