@@ -105,6 +105,44 @@ class Broken(unittest.TestCase):
             self.assertEqual(c.main(["check_links.py", str(path)]), 1)
 
 
+class RawFiles(unittest.TestCase):
+    PAGE = "https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/ssh.cfg"
+    RAW = "https://raw.githubusercontent.com/fpgas-online/fpgas.online-infra/main/ansible/ssh.cfg"
+
+    def test_a_files_page_is_checked_as_the_file(self):
+        for uri in (self.PAGE, self.PAGE + "#L3", self.PAGE + "?plain=1#L3"):
+            self.assertEqual(c.raw_file(uri), self.RAW, uri)
+
+    def test_every_other_link_is_checked_as_it_is(self):
+        for uri in (
+            "https://github.com/fpgas-online/fpgas.online-infra",
+            "https://github.com/fpgas-online/fpgas.online-infra/tree/main/ansible",
+            "https://github.com/fpgas-online/fpgas.online-infra/issues/1",
+            "https://github.com/fpgas-online/fpgas.online-infra/blob/",
+            "https://example.org/https://github.com/a/b/blob/main/c",
+            self.RAW,
+        ):
+            self.assertIsNone(c.raw_file(uri), uri)
+
+    def test_a_raw_address_is_turned_back_into_the_page(self):
+        self.assertEqual(c.github_page(self.RAW), self.PAGE)
+        self.assertEqual(c.github_page("https://digilent.com/x"), "https://digilent.com/x")
+
+    def test_a_missing_file_of_ours_fails(self):
+        ours, others, ask = c.broken([line(self.RAW)])
+        self.assertEqual((len(ours), others, ask), (1, [], []))
+
+    def test_a_file_of_ours_that_was_not_judged_is_asked_of_the_api_by_its_page(self):
+        for info in ("500 Server Error: x", "429 Client Error: Too Many Requests"):
+            ours, others, ask = c.broken([line(self.RAW, info=info)])
+            self.assertEqual((ours, others), ([], []), info)
+            self.assertEqual([uri for _, uri in ask], [self.PAGE], info)
+
+    def test_the_link_check_uses_it(self):
+        conf = (Path(__file__).parents[1] / "docs" / "conf.py").read_text(encoding="utf-8")
+        self.assertIn('app.connect("linkcheck-process-uri", lambda app, uri: raw_file(uri))', conf)
+
+
 class Answers:
     """A recorded run of GitHub API answers: get(path) returns the next one; the paths and waits are kept."""
 
