@@ -24,9 +24,11 @@ Only boards that are connected can be used. The index of [tinytapeout.fpgas.onli
 shows which are connected; no page of this site lists them.
 
 Under **Tiny Tapeout ASIC boards** each board has its own card, named by its chip and its USB serial number: "Tiny
-Tapeout 7, board ...". Two boards with the same chip are two cards. The boards you can use come first, with **Use this
-board** and the time their boot check passed. A card that shows "not connected", or a status and "Read about it", opens
-a page with no controls.
+Tapeout 7, board ...", or for a newer chip "Tiny Tapeout board ... (ttgf0p2)". Two boards with the same chip are two
+cards.
+
+The boards you can use come first, with **Use this board** and the time their boot check passed. A card that shows
+"not connected", or a status and "Read about it", opens a page with no controls.
 
 ## The board's page
 
