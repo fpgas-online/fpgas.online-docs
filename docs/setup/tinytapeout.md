@@ -56,7 +56,7 @@ The daemon's [README](https://github.com/fpgas-online/fpgas.online-tt/blob/main/
 
 **What a board is comes from the board.** The Pi's [check at start](../verify/tt-fpga.md) asks the board what it carries and reports it. The daemon reads that report on its Pi, and the site gets it from the [fleet's reports](webapp.md). No file says which board is on which Pi, so a board may be moved to another Pi or switch port and needs no change anywhere.
 
-**Where a board is comes from its Pi.** The Pi's name, such as `pi-sw1-p7`, holds its switch and port. From that name the site makes the Pi's address, the address of its camera, and the port whose power the Reset button [cuts and restores](network/power-cycle.md).
+**Where a board is comes from its Pi.** The Pi's name, such as `pi-sw1-p7`, holds its switch and port. From that name the site makes the Pi's address, the address of its camera, and the port whose power the **Power-cycle board** button [cuts and restores](network/power-cycle.md).
 
 **Words about a board come from a list.** Its title, its description and its page's address are in `tt_boards`, in the inventory of [fpgas.online-infra](https://github.com/fpgas-online/fpgas.online-infra). An entry for a board names it by the USB serial on its label. An entry for a kind of chip names the chip's shuttle. A deploy writes the list to `/etc/fpgas-online/tt-boards.yaml` on the gateway and loads it into the site. A board without an entry is shown all the same.
 
