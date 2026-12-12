@@ -45,9 +45,14 @@ $ vlc https://welland.fpgas.online/live/HOST.m3u8
 
 ## What the camera points at
 
-On an Acorn host the camera points at the board's LEDs. The lens sits 60 mm above the card, over the LEDs at its end
-([The camera over an Acorn](../../boards/acorn/overview/camera.md)).
+Each row gives a kind of board and what its video shows. How much of the board is in view differs by host: the thumbnail on the site's list page shows it before you open a board.
 
-A host with no camera of its own can send the picture of a USB HDMI grabber instead. On a NeTV2 host that is the
-board's HDMI output, not a view of the board. Which NeTV2 hosts have which, and what the other boards' cameras show, are
-[docs issue #189](https://github.com/fpgas-online/fpgas.online-docs/issues/189).
+| Board | What the video shows |
+| ----- | -------------------- |
+| Acorn | The four user LEDs at the card's end. The lens sits 60 mm above them ([The camera over an Acorn](../../boards/acorn/overview/camera.md)). |
+| Arty A7 | A part of the board. |
+| Fomu EVT | The upper face, with the RGB LED and the touch pads. |
+| NeTV2 | The board's HDMI output, through a USB grabber. It is black until a design drives that output. |
+| Tiny Tapeout | A part of the demo board from above. On most hosts the seven-segment display is in view. |
+
+A host without a camera or a grabber has no video.
