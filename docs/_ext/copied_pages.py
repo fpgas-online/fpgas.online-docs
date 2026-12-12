@@ -6,7 +6,8 @@ the copy is undone by the next sync, and a comment is not on the rendered page. 
 
 - a page copied whole: the theme's two buttons open the source file in its own repository;
 - a page generated from a WRAPPERS row: no single file holds its text, so it has no edit button;
-- a page written here that includes a copied file: its buttons stay, because the page itself is here.
+- a page written here that includes a copied file or shows a copied picture: its buttons stay, because the page itself
+  is here.
 
 All three get a line at the end of the page (docs/_templates/page.html) that names the repository. A page with
 nothing copied on it is left alone. A comment of the sync that none of the forms below matches stops the build, so
@@ -78,10 +79,14 @@ def origin(text: str, name: str) -> Origin | None:
 
 def included_origin(path: Path) -> Origin | None:
     """The origin of a file that a page includes: its own comment, or the SOURCE file beside it."""
-    found = origin(path.read_text(encoding="utf-8"), path.as_posix())
+    return origin(path.read_text(encoding="utf-8"), path.as_posix()) or source_origin(path)
+
+
+def source_origin(path: Path) -> Origin | None:
+    """The origin that the SOURCE file beside a file names. A picture carries no comment of its own."""
     source = path.parent / "SOURCE"
-    if found or not source.is_file():
-        return found
+    if not source.is_file():
+        return None
     m = SOURCE.search(source.read_text(encoding="utf-8"))
     if not m:
         raise ExtensionError(f"{source}: docs/_ext/copied_pages.py does not know this form of a SOURCE file")
@@ -99,13 +104,16 @@ def notice(page: Origin | None, parts: list[Origin]) -> str:
     return ""
 
 
-def for_page(srcdir: Path, source: str, dependencies: set[str]) -> tuple[Origin | None, list[Origin]]:
-    """The page's own origin, or else those of the Markdown files it includes (paths relative to srcdir)."""
+def for_page(srcdir: Path, source: str, dependencies: set[str],
+             pictures: set[str] = frozenset()) -> tuple[Origin | None, list[Origin]]:
+    """The page's own origin, or else those of the Markdown files it includes and the pictures it shows (paths relative
+    to srcdir)."""
     page = origin((srcdir / source).read_text(encoding="utf-8"), source)
     if page:
         return page, []
     files = (srcdir / posixpath.normpath(d) for d in sorted(dependencies) if d.endswith((".md", ".inc")))
-    return None, sorted({o for o in map(included_origin, files) if o})
+    parts = {*map(included_origin, files), *(source_origin(srcdir / p) for p in pictures)}
+    return None, sorted(o for o in parts if o)
 
 
 def _context(app, pagename, templatename, context, doctree):
@@ -113,7 +121,8 @@ def _context(app, pagename, templatename, context, doctree):
         return  # the search page and the index have no source
     srcdir = Path(app.srcdir)
     source = Path(app.env.doc2path(pagename)).relative_to(srcdir).as_posix()
-    page, parts = for_page(srcdir, source, app.env.dependencies.get(pagename, set()))
+    pictures = {path for path, (pages, _) in app.env.images.items() if pagename in pages}
+    page, parts = for_page(srcdir, source, app.env.dependencies.get(pagename, set()), pictures)
     context["copied_notice"] = notice(page, parts)
     if page and page.path:
         # the theme runs str.format() on these two

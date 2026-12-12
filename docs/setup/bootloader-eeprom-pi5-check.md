@@ -1,3 +1,10 @@
+---
+type: how-to
+owner: documentation maintainers
+reader: someone who looks after a fleet Raspberry Pi 5 and wants to know whether its bootloader is locked
+review: 2027-01-12
+---
+
 # Bootloader EEPROM on a Raspberry Pi 5: check it (nothing is changed)
 
 **You have a Raspberry Pi 5 of the fleet and want to know whether its

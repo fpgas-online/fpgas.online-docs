@@ -1,3 +1,10 @@
+---
+type: landing
+owner: documentation maintainers
+reader: someone who wants to know how the platform works
+review: 2027-01-12
+---
+
 # Setup
 
 How the platform works, independent of any one board or site: how the hosts

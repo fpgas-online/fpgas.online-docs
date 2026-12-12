@@ -1,3 +1,10 @@
+---
+type: explanation
+owner: documentation maintainers
+reader: someone who looks after the web application or changes its code
+review: 2027-01-12
+---
+
 # The web application
 
 One Django project, `pib`, is the whole web tier. On `fpgas.online` and the

@@ -1,3 +1,10 @@
+---
+type: explanation
+owner: documentation maintainers
+reader: someone who looks after tinytapeout.fpgas.online or changes its code
+review: 2027-01-12
+---
+
 # The Tiny Tapeout stack
 
 `https://tinytapeout.fpgas.online/` is the public front end for the Tiny Tapeout

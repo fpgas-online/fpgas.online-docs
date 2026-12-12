@@ -1,21 +1,22 @@
 ---
 type: how-to
 owner: documentation maintainers
-reader: someone with a Compute Module 4 or 5 in a Compute Blade who wants to know whether its bootloader needs anything
+reader: someone with a Compute Module in a Compute Blade who wants to know whether its bootloader needs anything
 review: 2027-01-12
 ---
 
 # How to check the bootloader of a Compute Module in a blade
 
-This page is for a Compute Module 4 or 5 in a Compute Blade. It says whether the
+This page is for a Compute Module 5 in a Compute Blade. It says whether the
 module's bootloader needs anything. It changes nothing on the blade. A Raspberry
 Pi 5 has [its own page](bootloader-eeprom-pi5.md).
 
 ## What you need
 
 - A login on the blade.
-- A blade other than pi14 at ps1 and pi18 at ps1. On those two, the command
-  below [hangs until the blade restarts](https://github.com/fpgas-online/fpgas.online-test-designs/issues/211).
+- A Compute Module 5. On both Compute Module 4 blades that were tried (pi14 at ps1 and pi18 at ps1), `vcgencmd`
+  [hangs and does not return](https://github.com/fpgas-online/fpgas.online-test-designs/issues/211), and why is
+  not known. Do not run the command below on a Compute Module 4 that somebody else is using.
 
 ## Steps
 
