@@ -14,10 +14,10 @@ This page does not cover loading a design.
 
 ## The board
 
-A Tiny Tapeout chip demo board is a fabricated Tiny Tapeout shuttle chip, real sky130 silicon, on a Tiny Tapeout demo PCB.
+A Tiny Tapeout chip demo board is a manufactured Tiny Tapeout shuttle chip on a Tiny Tapeout demo PCB.
 The PCB carries an RP2 microcontroller running the Tiny Tapeout MicroPython SDK.
 The SDK selects the project inside the chip, drives its clock and reset, and bridges the board to USB.
-The controller is an **RP2040** on demo board **v2** (TT06 to TT08) and an **RP2350** on **v3** (TT09 and later).
+The controller is an **RP2040** on demo board **v2** (TT06 to TT08) and an **RP2350** on **v3** (TT09 and later, TTSKY and TTGF).
 
 :::{admonition} Figure to come
 :class: placeholder
