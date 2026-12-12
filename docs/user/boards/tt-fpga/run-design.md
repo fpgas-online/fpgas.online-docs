@@ -55,4 +55,4 @@ outputs change as you set the inputs.
 
 ## Next
 
-- [How to load your own bitstream](own-bitstream.md)
+- [How to run your own design](own-bitstream.md)

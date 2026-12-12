@@ -54,4 +54,4 @@ Which build a board can run depends on both the controller and the shuttle.
 
 The TT03p5 chip is not supported by SDK 2.0 or later.
 It has no chip ROM to identify itself from, so its board identifies the shuttle from `/shuttles/tt03p5.json` and `rom_fallback.txt` on its file system.
-The web Commander does not support demo-board firmware 1.2.x: tt-commander-app [#9](https://github.com/fpgas-online/tt-commander-app/issues/9).
+The web Commander's current release does not drive demo-board firmware 1.2.x. While such a board passes its boot check, its page shows the [legacy Commander](https://github.com/fpgas-online/tt-commander-app/releases/tag/legacy-embed-v0.1.0) instead.

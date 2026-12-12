@@ -29,7 +29,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 
 | Letter | Part | What it is for |
 | ------ | ---- | -------------- |
-| A      | USB contacts | Plug into a USB port of the Pi. The contacts are on the upper face only. |
+| A      | USB contacts | Take the cable to a USB port of the Pi. The contacts are on the upper face only. |
 | B      | FPGA | The Lattice iCE40UP5K that runs the design. |
 | C      | SPI flash | Stores the bitstream, and keeps it without power. |
 | D      | RGB LED | One red, green and blue light, 1 mm square, driven by the design. |
@@ -45,7 +45,7 @@ The drawing is adapted from the [EVT2 board layout](https://github.com/im-tomu/f
 
 ## How it sits on its Raspberry Pi
 
-The Fomu EVT connects to the Pi in two ways. The first is the GPIO header: the Fomu sits on the Pi's 40-pin header, which carries reset, CDONE, the SPI flash and the UART. The second is USB: the Fomu's USB-A connector plugs into the Pi's USB port, through an inline [USB analyser](usb-analysers.md) when one is fitted.
+The Fomu EVT connects to the Pi in two ways. The first is the GPIO header: the Fomu sits on the Pi's 40-pin header, which carries power, reset, CDONE, the SPI flash and the UART. The second is USB: a cable goes from the Fomu's USB plug to a USB port of the same Pi, through an inline [USB analyser](usb-analysers.md) when one is fitted. Which way round it goes, and what may give it power, is on [How to put a Fomu EVT on its Raspberry Pi](../setup/put-on-pi.md).
 
 The USB interface is live only when the DFU bootloader or a USB-enabled bitstream is loaded. The custom test bitstreams (UART echo, GPIO loopback) do not include USB, so the Fomu disappears from USB after programming. That is expected, not a fault. The board then has no USB serial device. It does have a serial port: two pins on the GPIO header, opened as `/dev/serial0` on the Pi.
 

@@ -17,7 +17,7 @@ This procedure is waiting for its run: [test-designs issue #248](https://github.
 
 ## What you need
 
-- The three PMOD ribbon cables, HAT JA to Arty JA, JB to JB and JC to JC ([Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#pmod-cables)).
+- The three PMOD ribbon cables, HAT JA to Arty JA, JB to JB and JC to JC ([How to connect an Arty A7 to its Raspberry Pi](../setup/connect.md)).
 - The fpgas.online apt repository on the Raspberry Pi: [How to install the Arty A7 packages](../setup/packages.md). Step 1 installs the debug tool, which `fpgas-online-arty` does not bring.
 - Nothing else on the Pi using SPI0: the test takes the bus away from it.
 
@@ -29,7 +29,7 @@ This procedure is waiting for its run: [test-designs issue #248](https://github.
    $ sudo apt install fpgas-online-arty-debug
    ```
 
-2. On the Raspberry Pi, run the test. It unloads the SPI kernel modules `spidev` and `spi_bcm2835` itself, which frees GPIO7-11, then loads the loopback design and runs its host script. GPIO7-11 carry HAT JA pin 1 (GPIO8) and HAT JB pins 1-4 (GPIO7 and the shared GPIO9, GPIO10 and GPIO11).
+2. On the Raspberry Pi, run the test. It unloads the SPI kernel modules `spidev` and `spi_bcm2835` itself, which frees GPIO7-11 and stays so until the Pi starts again. It then loads the loopback design and runs its host script. GPIO7-11 carry HAT JA pin 1 (GPIO8) and HAT JB pins 1-4 (GPIO7 and the shared GPIO9, GPIO10 and GPIO11).
 
    ```console
    $ sudo fpgas-arty-debug test pmod
@@ -37,7 +37,7 @@ This procedure is waiting for its run: [test-designs issue #248](https://github.
 
 ## Check
 
-- The test passes when its host script exits 0, so `echo $?` prints `0`.
+- The test passes when its host script exits 0, so `echo $?`, run straight after it, prints `0`.
 
 ## If it fails
 
