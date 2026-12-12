@@ -10,5 +10,5 @@ Each row of the table is one pin, with its signal on P2 and on P1, named after t
 ```
 
 :::{warning}
-**The VCC (3.3 V) wire of both P1 and P2 must never be connected to the host.** Cut it back and insulate it. Connected, the card would feed its own 3.3 V into the Pi's header. What that does to a Pi or to the card has not been tested.
+**The VCC (3.3 V) wire of both P1 and P2 must never be connected to the host.** Cut it back and insulate it. Connected, it would join the card's 3.3 V supply to the host's header.
 :::

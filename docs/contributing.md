@@ -142,9 +142,10 @@ numbers), `pdfinfo` (also poppler-utils) to find a wide picture's sheet, and
 ## Changing the Acorn's wiring
 
 The Acorn's wiring sheets, cable pictures, pin tables and parts lists are generated in fpgas.online-test-designs from one
-file, `docs/wiring/acorn/wiring.toml`. Change that file there, never the copy here. The commands are in
+file, `docs/wiring/acorn/wiring.toml`. Change that file there, never the generated files here. The commands are in
 [Changing the wiring](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/wiring/acorn/README.md#changing-the-wiring). The daily sync then opens
-a pull request here with the new pages and pictures.
+a pull request here with the changed pages and pictures. A new picture or page also needs its row in
+`tools/sync_repos.py`.
 
 ## Something you could not settle
 
