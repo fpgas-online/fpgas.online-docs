@@ -23,10 +23,31 @@ article[role=main] table.docutils.nowrap th {
    content the full width only below 48em, so the band between has a rule of
    its own after this one. */
 @media (min-width: 63em) {
+  /* Each level of the menu is indented further, so its entries wrap more the
+     deeper it is opened. The menu gets wider with the deepest level that is
+     open and visible (Furo's checkbox of each entry), never more than about a
+     quarter of the window, and narrow again when the levels are closed. */
   .sidebar-drawer {
-    flex: 0 0 15em;
-    width: 15em;
+    --menu: 15em;
+    --menu-now: max(15em, min(var(--menu), 26vw));
+    flex: 0 0 var(--menu-now);
+    width: var(--menu-now);
     justify-content: flex-start;
+  }
+  .sidebar-container {
+    width: 100%;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked) {
+    --menu: 17em;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked ~ ul > .toctree-l3 > .toctree-checkbox:checked) {
+    --menu: 19em;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked ~ ul > .toctree-l3 > .toctree-checkbox:checked ~ ul > .toctree-l4 > .toctree-checkbox:checked) {
+    --menu: 21em;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked ~ ul > .toctree-l3 > .toctree-checkbox:checked ~ ul > .toctree-l4 > .toctree-checkbox:checked ~ ul > .toctree-l5 > .toctree-checkbox:checked) {
+    --menu: 24em;
   }
   /* without this a wide table widens the whole page instead of scrolling in its own box */
   .main {
