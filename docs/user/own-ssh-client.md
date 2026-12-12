@@ -31,7 +31,7 @@ Whatever you write on a host is gone after its next reset.
    $ ssh -p PORT pi@welland.fpgas.online
    ```
 
-   It works from a network with IPv4, with IPv6 or with both.
+   On welland and the Tiny Tapeout site this works over IPv4 and over IPv6. ps1 has only IPv4.
 3. The first time you connect, `ssh` asks whether to continue connecting. Type `yes`.
 4. Give the password. On welland and on the Tiny Tapeout site the page shows it next to the command. On ps1, `ssh`
    prints it in a banner before it asks for it.

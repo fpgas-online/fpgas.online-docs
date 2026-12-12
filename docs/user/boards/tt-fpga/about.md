@@ -32,7 +32,7 @@ The tab **Linux shell**, beside **Commander**, is a terminal on the Pi that carr
 serial port in it. The Commander uses that port, for everyone on the page. **Restart the shell** ends the terminal and
 opens another.
 
-A board has these controls only while its boot check passed. Otherwise its page says why not, and what helps
+A board has these controls once its boot check has passed. Until then its page says why not, and what helps
 ([When a board cannot be used](../tt-asic/about.md#when-a-board-cannot-be-used)).
 
 **Accessing directly** has the camera's address for your own player and the command for
