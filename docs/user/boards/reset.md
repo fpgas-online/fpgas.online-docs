@@ -27,7 +27,8 @@ included.
 
 On welland, the status box shows the host's boot messages, and the terminal connects again by itself. On ps1, press
 **reconnect** and **reset ssh**: the terminal shows a prompt. On tinytapeout.fpgas.online, the status log shows
-`power-cycle: done`, and the status pill shows the board again.
+`power-cycle: done`, and the status pill shows the board again. If you load the page too early, it says "This board is
+not ready". Wait a few minutes and load it again. Press the button a second time only if the page tells you to.
 
 ## If it fails
 

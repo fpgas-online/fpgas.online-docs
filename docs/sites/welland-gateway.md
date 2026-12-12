@@ -9,7 +9,8 @@ review: 2026-11-10
 
 **You look after welland and want to know what its gateway, tweed, serves, and how to reach a Pi through it**.
 Deploying to it is [The gateway host](../setup/gateway.md). Who may log in, with which keys, is [Accounts and
-logins](../setup/access.md).
+logins](../setup/access.md). What is wrong at welland at this moment is on [the management
+page](https://welland.fpgas.online/management/), failures first, with no login.
 
 ## What the gateway provides
 

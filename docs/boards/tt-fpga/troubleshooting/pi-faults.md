@@ -11,6 +11,8 @@ review: 2026-11-10
 
 Which pins are shared is on [Tiny Tapeout FPGA demo board wiring to a Raspberry Pi](../setup/wiring.md#shared-gpios-of-ja-and-jb). The faults of the board itself are on [Tiny Tapeout FPGA demo board faults](board-faults.md).
 
+A PMOD test drives the board's pins. On a site, see first that no visitor is using the board.
+
 What you see is the symptom, Likely cause the reason, and Fix what to do.
 
 | What you see | Likely cause | Fix |

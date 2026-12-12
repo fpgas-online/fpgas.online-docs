@@ -24,7 +24,8 @@ that a design can be loaded, driven and watched from anywhere.
 - Set up a board on a Raspberry Pi at my bench: [Boards](boards/index.md), then the board's own pages.
 - Check that a board on a Raspberry Pi works: [Checking a board: fpgas-verify](verify/fpgas-verify.md).
 - Know what a repository is for: [Repositories](repositories.md).
-- Keep a site running: [Admin documentation](admin/index.md).
+- Find out why a board or the site does not work: [When something does not work](admin/when-it-does-not-work.md).
+- Keep a site running: [How to maintain it](admin/maintain.md).
 
 ```{toctree}
 :hidden:

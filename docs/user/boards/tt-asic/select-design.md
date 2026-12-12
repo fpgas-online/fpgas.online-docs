@@ -20,7 +20,7 @@ Everyone on the page drives the same board, so a project you select replaces the
 
 1. On the index, under **Tiny Tapeout ASIC boards**, press **Use this board** on the board's card. A card that shows
    "not connected", or a status and "Read about it", has no controls: choose another card.
-2. In the Commander, open the **Config** tab.
+2. In the Commander, beside the camera or on a phone under it, open the **Config** tab.
 3. Click the **Project** field and choose a project from the list. Type part of a title or an author to narrow the list.
    The **Index** field shows its number, and **Clock speed (Hz)** fills in with the project's own clock.
 4. Press **Select**. A project marked with a warning icon has a reason on the icon: hover over it to read it. A project
@@ -71,7 +71,8 @@ a decimal number, a hexadecimal number and eight binary digits. The row changes 
 | What you see | Likely cause | Fix |
 |---|---|---|
 | a card with "not connected", or the board page's banner "This board is not connected" | no board's boot check reports it | choose a connected board on the index |
-| the board page says "This page offers no controls for the board until its Raspberry Pi's boot check has read it and passed" | the board's boot check has not passed | choose another board, or come back later |
+| the board page says "This board is not ready" | its Raspberry Pi is restarting, or its boot check is running | do what the page says, usually to load it again in a few minutes |
+| the board page says "This board is not offered" | a boot check did not pass | read what the page says helps, or choose another board ([When a board cannot be used](about.md#when-a-board-cannot-be-used)) |
 | the status pill reads "Pi offline" | the board's Pi is off or restarting | wait two minutes, then reload; if it stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
 | the status pill reads "board not detected", or the Commander shows "The Pi is reachable but no Tiny Tapeout board is detected on it. Try "Power-cycle board" on the page." | the Pi cannot see the board | press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
 | "Connecting to the board…" stays on screen | the page has not reached the board yet | wait; if it stays, reload the page |
