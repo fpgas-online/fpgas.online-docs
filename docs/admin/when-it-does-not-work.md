@@ -41,8 +41,9 @@ A mouse held on a mark shows the reason. On a phone, open the Pi's own page inst
 the row whose stage is `fpga-verified`.
 
 A host's name says where it is plugged in: `pi-swS-pP` is switch `S`, port `P`, and its address is `10.21.S.P`. In the
-commands below, put your host's name and numbers in place of these. [Logging in](../setup/access/logging-in.md) has the
-`ssh` command for the gateway and for a Pi.
+commands below, put your host's name and numbers in place of these. The page of the visitor's
+board names its host. [Logging in](../setup/access/logging-in.md) has the `ssh` command for a Pi and for the gateway,
+which is called `tweed` there.
 
 ## One board
 
@@ -57,7 +58,8 @@ For any other board, see on the gateway when the picture last arrived:
 $ stat -c '%y' /srv/streams/hls/source/pi-swS-pP.m3u8; date
 ```
 
-**You should see** two times a few seconds apart. The picture arrives, so ask the visitor to load the page again.
+**You should see** two times a few seconds apart. The picture arrives, so ask the visitor to load the page again. If it is
+still black, the camera sees nothing, for example because its lens is covered: [stop here](#when-you-have-to-stop).
 
 **If the first time is old, or there is no such file,** the Pi sends nothing. On the Pi:
 
@@ -66,22 +68,23 @@ $ systemctl status fpgas-cam
 ```
 
 - `active (running)`: it has a camera and tries to send. `journalctl -b -u fpgas-cam` has its messages.
+  Copy the last ones, and [stop here](#when-you-have-to-stop).
 - `status=78`: it found no camera. Somebody at the site has to look: [stop here](#when-you-have-to-stop).
 
 [The camera on a Pi host](../setup/pi/camera.md) says how the picture travels.
 
 ### My upload worked, but the board does not react
 
-**Look first:** did the visitor load the file? The upload only copies it to the Pi. A command in the page's terminal
-loads it into the FPGA.
+**Look first:** did the visitor load the file? On welland's board pages the upload only copies it to the Pi. A command in
+the page's terminal loads it into the FPGA. On a Tiny Tapeout page, **Upload & load** does both.
 
 **You should see,** on an Arty A7 or an Acorn, a last line that ends with `done 1`. Send the visitor the page for the board:
 [Arty A7](../user/boards/arty-a7/load.md), [Acorn](../user/boards/acorn/load.md) or [NeTV2](../user/boards/netv2/load.md).
 
-**On an Acorn,** a load without the page's detach step makes the Pi restart. The upload is then gone, and the visitor
+**On an Acorn, or a NeTV2 on a Pi 5,** a load without the page's detach step makes the Pi restart. The upload is then gone, and the visitor
 has to start again from the first step.
 
-**If the load ends with `done 0`,** the FPGA did not take the design. Most often the file was built for another FPGA.
+**If the load ends with `done 0`,** the FPGA did not take the design. Ask which FPGA the file was built for.
 
 ### My board is gone from the list
 
@@ -90,10 +93,16 @@ If every board is gone, go to [All boards are gone from the list](#all-boards-ar
 
 | State | Meaning | What to do |
 |---|---|---|
-| ⟳ checking | the Pi started, and tests its board | wait a few minutes |
+| ⟳ checking | the Pi started, and tests its board | wait, half an hour at most. Then power-cycle it once |
 | ● operational | the board is on the list | ask the visitor to load the list again |
-| ! needs attention | the check did not pass, or the Pi stopped checking in | read the reason, and look it up in [Common failures](../verify/common-failures.md) |
+| ! needs attention | something is wrong; the mark's reason says what | the next table |
 | ○ missing | not heard from for hours | go to [The board does not come back after a Reset](#the-board-does-not-come-back-after-a-reset) |
+
+| The reason after ! | What to do |
+|---|---|
+| "it has stopped checking in" | go to [The board does not come back after a Reset](#the-board-does-not-come-back-after-a-reset) |
+| "setup port" | leave it, and do not power-cycle it: somebody may be writing its bootloader or the board's flash |
+| any other | look it up in [Common failures](../verify/common-failures.md) |
 
 **If the reason is a loose cable or a missing board,** one power cycle is worth a try. The same result again means that
 somebody at the site has to look: [stop here](#when-you-have-to-stop).
@@ -106,27 +115,34 @@ somebody at the site has to look: [stop here](#when-you-have-to-stop).
 |---|---|
 | its boot check "could not read what it is", or its software or wires "could not be checked" or "could not be tested" | press **Power-cycle board** once, and look again after ten minutes |
 | "a switch on it is in the wrong position", or "something on the wires" | nothing helps from afar: [stop here](#when-you-have-to-stop) |
-| "it did not pass one of its tests" | look the check's own words up in [Common failures](../verify/common-failures.md) |
+| "it did not pass one of its tests", or "it did not pass its boot check" | look the check's own words up in [Common failures](../verify/common-failures.md) |
 | "the check does not know its software to work with the chip it carries" | [stop here](#when-you-have-to-stop), and write no file to the board |
 | its Raspberry Pi "is on the setup / config port" | leave it: somebody is setting it up |
 | "it passed, but something else on its Raspberry Pi did not" | read that Pi's row in [the table of the Pis](https://welland.fpgas.online/fleet/) |
 
-**If the page says "This board is not ready"** instead, load it again after a few minutes. After half an hour, press
-**Power-cycle board** once.
+**If the page says "This board is not ready"** instead, load it again after a few minutes. After half an hour, or at once if
+its Raspberry Pi "has stopped reporting", press **Power-cycle board** once.
 
 **You should see** the Commander on the page again when the check has passed.
 
 ### The board does not come back after a Reset
 
 **Look first** at the clock. A Pi takes about two minutes to start, and then tests its board for some minutes more.
-After fifteen minutes, look at its port in [the table of the ports](https://welland.fpgas.online/management/switches/).
+After fifteen minutes, look at its State in [the table of the Pis](https://welland.fpgas.online/fleet/):
 
-| Columns PoE and Link | Meaning | What to do |
+- **⟳, or ! with a reason about the check or the board:** the Pi is back. Go to
+  [My board is gone from the list](#my-board-is-gone-from-the-list).
+- **! with "it has stopped checking in", or ○:** the Pi is not back. Look at its port in
+  [the table of the ports](https://welland.fpgas.online/management/switches/).
+
+| PoE and Link | Meaning | What to do |
 |---|---|---|
-| ⊗ (a cross) | the port's power is off | press its **⏻** once to turn it on |
-| 🔍 (a magnifier), no link | the power is on, and nothing draws it | [stop here](#when-you-have-to-stop): somebody at the site has to look |
-| ⚡ (a flash), no link | the Pi has power and does not start | power-cycle it once, as below |
-| ⚡ (a flash), a link | the Pi starts, and stops on the way | [When a Pi does not boot](../setup/netboot/not-booting.md) |
+| ⊗ (a cross) | the port's power is off | if it went off with the Reset, press its **⏻** once. If it was off before, somebody may be working on the board: [stop here](#when-you-have-to-stop) |
+| 🔍 (a magnifier) | the power is on, and nothing draws it | [stop here](#when-you-have-to-stop): somebody at the site has to look |
+| ! | the switch reports a fault on the port | [stop here](#when-you-have-to-stop) |
+| ⚡ (a flash), and the badge in Link reads `off` | the network is switched off | press that badge once to switch it on |
+| ⚡, and an empty badge | the Pi has power and does not start | power-cycle it once, as below |
+| ⚡, and a link | the Pi starts, and stops on the way | [When a Pi does not boot](../setup/netboot/not-booting.md) |
 
 **To power-cycle a port there,** press **⏻** to turn it off, wait for the countdown to end, and press it again to turn it on.
 The button asks no question first, so read the port number twice: the next row is another visitor's board. The badge in
@@ -154,11 +170,13 @@ $ sudo journalctl -u mosquitto -u fleet-consumer -n 50
 $ sudo systemctl restart mosquitto fleet-consumer
 ```
 
-The boards return by themselves as their Pis report. If they do not within ten minutes, [stop here](#when-you-have-to-stop).
+The boards return by themselves as their Pis report. A check that ended while a service was down is lost: if a single
+board still shows ⟳ after half an hour, power-cycle that one. If the list stays empty for ten minutes, [stop here](#when-you-have-to-stop).
 
 **If both are active,** open [the table of the Pis](https://welland.fpgas.online/fleet/). After an update of the Pi
 root every Pi restarts, so many of them show ⟳: go to
-[Several boards behave oddly after an update](#several-boards-behave-oddly-after-an-update).
+[Several boards behave oddly after an update](#several-boards-behave-oddly-after-an-update). If they show anything else,
+[stop here](#when-you-have-to-stop).
 
 ### The site does not open
 
@@ -189,8 +207,11 @@ $ df -h / /srv
 ```
 
 **You should see** `active` four times, `test is successful` in nginx's last line, and no disk at 100 %.
-[What runs on a gateway](../setup/gateway/services.md) says what each service does. `sudo journalctl -u NAME -n 50` says
-why one stopped, and `sudo systemctl restart NAME` starts it. A restart of nginx cuts every visitor's terminal and video.
+**If nginx's last line does not say so, do not restart nginx:** it would stop and not start again. If that is so, or a disk is
+full, or all three look right and the site still does not open, [stop here](#when-you-have-to-stop).
+
+**If a service is not active,** [What runs on a gateway](../setup/gateway/services.md) says what it does. `sudo journalctl -u NAME -n 50` says
+why it stopped, and `sudo systemctl restart NAME` starts it. A restart of nginx cuts every visitor's terminal and video.
 
 **If the gateway does not answer `ssh` either,** [stop here](#when-you-have-to-stop).
 
@@ -219,11 +240,12 @@ $ sudo cat /srv/nfs/rpi/bookworm/root/etc/nfsroot-watchdog/update.lock
 ```
 
 **You should see** `No such file or directory`: the update has ended. The Pis restart by themselves, one after the other,
-within about 40 minutes. In [the table of the Pis](https://welland.fpgas.online/fleet/), the column Root marks a Pi whose
+within about 40 minutes. A Pi with somebody logged in waits up to an hour longer. In [the table of the Pis](https://welland.fpgas.online/fleet/), the column Root marks a Pi whose
 root is older than the newest one. On a Pi, `nfsroot-watchdog status` says what it plans.
 
 **If it prints a line with a time,** an update is running, or has failed. Power-cycle nothing: a Pi that starts now gets a
-half-made root. Tell the person who ran the update the same day, because the Pis stop waiting for it after 24 hours.
+half-made root. Copy the line, and [stop here](#when-you-have-to-stop). Do it the same day, because the Pis stop waiting for the update
+after 24 hours.
 
 **If boards stay odd after they have restarted,** the new root may be at fault.
 [Updating the NFS root](../setup/netboot/update-root.md#to-go-back) says how to go back. That needs the automation key and
