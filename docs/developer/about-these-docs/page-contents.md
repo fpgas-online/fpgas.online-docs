@@ -175,5 +175,5 @@ A reviewer checks every other rule on this page. Check says what fails the pull 
 | **10.22** A broken link into our own repositories and sites. A broken link to another site is listed in the run and fails nothing | `tools/check_links.py` |
 | **10.23** A page in no `toctree` | the build |
 | **10.24** A link to a target that two pages define | `tools/test_labels.py` |
-| **10.25** A drawing made by a script in `tools/` that is not what the script writes | the `tools/test_*_figure.py` of that drawing |
+| **10.25** A drawing made by a script in `tools/` that is not what the script writes | the `tools/test_*_figure*.py` of that drawing |
 | **10.26** A renamed page whose entry in `tools/moved_pages.json` names a page that is not there | `tools/test_moved_pages.py` |

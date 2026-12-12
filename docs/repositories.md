@@ -19,7 +19,7 @@ makes, and Runs on is where that ends up. How the packages reach a host is on [P
 
 | Repository | Responsible for | Publishes | Runs on |
 |---|---|---|---|
-| [fpgas.online-infra](https://github.com/fpgas-online/fpgas.online-infra) | Ansible playbooks, inventory and roles for a whole site: the gateway (DHCP, TFTP, NFS, nginx, the web application, camera relay, web terminal) and the Pi NFS root, which its CI builds as an image and the gateway pulls ([Updating the NFS root](setup/netboot/update-root.md)). Its CI boots a virtual Pi from that image against a real gateway build. See [The gateway host](setup/gateway.md) and [Netboot](setup/netboot.md) | the NFS root image, `ghcr.io/fpgas-online/nfsroot` | the operator's machine, against the gateway |
+| [fpgas.online-infra](https://github.com/fpgas-online/fpgas.online-infra) | Ansible playbooks, inventory and roles for a whole site: the gateway (DHCP, TFTP, NFS, nginx, the web application, camera relay, web terminal) and the Pi NFS root, which its CI builds as an image and welland's gateway pulls ([Updating the NFS root](setup/netboot/update-root.md)). Its CI boots a virtual Pi from that image against a real gateway build. See [The gateway host](setup/gateway.md) and [Netboot](setup/netboot.md) | the NFS root image, `ghcr.io/fpgas-online/nfsroot` | the operator's machine, against the gateway |
 | [fpgas.online-site](https://github.com/fpgas-online/fpgas.online-site) | The Django web application: the board list, each board's page, bitstream upload, the web terminal, power buttons, and the Tiny Tapeout site. See [The web application](setup/webapp.md) | no package; `fpgas.online-infra` deploys it from the repository | the gateway |
 | [fpgas.online-poe](https://github.com/fpgas-online/fpgas.online-poe) | Switching PoE ports off and on over SNMP: a Python library, the Django views behind the power buttons, and command-line tools | no package; `fpgas.online-infra` deploys it from the repository | the gateway |
 | [fpgas.online-gw](https://github.com/fpgas-online/fpgas.online-gw) | The gateway's board-access service: board inventory, status, power, serial and events over HTTP, so a web front end never touches the Pi network, the switch credentials or redis | no package yet | written to run on the gateway |
@@ -37,14 +37,14 @@ and Needs the repositories it does not work without.
 
 | You see | Comes from | Needs |
 |---|---|---|
-| a board's page | site | [poe, which is one of its Python dependencies](https://github.com/fpgas-online/fpgas.online-site/blob/main/pyproject.toml); the reports that setup-pi's agent sends from the Pi; infra, which installs it |
+| a board's page | site | [poe and rpi-hwid, two of its Python dependencies](https://github.com/fpgas-online/fpgas.online-site/blob/main/pyproject.toml); the reports that setup-pi's agent sends from the Pi; infra, which installs it |
 | the power button | poe, [inside the site](setup/webapp.md) | the site's rule for [which ports can be switched](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/poe.py) |
 | the camera picture | cam, on the Pi | infra's [stream server](https://github.com/fpgas-online/fpgas.online-infra/tree/main/ansible/roles/stream_server), which relays it on the gateway |
-| the result of the check at boot | test-designs | fpga-tools, for the [loader](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/packaging/debs/build_debs.py); [rpi-hwid](setup/pi.md#packages), for the identity of the Pi and some boards |
+| the result of the check at boot | test-designs | fpga-tools, for the [loader](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/packaging/debs/build_debs.py); [rpi-hwid](setup/pi.md#packages), for the identity of the Pi and some boards; setup-pi, whose `fleet-event` [sends the result](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/core.py); the site, which shows it |
 | the Tiny Tapeout serial console | [tt, on the Pi](setup/tinytapeout.md) | the site, which embeds tt-commander-app; the [check's report, which says what the board carries](https://github.com/fpgas-online/fpgas.online-tt/blob/main/README.md) |
 
-A change to a package reaches a Pi in three steps. The repository that builds it publishes it through a package repository.
-Infra's CI then [installs it in the NFS root image](setup/pi.md#packages). Last, an operator deploys that image to the site.
+A change to a package reaches a Pi at welland in three steps. The repository that builds it publishes it through a package repository.
+Infra's CI then [installs it in the NFS root image](setup/pi.md#packages). Last, an operator deploys that image. [The root at ps1](sites/ps1-gateway.md) is not made this way.
 
 ## On the Pi hosts
 

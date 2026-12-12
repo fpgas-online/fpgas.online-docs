@@ -13,7 +13,7 @@ no access to our repositories. A new page also needs [How to add a page](develop
 ## What you need
 
 - A GitHub account.
-- To build the docs on your computer: git, and Python 3.12 with its `venv` module. A fix of a few words needs neither.
+- To build the docs on your computer: git, and Python 3.12 or newer with its `venv` module. A fix of a few words needs neither.
 
 ## Steps
 
@@ -34,8 +34,8 @@ no access to our repositories. A new page also needs [How to add a page](develop
    sheets, pin tables and parts lists all come from one such file:
    [Changing the wiring](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/wiring/acorn/README.md#changing-the-wiring).
 
-2. For a fix of a few words, press the pencil at the top of the page. GitHub opens the right file and makes your own
-   copy of the repository, a fork. Change the words, press **Commit changes...**, then **Propose changes**, and go on
+2. For a fix of a few words, press the pencil at the top of the page. GitHub opens the right file. If it asks you to
+   fork the repository, agree: a fork is your own copy. Change the words, press **Commit changes...**, then **Propose changes**, and go on
    with step 7. Where a part or the whole page is made from another file, open that file on GitHub and press the pencil there.
 
 3. For anything larger, press **Fork** on the repository's page on GitHub. Then clone your fork and make a branch. The
@@ -56,7 +56,7 @@ no access to our repositories. A new page also needs [How to add a page](develop
    runs its own checks on your pull request.
 
    ```console
-   $ python3.12 -m venv .venv && . .venv/bin/activate
+   $ python3 -m venv .venv && . .venv/bin/activate
    $ pip install -r docs/requirements.txt
    $ python -m unittest discover -s tools -p 'test_*.py'
    $ sphinx-build -b html -W --keep-going docs docs/_build/html
@@ -73,7 +73,7 @@ no access to our repositories. A new page also needs [How to add a page](develop
    Then commit, and push the branch to your fork:
 
    ```console
-   $ git add docs
+   $ git add docs tools
    $ git commit -m "<what was wrong>"
    $ git push -u origin fix-<what>
    ```

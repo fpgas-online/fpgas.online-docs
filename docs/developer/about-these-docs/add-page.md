@@ -19,7 +19,9 @@ This page adds a page to fpgas.online-docs and to the menu. It is for someone wh
 ## Steps
 
 1. Check that the page belongs in fpgas.online-docs. A page about one repository's code goes in that repository
-   ([Where a page lives](structure.md#where-a-page-lives)). Some things belong on no page:
+   ([Where a page lives](structure.md#where-a-page-lives)). Such a page reaches this site only through a row in
+   [`tools/sync_repos.py`](https://github.com/fpgas-online/fpgas.online-docs/blob/main/tools/sync_repos.py). Once the page is
+   merged there, open a pull request here that adds its row, and a row for each picture on it. Some things belong on no page:
 
    - what the code already says plainly: write down the surprise, not the syntax;
    - a list of hosts that a tool writes: link to the tool;
