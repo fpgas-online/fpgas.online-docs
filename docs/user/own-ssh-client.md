@@ -29,7 +29,7 @@ Whatever you write on a host is gone after its next reset.
    $ ssh -4 -p PORT pi@welland.fpgas.online
    ```
 
-   The `-4` makes `ssh` use IPv4, which both sites pass on to their boards. The ps1 command has no `-4`.
+   Keep the `-4`: it makes `ssh` use IPv4, which both sites pass on to their boards. The ps1 command has no `-4`.
 3. The first time you connect, `ssh` asks whether to continue connecting. Type `yes`.
 4. Give the password. On welland the page shows it next to the command. On ps1, `ssh` prints it in a banner
    before it asks for it.

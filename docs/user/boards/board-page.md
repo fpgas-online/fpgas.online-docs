@@ -7,25 +7,24 @@ review: 2026-11-10
 
 # The board page on welland and ps1
 
-**Each part of a board's page on welland.fpgas.online and ps1.fpgas.online, and what it does**. Every board type
-has the same page. The heading names the board, and the links are the board's own. The Tiny Tapeout boards on tinytapeout.fpgas.online have their
-own page, with the Tiny Tapeout Commander in it.
+**Each part of a board's page on welland.fpgas.online and ps1.fpgas.online, and what it does.** The heading names the
+board, and the links are the board's own. The rest is the same for every board type. The Tiny Tapeout boards on
+tinytapeout.fpgas.online have their own page, with the Tiny Tapeout Commander in it.
 
 ```{figure} screenshots/welland-board-page.png
-:alt: The page of the board acorn-holly on welland, under the site's Under construction banner and the Home and Edit this page links. The heading reads acorn-holly, Acorn CLE-215+. Under it are the board's number, its host's name, and the boot check with a link for each test and one to the full results. The file chooser and upload button are beside it. Below are the Reset, reconnect, reset video player, reset ssh and ping buttons, and the link How to load your own design onto this Acorn. The camera, with its clock and rewind button, shows the card with a row of green LEDs lit, between its labels. It sits beside the terminal at a shell prompt. Below are the status box with its Send and Check PoE buttons, the Accessing directly box with the vlc, ssh and scp lines, and the Useful links, in two groups named SQRL Acorn and This page.
+:alt: The page of the board acorn-holly: heading and boot check, upload, buttons, camera, terminal, status box, ssh commands, links
 
-An Acorn's page on welland, 12 Dec 2026. Each part is a row of the table below. The password in Accessing directly
-is hidden in this picture.
+acorn-holly's page on welland, 12 Dec 2026, with the password hidden.
 ```
 
 ## The parts of the page on welland
 
 | Part | What it does | What to know |
 |---|---|---|
-| The list page | `/fpgas/` on the site lists the boards, each by the name on its label, with its type, when its boot check passed, and a camera thumbnail. "Use this board" opens the board's page. | A board is listed while its host has checked in lately and its check passed in this boot. |
-| Heading | The board's name and type. Under it are the number on the board's label and the name of its host. | A board with no name of its own is called by its type and serial number. |
+| The list page | `/fpgas/` on the site has a card for each board: its name, its type, when its boot check passed, and a camera thumbnail. "Use this board" opens the board's page. | A board is listed while its host has checked in lately and its check passed in this boot. Is yours not there? It is off, or its check failed: choose another. The Fomu EVT's card says that no design can be loaded onto it yet. |
+| Heading | The board's name and type. Under it are the board's label number and the name of its host. | A board with no name of its own is called by its type, and by its serial number when its check read one. |
 | Boot check | When the board's check passed, and the tests it passed. Each test links to what it does, and "The full results" to the whole report. | The host tests the board each time it starts ([what the check is](../../verify/checks.md#boot-check)). |
-| Terminal | A shell on the board's host, logged in as `pi`, with nothing to type to get in. | Each login opens a window in a shared session, so another visitor may be typing too. |
+| Terminal | A shell on the board's host, logged in as `pi`, with nothing to type to get in. | Each page has a shell of its own, on the same host. Another visitor may be using the same board at that moment. |
 | reset ssh | Connects the terminal again. | The terminal also connects again by itself when the host's ssh server comes up. |
 | Upload | A file chooser and an "upload" button. The file goes into `/home/pi/Uploads/` on the host, under its own name. | It does not load the file into the FPGA; a command in the terminal does that. A file of the same name is overwritten. A file can be up to 64 MB. |
 | Camera | A live view of the board. | [The camera on a board](camera.md) says what it shows and how to watch it outside the page. |

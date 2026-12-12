@@ -23,8 +23,9 @@ listed while the check on its host passes, so the list is what works at that mom
 - [NeTV2](../boards/netv2/index.md) boards, each on a Raspberry Pi, with JTAG and a serial port on the header.
 - A [Fomu EVT](../boards/fomu-evt/index.md), with a USB analyser between the board and its host.
 - [Arty A7](../boards/arty-a7/index.md) boards, each on a Raspberry Pi over USB.
+- [Tiny Tapeout FPGA demo boards](../boards/tt-fpga/index.md), which are on the Tiny Tapeout site too.
 
-A board's page gives a terminal in the browser, an upload for a bitstream and a camera feed of the board.
+A board's page gives a terminal in the browser, an upload for files and a camera feed of the board.
 Its reset power-cycles the host. The page also shows the command for a visitor's own `ssh` client. Whatever a
 visitor writes on a host is gone after its next reset.
 
@@ -37,7 +38,6 @@ own bitstream. Each board has a camera feed.
 
 - Arty A7 boards a visitor can use again: [infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125).
 - NeTV2 boards that pass their memory test: [test-designs issue #86](https://github.com/fpgas-online/fpgas.online-test-designs/issues/86) and [test-designs issue #91](https://github.com/fpgas-online/fpgas.online-test-designs/issues/91).
-- The Acorn cards that are installed and not in service: [test-designs issue #209](https://github.com/fpgas-online/fpgas.online-test-designs/issues/209).
 - The Tiny Tapeout boards whose hosts are down, back in service: [infra issue #274](https://github.com/fpgas-online/fpgas.online-infra/issues/274).
 - The Tiny Tapeout chip boards tt09 and tt10: [tt issue #20](https://github.com/fpgas-online/fpgas.online-tt/issues/20).
 - Driving the oldest chip board from the browser, which shows a camera feed only: [tt-commander-app issue #9](https://github.com/fpgas-online/tt-commander-app/issues/9).
