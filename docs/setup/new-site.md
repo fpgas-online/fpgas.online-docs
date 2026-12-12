@@ -113,7 +113,7 @@ The gateway gets its certificates from Let's Encrypt by itself, through port 80.
 Two facts belong in that talk:
 
 - **Visitors need no login.** Anybody who opens a board's page [has a terminal on its Pi](webapp.md), with full rights on that Pi. What they change there is gone when the Pi restarts.
-- **A Pi can open connections out through the gateway**, to the internet and to the network that the gateway is on. Ask for a separate network for the gateway, with no way from it to your own machines.
+- **The gateway needs a network of its own.** Strangers run their own programs on the Pis behind it. Ask for a separate network for the gateway, with no way from it to your own machines.
 
 The gateway also answers DHCP in VLAN 1 of the switch. Keep the switch's cable to your network out of VLAN 1, or the gateway gives addresses to your own machines.
 
