@@ -14,7 +14,7 @@ You want your design to run on that board**.
 
 - Your design's Verilog files. The top module has the standard Tiny Tapeout ports: `ui_in`, `uo_out`, `uio_in`,
   `uio_out`, `uio_oe`, `ena`, `clk` and `rst_n`.
-- A Linux computer with `yosys`, `nextpnr-ice40`, `icepack` and `curl`. The first three come in one download, the
+- A Linux computer with `yosys`, `nextpnr-ice40`, `icepack` and `curl`. On Windows, WSL gives you a Linux to do this in. The first three come in one download, the
   [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). On Debian and Ubuntu:
   `sudo apt install yosys nextpnr-ice40 fpga-icestorm curl`.
 
