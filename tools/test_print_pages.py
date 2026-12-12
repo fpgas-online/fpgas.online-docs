@@ -1105,6 +1105,13 @@ class OwnPictures(unittest.TestCase):
         self.assertFalse(p.numbered_step(last.p))
         self.assertIsNone(article.select_one("div.again"))
 
+    def test_a_picture_after_a_note_box_is_not_owned_by_a_step_in_the_box(self):
+        article = self.own('<div class="admonition"><p>2. Check.</p>' + picture(1560, 900) + "</div><p>Again:</p>"
+                           + picture(1560, 900))
+        self.assertEqual([step.p.get_text() for step in article.select("div.step")], ["2. Check.", "Again:"])
+        self.assertEqual([step.parent.get("class") for step in article.select("div.step")][0], ["admonition"])
+        self.assertIsNone(article.select_one("div.again"))
+
     def test_the_next_numbered_step_ends_what_a_step_owns(self):
         article = self.own("<p>2. Check.</p>" + picture(1560, 900) + "<p>3. Then.</p>" + picture(1560, 900))
         self.assertEqual([div.p.get_text() for div in article.select("div.step")], ["2. Check.", "3. Then."])

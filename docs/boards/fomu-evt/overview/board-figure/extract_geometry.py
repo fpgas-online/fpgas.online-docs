@@ -33,7 +33,7 @@ NAMED = ("U9", "U5", "U4", "U10", "SW2", "SW4", "SW3", "SW1", "J3", "J1", "D1")
 PRINTED = ("PMOD", "Raspberry Pi", "GND", "3.3V")  # gr_text of the top printing that the figure shows
 NAMES = ("Pwr", "1", "2", "3", "4", "G", "3V")  # more of it, which only the tests read
 # The parts that a test follows to their signals: those of the key, the FPGA, and the resistor of the power LED.
-CIRCUIT = ("SW1", "SW2", "SW3", "SW4", "D1", "R2", "U10", "J1", "J3", "U5")
+CIRCUIT = ("SW1", "SW2", "SW3", "SW4", "D1", "R2", "U10", "J1", "J3", "U5", "U9")
 
 
 def parse(text):
@@ -107,7 +107,7 @@ def outline(board):
 
 
 def geometry(board):
-    parts, others, printing, names, circuit = {}, [], [], [], {}
+    parts, others, printing, names, circuit, supply = {}, [], [], [], {}, {}
     for module in every(board, "module"):
         texts = {t[1]: t for t in every(module, "fp_text") if t[1] != "user"}
         name, value = texts["reference"][2], texts["value"][2]
@@ -121,6 +121,8 @@ def geometry(board):
                 printing.append([text[2], *rounded([place(at, origin, turn)])[0], angle % 180])
         if name in CIRCUIT:
             circuit[name] = {p[1]: every(p, "net")[0][-1].lstrip("/") for p in pads if p[1] and every(p, "net")}
+        if any(every(p, "net") and every(p, "net")[0][-1] == "+5V" for p in pads):
+            supply[name] = value
         if name in NAMED:
             parts[name] = {
                 "value": value,
@@ -151,6 +153,7 @@ def geometry(board):
         "bare pads": {"3.3V, above": bare["F.Mask"], "GND, below": bare["B.Mask"]},
         "names": sorted(names),
         "circuit": circuit,
+        "on +5V": supply,
     }
 
 

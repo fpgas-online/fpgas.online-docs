@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You have a Digilent Arty A7 and want to know what is on it and how it reaches its Pi.**
 
-[Arty A7 specifications](specifications.md) has its figures and pins. [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md) has the wires.
+[Arty A7 specifications](specifications.md) has its figures and pins. [How to connect an Arty A7 to its Raspberry Pi](../setup/connect.md) has the cables and the power, and [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md) has the wires.
 
 :::{admonition} Figure to come
 :class: placeholder

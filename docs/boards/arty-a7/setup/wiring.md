@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # Arty A7 wiring to a Raspberry Pi
 
-**You have an Arty A7 on a Raspberry Pi and want to know what connects them.** One USB cable carries JTAG and the console. On a host fitted with a PMOD HAT, three ribbon cables also run from the HAT to the Arty. The FPGA pins of each connector are on [Arty A7 specifications](../overview/specifications.md).
+**You have an Arty A7 on a Raspberry Pi and want to know what connects them.** One USB cable carries JTAG and the console. On a host fitted with a PMOD HAT, three ribbon cables also run from the HAT to the Arty. How to plug them, and what gives the board its power, is on [How to connect an Arty A7 to its Raspberry Pi](connect.md). The FPGA pins of each connector are on [Arty A7 specifications](../overview/specifications.md).
 
 ## The USB cable
 
@@ -35,17 +35,21 @@ The FPGA's UART reaches the host through the FTDI FT2232H (channel B) as a USB s
 
 ## The Ethernet adapter
 
-The Ethernet test uses a USB Ethernet adapter on the Raspberry Pi connected to the Arty's RJ45 jack. It is independent of the PMOD HAT and of the Pi's own Ethernet. The MII pins are on [Arty A7 specifications](../overview/specifications.md#mii-ethernet).
+The Ethernet test uses a USB Ethernet adapter on the Raspberry Pi connected to the Arty's RJ45 jack. The test takes the one adapter that the Pi does not use itself, and fails when there is none or more than one.
+
+The built-in Ethernet port of a Raspberry Pi 4 or 5 never counts as an adapter. That of a Raspberry Pi 3B+ is on USB inside the Pi, so it counts whenever the Pi does not use it for its own network. A 3B+ on Wi-Fi with the adapter plugged in therefore has two, and the test fails.
+
+The MII pins are on [Arty A7 specifications](../overview/specifications.md#mii-ethernet).
 
 ## PMOD cables
 
 The Raspberry Pi side of these cables is on [RPi GPIO to PMOD pin mapping](../../pmod/rpi-hat.md#rpi-gpio-to-pmod-pin-mapping). It covers the HAT ports JA ([Type 2 (SPI)](../../pmod/index.md#type-2--spi-6-pin), CE0), JB ([Type 2 (SPI)](../../pmod/index.md#type-2--spi-6-pin), CE1) and JC ([Type 4 (UART)](../../pmod/index.md#type-4--uart-6-pin)). It also gives the GPIO each pin lands on and the Raspberry Pi GPIOs no port uses.
 
-The cabling found on other boards differs from these tables: [test-designs issue #58](https://github.com/fpgas-online/fpgas.online-test-designs/issues/58) holds that survey. The ribbon cables in these tables connect straight through: **HAT JA to Arty JA**, **HAT JB to Arty JB** and **HAT JC to Arty JC**. Arty JD is not connected, because the HAT has only 3 ports. The routing was read with the [`pmod-pin-id` design](../../pin-id.md), which sends each FPGA pin's ball name as 1200-baud UART on every PMOD pin.
+The cabling found on other boards differs from these tables: [test-designs issue #58](https://github.com/fpgas-online/fpgas.online-test-designs/issues/58) holds that survey. The ribbon cables in these tables connect straight through: **HAT JA to Arty JA**, **HAT JB to Arty JB** and **HAT JC to Arty JC**. Arty JD is not connected, because the HAT has only 3 ports. Pins 6 and 12 of each port, the 3.3 V of each board, [stay free](connect.md#power). The routing was read with the [`pmod-pin-id` design](../../pin-id.md), which sends each FPGA pin's ball name as 1200-baud UART on every PMOD pin.
 
 Each table below has one row per HAT pin. RPi GPIO is the Raspberry Pi GPIO the pin lands on and Scanned FPGA Pin is the ball the scan read there. Expected is the ball that the documented pin order puts there under straight-through routing. For Arty JC pins 1 and 2 the check expects the scanned ball instead: [HAT JC to Arty JC](#hat-jc-to-arty-jc).
 
-Match says whether the two agree. It is `yes`, `shared` where the GPIO is shared with another port, or `reversed` where two pins read in each other's place.
+Nothing in these tables has to be set: the `wiring` test of the [check](packages.md) reads the cables and compares them. Match says whether the two agree. It is `yes`, `shared` where the GPIO is shared with another port, or `reversed` where two pins read in each other's place.
 
 ### HAT JA to Arty JA
 
