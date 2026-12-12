@@ -83,7 +83,9 @@ def included_origin(path: Path) -> Origin | None:
     if found or not source.is_file():
         return found
     m = SOURCE.search(source.read_text(encoding="utf-8"))
-    return Origin(m["repo"]) if m else None
+    if not m:
+        raise ExtensionError(f"{source}: docs/_ext/copied_pages.py does not know this form of a SOURCE file")
+    return Origin(m["repo"])
 
 
 def notice(page: Origin | None, parts: list[Origin]) -> str:

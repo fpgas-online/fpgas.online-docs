@@ -6,6 +6,7 @@ comments are made here by the sync's own functions, so a change of their wording
 Run: python -m unittest discover -s tools -p 'test_*.py'
 """
 
+import io
 import sys
 import tempfile
 import unittest
@@ -109,6 +110,56 @@ class Pages(unittest.TestCase):
         context = self.context(["gen/section.md", "files/table.md"])
         self.assertEqual(list(context), ["copied_notice"])
         self.assertRegex(context["copied_notice"], "Part of this page .* files in .* and .*docs/a.md")
+
+    def test_an_unknown_form_of_a_source_file_stops_the_build(self):
+        self.write("p.md", "# T\n")
+        self.write("files/table.md", "| a |\n")
+        self.write("files/SOURCE", "Taken from somewhere\n")
+        with self.assertRaisesRegex(c.ExtensionError, "SOURCE"):
+            self.context(["files/table.md"])
+
+
+class Build(unittest.TestCase):
+    """Three pages built with the real docs/conf.py, template and theme. A theme that renames the block our template
+    fills would drop the line without a warning, and a reader would change the copy."""
+
+    @classmethod
+    def setUpClass(cls):
+        from sphinx.application import Sphinx
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        src, out = Path(tmp.name, "src"), Path(tmp.name, "out")
+        pages = {
+            "index.md": "# Home\n\n```{toctree}\ncopied\ncontributing\n```\n\n```{include} part.inc\n```\n",
+            "part.inc": sync.marker(INFRA, "docs/a.md", 'This section ("A")', "main") + "\nText.\n",
+            "copied.md": sync.marker(INFRA, "docs/a&b.md", "This page", "main") + "\n# Copied\n",
+            "contributing.md": "# How to change these docs\n",
+        }
+        src.mkdir()
+        for name, text in pages.items():
+            (src / name).write_text(text, encoding="utf-8")
+        Sphinx(src, DOCS, out, Path(tmp.name, "trees"), "html", status=io.StringIO(), warning=io.StringIO(),
+               confoverrides={"intersphinx_mapping": {}}).build()
+        cls.html = {name: (out / f"{name}.html").read_text(encoding="utf-8") for name in ("index", "copied", "contributing")}
+
+    def test_a_copied_page_says_so_below_the_article(self):
+        article, foot = self.html["copied"].split("</article>")
+        self.assertNotIn("copied-notice", article)
+        self.assertIn('<p class="copied-notice">This page is copied from <a href=', foot)
+        self.assertIn('href="contributing.html#find-the-file"', foot)
+        self.assertIn("<code>docs/a&amp;b.md</code>", foot)
+
+    def test_the_pencil_of_a_copied_page_opens_the_source(self):
+        self.assertIn(f"https://github.com/{INFRA.full}/edit/main/docs/a&b.md", self.html["copied"])
+
+    def test_a_page_that_includes_a_copied_file_says_so(self):
+        self.assertIn("Part of this page is copied from", self.html["index"])
+
+    def test_a_page_written_here_has_no_line(self):
+        self.assertNotIn("copied-notice", self.html["contributing"])
+
+    def test_the_heading_that_the_line_links_to_exists(self):
+        self.assertIn("(find-the-file)=", (DOCS / "contributing.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
