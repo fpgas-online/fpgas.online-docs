@@ -80,10 +80,10 @@ again now, while the Pi is off.
 2. Join `TP14` to `TP1` with a small blob of solder across both, as in the
    RIGHT picture.
 3. Look at it against the RIGHT and WRONG pictures: one blob, on those two
-   pads, touching nothing else. With a multimeter: `TP14` to `TP1` reads a
-   short circuit.
+   pads, touching nothing else.
+4. Check it with a multimeter: `TP14` to `TP1` reads a short circuit.
 
-No soldering iron? Skip items 2 and 3 of this step. In [step 4](bootloader-eeprom-pi5-step-4.md) you hold tweezers (or a short wire)
+No soldering iron? Skip items 2 to 4 of this step. In [step 4](bootloader-eeprom-pi5-step-4.md) you hold tweezers (or a short wire)
 on the two pads instead:
 
 ```{figure} bootloader-eeprom/pi5-flash-wp-tweezers.jpg

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 432" width="480" height="432" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="480" height="432" fill="#ffffff"/>
+<text x="14" y="27" font-size="13" letter-spacing="1" fill="#57606a">TOOL</text>
+<rect x="14" y="36" width="452" height="70" rx="8" fill="#dbeafe"/>
+<text x="240" y="65" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">openFPGALoader -b tt_fpga</text>
+<text x="240" y="87" font-size="16" text-anchor="middle" fill="#1b1f24">or the fpgas-tt daemon, for the public site</text>
+<path d="M240 106V133" stroke="#57606a" stroke-width="2.5"/>
+<path d="M234 131h12l-6 9z" fill="#57606a"/>
+<text x="14" y="131" font-size="13" letter-spacing="1" fill="#57606a">CONNECTION</text>
+<rect x="14" y="140" width="452" height="70" rx="8" fill="#fde8d4"/>
+<text x="240" y="169" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">USB-C to the RP2350</text>
+<text x="240" y="191" font-size="16" text-anchor="middle" fill="#1b1f24">then four of the RP2350's GPIO pins to the FPGA</text>
+<path d="M240 210V237" stroke="#57606a" stroke-width="2.5"/>
+<path d="M234 235h12l-6 9z" fill="#57606a"/>
+<text x="14" y="235" font-size="13" letter-spacing="1" fill="#57606a">PROTOCOL</text>
+<rect x="14" y="244" width="452" height="70" rx="8" fill="#e6dff7"/>
+<text x="240" y="273" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">iCE40 SPI configuration</text>
+<text x="240" y="295" font-size="16" text-anchor="middle" fill="#1b1f24">sent by the RP2350</text>
+<path d="M240 314V341" stroke="#57606a" stroke-width="2.5"/>
+<path d="M234 339h12l-6 9z" fill="#57606a"/>
+<text x="14" y="339" font-size="13" letter-spacing="1" fill="#57606a">LANDS IN</text>
+<rect x="14" y="348" width="452" height="70" rx="8" fill="#d8f0de"/>
+<text x="240" y="377" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">FPGA SRAM</text>
+<text x="240" y="399" font-size="16" text-anchor="middle" fill="#1b1f24">lost without power</text>
+</svg>

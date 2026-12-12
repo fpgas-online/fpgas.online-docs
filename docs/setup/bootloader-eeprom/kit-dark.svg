@@ -21,5 +21,5 @@
 <text x="420" y="403" font-size="18" font-weight="normal" fill="#e3e6ea" text-anchor="start">on its switch port; it also powers the Pi</text>
 <rect x="20" y="432" width="910" height="52" rx="8" fill="#1c2631" stroke="#e3e6ea" stroke-width="2"/>
 <text x="36" y="465" font-size="21" font-weight="bold" fill="#e3e6ea" text-anchor="start">7  A multimeter</text>
-<text x="420" y="465" font-size="18" font-weight="normal" fill="#e3e6ea" text-anchor="start">optional: to check the bridge</text>
+<text x="420" y="465" font-size="18" font-weight="normal" fill="#e3e6ea" text-anchor="start">if you solder: to check the bridge before power</text>
 </svg>

@@ -89,6 +89,41 @@ class MessageColumn(unittest.TestCase):
             table_code.mark_message_code(t)
 
 
+def long_whole(node: nodes.Node) -> list[str]:
+    return [lit.astext() for lit in node.findall(nodes.literal) if "long-whole" in lit["classes"]]
+
+
+class LongWholeCode(unittest.TestCase):
+    """Whole code longer than WHOLE_MIN characters may scroll in a box of its own in a table too wide for the page."""
+
+    def mark(self, t: nodes.table) -> nodes.table:
+        table_code.mark_message_code(t)
+        table_code.mark_long_whole(t)
+        return t
+
+    def test_a_long_command_is_marked_and_a_message_is_not(self):
+        t = self.mark(table([cell(nodes.Text("It says")), cell(nodes.Text("Meaning"))],
+                            [cell(code(MESSAGE)), cell(code(COMMAND))]))
+        self.assertEqual(long_whole(t), [COMMAND])
+
+    def test_the_limit_is_more_than_whole_min_characters(self):
+        at, over = "x" * table_code.WHOLE_MIN, "x" * (table_code.WHOLE_MIN + 1)
+        t = self.mark(table([cell(nodes.Text("Key"))], [cell(code(at))], [cell(code(over))]))
+        self.assertEqual(long_whole(t), [over])
+
+    def test_a_nowrap_table_and_a_header_are_not_marked(self):
+        t = self.mark(table([cell(nodes.Text("Command"))], [cell(code(COMMAND))], classes=("nowrap",)))
+        self.assertEqual(long_whole(t), [])
+        t = self.mark(table([cell(code(COMMAND))], [cell()]))
+        self.assertEqual(long_whole(t), [])
+
+    def test_only_a_table_with_a_message_column_stacks_on_a_phone(self):
+        message = self.mark(table([cell(nodes.Text("It says"))], [cell(code(MESSAGE))]))
+        other = self.mark(table([cell(nodes.Text("Command"))], [cell(code(COMMAND))]))
+        self.assertIn("message-table", message["classes"])
+        self.assertNotIn("message-table", other["classes"])
+
+
 class HeadersAreStillOnTheSite(unittest.TestCase):
     """A renamed column would quietly go back to one line: each header must still head a Markdown table."""
 
@@ -102,6 +137,18 @@ class HeadersAreStillOnTheSite(unittest.TestCase):
                 if line.startswith("|") and re.fullmatch(r"\|(\s*:?-+:?\s*\|)+", below.strip()):
                     headers.update(h.strip() for h in line.strip().strip("|").split("|"))
         self.assertEqual(table_code.MESSAGE_HEADERS - headers, set())
+
+
+class OneNumber(unittest.TestCase):
+    def test_the_style_sheet_and_the_marking_use_the_same_shortest_box(self):
+        css = (DOCS / "_static" / "custom.css").read_text()
+        self.assertIn(f"grid-template-columns: minmax({table_code.WHOLE_MIN}ch, max-content)", css)
+
+    def test_marking_a_table_twice_changes_nothing(self):
+        t = table([cell(nodes.Text("It says"))], [cell(code(MESSAGE))])
+        table_code.mark_message_code(t)
+        table_code.mark_message_code(t)
+        self.assertEqual(t["classes"].count("message-table"), 1)
 
 
 if __name__ == "__main__":
