@@ -12,8 +12,9 @@ setting one up, which is [Fomu EVT](../../../boards/fomu-evt/index.md) under Adm
 
 ## The board
 
-The Fomu is a tiny FPGA board that fits inside a USB Type-A port. The EVT revision is built around a Lattice iCE40UP5K
-with native USB. The board enumerates as a USB device by itself, and it is programmed over USB DFU, not over JTAG
+The Fomu is a tiny FPGA board that fits inside a USB Type-A port. The EVT is a larger board made to test its
+design, 90 mm by 50 mm. It is built around the same FPGA, a Lattice iCE40UP5K with native USB. The board enumerates as a
+USB device by itself, and it is programmed over USB DFU, not over JTAG
 ([The Fomu EVT board](../../../boards/fomu-evt/overview/board.md)).
 
 ## The host
@@ -24,7 +25,8 @@ At welland the Fomu EVT is on a Raspberry Pi, with a USB analyser between the bo
 ## What the board page offers
 
 A Fomu's page is the page every board has: a terminal, an upload, the camera and a Reset
-([the board page](../board-page.md)).
+([the board page](../board-page.md)). The camera shows the Fomu's upper face, with its RGB LED
+([The camera on a board](../camera.md)).
 
 ## Loading a design: not possible today
 

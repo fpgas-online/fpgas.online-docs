@@ -10,12 +10,11 @@ review: 2026-11-10
 This page explains what an Arty A7 is and what a visitor can do with one on welland.fpgas.online or ps1.fpgas.online. It does not cover
 setting one up, which is [Digilent Arty A7](../../../boards/arty-a7/index.md) under Admin documentation.
 
-:::{admonition} Look for one on the list first
+:::{admonition} Is there no Arty A7 on the list?
 :class: warning
 
-The sites often have no Arty A7 to use. On welland, <https://welland.fpgas.online/fpgas/> shows every board that can be used
-now, with its type. The ps1 list shows host names only. The work to bring the Arty boards back is
-[infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125) for welland and
+Then none is in service: a board is listed only while its check passes. The boards that are out of service:
+[infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125) for welland,
 [infra issue #272](https://github.com/fpgas-online/fpgas.online-infra/issues/272) for ps1.
 :::
 
@@ -34,9 +33,8 @@ its console.
 ## What the board page offers
 
 An Arty's page is the page every board has: a terminal, an upload, the camera and a Reset
-([the board page](../board-page.md)). The page's Demo buttons and its Useful links are written for the Arty A7, and
-only for it ([site issue #104](https://github.com/fpgas-online/fpgas.online-site/issues/104),
-[site issue #105](https://github.com/fpgas-online/fpgas.online-site/issues/105)).
+([the board page](../board-page.md)). Beside those, an Arty's page has four Demo buttons, which type ready-made
+commands into the terminal.
 
 ## Loading a design
 

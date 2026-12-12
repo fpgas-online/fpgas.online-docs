@@ -5,6 +5,23 @@ article[role=main] table.docutils {
   overflow-x: auto;
 }
 
+/* A table that goes on past the edge of its box has a shadow at that edge, so a
+   reader on a phone can see there is more. The first two layers move with the
+   text and cover the shadow once that end is reached. */
+article[role=main] table.docutils {
+  background:
+    linear-gradient(90deg, var(--color-background-primary) 40%, transparent) left / 2.5em 100% no-repeat local,
+    linear-gradient(270deg, var(--color-background-primary) 40%, transparent) right / 2.5em 100% no-repeat local,
+    linear-gradient(90deg, rgba(128, 128, 128, .55), transparent) left / 1em 100% no-repeat scroll,
+    linear-gradient(270deg, rgba(128, 128, 128, .55), transparent) right / 1em 100% no-repeat scroll;
+}
+
+/* Furo paints the header row in a solid colour, which would hide the shadow
+   there: the same shade, see-through. */
+article[role=main] table.docutils th {
+  background: color-mix(in srgb, var(--color-foreground-primary) 4%, transparent);
+}
+
 /* Host inventory tables are dense identifier data: MAC, DNA, serial, model.
    Letting those cells wrap shreds every column to a few characters, so the
    tables marked `{rst-class} nowrap` keep each cell on one line and scroll
@@ -23,10 +40,31 @@ article[role=main] table.docutils.nowrap th {
    content the full width only below 48em, so the band between has a rule of
    its own after this one. */
 @media (min-width: 63em) {
+  /* Each level of the menu is indented further, so its entries wrap more the
+     deeper it is opened. The menu gets wider with the deepest level that is
+     open and visible (Furo's checkbox of each entry), never more than 30 %
+     of the window, and narrow again when the levels are closed. */
   .sidebar-drawer {
-    flex: 0 0 15em;
-    width: 15em;
+    --menu: 15em;
+    --menu-now: max(15em, min(var(--menu), 30vw));
+    flex: 0 0 var(--menu-now);
+    width: var(--menu-now);
     justify-content: flex-start;
+  }
+  .sidebar-container {
+    width: 100%;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked) {
+    --menu: 17em;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked ~ ul > .toctree-l3 > .toctree-checkbox:checked) {
+    --menu: 19em;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked ~ ul > .toctree-l3 > .toctree-checkbox:checked ~ ul > .toctree-l4 > .toctree-checkbox:checked) {
+    --menu: 21em;
+  }
+  .sidebar-drawer:has(.toctree-l1 > .toctree-checkbox:checked ~ ul > .toctree-l2 > .toctree-checkbox:checked ~ ul > .toctree-l3 > .toctree-checkbox:checked ~ ul > .toctree-l4 > .toctree-checkbox:checked ~ ul > .toctree-l5 > .toctree-checkbox:checked) {
+    --menu: 24em;
   }
   /* without this a wide table widens the whole page instead of scrolling in its own box */
   .main {

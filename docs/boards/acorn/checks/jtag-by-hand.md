@@ -23,6 +23,8 @@ The boot check reads the IDCODE and the device DNA over P1 by itself (`jtag`): [
 
 ## Steps
 
+On a CLE-101 do steps 2 and 3 only. The load of step 4 takes that card off the PCIe bus, and a rescan does not bring it back ([what to do after such a load](pcie-by-hand.md#if-it-fails)).
+
 1. On the Pi, detach the card's PCIe endpoint, so that the load cannot remove it under the host ([why](jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load)); `lspci` no longer lists the card.
 
    ```console
@@ -38,15 +40,19 @@ The boot check reads the IDCODE and the device DNA over P1 by itself (`jtag`): [
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 --detect
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
+
+   `openFPGALoader` leaves the JTAG pins driven; the second line makes them inputs again, here and in step 4.
 
 4. On the Pi, load the design into SRAM, which takes about 16 s for a 1.6 MB XC7A200T bitstream over `libgpiod`.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 $SOC
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
 
-5. On the Pi, bring the endpoint back with `echo 1 | sudo tee /sys/bus/pci/rescan`, or reboot; the card is enumerated again.
+5. On the Pi, bring the endpoint back with `echo 1 | sudo tee /sys/bus/pci/rescan`; the card is enumerated again.
 
 ## Check
 
@@ -56,7 +62,7 @@ The IDCODE from step 3 tells the chip: `0x3636093` for an XC7A200T (CLE-215+, CL
 idcode 0x3636093 (XC7A200T)
 ```
 
-A load over JTAG lands in SRAM and works on every variant. An SRAM load is lost at power-off, so a reboot restores whatever is in flash. Never pass `--write-flash` here: [How to install the fpgas.online images on an Acorn](../setup/install-images.md) writes the flash.
+A load over JTAG lands in SRAM and works on every variant. An SRAM load is lost at power-off, and the FPGA then loads its flash again. A reboot of the Pi may not cut the card's power. Never pass `--write-flash` here: [How to install the fpgas.online images on an Acorn](../setup/install-images.md) writes the flash.
 
 ## If it fails
 

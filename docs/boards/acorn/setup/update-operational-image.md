@@ -20,6 +20,8 @@ This procedure is waiting for its run: [test-designs issue #223](https://github.
 
 ## Steps
 
+On a CLE-101 leave out the test: do not load the `.bit`, and start at step 3. Loaded into SRAM on a Pi 5, its design does not come up on PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
+
 1. Copy the `.bit` and `sqrl_acorn_operational.bin` into `/home/pi` on the Pi, and run every command there. Test the image first: detach the endpoint, load the `.bit` into SRAM over JTAG, bring PCIe back and check it.
 2. At the switch, PoE-cycle the host's port and wait more than 90 s. The card runs its flash image again, not the test load of step 1.
 3. On the Pi, keep what the flash holds: `sudo fpgas-acorn-flash dump backup.bin` reads all 32 MiB in about a minute.

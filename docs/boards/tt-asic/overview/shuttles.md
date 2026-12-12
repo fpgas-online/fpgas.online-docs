@@ -7,29 +7,36 @@ review: 2026-11-10
 
 # Tiny Tapeout shuttles and their demo boards
 
-This page lists the Tiny Tapeout shuttles whose demo boards run the MicroPython SDK, from TT03p5 on. Each has its silicon
-process, the controller on its demo board, and the firmware that controller can run. It does not say which boards are connected: that is on
+This page lists the Tiny Tapeout shuttles. Each has its silicon process, the controller on its demo board, and the firmware that
+controller can run. It does not say which boards are connected: that is on
 [tinytapeout.fpgas.online](https://tinytapeout.fpgas.online).
 
 ## Shuttles and controllers
 
-On the boards that fpgas.online has, demo board version 2 (RP2040) carries TT06 to TT08, and version 3 (RP2350) carries
-TT09 and later.
-Shuttle links to its page on tinytapeout.com; TT03p5 has none there, and links to its repository.
-Controller is the microcontroller on the demo board, with the demo board's version where it is known.
+The demo PCB version is fixed by the shuttle: v1 (RP2040) carries TT03p5 to TT05, v2 (RP2040) carries TT06 to TT08 and v3 (RP2350) carries TT09 onwards.
+For TT04 to TT08, Tiny Tapeout's [list of earlier demo boards](https://github.com/TinyTapeout/tt-demo-pcb/blob/bbf3dd1f771d5aed249b07ddf130b3ddc8261d60/doc/historic/README.md) gives the revision that each shuttle shipped with.
+For TT03p5, the [README of its breakout boards](https://github.com/TinyTapeout/breakout-pcb/blob/91a2bf189b53b0523ef83e2edc4d76c770e7d5b4/README.md) says that the shuttle used the breakout of TT04 and TT05.
+From TT06 on the breakout is wider, so that an earlier one fits only a v1 board.
 
-| Shuttle | Silicon process | Controller |
-| ------- | --------------- | ---------- |
-| [TT03p5](https://github.com/TinyTapeout/tinytapeout-03p5) | SKY130 | RP2040 |
-| [TT04](https://tinytapeout.com/chips/tt04/) | SKY130 | RP2040 |
-| [TT05](https://tinytapeout.com/chips/tt05/) | SKY130 | RP2040 |
-| [TT06](https://tinytapeout.com/chips/tt06/) | SKY130 | RP2040 (v2) |
-| [TT07](https://tinytapeout.com/chips/tt07/) | SKY130 | RP2040 (v2) |
-| [TT08](https://tinytapeout.com/chips/tt08/) | SKY130 | RP2040 (v2) |
-| [TT09](https://tinytapeout.com/chips/tt09/) | SKY130 | RP2350 (v3) |
-| [TTSKY25b](https://tinytapeout.com/chips/ttsky25b/) | SKY130 | RP2350 (v3) |
-| [TTGF0p2](https://tinytapeout.com/chips/ttgf0p2/) | GF180MCU | RP2350 (v3) |
-| [TTGF0p3](https://tinytapeout.com/chips/ttgf0p3/) | GF180MCU | RP2350 (v3) |
+TT02 and TT03 have an earlier demo PCB, whose [board layout](https://github.com/TinyTapeout/tt123-demo-pcb) has no microcontroller: its USB-C connector supplies power only.
+Chip page is the shuttle's page on tinytapeout.com; TT03p5 has none there, so its row links to its repository.
+Controller is the microcontroller on the demo PCB, with the demo PCB version where it is known.
+
+| Shuttle | Chip page | Silicon process | Controller |
+| ------- | --------- | --------------- | ---------- |
+| TT02 | [tt02](https://tinytapeout.com/chips/tt02/) | SKY130 | none; a place for a Raspberry Pi Pico underneath |
+| TT03 | [tt03](https://tinytapeout.com/chips/tt03/) | SKY130 | none; a place for a Raspberry Pi Pico underneath |
+| TT03p5 | [repository](https://github.com/TinyTapeout/tinytapeout-03p5) | SKY130 | RP2040 (v1) |
+| TT04 | [tt04](https://tinytapeout.com/chips/tt04/) | SKY130 | RP2040 (v1) |
+| TT05 | [tt05](https://tinytapeout.com/chips/tt05/) | SKY130 | RP2040 (v1) |
+| TT06 | [tt06](https://tinytapeout.com/chips/tt06/) | SKY130 | RP2040 (v2) |
+| TT07 | [tt07](https://tinytapeout.com/chips/tt07/) | SKY130 | RP2040 (v2) |
+| TT08 | [tt08](https://tinytapeout.com/chips/tt08/) | SKY130 | RP2040 (v2) |
+| TT09 | [tt09](https://tinytapeout.com/chips/tt09/) | SKY130 | RP2350 (v3) |
+| TTSKY25a | [ttsky25a](https://tinytapeout.com/chips/ttsky25a/) | SKY130 | RP2350 (v3) |
+| TTSKY25b | [ttsky25b](https://tinytapeout.com/chips/ttsky25b/) | SKY130 | RP2350 (v3) |
+| TTGF0p2 | [ttgf0p2](https://tinytapeout.com/chips/ttgf0p2/) | GF180MCU | RP2350 (v3) |
+| TTGF0p3 | [ttgf0p3](https://tinytapeout.com/chips/ttgf0p3/) | GF180MCU | RP2350 (v3) |
 
 ## Firmware by shuttle
 
