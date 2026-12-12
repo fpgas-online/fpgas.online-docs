@@ -1,0 +1,57 @@
+---
+type: how-to
+owner: documentation maintainers
+reader: someone with a NeTV2 and a Raspberry Pi
+review: 2026-11-10
+---
+
+# How to put a NeTV2 on its Raspberry Pi
+
+**You have a NeTV2 and a Raspberry Pi, and want the board sitting on the Pi's 40-pin header.** It covers the fit only. The wires it makes are on [NeTV2 wiring to a Raspberry Pi](wiring.md), and the parts of the board are on [The NeTV2 board](../overview/board.md).
+
+```{figure} ../overview/board-figure/netv2-board.svg
+:figclass: only-light
+:alt: The NeTV2 from above and from below, to scale. The view from below shows the 20-pin socket that goes on the Pi's header
+
+Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard) © 2018 Alphamax LLC, [CERN OHL v1.2](https://cern.ch/cernohl).
+```
+
+```{figure} ../overview/board-figure/netv2-board-dark.svg
+:figclass: only-dark
+:alt: The NeTV2 from above and from below, to scale. The view from below shows the 20-pin socket that goes on the Pi's header
+
+Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard) © 2018 Alphamax LLC, [CERN OHL v1.2](https://cern.ch/cernohl).
+```
+
+## What you need
+
+- A NeTV2.
+- A Raspberry Pi 3B+ or a Raspberry Pi 5, with its 40-pin header.
+
+## Steps
+
+1. Lay the Pi on a flat surface, face up, with its SD card end on the side where the NeTV2's Ethernet jack (K) will be.
+2. Hold the NeTV2 over the Pi with its Ethernet jack (K) over the Pi's SD card end. Its sockets **TX0** and **RX0** are then over the Pi's USB end, and the Pi lies wholly under the board.
+3. Move the board until four of its holes are over the Pi's four mounting holes. Its socket (E, on the lower face) is then over the first 20 pins of the Pi's header, the half at the SD card end.
+4. Lower the board so that the socket goes onto pins 1 to 20 of the header, and press until the socket is seated.
+5. POWER: see fo-docs.
+
+## Check
+
+- The Pi lies wholly under the board, and the Pi's four mounting holes are under four holes of the board.
+- The socket covers the first 20 pins of the header, and pins 21 to 40 are free ([NeTV2 wiring to a Raspberry Pi](wiring.md#other-pins-of-the-header)).
+- The numbers printed on the NeTV2 beside its socket are not the Pi's. In each pair they change places, so its 1 is the Pi's 2 and its 2 is the Pi's 1. The view from below shows the Pi's numbers.
+
+## If it fails
+
+| What you see | Likely cause | Fix |
+|---|---|---|
+| The Ethernet jack (K) is not on the Pi's SD card side | The board is turned the wrong way round | Lift the board off straight, turn it, and do steps 2 to 4 again |
+| The four holes of the board are not over the Pi's four holes | The socket is on the wrong half of the header, or the board is turned | Lift the board off straight and do steps 2 to 4 again |
+| The Pi sticks out beyond the board | The board is turned the wrong way round | Lift the board off straight, turn it, and do steps 2 to 4 again |
+
+## Next
+
+- [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md)
+- [NeTV2 wiring to a Raspberry Pi](wiring.md)
+- [The NeTV2 board](../overview/board.md)
