@@ -1,29 +1,64 @@
 ---
 type: how-to
 owner: documentation maintainers
-reader: a visitor with an iCE40 bitstream for a Tiny Tapeout FPGA demo board
+reader: a visitor with their own Tiny Tapeout design, in Verilog or built already
 review: 2026-11-10
 ---
 
-# How to load your own bitstream
+# How to run your own design
 
-**You have a Tiny Tapeout design built for the FPGA demo board, and its board's page open on tinytapeout.fpgas.online.
-You want your design to run on the board**.
+**You have a Tiny Tapeout design in Verilog, and the page of an FPGA demo board open on tinytapeout.fpgas.online.
+You want your design to run on that board**.
 
 ## What you need
 
-- A bitstream built for the iCE40UP5K with the FabricFox flow: yosys, then `nextpnr-ice40 --up5k --package sg48`, then
-  `icepack`, with the top module `tt_fpga_top`. The [demo designs](https://github.com/fpgas-online/tinytapeout-fpga-demos)
-  are worked examples of that build.
-- The file as a `.bin` of at most 256 KiB.
-- A name for it: lower-case letters, digits and `_`, up to 40, such as `tt_um_my_design`. It cannot be the name of a
-  bundled design.
+- Your design's Verilog files. The top module has the standard Tiny Tapeout ports: `ui_in`, `uo_out`, `uio_in`,
+  `uio_out`, `uio_oe`, `ena`, `clk` and `rst_n`.
+- A Linux computer with `yosys`, `nextpnr-ice40`, `icepack` and `curl`. The first three come in one download, the
+  [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). On Debian and Ubuntu:
+  `sudo apt install yosys nextpnr-ice40 fpga-icestorm curl`.
 
-## Steps
+Do you have a `.bin` for this board already? Go to [Load it](#load-it).
 
-1. Under **Upload your own bitstream**, type the name in **Name**.
-2. Choose the `.bin` file in **Bitstream**.
+## Build it
+
+The demo board's FPGA is a Lattice iCE40UP5K. Your design needs two files around it: a wrapper, which joins your
+module to the FPGA's pins, and a pin list, which says which pin is which.
+
+1. Open a terminal in the directory with your Verilog files, and fetch the wrapper and the pin list:
+
+   ```console
+   $ curl -fLO https://raw.githubusercontent.com/fpgas-online/tinytapeout-fpga-demos/main/harness/tt_fpga_top.v
+   $ curl -fLO https://raw.githubusercontent.com/fpgas-online/tinytapeout-fpga-demos/main/harness/tt_fpga_fabricfox.pcf
+   ```
+
+2. Put your top module's name in the wrapper. Write your own name in place of `tt_um_my_design`:
+
+   ```console
+   $ sed -i 's/__tt_um_placeholder/tt_um_my_design/' tt_fpga_top.v
+   ```
+
+3. Build. Name all of your Verilog files in place of `project.v`, and leave `tt_fpga_top` as it is:
+
+   ```console
+   $ yosys -p "synth_ice40 -top tt_fpga_top -json design.json" tt_fpga_top.v project.v
+   $ nextpnr-ice40 --up5k --package sg48 --pcf tt_fpga_fabricfox.pcf --pcf-allow-unconstrained --json design.json --asc design.asc
+   $ icepack design.asc design.bin
+   ```
+
+   `nextpnr-ice40` prints `Max frequency for clock` twice. The last one is the fastest clock your design runs at on
+   this FPGA. Note it.
+
+`design.bin` is the file to load.
+
+## Load it
+
+1. Under **Upload your own bitstream**, type a name in **Name**: lower-case letters, digits and `_`, up to 40, such as
+   `tt_um_my_design`. It cannot be the name of a bundled design.
+2. Choose the `.bin` file in **Bitstream**. It may be up to 256 KiB.
 3. Press **Upload & load**. The page shows `Uploaded <name> (<size> bytes)`, then loads it.
+4. Set the clock, if your design uses `clk`: an upload does not bring one with it. In the Commander's **Config** tab, type
+   it in **Clock speed (Hz)** and press **Set**. Stay below the frequency that `nextpnr-ice40` printed.
 
 ## Check
 
@@ -34,6 +69,8 @@ reading **Running**. Drive it from the Commander's **Interact** tab.
 
 | What you see | Likely cause | Fix |
 |---|---|---|
+| `yosys` stops with `… is not part of the design` | the name in `tt_fpga_top.v` is not your top module's, or a Verilog file is missing from the command | fetch `tt_fpga_top.v` again, put the right name in, and name every file |
+| your design is running, and nothing on the board changes | it has no clock; or it was built without `--pcf tt_fpga_fabricfox.pcf`: that build ends without an error, and its signals are on the wrong pins | set the clock (step 4 of [Load it](#load-it)); build again with the commands above |
 | `Bitstream too large` | the file is over 256 KiB | build it again for the iCE40UP5K; check it is the `.bin`, not another file |
 | `not an iCE40 bitstream` | the file is not an iCE40 bitstream | upload the `.bin` that `icepack` wrote |
 | `… is a demo name; pick another` | the name is a bundled design's | choose another name |
