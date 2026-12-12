@@ -47,15 +47,6 @@ BOARDS = {
             (("SPI flash", "the user image", KEPT), ("Nothing is loaded", "USB is gone by now")),
         ),
     ),
-    "netv2": (
-        None,
-        (
-            (("openFPGALoader", "on any Raspberry Pi"), ("OpenOCD", "the boot check", "on a Pi 3 or 4")),
-            (("GPIO pins", "on the Pi's 40-pin header"),),
-            (("JTAG", "on a Pi 5 the PCIe endpoint is detached first"),),
-            (("FPGA SRAM", "a plain load", LOST), ("SPI flash", "with --write-flash", KEPT)),
-        ),
-    ),
     "tt-fpga": (
         None,
         (
