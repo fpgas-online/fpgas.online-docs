@@ -22,7 +22,8 @@ are for welland only: the ps1 list shows host names, not board types ([the board
 ## What you need
 
 - An Arty A7's page, from [the welland list](https://welland.fpgas.online/fpgas/): a board whose board type on the list is Arty A7.
-- A `.bit` file for the Arty A7, here `design.bit`.
+- A `.bit` file for the Arty A7-35T, whose FPGA is an XC7A35T, here `design.bit`. The list has no other Arty A7: the boot check
+  passes only [that FPGA](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/boards/arty.py).
 
 ## Steps
 
