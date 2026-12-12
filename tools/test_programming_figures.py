@@ -35,11 +35,11 @@ class ProgrammingFigures(unittest.TestCase):
             for row in rows:
                 for (_, width), box in zip(f.columns(row), row):
                     for i, words in enumerate(box):
-                        size, share = (f.BIG, f.BOLD_SHARE) if i == 0 else (f.SMALL, f.PLAIN_SHARE)
-                        self.assertLess(len(words) * size * share, width - 10, f"{board}: {words!r} is too long")
+                        drawn = f.words_width(words, f.BIG if i == 0 else f.SMALL, bold=i == 0)
+                        self.assertLess(drawn, width - 6, f"{board}: {words!r} is too long")
             if headings:
                 for (_, width), words in zip(f.columns(headings), headings):
-                    self.assertLess(len(words) * (f.SMALL - 1) * f.BOLD_SHARE, width + f.GAP, f"{board}: {words!r} is too long")
+                    self.assertLess(f.words_width(words, f.SMALL - 1, bold=True), width + f.GAP, f"{board}: {words!r} is too long")
 
     def test_every_board_has_the_four_rows(self):
         for board, (_, rows) in self.figures.BOARDS.items():

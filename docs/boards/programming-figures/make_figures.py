@@ -72,8 +72,15 @@ PALETTE = {
 WIDTH, MARGIN, GAP = 480, 14, 16
 BIG, SMALL, LABEL, STEP = 19, 16, 13, 22
 PAD = 13
-# The widest character of the fonts below is under this share of the size, for the mixed text used here.
-BOLD_SHARE, PLAIN_SHARE = 0.62, 0.56
+# The width of a letter of the first font below, as a share of the size: (a capital, any other). These are averages, on
+# the wide side, for words of some length.
+BOLD_SHARE, PLAIN_SHARE = (0.76, 0.68), (0.70, 0.60)
+
+
+def words_width(words, size, bold):
+    """An estimate of how wide a line is drawn."""
+    capital, other = BOLD_SHARE if bold else PLAIN_SHARE
+    return size * sum(capital if letter.isupper() else 0.35 if letter == " " else other for letter in words)
 
 
 def box_height(row):
