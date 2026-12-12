@@ -21,9 +21,9 @@ Whatever you write on a host is gone after its next reset.
 ## Steps
 
 1. On the board's page, find the section **Accessing directly**. It names the user, the host and the port of
-   this board. A Tiny Tapeout board's page has the `ssh` command only while the board is offered.
+   this board. A Tiny Tapeout board's page has the `ssh` command only while it shows the Commander.
 2. Copy the `ssh` command under it and run it on your machine. On welland and on the Tiny Tapeout site it has this
-   form, with your board's port in place of `PORT`:
+   form, with the host name and the port that the page shows:
 
    ```console
    $ ssh -4 -p PORT pi@welland.fpgas.online

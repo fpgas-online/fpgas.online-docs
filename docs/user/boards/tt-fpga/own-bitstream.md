@@ -58,10 +58,10 @@ module to the FPGA's pins, and a pin list, which says which pin is which.
    name that is there already is replaced.
 2. Choose the `.bin` file in **Bitstream**. It may be up to 256 KiB.
 3. Press **Upload & load**. The page shows `Uploaded <name> (<size> bytes)`, then loads it.
-4. Set the clock, if your design uses `clk`. An upload does not change it: the board keeps the clock of whoever used it
-   before you, which may be none, or too fast for your design. In the Commander, the panel beside the camera, open the
+4. Set the clock, if your design uses `clk`. An upload starts at 100 Hz, so a design that needs a faster clock looks
+   dead until you set one. It is 100 Hz again each time the upload is loaded. In the Commander, the panel beside the camera, open the
    **Config** tab, type the clock in **Clock speed (Hz)** and press **Set**. Stay below the frequency that
-   `nextpnr-ice40` printed.
+   `nextpnr-ice40` printed. The most the board can make is 125 MHz.
 5. In the Commander's **Interact** tab, press **Reset (R)**: it resets your design through `rst_n`, so it starts from
    the beginning with the clock you set.
 
@@ -75,7 +75,7 @@ reading **Running**. Drive it from the Commander's **Interact** tab.
 | What you see | Likely cause | Fix |
 |---|---|---|
 | `yosys` stops with `… is not part of the design` | the name in `tt_fpga_top.v` is not your top module's, or a Verilog file is missing from the command | fetch `tt_fpga_top.v` again, put the right name in, and name every file |
-| your design is running, and nothing on the board changes, or it does something odd | its clock is not set, or it was not reset; or it was built without `--pcf tt_fpga_fabricfox.pcf`: that build ends without an error, and its signals are on the wrong pins | set the clock and reset it (steps 4 and 5 of [Load it](#load-it)); build again with the commands above |
+| your design is running, and nothing on the board changes, or it does something odd | its clock is still 100 Hz, or it was not reset; or it was built without `--pcf tt_fpga_fabricfox.pcf`: that build ends without an error, and its signals are on the wrong pins | set the clock and reset it (steps 4 and 5 of [Load it](#load-it)); build again with the commands above |
 | `nextpnr-ice40` stops with `Max frequency … (FAIL at 12.00 MHz)` | it aims at 12 MHz unless told otherwise, and your design is slower | add `--freq` and the clock you need, in MHz, to the `nextpnr-ice40` command, and set no faster clock on the board |
 | `Bitstream too large` | the file is over 256 KiB | build it again for the iCE40UP5K; check it is the `.bin`, not another file |
 | `not an iCE40 bitstream` | the file is not an iCE40 bitstream | upload the `.bin` that `icepack` wrote |
