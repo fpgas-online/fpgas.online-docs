@@ -24,7 +24,8 @@ say nothing about the link (docs #216 lost 22 links of ours to 500s in one
 run). So a link into github.com/fpgas-online or github.com/mithro that the
 check marked broken with a 5xx or a 429 is asked again through GitHub's REST
 API, with GITHUB_TOKEN. It fails only when the API says 404 or 410, or gives no
-answer after spaced retries. Any other answer, or a link the API cannot be
+answer after spaced retries. After one link without an answer the API counts as down: the links after it are
+not asked, and fail too. Any other answer, or a link the API cannot be
 asked about, stops the run as a fault in this tool: it never counts as working.
 """
 
@@ -47,6 +48,7 @@ OUR_GITHUB = re.compile(r"^https?://github\.com/(fpgas-online|mithro)(/|$)", re.
 API = "https://api.github.com/"
 WAITS = (10, 30, 90)  # seconds before each retry of a GitHub API request that got no answer
 NO_ANSWER = re.compile(r"^(429|5\d\d)$")
+SILENT = "broken (GitHub API gave no answer"
 
 
 def api_path(uri):
@@ -75,9 +77,24 @@ def api_path(uri):
     if len(rest) == 2 and rest[0] == "commit" and re.fullmatch(r"[0-9a-f]{7,40}", rest[1]):
         return f"{repo}/commits/{rest[1]}"
     if len(rest) >= 2 and rest[0] in ("blob", "tree"):
-        # The ref is taken as one path segment: main, or a commit. A branch with a / in its name is not told apart.
+        # The ref is taken as one path segment: main, or a commit. longer_refs() has the branches with a / in their name.
         return f"{repo}/contents/{'/'.join(rest[2:])}?ref={rest[1]}"
     raise ValueError(f"no GitHub API check for this form of link: {uri}")
+
+
+def longer_refs(uri):
+    """The API paths to ask when api_path's answer is 404 and the link names a file or a folder.
+
+    github.com/o/r/blob/fix/a/x.md is the file a/x.md of the branch "fix", or x.md of the branch "fix/a".
+    """
+    owner, name, kind, *rest = [p for p in re.sub(r"[?#].*", "", uri).split("/")[3:] if p] + [""] * 3
+    rest = [p for p in rest if p]
+    if kind not in ("blob", "tree"):
+        return []
+    last = len(rest) if kind == "tree" else len(rest) - 1  # a blob link names at least a file
+    return [
+        f"repos/{owner}/{name}/contents/{'/'.join(rest[n:])}?ref={'/'.join(rest[:n])}" for n in range(2, last + 1)
+    ]
 
 
 def fetch(path, token):
@@ -115,10 +132,12 @@ def verdict(uri, get, sleep=time.sleep):
         if status == "200":
             return "ok"
         if status in ("404", "410"):
+            if any(get(longer) == "200" for longer in longer_refs(uri)):
+                return "ok"
             return f"broken (GitHub API {status} for {path})"
         if not (NO_ANSWER.match(status) or status.startswith("no answer")):
             raise SystemExit(f"check_links: GitHub API answered {status} for {path} ({uri}): neither working nor broken")
-    return f"broken (GitHub API gave no answer for {path}: {', '.join(answers)})"
+    return f"{SILENT} for {path}: {', '.join(answers)})"
 
 
 def broken(lines):
@@ -158,8 +177,10 @@ def main(argv, get=None, sleep=time.sleep):
         if not token:
             raise SystemExit(f"check_links: {len(ask)} GitHub link(s) of ours to ask the API about, and no GITHUB_TOKEN")
         get = lambda path: fetch(path, token)  # noqa: E731
+    silent = False
     for where, uri in ask:
-        result = verdict(uri, get, sleep)
+        result = "broken (not asked: the GitHub API gave no answer before)" if silent else verdict(uri, get, sleep)
+        silent = silent or result.startswith(SILENT)
         print(f"asked GitHub: {uri}: {result}")
         if result != "ok":
             ours.append(f"{where}; {result}")

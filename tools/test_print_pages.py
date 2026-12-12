@@ -948,6 +948,12 @@ class StepNames(unittest.TestCase):
         self.assertEqual(p.first_words("1. Cut. Then strip."), "cut")
         self.assertEqual(p.first_words("Measure 2.5 mm: then cut"), "measure 2.5 mm")
 
+    def test_a_list_at_the_start_gives_a_name_of_three_words(self):
+        self.assertEqual(p.first_words("GND, TCK, TDO, TDI and TMS go to the header."), "GND, TCK, TDO")
+        self.assertEqual(p.first_words("2. First, hold the card by its edges, then turn it."),
+                         "first, hold the card by its edges")
+        self.assertEqual(p.first_words("Cut, then: strip"), "cut, then")
+
     def test_a_name_keeps_its_capital(self):
         self.assertEqual(p.first_words("GND and TCK are the names"), "GND and TCK are the names")
         self.assertEqual(p.first_words("P1 goes first"), "P1 goes first")
@@ -1261,7 +1267,7 @@ class CheckSteps(unittest.TestCase):
         article = self.tailed()
         where = {"PPSTEP-K-3-1-1-Z": 2, "PPSTEP-P-3-1-1-1-Z": 2, "PPSTEP-T-3-1-1-1-Z": 2, "PPSTEP-T-3-1-1-2-Z": 3}
         self.assertEqual(p.check_steps(self.sheets(article, where, 3), str(article)),
-                         ["chapter 3, Compute Blade cables: fitting, step 1: paragraph 2 kept after its last picture "
+                         ["chapter 3, Compute Blade cables: fitting, step 1: paragraph or list 2 kept after its last picture "
                           "(on sheet 2) ends on sheet 3: \u201canother\u201d"])
 
     def test_the_two_sides_of_one_leaf_are_a_split_for_kept_paragraphs_too(self):
@@ -1882,7 +1888,7 @@ class Printing(unittest.TestCase):
         self.sheet_texts = ["PPSTEP-W-3-1-Z\n2. Cut.\nPPSTEP-P-3-1-0-1-Z\n\fA failing line.PPSTEP-T-3-1-0-1-Z\n"]
         with self.assertRaises(SystemExit) as stop:
             self.main()
-        self.assertIn("chapter 3, Compute Blade cables: fitting, step 2: paragraph 1 kept after its last picture "
+        self.assertIn("chapter 3, Compute Blade cables: fitting, step 2: paragraph or list 1 kept after its last picture "
                       "(on sheet 1) ends on sheet 2: \u201ca failing line\u201d", str(stop.exception))
         self.assertEqual(self.names(), ["x.STEPS-SPLIT.pdf"])
 
