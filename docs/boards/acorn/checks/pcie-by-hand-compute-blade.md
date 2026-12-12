@@ -72,7 +72,7 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
    $ echo $RC
    ```
 
-6. On the blade, unbind and bind the root complex to re-probe the slot; the link comes up at 5 GT/s x1.
+6. On the blade, unbind and bind the root complex to re-probe the slot. Under kernel 6.12 the link came up at 5 GT/s x1; under 6.18 it did not ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)).
 
    ```console
    $ echo $RC | sudo tee /sys/bus/platform/drivers/brcm-pcie/unbind
