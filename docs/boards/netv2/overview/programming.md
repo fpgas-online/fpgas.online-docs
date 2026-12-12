@@ -11,11 +11,15 @@ review: 2026-11-10
 
 This page keeps the protocol, the connection and the tool apart. The commands are on [How to load a design into a NeTV2 on a Raspberry Pi 3B+](../setup/load-pi-3b-plus.md) and [on a Raspberry Pi 5](../setup/load-pi-5.md).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{figure} programming-figure/netv2-programming.svg
+:figclass: only-light
+:alt: openFPGALoader or OpenOCD on the Pi, header pins 7, 11, 13, 15 and 18, and the NeTV2's JTAG signals TCK, TMS, TDI, TDO and SRST
+```
 
-The three layers of programming a NeTV2: JTAG as the protocol, the Pi's GPIO header as the connection, openFPGALoader and OpenOCD as the tools. Tracked in [test-designs issue #245](https://github.com/fpgas-online/fpgas.online-test-designs/issues/245).
-:::
+```{figure} programming-figure/netv2-programming-dark.svg
+:figclass: only-dark
+:alt: openFPGALoader or OpenOCD on the Pi, header pins 7, 11, 13, 15 and 18, and the NeTV2's JTAG signals TCK, TMS, TDI, TDO and SRST
+```
 
 ## The protocol
 
@@ -25,7 +29,7 @@ The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, 
 
 JTAG is wired directly to Raspberry Pi GPIO pins on the 40-pin header. TCK is on GPIO4, TMS on GPIO17, TDI on GPIO27, TDO on GPIO22 and SRST on GPIO24. The pins and their header positions are on [NeTV2 wiring to a Raspberry Pi](../setup/wiring.md#jtag). PCIe plays no part in programming.
 
-On a Raspberry Pi 5 the PCIe link matters for another reason. Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surprise removal, and it crashes the BCM2712 root complex. The endpoint is detached first.
+On a Raspberry Pi 5 the PCIe link matters for another reason. Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surprise removal, and it crashes the BCM2712 root complex. Detach the endpoint first, as on [How to load a design into a NeTV2 on a Raspberry Pi 5](../setup/load-pi-5.md#steps). The check does not detach it for you: detach it before you run the check, too.
 
 ## The tools
 
