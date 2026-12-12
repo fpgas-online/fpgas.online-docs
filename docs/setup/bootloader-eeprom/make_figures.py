@@ -512,34 +512,6 @@ def cable(name, title, plug_in, lines):
     write(name, 950, 360, body)
 
 
-def outcomes():
-    """What step 6 can read, and what to do for each."""
-    body = []
-    text(body, 20, 36, "Step 6: your result. Take the FIRST row that fits.", 26, "bold")
-    rows = [("good-fill", "good", ["2026/09/25, BOOT_ORDER=0xf2", "and SR1 0xbc"],
-             ["DONE. The Pi is back in service.", "Keep the card for the next Pi."]),
-            ("bad-fill", "bad", ["an older date", "(whatever the rest says)"],
-             ["Nothing was written. Go back to step 2. Check that the", "bridge is on both pads and the card holds the four files."]),
-            ("bad-fill", "bad", ["2026/09/25, but BOOT_ORDER", "is not 0xf2"],
-             ["The card's boot.conf was wrong. Make the card again", "(step 1, and check what it prints), then from step 2."]),
-            ("warn-fill", "warn", ["2026/09/25 and 0xf2,", "but SR1 0x0"],
-             ["Not locked. Pull the network cable, plug it in again on", "the Pi's normal port, wait 2 minutes, read again.", "Still 0x0: unplug the Pi and tell whoever runs the site."]),
-            ("bad-fill", "bad", ["no answer: the Pi is not back", "on the network after 5 minutes"],
-             ["Go back to step 2, with a card whose pieeprom.bin you", "have checked prints BOOT_ORDER=0xf2 (step 1)."])]
-    for i, (fill, stroke, read, do) in enumerate(rows):
-        y = 60 + i * 114
-        box(body, 20, y, 340, 100, fill, stroke, 3)
-        for k, line in enumerate(read):
-            text(body, 190, y + 43 + k * 28, line, 19, "bold", "ink", "middle", on=fill)
-        body.append(f'<path d="M364 {y + 50} L396 {y + 50}" stroke="{c("ink")}" stroke-width="4"/>')
-        body.append(f'<path d="M408 {y + 50} l-16 -10 l0 20 z" fill="{c("ink")}"/>')
-        box(body, 412, y, 568, 100, "box", "ink", 2)
-        top = y + (43 if len(do) == 2 else 32)
-        for k, line in enumerate(do):
-            text(body, 426, top + k * 27, line, 19, on="box")
-    write("outcomes.svg", 1000, 640, body)
-
-
 def diagrams():
     """{file name: diagram with tokens} for every diagram; fails if any text is short of its contrast."""
     DRAWINGS.clear()
@@ -557,7 +529,7 @@ def diagrams():
         ("Still 0x0: unplug the Pi and tell whoever runs the site.", "bold", "warn-text")] + stop)
     check_card("check-card-after.svg", [
         ("All three DONE: finished.", "bold", "good"),
-        ("Anything else: the chart at the end of this step.", "bold", "ink")] + stop)
+        ("Anything else: the table at the end of this step.", "bold", "ink")] + stop)
     boot_order("boot-order.svg", (("f2", "0xf2: the fleet's Pi 5 setting. Network only.", "good-fill"),
                                   ("f12", "0xf12: network, then an SD card. Not the fleet's.", "bad-fill"),
                                   ("f2461", "0xf2461: SD card, NVMe, USB, then network. Not the fleet's.", "bad-fill")),
@@ -572,7 +544,6 @@ def diagrams():
            "pull that too."])
     cable("cable-in.svg", "Plug the network cable in: the Pi is now on", True,
           ["Network cable IN", "Same switch port as before.", "The Pi starts by itself."])
-    outcomes()
     errors = contrast_errors()
     if errors:
         raise SystemExit("make_figures: text without enough contrast on the dark page:\n  " + "\n  ".join(errors))
