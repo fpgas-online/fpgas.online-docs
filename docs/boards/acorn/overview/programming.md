@@ -23,9 +23,10 @@ The three layers: JTAG as the protocol, the host's GPIO pins to P1 or PCIe as th
 The Acorn is configured over JTAG. A load over JTAG lands in the FPGA's SRAM and is gone at the next power cycle.
 A JTAG load works whatever the card has loaded.
 
-Anything persistent has to go into the SPI flash. The command `openFPGALoader --write-flash` does not work over the
-GPIO JTAG wiring, because its spiOverJtag bridge never toggles CCLK after configuration. Over that wiring JTAG can
-only load volatile SRAM.
+Anything persistent has to go into the SPI flash. The fpgas.online tools write it through PCIe. Writing it over the GPIO
+JTAG wiring, with openFPGALoader's JTAG-to-flash bridge, has worked once, on a CLE-101: both images read back
+identical. It has not been run on a CLE-215+, and there is no how-to yet
+([test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206)).
 
 ## The connection: GPIO pins to P1, or PCIe
 

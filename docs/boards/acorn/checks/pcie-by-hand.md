@@ -9,7 +9,11 @@ review: 2026-11-10
 
 **You have an Acorn on a Raspberry Pi 5 and want to load the fpgas.online design and bring the card back.**
 
-The boot check does the reading part by itself (`pcie-link`, `pcie-bar0`): [Acorn tests and their wires on a Raspberry Pi 5](rpi-5-tests.md). The design is built for the CLE-215+, the CLE-215 and the CLE-101. On a Compute Blade the addresses and the way back differ: [How to check an Acorn's PCIe link by hand on a Compute Blade](pcie-by-hand-compute-blade.md).
+:::{important}
+**On a CLE-101 the card does not come back after step 4.** The design links on a Pi 5 only when the FPGA starts it from the card's flash ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). On a CLE-101 do steps 1 and 6 only: they read the link and load nothing.
+:::
+
+The boot check does the reading part by itself (`pcie-link`, `pcie-bar0`): [Acorn tests and their wires on a Raspberry Pi 5](rpi-5-tests.md). On a Compute Blade the addresses and the way back differ: [How to check an Acorn's PCIe link by hand on a Compute Blade](pcie-by-hand-compute-blade.md).
 
 ## What you need
 
@@ -72,7 +76,8 @@ Xilinx Corporation Device [10ee:7021]
 
 - **The Acorn is not in step 1:** the M.2 card or the HAT's FPC cable is loose; reseat both and read `dmesg | grep -i pci`.
 - **The Pi reboots or SSH drops during the load:** the endpoint was still enumerated; detach it (step 2) before every load.
-- **Step 6 shows nothing:** the card did not link; re-probe the slot's root complex with the lines below, then run step 6 again.
+- **Step 6 shows nothing on a CLE-101:** that is the fault named at the top. Run `openFPGALoader --cable libgpiod --pins 10:9:11:8 --reset`, which loads the FPGA from its flash again, then the re-probe below.
+- **Step 6 shows nothing on another card:** the card did not link; re-probe the slot's root complex with the lines below, then run step 6 again.
 - **`bind` fails with `No such device`, and the driver logs `link down`:** the link was down, so the root port `0001:00:00.0` is gone. Load a design that links (or `openFPGALoader --reset`), then `bind` again.
 - **The card still does not link:** check that the build's I/O report has the lane on B10 and B6.
 

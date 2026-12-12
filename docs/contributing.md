@@ -139,6 +139,13 @@ already be on the chosen paper, or the run stops. The tool needs
 numbers), `pdfinfo` (also poppler-utils) to find a wide picture's sheet, and
 `pdfunite` and `pdfinfo` for `--append`.
 
+## Changing the Acorn's wiring
+
+The Acorn's wiring sheets, cable pictures, pin tables and parts lists are generated in fpgas.online-test-designs from one
+file, `docs/wiring/acorn/wiring.toml`. Change that file there, never the copy here. The commands are in
+[Changing the wiring](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/wiring/acorn/README.md#changing-the-wiring). The daily sync then opens
+a pull request here with the new pages and pictures.
+
 ## Something you could not settle
 
 A page holds no open questions. File each one as an issue in the repository that owns the page, and say in it what

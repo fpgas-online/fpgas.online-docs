@@ -9,13 +9,15 @@ review: 2026-11-10
 
 You have an Acorn on a Raspberry Pi 5 whose JTAG answers. You want its flash to hold the fpgas.online golden and operational images. This page covers a Raspberry Pi 5. A card on a Compute Blade is not covered: its conversion was begun and stopped, as [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213) describes.
 
+**These steps are for a CLE-215+.** They do not work on a CLE-101: on a Pi 5 its design is not on the PCIe bus after the load of step 1, and the later steps reach the flash through PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). A CLE-101's flash has been written over JTAG instead, once. The steps for that are still to be written: [test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206).
+
 What the two images are is on [the fpgas.online Acorn design](../overview/design.md). What to do when an image is bad is on [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
 
 ## What you need
 
 - The Acorn on a Raspberry Pi 5 with the M.2 HAT, wired for JTAG ([Acorn wiring on a Raspberry Pi 5](rpi-5/wiring.md)).
 - The packages `fpgas-online-acorn-tools` and `fpgas-online-acorn-bitstreams` ([How to install the Acorn packages](packages.md)). The tools package installs `spi_flash.py` as `/usr/bin/fpgas-acorn-flash`, so on a host with the packages `sudo fpgas-acorn-flash id` is `sudo python3 spi_flash.py id`.
-- The images in `/usr/share/fpgas-online/acorn-pcie/images/`, where `manifest.json` lists them. For a CLE-215+ the operational image (`sqrl_acorn_operational.bin` below) is `acorn-cle-215p-sqrl_acorn_operational.bin` there. The golden image (`sqrl_acorn_fallback.bin` below) is `acorn-cle-215p-golden-sqrl_acorn_fallback.bin`. For a CLE-101 put `cle-101` in place of `cle-215p`.
+- The images in `/usr/share/fpgas-online/acorn-pcie/images/`, where `manifest.json` lists them. The operational image (`sqrl_acorn_operational.bin` below) is `acorn-cle-215p-sqrl_acorn_operational.bin` there. The golden image (`sqrl_acorn_fallback.bin` below) is `acorn-cle-215p-golden-sqrl_acorn_fallback.bin`.
 - The card's PCIe address, `<bdf>` below: `0001:01:00.0` on a Raspberry Pi 5 with the M.2 HAT.
 - A way to PoE-cycle the host's switch port, for step 9.
 - The load command of [How to run JTAG by hand on an Acorn on a Raspberry Pi 5](../checks/jtag-by-hand.md).
@@ -34,8 +36,7 @@ Steps 5, 8 and 10 give no command: [docs issue #126](https://github.com/fpgas-on
    ```{include} ../inc/gpiochip0.inc
    ```
 
-   Then prove JTAG, detach the endpoint, load the operational `.bit` and rescan. The file is the CLE-215+ one. For a
-   CLE-101 put `cle-101` in place of `cle-215p`. `openFPGALoader` leaves the JTAG pins driven, so they go back to inputs.
+   Then prove JTAG, detach the endpoint, load the operational `.bit` and rescan. `openFPGALoader` leaves the JTAG pins driven, so they go back to inputs.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 --detect

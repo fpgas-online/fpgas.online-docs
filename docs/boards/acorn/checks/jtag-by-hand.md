@@ -46,7 +46,7 @@ The boot check reads the IDCODE and the device DNA over P1 by itself (`jtag`): [
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 $SOC
    ```
 
-5. On the Pi, bring the endpoint back with `echo 1 | sudo tee /sys/bus/pci/rescan`, or reboot; the card is enumerated again.
+5. On the Pi, bring the endpoint back with `echo 1 | sudo tee /sys/bus/pci/rescan`; the card is enumerated again. On a CLE-101 the rescan finds nothing: [what to do on a CLE-101](pcie-by-hand.md#if-it-fails).
 
 ## Check
 
