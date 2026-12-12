@@ -9,34 +9,38 @@ review: 2026-11-10
 
 **You have an Arty A7 and a bitstream, and want to run the design on the board.**
 
-This is a volatile load: the design is lost at the next power cycle. To keep a design, use [How to write a design into an Arty A7's flash](write-flash.md).
+This is a volatile load: the design is lost at the next power cycle. To keep a design, use [How to write a design into an Arty A7's flash](write-flash.md). The load replaces the design that is running. So does the [check](packages.md), which loads its test designs one after the other at every start of the Pi.
 
 What a correct run prints is waiting for a run: [test-designs issue #248](https://github.com/fpgas-online/fpgas.online-test-designs/issues/248).
 
 ## What you need
 
-- The Arty A7 joined to the Raspberry Pi by its USB cable ([Arty A7 wiring to a Raspberry Pi](wiring.md#the-usb-cable)).
+- The Arty A7 joined to the Raspberry Pi by its USB cable ([How to connect an Arty A7 to its Raspberry Pi](connect.md)).
 - `openFPGALoader` on the Raspberry Pi ([How to install the Arty A7 packages](packages.md)).
-- A bitstream, a `.bit` file, called `design.bit` below.
+- A bitstream, a `.bit` file made for your Arty, called `design.bit` below. For a first try on an Arty A7-35T, the packages bring one that echoes on the serial port: `/usr/share/fpgas-online/arty/bitstreams/uart-test-arty/digilent_arty.bit`.
 
 ## Steps
 
-1. On the Raspberry Pi, load the design with `openFPGALoader -b arty design.bit`, and the FPGA runs it from SRAM.
+1. On the Raspberry Pi, load the design into the FPGA. The name `arty` is the Arty A7-35T; for an Arty A7-100T write `arty_a7_100t` in its place.
 
-```console
-$ openFPGALoader -b arty design.bit
-```
+   ```console
+   $ openFPGALoader -b arty design.bit
+   ```
+
+This needs no `sudo`. A udev rule that comes with the fpgas.online openFPGALoader opens the Arty's USB chip to the group `plugdev`, and the first user of Raspberry Pi OS is in that group.
 
 ## Check
 
-- The board appears on the Raspberry Pi as two `/dev/ttyUSB*` devices, the JTAG channel and the UART channel.
 - The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why.
+- The design for a first try sends back each character it gets on `/dev/ttyUSB1`. [The UART test](../checks/uart-by-hand.md) loads the same design and checks that.
 
 ## If it fails
 
 | What you see | Likely cause | Fix |
 |---|---|---|
 | no `/dev/ttyUSB*` device at all | the Arty's FTDI is not on USB; a board in that state cannot be programmed or reached on its console | run `lsusb`. If it does not list the FT2232H, `0403:6010`, check the USB cable between the board and the Pi |
+| `openFPGALoader` may not open the USB device | your user is not in the group `plugdev`, or the udev rule is missing | run the command with `sudo` |
+| `done 0` | the file is damaged, or was made for another FPGA | check that the name after `-b` and the file are both for your Arty |
 
 ## Next
 

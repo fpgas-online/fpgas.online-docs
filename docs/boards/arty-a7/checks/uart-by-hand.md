@@ -34,7 +34,7 @@ This procedure is waiting for its run: [test-designs issue #248](https://github.
 
 ## Check
 
-- The test passes when its host script exits 0, so `echo $?` prints `0`.
+- The test passes when its host script exits 0, so `echo $?`, run straight after it, prints `0`.
 
 ## If it fails
 
