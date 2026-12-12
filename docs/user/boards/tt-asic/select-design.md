@@ -24,12 +24,13 @@ Everyone on the page drives the same board, so a project you select replaces the
 3. Click the **Project** field and choose a project from the list. Type part of a title or an author to narrow the list.
    The **Index** field shows its number, and **Clock speed (Hz)** fills in with the project's own clock.
 4. Press **Select**. A project marked with a warning icon has a reason on the icon: hover over it to read it. A project
-   marked with a red error icon cannot be selected. **Select** also unticks any **ui_in** buttons you had set.
+   marked with a red error icon cannot be selected. **Select** also unticks
+   **ui_in** on the Interact tab.
 
    ```{figure} ../screenshots/tt-commander-chip-config.png
    :alt: The Config tab: Project "TinyTapeout 7 Factory Test", Index 1, the Select button, and below them Clock speed, Preset and Set
 
-   The Config tab, with a chip's factory test chosen.
+   The Config tab. A clock speed of 0 means no clock: this project has none of its own.
    ```
 
 5. To use another clock, do it after **Select**. Type it in **Clock speed (Hz)**, or choose a **Preset**. Then press
@@ -39,20 +40,25 @@ Everyone on the page drives the same board, so a project you select replaces the
 7. Tick **uo_out** to see the project's outputs. Press **Reset (R)** to reset the project, or **Clock once (C)** to give
    it one clock pulse.
 
+## Try it with the chip's own test
+
+On most of the chips, project 1 is the factory test: its title says "Factory Test", not "Analog". It counts clock pulses,
+so you can see that the board does what you press.
+
+1. In **Config**, choose the factory test and press **Select**.
+2. In **Interact**, tick **ui_in** and **uo_out**, and press **Reset (R)**.
+3. Press the input button **0**. **uo_out** shows 0. Before that it shows the levels on the board's own `uio` pins.
+4. Press **Clock once (C)** three times. **uo_out** shows 0, 1, 2: the first press leaves it at 0.
+
    ```{figure} ../screenshots/tt-commander-chip-interact.png
    :alt: The Interact tab: ui_in and uo_out ticked, input button 0 pressed and green, uo_out reading 2, 0x02, 0b00000010
 
-   The Interact tab, with input 0 on and the output at 2.
+   The Interact tab after step 4.
    ```
 
-## Try it with a chip's own test
+5. Press **Reset (R)**. **uo_out** is 0 again.
 
-On a Tiny Tapeout 7 board, project 1 is the chip's factory test. It counts, so you can see that your inputs arrive:
-
-1. In **Config**, choose "TinyTapeout 7 Factory Test" and press **Select**.
-2. In **Interact**, tick **ui_in** and **uo_out**, and press the input button **0**. **uo_out** goes to 0.
-3. Press **Clock once (C)** a few times. **uo_out** counts up: 0, 1, 2. The first press may leave it at 0.
-4. Press **Reset (R)**. **uo_out** is 0 again.
+If the number jumps by itself, another visitor is using the board.
 
 ## Check
 
