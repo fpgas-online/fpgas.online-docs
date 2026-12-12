@@ -24,8 +24,8 @@ This procedure is waiting for its run: [test-designs issue #228](https://github.
 - JTAG wired and answering `--detect` on the Pi (step 1). A card whose JTAG does not answer cannot be rescued, and its golden slot must not be written. The cards known not to answer: [test-designs issue #209](https://github.com/fpgas-online/fpgas.online-test-designs/issues/209) and [test-designs issue #214](https://github.com/fpgas-online/fpgas.online-test-designs/issues/214).
 - The JTAG wiring left connected on every deployed board. Without JTAG a bad golden image bricks the board until JTAG is reconnected.
 - `openFPGALoader` with the `libgpiod` cable, and the flash tool `fpgas-acorn-flash` from [How to install the Acorn packages](../setup/packages.md).
-- `golden.bit`, the golden build's `.bit` (`acorn_pcie_soc.py --variant <v> --golden --build`, [a Vivado build](../overview/design.md#images)); the packages carry only the operational `.bit`. In the design's release it is `acorn-cle-215p-golden-sqrl_acorn.bit` for a CLE-215+.
-- `sqrl_acorn_fallback.bin` and `sqrl_acorn_operational.bin`, the golden and operational flash images.
+- `golden.bit`, the golden build's `.bit`. The packages carry only the operational one. For a CLE-215+, download `acorn-cle-215p-golden-sqrl_acorn.bit` from [the design's release](https://github.com/fpgas-online/fpgas.online-test-designs/releases/tag/vivado-bitstreams-acorn-pcie-20261001-ge568a408e7bd).
+- The golden and operational flash images, which the package `fpgas-online-acorn-bitstreams` puts in `/usr/share/fpgas-online/acorn-pcie/images/`. They are `sqrl_acorn_fallback.bin` and `sqrl_acorn_operational.bin` below. For a CLE-215+ the files are `acorn-cle-215p-golden-sqrl_acorn_fallback.bin` and `acorn-cle-215p-sqrl_acorn_operational.bin`.
 - A copy of every file on the Pi after each reboot, because files under `/home/pi` do not survive one.
 - Power to the board until step 4 completes: the SRAM-loaded design is volatile.
 
@@ -74,7 +74,10 @@ This procedure is waiting for its run: [test-designs issue #228](https://github.
    $ sudo fpgas-acorn-flash write sqrl_acorn_operational.bin 0x400000 --idcode 0x3636093
    ```
 
-5. At the switch, PoE-cycle the host's port; the golden image boots from flash and chain-loads the operational one.
+5. Take the card's power away; the golden image then boots from flash and chain-loads the operational one.
+
+   ```{include} ../inc/power-cycle.inc
+   ```
 
 ## Check
 

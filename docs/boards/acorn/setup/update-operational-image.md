@@ -14,7 +14,7 @@ This procedure is waiting for its run: [test-designs issue #223](https://github.
 ## What you need
 
 - The Acorn running the fpgas.online Acorn design from flash, and the flash tool `fpgas-acorn-flash` from [How to install the Acorn packages](packages.md).
-- The replacement image as `sqrl_acorn_operational.bin`, and its `.bit`, kept on your own machine. Every power cycle clears `/home/pi`, so the steps copy them again.
+- The replacement image as `sqrl_acorn_operational.bin`, and its `.bit`, kept on your own machine. On a Pi that boots from the network every restart clears `/home/pi`, so the steps copy them again.
 - The load command of [How to run JTAG by hand on an Acorn on a Raspberry Pi 5](../checks/jtag-by-hand.md).
 - The rescan command of [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](../checks/pcie-by-hand.md).
 
@@ -23,11 +23,15 @@ This procedure is waiting for its run: [test-designs issue #223](https://github.
 On a CLE-101 leave out the test: do not load the `.bit`, and start at step 3. Loaded into SRAM on a Pi 5, its design does not come up on PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
 
 1. Copy the `.bit` and `sqrl_acorn_operational.bin` into `/home/pi` on the Pi, and run every command there. Test the image first: detach the endpoint, load the `.bit` into SRAM over JTAG, bring PCIe back and check it.
-2. At the switch, PoE-cycle the host's port and wait more than 90 s. The card runs its flash image again, not the test load of step 1.
-3. On the Pi, keep what the flash holds: `sudo fpgas-acorn-flash dump backup.bin` reads all 32 MiB in about a minute.
-4. On the Pi, run `sudo chown pi backup.bin`. From your own machine, copy it off with `scp pi@HOST:backup.bin .`, adding the options your `ssh` login needs. Check that it arrived.
-5. Copy `sqrl_acorn_operational.bin` into `/home/pi` again, because the cycle in step 2 cleared it. On the Pi, write the image with `sudo fpgas-acorn-flash write sqrl_acorn_operational.bin 0x400000 --idcode 0x3636093`. On a CLE-101 the IDCODE is `0x3631093`.
-6. At the switch, PoE-cycle the host's port and wait more than 90 s.
+2. Take the card's power away, so that it runs its flash image again and not the test load of step 1.
+
+   ```{include} ../inc/power-cycle.inc
+   ```
+
+3. On the Pi, keep what the flash holds: `sudo fpgas-acorn-flash dump backup.bin` reads all 32 MiB in about a minute. It prints the file's SHA-256.
+4. From your own machine, copy the file off with `scp pi@HOST:backup.bin .`, adding the options your `ssh` login needs. Run `sha256sum backup.bin` there, and go on only when it prints the SHA-256 of step 3.
+5. Copy `sqrl_acorn_operational.bin` into `/home/pi` again, because step 2 cleared it. On the Pi, write the image with `sudo fpgas-acorn-flash write sqrl_acorn_operational.bin 0x400000 --idcode 0x3636093`. On a CLE-101 the IDCODE is `0x3631093`.
+6. Take the card's power away again, as in step 2.
 7. Copy `sqrl_acorn_operational.bin` into `/home/pi` again. On the Pi, check that the slot holds the image of step 5: `sudo fpgas-acorn-flash verify sqrl_acorn_operational.bin 0x400000`.
 
 :::{warning}

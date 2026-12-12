@@ -70,7 +70,7 @@ This procedure is waiting for its run: [test-designs issue #229](https://github.
 4. On the Pi, load the pin-ID design; each ball then transmits its own name at 1200 baud.
 
    ```console
-   $ sudo openFPGALoader --cable libgpiod --pins 10:9:11:8 "$PINID"
+   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 "$PINID"
    ```
 
 5. On the Pi, run the scanner for the Acorn and read the name each pin sends.
@@ -91,7 +91,7 @@ This procedure is waiting for its run: [test-designs issue #229](https://github.
    the FPGA can keep running the pin-ID design.
 
    ```console
-   $ sudo openFPGALoader --cable libgpiod --pins 10:9:11:8 --reset
+   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 --reset
    ```
 
    If `openFPGALoader` printed an error, run step 6 once more. If it fails again, the FPGA may still run the pin-ID

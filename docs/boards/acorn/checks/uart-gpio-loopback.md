@@ -19,7 +19,7 @@ This procedure is waiting for its run: [test-designs issue #230](https://github.
 
 - An Acorn wired as on [Acorn wiring on a Raspberry Pi 5](../setup/rpi-5/wiring.md), in the M.2 HAT slot, where the card is at `0001:01:00.0`.
 - The fpgas.online images in the card's flash, so that it comes back after step 7. They go in as on [How to install the fpgas.online images on an Acorn](../setup/install-images.md).
-- The kernel console off the FPGA's serial port, and SysRq disabled: [A Raspberry Pi 5's settings for an Acorn](../setup/rpi-5/pi-settings.md#kernel-console-on-the-fpga-uart). Check `cat /proc/cmdline` before the load.
+- The kernel console off the FPGA's serial port, and SysRq disabled: [How to set up a Raspberry Pi 5 for an Acorn](../setup/rpi-5/set-up-pi.md). Check `cat /proc/cmdline` before the load.
 - `openFPGALoader` with the `libgpiod` cable, and the pin order `10:9:11:8` for `--pins`.
 - The loopback bitstream in `LOOPBACK`; for a CLE-215+ and the release's file the name is `pmod-loopback_acorn-cle-215p_vivado-vivado_sqrl_acorn.bit`:
 
@@ -68,7 +68,12 @@ This procedure is waiting for its run: [test-designs issue #230](https://github.
    $ timeout 3 cat /dev/ttyAMA0 | od -An -tx1
    ```
 
-7. At the switch, PoE-cycle the host's port and wait more than 90 s. The card loads its flash images again, and `lspci -nn -s 0001:01:00.0` lists it. A netbooted Pi's root is thrown away at every reboot ([Netboot and the NFS root](../../../setup/netboot.md)). On a netbooted Pi, step 1's mask, the `gpiochip0` link and the port settings go with it. On a Pi that boots from its own card, run `sudo systemctl unmask serial-getty@ttyAMA0` first.
+7. On a Pi that boots from its own card, run `sudo systemctl unmask serial-getty@ttyAMA0` first. Then take the card's power away.
+
+   ```{include} ../inc/power-cycle.inc
+   ```
+
+   The card loads its flash images again, and `lspci -nn -s 0001:01:00.0` lists it. A netbooted Pi's root is thrown away at every reboot ([Netboot and the NFS root](../../../setup/netboot.md)). On a netbooted Pi, step 1's mask, the `gpiochip0` link and the port settings go with it.
 
 ## Check
 
@@ -83,8 +88,8 @@ Two items below send you to the pin-ID design. Read its hazard first:
 
 - **Step 5 and step 6 both print nothing:** K2 or GPIO15 is not connected, serial-getty holds the port, or the baud is wrong. Check that step 1 ran and step 5 set 115200. Then run pin ID and check that GPIO15 reads `K2`.
 - **Step 6 prints no more bytes than step 5:** nothing reached J2. J2 or GPIO14 is not connected, or K2 and J2 are not crossed over. Run pin ID and check that GPIO14 reads `J2`, then give GPIO14 back with `pinctrl set 14 a4` and run again from step 4.
-- **After any failure:** step 7's PoE cycle puts the card and the Pi back.
-- **The Pi reboots when the design loads:** the kernel console is on the FPGA's serial port; fix it as in [the Pi's settings](../setup/rpi-5/pi-settings.md#kernel-console-on-the-fpga-uart).
+- **After any failure:** step 7 puts the card and the Pi back.
+- **The Pi reboots when the design loads:** the kernel console is on the FPGA's serial port; fix it as in [How to set up a Raspberry Pi 5 for an Acorn](../setup/rpi-5/set-up-pi.md).
 
 ## Next
 
