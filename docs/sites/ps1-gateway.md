@@ -81,4 +81,13 @@ held in memory.
 ```{include} ps1-power-cycle.inc
 ```
 
-What is planned for the gateway is on [The ps1 site](ps1.md#what-the-site-plans-to-provide).
+## What is planned for running the site
+
+Each line is one planned thing and the issue that tracks it.
+
+- A record of which hosts the shared boot directory serves, with every host named once: [infra issue #273](https://github.com/fpgas-online/fpgas.online-infra/issues/273).
+- Which blade is which host, and how the boot files set the blades' serial port: [infra issue #269](https://github.com/fpgas-online/fpgas.online-infra/issues/269) and [infra issue #270](https://github.com/fpgas-online/fpgas.online-infra/issues/270).
+- `fpgas-verify` in the shared root, so a blade keeps its packages across a boot: [infra issue #271](https://github.com/fpgas-online/fpgas.online-infra/issues/271).
+- A trixie root that fpgas.online-infra builds: [infra issue #72](https://github.com/fpgas-online/fpgas.online-infra/issues/72).
+- The switch model settled, among the three that `host_vars` names: [infra issue #73](https://github.com/fpgas-online/fpgas.online-infra/issues/73).
+- The site notes brought up to date with the gateway, and the Arty hosts' root stated: [test-designs issue #294](https://github.com/fpgas-online/fpgas.online-test-designs/issues/294).
