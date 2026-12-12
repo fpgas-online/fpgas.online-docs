@@ -151,5 +151,30 @@ class OneNumber(unittest.TestCase):
         self.assertEqual(t["classes"].count("message-table"), 1)
 
 
+class SwitchedOn(unittest.TestCase):
+    """The marks, the style sheet and the script are three files that know each other by name only."""
+
+    def test_the_extension_marks_both_kinds_when_a_page_is_resolved(self):
+        t = table([cell(nodes.Text("It says")), cell(nodes.Text("Do"))], [cell(code(MESSAGE)), cell(code(COMMAND))])
+        page = nodes.container("", t)
+        table_code._mark(None, page, "page")
+        self.assertEqual((marked(page), long_whole(page)), ([MESSAGE], [COMMAND]))
+        self.assertIn("message-table", t["classes"])
+
+    def test_the_site_loads_the_extension_the_script_and_the_style_sheet(self):
+        conf = (DOCS / "conf.py").read_text(encoding="utf-8")
+        self.assertRegex(conf, r'(?s)\nextensions = \[[^\]]*"table_code"')
+        self.assertRegex(conf, r'\nhtml_js_files = \[[^\]]*"table_fit\.js"')
+        self.assertRegex(conf, r'\nhtml_css_files = \[[^\]]*"custom\.css"')
+
+    def test_the_style_sheet_and_the_script_use_the_names_that_the_extension_writes(self):
+        css = (DOCS / "_static/custom.css").read_text(encoding="utf-8")
+        script = (DOCS / "_static/table_fit.js").read_text(encoding="utf-8")
+        for name in ("message-table", "message-code", "long-whole", "squeezed"):
+            self.assertRegex(css, rf"\.{name}\b")
+        self.assertIn('"code.long-whole"', script)
+        self.assertIn('"squeezed"', script)
+
+
 if __name__ == "__main__":
     unittest.main()
