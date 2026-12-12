@@ -12,12 +12,12 @@ This page lists what to buy and which accounts and skills a site takes. It is fo
 A site is FPGA boards that anybody can use from a web page. Each board sits on its own Raspberry Pi. A PC called the gateway starts the Pis over the network and serves the web pages. A switch with Power over Ethernet (PoE) gives each Pi its network and its power on one cable.
 
 ```{image} new-site-figure/smallest-site.svg
-:alt: A separate network joined to a gateway PC and to the switch's management, the gateway joined to the PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
+:alt: A separate network, the gateway PC, the PoE switch, and three Raspberry Pis, each with an FPGA board and one cable to the switch
 :class: only-light
 ```
 
 ```{image} new-site-figure/smallest-site-dark.svg
-:alt: A separate network joined to a gateway PC and to the switch's management, the gateway joined to the PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
+:alt: A separate network, the gateway PC, the PoE switch, and three Raspberry Pis, each with an FPGA board and one cable to the switch
 :class: only-dark
 ```
 
@@ -32,7 +32,7 @@ Each row is a thing to buy or borrow, and how many a site takes. The sections be
 | PC for the gateway, with two network ports | 1 |
 | Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3 |
 | Raspberry Pi | 1 for each board |
-| PoE HAT that fits that Pi | 1 for each Pi |
+| PoE HAT that fits that Pi, or a [PoE splitter](#power-for-each-pi) | 1 for each Pi |
 | Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi), if you do not use a splitter |
 | FPGA board, with the cables that its page lists | at least 1 |
 | Camera, with the cable that fits the Pi | 1 for each board you want visitors to see |

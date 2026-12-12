@@ -12,12 +12,12 @@ This page lists what an fpgas.online site needs from the network around it. It i
 A site is FPGA boards that anybody can use from a web page. A PC called the gateway is the only way in. Behind it, a switch connects a Raspberry Pi for each board.
 
 ```{image} new-site-figure/smallest-site.svg
-:alt: A separate network joined to a gateway PC and to the switch's management, the gateway joined to the PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
+:alt: A separate network, the gateway PC, the PoE switch, and three Raspberry Pis, each with an FPGA board and one cable to the switch
 :class: only-light
 ```
 
 ```{image} new-site-figure/smallest-site-dark.svg
-:alt: A separate network joined to a gateway PC and to the switch's management, the gateway joined to the PoE switch, and one cable from the switch to each of three Raspberry Pis with an FPGA board
+:alt: A separate network, the gateway PC, the PoE switch, and three Raspberry Pis, each with an FPGA board and one cable to the switch
 :class: only-dark
 ```
 
@@ -41,7 +41,7 @@ Each row is one thing to ask for. [What a site needs from its upstream network](
 | More ports, if you want what they give | TCP and UDP 8189 for a [camera picture with less delay](upstream-gateway/ipv4.md#inbound-ipv4). Two TCP ports for each Pi, so that visitors can use their own `ssh`. |
 | The way out to the internet | Web, time, and DNS to `8.8.8.8`. The gateway downloads its packages and the Pis' system, which is several gigabytes. |
 | The addresses `10.21.0.0` to `10.21.255.255` | The site uses them for its Pis. Your network must not use them too. |
-| A management address for the switch | In the same separate network as the gateway. The gateway sets the VLANs and the power of the ports through it. |
+| A management address for the switch | In the same separate network as the gateway, and never reachable from the internet. If the gateway's address is public, give the switch a private one that the gateway can reach. The gateway sets the VLANs and the power of the ports through it. |
 
 The gateway gets its certificates from Let's Encrypt by itself, through port 80. The names and the port must work before the first run.
 
