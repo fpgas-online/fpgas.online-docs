@@ -103,6 +103,7 @@ article[role=main] table.docutils.squeezed td code.long-whole {
    whole code too long for the width scrolls on one line in its own box. */
 @media (max-width: 40em) {
   article[role=main] table.docutils.message-table,
+  article[role=main] table.docutils.message-table > *,
   article[role=main] table.docutils.message-table > * > tr,
   article[role=main] table.docutils.message-table > * > tr > * {
     display: block;
