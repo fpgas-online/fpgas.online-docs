@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 640" width="540" height="640" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="540" height="640" fill="#131416"/>
+<path d="M130 80V150" fill="none" stroke="#79b0ee" stroke-width="5"/>
+<path d="M130 232V300" fill="none" stroke="#79b0ee" stroke-width="5"/>
+<path d="M400 80V300" fill="none" stroke="#e6b450" stroke-width="5" stroke-dasharray="9 6"/>
+<text x="144" y="106" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">uplink:</text>
+<text x="144" y="126" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">web pages, ssh, downloads</text>
+<text x="144" y="258" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">one VLAN for each Pi,</text>
+<text x="144" y="278" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">all on this cable</text>
+<text x="414" y="180" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">the switch's</text>
+<text x="414" y="200" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">management</text>
+<text x="414" y="220" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">address</text>
+<rect x="12" y="16" width="516" height="64" rx="8" fill="#24282e" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="270" y="40" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">Your network</text>
+<text x="270" y="62" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">router, DNS name, way out to the internet</text>
+<rect x="12" y="150" width="318" height="82" rx="8" fill="#1d3048" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="171" y="176" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">Gateway</text>
+<text x="171" y="198" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">a PC with two network ports</text>
+<text x="171" y="218" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">boot files, web site, firewall</text>
+<rect x="12" y="300" width="516" height="58" rx="8" fill="#1d3048" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="270" y="322" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">PoE switch</text>
+<text x="270" y="343" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">managed over SNMP</text>
+<path d="M97 358V440" fill="none" stroke="#79b0ee" stroke-width="5"/>
+<path d="M97 522V572" fill="none" stroke="#6fce87" stroke-width="5"/>
+<rect x="19" y="440" width="156" height="82" rx="8" fill="#1d3048" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="97" y="464" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">Raspberry Pi</text>
+<text x="97" y="486" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">PoE HAT, camera</text>
+<text x="97" y="506" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">no SD card</text>
+<rect x="19" y="572" width="156" height="48" rx="8" fill="#17351f" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="97" y="597" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA board</text>
+<path d="M270 358V440" fill="none" stroke="#79b0ee" stroke-width="5"/>
+<path d="M270 522V572" fill="none" stroke="#6fce87" stroke-width="5"/>
+<rect x="192" y="440" width="156" height="82" rx="8" fill="#1d3048" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="270" y="464" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">Raspberry Pi</text>
+<text x="270" y="486" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">PoE HAT, camera</text>
+<text x="270" y="506" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">no SD card</text>
+<rect x="192" y="572" width="156" height="48" rx="8" fill="#17351f" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="270" y="597" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA board</text>
+<path d="M443 358V440" fill="none" stroke="#79b0ee" stroke-width="5"/>
+<path d="M443 522V572" fill="none" stroke="#6fce87" stroke-width="5"/>
+<rect x="365" y="440" width="156" height="82" rx="8" fill="#1d3048" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="443" y="464" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">Raspberry Pi</text>
+<text x="443" y="486" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">PoE HAT, camera</text>
+<text x="443" y="506" dy=".36em" font-size="14" text-anchor="middle" fill="#e3e6ea">no SD card</text>
+<rect x="365" y="572" width="156" height="48" rx="8" fill="#17351f" stroke="#9aa1aa" stroke-width="1.6"/>
+<text x="443" y="597" dy=".36em" font-size="17" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA board</text>
+<text x="111" y="390" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">one cable each:</text>
+<text x="111" y="410" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">network and power</text>
+<text x="111" y="548" dy=".36em" font-size="14" text-anchor="start" fill="#e3e6ea">USB, header or M.2</text>
+</svg>
