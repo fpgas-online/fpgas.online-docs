@@ -97,9 +97,10 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | P      | SPI flash of the controller | Stores the firmware and the files of the controller, and keeps them without power. |
 
 The three yellow LEDs at **POWER GOOD** are each lit while the supply printed below them is on: **1V8**, **3V3** and **5V**.
-The LED under them, at **GPIO**, is on the `gpio` pin of the chip and is lit while that pin is low.
+The LED under them is on the `gpio` pin of the chip and is lit while that pin is low.
 
-TT04 shipped on revision v1.2.2 and TT05 on v1.2.3; the other parts in the table are in the same places on both.
+TT04 shipped on revision v1.2.2 and TT05 on v1.2.3. On both, the other parts in the table are in the same places.
+Earlier v1 boards can differ from the drawing in details.
 
 The drawing is adapted from two board layouts of Tiny Tapeout: the [demo board v1.2.1](https://github.com/TinyTapeout/tt-demo-pcb/blob/8aad3f8bb6765c99c4cf347453e7250df3942ced/tinytapeout-demo.kicad_pcb), © 2023, 2024 Pat Deegan and © 2024 Tiny Tapeout, and the [TT04 breakout v3.3](https://github.com/TinyTapeout/breakout-pcb/blob/2034d73da277f79a68a5e45b69daf372aac5cb3b/breakout-tt04-qfn/breakout-tt04-qfn.kicad_pcb), © 2023, 2024 Pat Deegan and © 2024 Tiny Tapeout.
 Both are under the Apache License 2.0: [licence of the demo board v1.2.1](https://github.com/TinyTapeout/tt-demo-pcb/blob/8aad3f8bb6765c99c4cf347453e7250df3942ced/LICENSE), [licence of the TT04 breakout v3.3](https://github.com/TinyTapeout/breakout-pcb/blob/2034d73da277f79a68a5e45b69daf372aac5cb3b/LICENSE).
