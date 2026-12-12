@@ -7,7 +7,8 @@
   "sha256": "c7e5e2731d16206e390c0930d0be8578ca7e906ea07cddcbf3c3afef617e57a7",
   "revision": "EVT2",
   "licence": "BSD 3-Clause, Copyright 2018 Sean Cross: LICENSE.fomu-hardware beside this file",
-  "changed": "only the outline, the pads of some parts and some of the printing are taken from it"
+  "changed": "only the outline, the pads of some parts and some of the printing are taken from it",
+  "also": "this file also keeps the nets of some parts (circuit) and more of the printing, for the tests"
  },
  "outline": [[25.0, 30.0], [90.6, 30.0], [98.6, 38.0], [106.0, 30.6], [107.6, 30.6], [114.4, 37.4], [114.4, 39.0], [107.0, 46.4], [115.0, 54.4], [115.0, 80.0], [25.0, 80.0]],
  "parts": {
@@ -274,5 +275,31 @@
  "bare pads": {
   "3.3V, above": [[24.5, 67.5], [29.5, 67.5], [29.5, 72.5], [24.5, 72.5]],
   "GND, below": [[24.5, 48.0], [29.5, 48.0], [29.5, 53.0], [24.5, 53.0]]
+ },
+ "names": [
+  ["1", 95.6, 75.7],
+  ["2", 98.1, 75.7],
+  ["3", 100.6, 75.7],
+  ["3V", 108.3, 75.7],
+  ["4", 103.1, 75.7],
+  ["G", 44.5, 73.0],
+  ["G", 52.1, 79.4],
+  ["G", 59.8, 79.4],
+  ["G", 64.9, 73.1],
+  ["G", 69.9, 79.4],
+  ["G", 105.7, 75.7],
+  ["Pwr", 83.4, 78.8]
+ ],
+ "circuit": {
+  "SW1": {"1": "CRESET", "3": "GND", "2": "CRESET", "4": "GND"},
+  "SW3": {"1": "Net-(SW3-Pad1)", "3": "GND", "2": "Net-(SW3-Pad1)", "4": "GND"},
+  "U10": {"4": "+3V3", "3": "LED_R", "2": "LED_G", "1": "LED_B"},
+  "D1": {"2": "+2V5", "1": "Net-(D1-Pad1)"},
+  "J3": {"6": "+3V3", "5": "GND", "4": "PMOD_4", "3": "PMOD_3", "2": "PMOD_2", "1": "PMOD_1"},
+  "J1": {"40": "Net-(J1-Pad40)", "39": "GND", "38": "Net-(J1-Pad38)", "37": "Net-(J1-Pad37)", "36": "Net-(J1-Pad36)", "35": "Net-(J1-Pad35)", "34": "GND", "33": "Net-(J1-Pad33)", "32": "Net-(J1-Pad32)", "31": "Net-(J1-Pad31)", "30": "GND", "29": "Net-(J1-Pad29)", "28": "Net-(J1-Pad28)", "27": "Net-(J1-Pad27)", "26": "DBG_6", "25": "GND", "24": "SPI_CS", "23": "SPI_CLK", "22": "SPI_IO3", "21": "SPI_MISO", "20": "GND", "19": "SPI_MOSI", "18": "SPI_IO2", "17": "Net-(J1-Pad17)", "16": "Net-(J1-Pad16)", "15": "DBG_5", "14": "GND", "13": "CRESET", "12": "DBG_4", "11": "CDONE", "10": "UART_RX", "9": "GND", "8": "UART_TX", "7": "DBG_3", "6": "GND", "5": "DBG_2", "4": "+5V", "3": "DBG_1", "2": "+5V", "1": "Net-(J1-Pad1)"},
+  "U5": {"49": "GND", "1": "+3V3", "2": "Net-(U5-Pad2)", "3": "Net-(U5-Pad3)", "4": "Net-(U5-Pad4)", "5": "+1V2", "6": "Net-(U5-Pad6)", "7": "CDONE", "8": "CRESET", "9": "DBG_6", "10": "DBG_5", "11": "DBG_3", "12": "DBG_2", "13": "UART_RX", "14": "SPI_MOSI", "15": "SPI_CLK", "16": "SPI_CS", "17": "SPI_MISO", "18": "SPI_IO2", "19": "SPI_IO3", "20": "DBG_1", "21": "UART_TX", "22": "+3V3", "23": "DBG_4", "24": "+2V5", "25": "PMOD_1", "26": "PMOD_2", "27": "PMOD_3", "28": "PMOD_4", "29": "VCCPLL", "30": "+1V2", "31": "Net-(U5-Pad31)", "32": "Net-(U5-Pad32)", "33": "+3V3", "34": "ICE_USBP", "35": "PU_CTRL_USBP", "36": "PU_CTRL_USBN", "37": "ICE_USBN", "38": "Net-(SW3-Pad1)", "39": "LED_R", "40": "LED_B", "41": "LED_G", "42": "Net-(SW4-Pad1)", "43": "Net-(U5-Pad43)", "44": "OSC_IN", "45": "Net-(D5-Pad1)", "46": "Net-(D4-Pad1)", "47": "Net-(D3-Pad1)", "48": "Net-(D2-Pad1)"},
+  "R2": {"2": "Net-(D1-Pad1)", "1": "GND"},
+  "SW4": {"1": "Net-(SW4-Pad1)", "3": "GND", "2": "Net-(SW4-Pad1)", "4": "GND"},
+  "SW2": {"4": "Net-(D5-Pad1)", "3": "Net-(D4-Pad1)", "2": "Net-(D3-Pad1)", "1": "Net-(D2-Pad1)"}
  }
 }

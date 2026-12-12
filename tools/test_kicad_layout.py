@@ -65,6 +65,22 @@ class KicadLayout(unittest.TestCase):
     def test_a_pad_is_known_by_its_net(self):
         self.assertEqual(kicad.nets(self.chip), [["1", "ui_in0", 10.0, 7.0]])
 
+    def test_a_circuit_has_what_stands_between_a_part_and_the_nets_with_a_name(self):
+        pads = {
+            "D1": ("GND", "Net-(D1-A)"),
+            "Q1": ("Net-(D1-A)", "Net-(Q1-G)"),
+            "R1": ("/lit", "Net-(Q1-G)"),
+            "R2": ("/lit", "GND"),  # on the signal, not before it
+            "C1": ("Net-(D1-A)", "GND"),
+        }
+        parts = []
+        for name, (one, two) in pads.items():
+            nets = f'(pad "1" smd rect (at 0 0) (net 1 "{one}")) (pad "2" smd rect (at 1 0) (net 2 "{two}"))'
+            parts.append(f'(footprint "x" (at 0 0) (property "Reference" "{name}") {nets})')
+        found = kicad.circuit(kicad.parse(f"(kicad_pcb {' '.join(parts)})"), ["D1"])
+        self.assertEqual(set(found), {"D1", "Q1", "R1"})
+        self.assertEqual(found["R1"], {"1": "lit", "2": "Net-(Q1-G)"})
+
     def test_a_body_is_what_the_layout_draws_or_the_box_around_the_pads(self):
         self.assertEqual(kicad.extent(kicad.body(self.chip)), [(9, 3), (11, 3), (11, 7), (9, 7)])
         self.assertEqual(kicad.extent(kicad.body(self.chip, (0, -1, 2, 1))), [(9, 3), (11, 3), (11, 5), (9, 5)])
