@@ -27,7 +27,7 @@ are for welland only: the ps1 list shows host names, not board types ([the board
 
 **No design of your own?** The host has one that sends back each character it gets on its serial port:
 `/usr/share/fpgas-online/arty/bitstreams/uart-test-arty/digilent_arty.bit`. Leave out step 1, and write that path in place of
-`Uploads/design.bit` in step 2.
+`Uploads/design.bit` in step 2. The camera shows nothing of it: `done 1` is the proof that it runs.
 
 ## Steps
 

@@ -37,7 +37,8 @@ class CopiedFiles(unittest.TestCase):
     def test_every_copied_file_is_listed(self):
         wrappers = {w.dest for repo in s.REPOS.values() for w in repo.WRAPPERS}
         copied = {d for repo in s.REPOS.values() for d in repo.dests()} - wrappers
-        self.assertEqual(sorted(s.read_sums(s.SUMS.read_text())), sorted(copied))
+        self.assertEqual(sorted(s.read_sums(s.SUMS.read_text())), sorted(copied), "\nA row of tools/sync_repos.py was added "
+                         "or removed. Run `python tools/sync_repos.py` and commit what it writes, with docs/copied-files.sha256.")
 
     def test_a_change_and_a_missing_file_are_found(self):
         path = next(iter(s.read_sums(s.SUMS.read_text())))

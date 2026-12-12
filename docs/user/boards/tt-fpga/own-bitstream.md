@@ -28,7 +28,8 @@ $ curl -fLO https://raw.githubusercontent.com/fpgas-online/tinytapeout-fpga-demo
 
 Its top module is `tt_um_counter_7seg`, and its outputs `uo_out[0]` to `uo_out[6]` are the segments a to g of the board's
 display. Change the shape of a digit in its `case` table, and you see on the camera that the design is yours. In step 2 below,
-write `tt_um_counter_7seg` in place of `tt_um_my_design`. When you load it, set the clock to 10 Hz.
+write `tt_um_counter_7seg` in place of `tt_um_my_design`. When you load it, give it another **Name**, such as
+`tt_um_my_counter`: the page refuses the name of a bundled design. Then set the clock to 10 Hz.
 
 ## Build it
 
