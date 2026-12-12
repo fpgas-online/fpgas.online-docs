@@ -14,14 +14,14 @@ import pathlib
 from xml.sax.saxutils import escape
 
 HERE = pathlib.Path(__file__).parent
-ROWS = ("TOOL", "CONNECTION", "PROTOCOL", "WHERE THE DESIGN LANDS")
+ROWS = ("TOOL", "CONNECTION", "PROTOCOL", "LANDS IN")
 KEPT, LOST = "kept without power", "lost without power"
 
 # board: (the headings of its two columns, or None; the four rows). A row is one box over the whole width, or one
 # box for each column. A box is its lines, the first in bold.
 BOARDS = {
     "acorn": (
-        ("Over JTAG, always", "Over PCIe, design running"),
+        ("On any card", "With our design running"),
         (
             (("openFPGALoader", "or OpenOCD"), ("spi_flash.py",)),
             (("GPIO pins to P1", "a cable from the Pi's header"), ("PCIe", "the card's M.2 slot")),
@@ -76,7 +76,7 @@ PALETTE = {
     "TOOL": ("#dbeafe", "#1e3a5f"),
     "CONNECTION": ("#fde8d4", "#573418"),
     "PROTOCOL": ("#e6dff7", "#3d3163"),
-    "WHERE THE DESIGN LANDS": ("#d8f0de", "#1d4a2c"),
+    "LANDS IN": ("#d8f0de", "#1d4a2c"),
 }
 WIDTH, MARGIN, GAP = 600, 14, 16
 BIG, SMALL, LABEL, STEP = 19, 16, 13, 22

@@ -18,7 +18,7 @@
 <path d="M147 295h12l-6 9z" fill="#57606a"/>
 <path d="M447 270V297" stroke="#57606a" stroke-width="2.5"/>
 <path d="M441 295h12l-6 9z" fill="#57606a"/>
-<text x="14" y="295" font-size="13" letter-spacing="1" fill="#57606a">WHERE THE DESIGN LANDS</text>
+<text x="14" y="295" font-size="13" letter-spacing="1" fill="#57606a">LANDS IN</text>
 <rect x="14" y="304" width="278" height="92" rx="8" fill="#d8f0de"/>
 <text x="153" y="333" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">FPGA SRAM</text>
 <text x="153" y="355" font-size="16" text-anchor="middle" fill="#1b1f24">a plain load</text>

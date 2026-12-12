@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
 <rect width="600" height="440" fill="#131416"/>
-<text x="153" y="29" font-size="15" text-anchor="middle" font-weight="700" fill="#e3e6ea">Over JTAG, always</text>
-<text x="447" y="29" font-size="15" text-anchor="middle" font-weight="700" fill="#e3e6ea">Over PCIe, design running</text>
+<text x="153" y="29" font-size="15" text-anchor="middle" font-weight="700" fill="#e3e6ea">On any card</text>
+<text x="447" y="29" font-size="15" text-anchor="middle" font-weight="700" fill="#e3e6ea">With our design running</text>
 <text x="14" y="57" font-size="13" letter-spacing="1" fill="#a5adb8">TOOL</text>
 <rect x="14" y="66" width="278" height="70" rx="8" fill="#1e3a5f"/>
 <text x="153" y="95" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader</text>
@@ -32,7 +32,7 @@
 <path d="M147 347h12l-6 9z" fill="#a5adb8"/>
 <path d="M447 322V349" stroke="#a5adb8" stroke-width="2.5"/>
 <path d="M441 347h12l-6 9z" fill="#a5adb8"/>
-<text x="14" y="347" font-size="13" letter-spacing="1" fill="#a5adb8">WHERE THE DESIGN LANDS</text>
+<text x="14" y="347" font-size="13" letter-spacing="1" fill="#a5adb8">LANDS IN</text>
 <rect x="14" y="356" width="278" height="70" rx="8" fill="#1d4a2c"/>
 <text x="153" y="385" font-size="19" text-anchor="middle" font-weight="700" fill="#e3e6ea">FPGA SRAM</text>
 <text x="153" y="407" font-size="16" text-anchor="middle" fill="#e3e6ea">lost without power</text>

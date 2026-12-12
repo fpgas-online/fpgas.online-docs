@@ -18,7 +18,7 @@
 <text x="300" y="295" font-size="16" text-anchor="middle" fill="#1b1f24">sent by the RP2350</text>
 <path d="M300 314V341" stroke="#57606a" stroke-width="2.5"/>
 <path d="M294 339h12l-6 9z" fill="#57606a"/>
-<text x="14" y="339" font-size="13" letter-spacing="1" fill="#57606a">WHERE THE DESIGN LANDS</text>
+<text x="14" y="339" font-size="13" letter-spacing="1" fill="#57606a">LANDS IN</text>
 <rect x="14" y="348" width="572" height="70" rx="8" fill="#d8f0de"/>
 <text x="300" y="377" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">FPGA SRAM</text>
 <text x="300" y="399" font-size="16" text-anchor="middle" fill="#1b1f24">lost without power</text>
