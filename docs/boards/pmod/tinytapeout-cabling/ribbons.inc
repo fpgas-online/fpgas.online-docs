@@ -27,10 +27,11 @@ A ribbon of ten wires that is turned at one end joins pin n to pin 12-n, which p
 With twelve wires it joins pin n to pin 13-n: the 3.3 V of pins 6 and 12 lands on signal pins 7 and 1, and can damage an output.
 :::
 
-Each ribbon has to meet three conditions.
+Each ribbon has to meet four conditions.
 
 - **Pin 1 goes to pin 1.** On the demo board, pin 1 is at the right end of the socket's upper row, with the PMOD edge towards you. On the HAT a **1** is printed beside it.
 - **Pins 6 and 12 stay free at both ends.** They are the 3.3 V pins, at the end marked **3V3** on the HAT. A ribbon of ten wires on pins 1 to 5 and 7 to 11 leaves them free. A straight ribbon of twelve wires would join the 3.3 V supplies of the two boards.
+- **A strip of pin header joins each end to its socket.** The ends of the ribbons and the sockets are both female. The strip has two rows of five pins.
 - **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. With both boards face up, a ribbon that lies flat all the way is turned at one end.
 
 A coloured wire at the edge of a ribbon does not say which pin is pin 1.
