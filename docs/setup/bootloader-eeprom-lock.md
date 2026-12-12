@@ -54,10 +54,10 @@ The bootloader reads `eeprom_write_protect` from `config.txt` at every start.
 | Setting | Where it is read from | What a Pi 5 does |
 |---|---|---|
 | `eeprom_write_protect=1` | the `config.txt` the gateway serves | locks the flash during that start |
-| `eeprom_write_protect=0` | the `config.txt` the gateway serves | stayed locked in four starts |
+| `eeprom_write_protect=0` | the `config.txt` the gateway serves | stayed locked in four starts of one Pi; whether its two pads were joined was not checked |
 | `eeprom_write_protect=0` | an SD card with `recovery.bin`, the two pads joined | unlocks the flash and writes the card's bootloader |
 
-So a locked Pi 5 is upgraded with a card and by hand. It reads locked
+So upgrade a locked Pi 5 with a card and by hand: no other way is known to work. It reads locked
 again after it starts on a normal switch port.
 
 ## Updates a locked Pi ignores

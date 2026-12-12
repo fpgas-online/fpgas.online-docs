@@ -16,6 +16,9 @@ the Pi in your hands.**
 :class: only-dark
 ```
 
+One fleet Pi has been upgraded with a card. A card exactly as step 1 makes it has
+not been tried on a Pi: [what is not known](https://github.com/fpgas-online/fpgas.online-docs/issues/232).
+
 The six steps, one page each, in this order:
 
 - [Step 1: make the card](bootloader-eeprom-pi5-step-1.md)

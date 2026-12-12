@@ -24,12 +24,12 @@ only the device string. Board names the card, and the other columns are its FPGA
 | Board          | FPGA     | Speed Grade | DDR3   | PCIe    |
 | -------------- | -------- | ----------- | ------ | ------- |
 | LiteFury       | XC7A100T-FGG484 | -2          | 512 MB | Gen2 x4 |
-| NiteFury       | XC7A200T-FBG484 | -2          | 512 MB | Gen2 x4 |
+| NiteFury       | XC7A200T-FBG484 | -2          | 1 GB   | Gen2 x4 |
 | Acorn CLE-101  | XC7A100T-FGG484 | -2          | 512 MB | Gen2 x4 |
 | Acorn CLE-215  | XC7A200T-FBG484 | -2          | 1 GB   | Gen2 x4 |
 | Acorn CLE-215+ | XC7A200T-FBG484 | -3          | 1 GB   | Gen2 x4 |
 
-The CLE-215+ is equivalent to the NiteFury but with 1 GB DDR3 (against 512 MB) and speed grade -3 (against -2).
+The CLE-215+ is the NiteFury with a faster FPGA: speed grade -3 against -2. Both have 1 GB of DDR3.
 
 The package differs with the FPGA: FGG484 for the XC7A100T and FBG484 for the XC7A200T. One PCB takes either, because their
 footprints are the same ([7 Series overview, DS180](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview), table 5).
@@ -46,6 +46,7 @@ Tell names what is read, Reads is the value it shows, and Identifies is the card
 | -------------------------------------------------------------- | ------------- | ---------------------------------- |
 | PCI ID as sold, with SQRL's factory firmware in flash          | `1e24:021f`   | Acorn CLE-215+                     |
 | PCI ID as sold, with SQRL's factory firmware in flash          | `1e24:0101`   | Acorn CLE-101                      |
+| PCI ID on the maker's XDMA sample image                        | `10ee:7011`   | a LiteFury or NiteFury as sold, or another card with that image: read the IDCODE |
 | PCI ID on the fpgas.online design                              | `10ee:7021`   | the same card as its PCI subsystem ID (`1e24:021f` or `1e24:0101`) |
 | JTAG IDCODE                                                    | `0x3636093`   | XC7A200T: CLE-215+, CLE-215, NiteFury |
 | JTAG IDCODE                                                    | `0x3631093`   | XC7A100T: CLE-101, LiteFury        |
