@@ -17,6 +17,10 @@ The board is a Tiny Tapeout demo board with an FPGA breakout in place of a chip.
 design as the chip would, and the demo board's RP2350 drives the design's clock and pins. The board is on a Raspberry
 Pi's USB port, and a camera over it shows the board.
 
+The same boards are on [the welland site](https://welland.fpgas.online/fpgas/) too, as "TT FPGA" and the board's serial
+number. Some have another name on the Tiny Tapeout site, such as "TT FPGA emulation board 1". The board's page there gives
+the serial number too, under **About this board**.
+
 ## The board's page
 
 The page has a status pill, the camera, the Tiny Tapeout Commander and a status log. The button Power-cycle board

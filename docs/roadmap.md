@@ -38,7 +38,6 @@ under [Sites](sites/index.md).
 - A board reached by `ssh` under its own name, with no port number: [infra issue #191](https://github.com/fpgas-online/fpgas.online-infra/issues/191).
 - A board reached directly over IPv6: [infra issue #222](https://github.com/fpgas-online/fpgas.online-infra/issues/222).
 - Exclusive use of a board for an automated system, through an API: [api issue #1](https://github.com/fpgas-online/fpgas.online-api/issues/1).
-- The Tiny Tapeout FPGA demo boards on the welland site's list as well: [site issue #98](https://github.com/fpgas-online/fpgas.online-site/issues/98).
 - One front page for every site: [todo issue #13](https://github.com/fpgas-online/todo/issues/13).
 
 ## Running a site
