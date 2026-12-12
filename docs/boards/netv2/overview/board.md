@@ -48,8 +48,8 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | N | Micro USB socket, **FUSB** | Its data wires go to the FPGA's pins C14 and C15. |
 | P | Button **PROG** | Clears the FPGA, which then loads from its flash again. |
 | Q | LEDs 0 and 1 | Driven by the design, one red and one green. |
-| R | LEDs 2 and 3 | The same. |
-| S | LEDs 4 and 5 | The same. |
+| R | LEDs 2 and 3 | Driven by the design, one red and one green. |
+| S | LEDs 4 and 5 | Driven by the design, one red and one green. |
 | T | Serial port pins | **3V**, **RX**, **TX** and **GND**: the serial port that the Pi also has. |
 | U | Pins **GND**, **HAX7** and **HAX8** | The [second serial port](../setup/wiring.md#secondary-uart-on-the-pcie-hax-pins). |
 | V | Jumpers **SNOOP** and **SOURCE** | Join output 0's display data lines (DDC) to input 0's (**SNOOP**) or to the FPGA (**SOURCE**). |
