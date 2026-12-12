@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You want the Fomu EVT's key specifications and the iCE40 pin of each peripheral.**
 
-The pins are those of revision EVT2, from its [board layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb). The signal names and I/O standards come from the [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py). LiteX numbers the PMOD and debug pins as on EVT3, and this page says where EVT2 differs. The parts are pictured on [The Fomu EVT board](board.md). The wires to the Raspberry Pi are on [Fomu EVT wiring to a Raspberry Pi](../setup/wiring.md).
+The pins are those of revision EVT2, from its [board layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb). A board with EVT3 printed on it differs under [PMOD](#pmod) and [Debug signals](#debug-signals). The signal names and I/O standards come from the [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py). LiteX numbers the PMOD and debug pins as on EVT3, and this page says where EVT2 differs. The parts are pictured on [The Fomu EVT board](board.md). The wires to the Raspberry Pi are on [Fomu EVT wiring to a Raspberry Pi](../setup/wiring.md).
 
 ## Key specifications
 
@@ -71,7 +71,7 @@ The board stores its bitstream in an external SPI flash on dedicated iCE40 SPI p
 
 ## RGB LED
 
-The board has a single RGB LED, driven by the iCE40UP5K's internal LED driver IP through the `SB_RGBA_DRV` primitive. Each row gives a colour, its FPGA pin and the level that lights it. LiteX's `rgb_led` names the colours otherwise (R=40, G=39, B=41), so a LiteX design lights another colour than it names. Its `user_led_n` signal (active-low) is on pin 41 (green).
+The board has a single RGB LED, driven by the iCE40UP5K's internal LED driver IP through the `SB_RGBA_DRV` primitive. Each row gives a colour as the board layout names it, its FPGA pin and the level that lights it. LiteX's `rgb_led` names the colours otherwise (R=40, G=39, B=41), so a LiteX design lights another colour than it names. Its `user_led_n` signal (active-low) is on pin 41 (green).
 
 | Color | FPGA Pin | Active |
 | ----- | -------- | ------ |

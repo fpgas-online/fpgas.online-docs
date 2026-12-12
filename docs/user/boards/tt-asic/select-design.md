@@ -30,7 +30,7 @@ Everyone on the page drives the same board, so a project you select replaces the
    ```{figure} ../screenshots/tt-commander-chip-config.png
    :alt: The Config tab: Project "TinyTapeout 7 Factory Test", Index 1, the Select button, and below them Clock speed, Preset and Set
 
-   The Config tab. A clock speed of 0 means no clock: this project has none of its own.
+   The Config tab. A clock speed of 0 means no clock. The yellow button and the links beside it are not needed here.
    ```
 
 5. To use another clock, do it after **Select**. Type it in **Clock speed (Hz)**, or choose a **Preset**. Then press

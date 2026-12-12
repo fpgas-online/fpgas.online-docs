@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""The Fomu EVT board figure is what its make_figure.py writes, and its numbers are those of the key on the page.
+"""The Fomu EVT board figure is what its make_figure.py writes, and its letters are those of the key on the page.
 
 Run: python -m unittest discover -s tools -p 'test_*.py'
 """
@@ -38,23 +38,23 @@ class FomuBoardFigure(unittest.TestCase):
             self.assertNotRegex(contents, r"href|<image|<style|@import|url\((?!#)", name)
             self.assertLess(len(contents), 100_000, name)
 
-    def test_the_key_has_a_row_for_every_number_and_no_other(self):
+    def test_the_key_has_a_row_for_every_letter_and_no_other(self):
         page = (OVERVIEW / "board.md").read_text()
-        rows = [int(n) for n in re.findall(r"^\| (\d+) +\|", page, re.M)]
-        numbers = set().union(*self.figure.CALLOUTS.values())
-        self.assertEqual(rows, sorted(numbers))
+        rows = re.findall(r"^\| ([A-Z]) +\|", page, re.M)
+        letters = set().union(*self.figure.CALLOUTS.values())
+        self.assertEqual(rows, sorted(letters))
 
-    def test_a_number_is_the_same_part_in_both_views(self):
+    def test_a_letter_is_the_same_part_in_both_views(self):
         above, below = self.figure.CALLOUTS["above"], self.figure.CALLOUTS["below"]
-        for number in set(above) & set(below) - {11}:  # 11 is the pair of supply pads, one on each side
-            self.assertEqual(above[number][0], below[number][0], number)
+        for letter in set(above) & set(below) - {"L"}:  # L is the pair of supply pads, one on each side
+            self.assertEqual(above[letter][0], below[letter][0], letter)
 
     def test_the_discs_are_on_the_sheet_and_clear_of_each_other(self):
         f = self.figure
         for side in f.CALLOUTS:
             discs = f.discs(side)
-            for number, (x, y) in discs.items():
-                self.assertTrue(f.RADIUS < x < f.WIDTH - f.RADIUS and f.RADIUS < y < f.HEIGHT - f.RADIUS, (side, number))
+            for letter, (x, y) in discs.items():
+                self.assertTrue(f.RADIUS < x < f.WIDTH - f.RADIUS and f.RADIUS < y < f.HEIGHT - f.RADIUS, (side, letter))
             for (a, at), (b, bt) in combinations(discs.items(), 2):
                 self.assertGreater(math.dist(at, bt), 2 * f.RADIUS + 2, (side, a, b))
 

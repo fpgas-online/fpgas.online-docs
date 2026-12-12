@@ -284,32 +284,32 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <path d="M33.2 65.01V60.01H249.4V65.01M141.3 60.01V41.68M265.38 65.01V60.01H336.82V65.01M301.1 60.01V41.68M32.73 305.99V310.99H267.73V305.99M150.09 310.99V329.32M466.54 82.1L428 102.31M157.75 241.9L125.32 241.9M294.52 194.9L275.71 179.85M90.54 209L70.8 209M301.1 329.32L301.1 293.6M13.46 256L36.02 256" fill="none" stroke="#15181d" stroke-width="1.8"/>
 <circle cx="428" cy="102.31" r="2.6" fill="#ffffff" stroke="#15181d" stroke-width="1.2"/>
 <circle cx="466.54" cy="82.1" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="466.54" y="82.1" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">1</text>
+<text x="466.54" y="82.1" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">A</text>
 <circle cx="258.8" cy="209" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="258.8" y="209" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">2</text>
+<text x="258.8" y="209" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">B</text>
 <circle cx="125.32" cy="241.9" r="2.6" fill="#ffffff" stroke="#15181d" stroke-width="1.2"/>
 <circle cx="157.75" cy="241.9" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="157.75" y="241.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">3</text>
+<text x="157.75" y="241.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">C</text>
 <circle cx="271.02" cy="176.1" r="6" fill="none" stroke="#ffffff" stroke-width="2"/>
 <circle cx="294.52" cy="194.9" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="294.52" y="194.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">4</text>
+<text x="294.52" y="194.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">D</text>
 <circle cx="141.3" cy="41.68" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="141.3" y="41.68" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">5</text>
+<text x="141.3" y="41.68" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">E</text>
 <circle cx="301.1" cy="41.68" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="301.1" y="41.68" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">6</text>
+<text x="301.1" y="41.68" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">F</text>
 <circle cx="70.8" cy="209" r="2.6" fill="#ffffff" stroke="#15181d" stroke-width="1.2"/>
 <circle cx="90.54" cy="209" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="90.54" y="209" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">7</text>
+<text x="90.54" y="209" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">G</text>
 <circle cx="437.4" cy="288.9" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="437.4" y="288.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">8</text>
+<text x="437.4" y="288.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">H</text>
 <circle cx="150.09" cy="329.32" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="150.09" y="329.32" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">9</text>
+<text x="150.09" y="329.32" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">J</text>
 <circle cx="301.1" cy="293.6" r="2.6" fill="#ffffff" stroke="#15181d" stroke-width="1.2"/>
 <circle cx="301.1" cy="329.32" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="301.1" y="329.32" dy=".36em" font-size="13.5" text-anchor="middle" font-weight="700" fill="#15181d">10</text>
+<text x="301.1" y="329.32" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">K</text>
 <circle cx="36.02" cy="256" r="2.6" fill="#ffffff" stroke="#15181d" stroke-width="1.2"/>
 <circle cx="13.46" cy="256" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="13.46" y="256" dy=".36em" font-size="13.5" text-anchor="middle" font-weight="700" fill="#15181d">11</text>
+<text x="13.46" y="256" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">L</text>
 <text x="28.5" y="376" dy=".36em" font-size="16" text-anchor="start" font-weight="700" fill="#1b1f24">From below</text>
 <clipPath id="below"><polygon points="451.5,394 143.18,394 105.58,431.6 70.8,396.82 63.28,396.82 31.32,428.78 31.32,436.3 66.1,471.08 28.5,508.68 28.5,629 451.5,629"/></clipPath>
 <polygon points="451.5,394 143.18,394 105.58,431.6 70.8,396.82 63.28,396.82 31.32,428.78 31.32,436.3 66.1,471.08 28.5,508.68 28.5,629 451.5,629" fill="#2f456b"/>
@@ -371,10 +371,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <path d="M447.27 631.99V636.99H212.27V631.99M329.91 636.99V655.32M466.54 490.35L443.98 490.35" fill="none" stroke="#ffffff" stroke-width="4"/>
 <path d="M447.27 631.99V636.99H212.27V631.99M329.91 636.99V655.32M466.54 490.35L443.98 490.35" fill="none" stroke="#15181d" stroke-width="1.8"/>
 <circle cx="42.6" cy="614.9" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="42.6" y="614.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">8</text>
+<text x="42.6" y="614.9" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">H</text>
 <circle cx="329.91" cy="655.32" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="329.91" y="655.32" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">9</text>
+<text x="329.91" y="655.32" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">J</text>
 <circle cx="443.98" cy="490.35" r="2.6" fill="#ffffff" stroke="#15181d" stroke-width="1.2"/>
 <circle cx="466.54" cy="490.35" r="12" fill="#ffffff" stroke="#15181d" stroke-width="1.5"/>
-<text x="466.54" y="490.35" dy=".36em" font-size="13.5" text-anchor="middle" font-weight="700" fill="#15181d">11</text>
+<text x="466.54" y="490.35" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#15181d">L</text>
 </svg>

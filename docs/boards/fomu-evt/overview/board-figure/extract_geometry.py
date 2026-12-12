@@ -6,6 +6,8 @@
 The layout is SOURCE["path"] of https://github.com/im-tomu/fomu-hardware at SOURCE["commit"], which is its tag evt2.
 The site's build never runs this: make_figure.py reads geometry.json. Every position is in millimetres, in the
 layout's own coordinates (y grows downwards), seen from the side the parts are on.
+
+The layout comes under the licence file of its repository, BSD 3-Clause. The board's printing names Apache 2.0.
 """
 import hashlib
 import json

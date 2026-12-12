@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Draw the Fomu EVT from above and from below, with the numbers of the key on the board's page.
+"""Draw the Fomu EVT from above and from below, with the letters of the key on the board's page.
 
     uv run --no-project docs/boards/fomu-evt/overview/board-figure/make_figure.py
 
@@ -37,7 +37,7 @@ PALETTE = {
 SCALE = 4.7  # drawing units to a millimetre, in both views
 WIDTH, MARGIN = 480, 28.5
 LEFT, TOP = 25.0, 30.0  # the layout's corner of the board, mm
-RADIUS, NUMBER, WORDS, TITLE = 12, 15, 13, 16
+RADIUS, LETTER, WORDS, TITLE = 12, 15, 13, 16
 ABOVE, BELOW = 68, 394  # where the top edge of the board is in each view
 HEIGHT = 676
 SHOWN = 560  # how wide a page shows it where there is room, in px
@@ -45,34 +45,35 @@ SHOWN = 560  # how wide a page shows it where there is room, in px
 # wide), a button 5.2 x 5.2 (PTS525), the RGB LED 1 x 1 (UHD1110), the header's socket 50.8 x 5.08 (J1's outline).
 BODIES = {"U5": (7, 7), "U4": (5.3, 5.3), "SW1": (5.2, 5.2), "SW3": (5.2, 5.2), "SW4": (5.2, 5.2), "U10": (1, 1)}
 
-# number: (what it points at, where its disc is, the point it leads to), in the layout's mm. Each view has a disc for
+# letter: (what it points at, where its disc is, the point it leads to), in the layout's mm. Each view has a disc for
 # every one of these parts that shows on that side; a part without a point has its disc on it, beside it or on a bracket.
+# Letters, because the board has the digits 1 to 6 printed on it; no I, which reads as a 1.
 CALLOUTS = {
     "above": {
-        1: ("USB contacts", (118.2, 33.0), (110.0, 37.3)),
-        2: ("FPGA", (74.0, 60.0), None),
-        3: ("SPI flash", (52.5, 67.0), (45.6, 67.0)),
-        4: ("RGB LED", (81.6, 57.0), (76.6, 53.0)),
-        5: ("touch pads", (49.0, 24.4), None),
-        6: ("user buttons", (83.0, 24.4), None),
-        7: ("Reset button", (38.2, 60.0), (34.0, 60.0)),
-        8: ("PMOD", (112.0, 77.0), None),
-        9: ("Raspberry Pi header", (50.87, 85.6), None),
-        10: ("power LED", (83.0, 85.6), (83.0, 78.0)),
-        11: ("3.3 V pad", (21.8, 70.0), (26.6, 70.0)),
+        "A": ("USB contacts", (118.2, 33.0), (110.0, 37.3)),
+        "B": ("FPGA", (74.0, 60.0), None),
+        "C": ("SPI flash", (52.5, 67.0), (45.6, 67.0)),
+        "D": ("RGB LED", (81.6, 57.0), (76.6, 53.0)),
+        "E": ("touch pads", (49.0, 24.4), None),
+        "F": ("user buttons", (83.0, 24.4), None),
+        "G": ("Reset button", (38.2, 60.0), (34.0, 60.0)),
+        "H": ("PMOD", (112.0, 77.0), None),
+        "J": ("Raspberry Pi header", (50.87, 85.6), None),
+        "K": ("power LED", (83.0, 85.6), (83.0, 78.0)),
+        "L": ("3.3 V pad", (21.8, 70.0), (26.6, 70.0)),
     },
     "below": {
-        8: ("PMOD", (112.0, 77.0), None),
-        9: ("Raspberry Pi header", (50.87, 85.6), None),
-        11: ("GND pad", (21.8, 50.5), (26.6, 50.5)),
+        "H": ("PMOD", (112.0, 77.0), None),
+        "J": ("Raspberry Pi header", (50.87, 85.6), None),
+        "L": ("GND pad", (21.8, 50.5), (26.6, 50.5)),
     },
 }
-# a bracket along several parts: number: (first mm, last mm, the height of its line, which way its ends and disc go)
+# a bracket along several parts: letter: (first mm, last mm, the height of its line, which way its ends and disc go)
 BRACKETS = {
-    "above": {5: (26.0, 72.0, 28.3, -1), 6: (75.4, 90.6, 28.3, -1), 9: (25.9, 75.9, 81.7, 1)},
-    "below": {9: (25.9, 75.9, 81.7, 1)},
+    "above": {"E": (26.0, 72.0, 28.3, -1), "F": (75.4, 90.6, 28.3, -1), "J": (25.9, 75.9, 81.7, 1)},
+    "below": {"J": (25.9, 75.9, 81.7, 1)},
 }
-RINGED = {4}  # too small to point into: its line ends at a ring around it
+RINGED = {"D"}  # too small to point into: its line ends at a ring around it
 
 
 class View:
@@ -194,19 +195,19 @@ def points(view, corners):
 
 
 def discs(side):
-    """{number: (x, y)} of the middle of each disc of a view, in drawing units."""
-    return {number: View(side).at(disc) for number, (_, disc, _) in CALLOUTS[side].items()}
+    """{letter: (x, y)} of the middle of each disc of a view, in drawing units."""
+    return {letter: View(side).at(disc) for letter, (_, disc, _) in CALLOUTS[side].items()}
 
 
 def callouts(view, colour):
     lines, rings = [], []
-    for number, (first, last, height, way) in BRACKETS[view.side].items():
-        (x1, y), (x2, _), (x, end) = map(view.at, ((first, height), (last, height), CALLOUTS[view.side][number][1]))
+    for letter, (first, last, height, way) in BRACKETS[view.side].items():
+        (x1, y), (x2, _), (x, end) = map(view.at, ((first, height), (last, height), CALLOUTS[view.side][letter][1]))
         lines.append(f"M{x1:g} {y - 5 * way:g}V{y:g}H{x2:g}V{y - 5 * way:g}M{x:g} {y:g}V{end:g}")
-    for number, (_, disc, target) in CALLOUTS[view.side].items():
+    for letter, (_, disc, target) in CALLOUTS[view.side].items():
         (x, y) = view.at(disc)
         ink = f' stroke="{colour["disc-ink"]}"'
-        if number in RINGED:
+        if letter in RINGED:
             tx, ty = view.at(target)
             away = 6 / ((x - tx) ** 2 + (y - ty) ** 2) ** 0.5
             lines.append(f"M{x:g} {y:g}L{tx + (x - tx) * away:.5g} {ty + (y - ty) * away:.5g}")
@@ -215,7 +216,7 @@ def callouts(view, colour):
             lines.append("M{:g} {:g}L{:g} {:g}".format(x, y, *view.at(target)))
             rings.append(view.circle(target, 2.6, colour["disc"], ink + ' stroke-width="1.2"'))
         rings.append(view.circle(disc, RADIUS, colour["disc"], ink + ' stroke-width="1.5"'))
-        rings.append(words(x, y, str(number), NUMBER if number < 10 else NUMBER - 1.5, colour["disc-ink"]))
+        rings.append(words(x, y, letter, LETTER, colour["disc-ink"]))
     path = "".join(lines)
     # with its rim, a line shows on the paper, on the board and on the gold
     return [
