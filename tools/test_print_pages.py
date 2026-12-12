@@ -604,14 +604,14 @@ class FitSteps(unittest.TestCase):
     """A step's words and pictures on one sheet (issue #94): shrink the pictures if need be, never below
     PICTURE_MIN_SCALE, and put what still does not fit on the next sheet under a "continued" line."""
 
-    def fit(self, html_text, paper="Letter"):
+    def fit(self, html_text, paper="Letter", name="Fitting"):
         soup = p.BeautifulSoup("", "html.parser")
         article = p.BeautifulSoup(html_text, "html.parser")
         p.step_pictures(article, soup)
         p.own_pictures(article, soup)
         said = io.StringIO()
         with contextlib.redirect_stderr(said):
-            p.fit_steps(article, soup, paper, "Fitting")
+            p.fit_steps(article, soup, paper, name)
         self.said = said.getvalue().splitlines()
         return article
 
@@ -697,6 +697,22 @@ class FitSteps(unittest.TestCase):
         self.assertEqual(len(self.said), 1)
         self.assertRegex(self.said[0], r"^print_pages: Fitting, step 3: picture 'pic 1560x1560' shrunk to \d+ mm "
                          r"from \d+ mm \(0\.\d\d of the column's width\)$")
+
+    def test_a_continued_line_of_three_lines_gets_the_room_of_three(self):
+        width = p.TEXT_MM["Letter"][0]
+        short, long = "x" * 40, "x" * int(2.5 * width / (p.CHAR_MM * p.BOLD))
+        self.assertEqual(p.continued_mm(short, width), p.CONTINUED_MM)
+        self.assertAlmostEqual(p.continued_mm(long, width) - p.CONTINUED_MM, 10 * 1.4 * p.PT_MM)
+        # the picture between such a line and the words that end the section is made smaller by as much as the line is longer
+        ending = "".join(f"<p>{words(180)}</p>" for _ in range(3))
+        pages = ("<section><p>The two cavity pictures:</p>" + picture(1560, 2116) + picture(1560, 2144) + ending
+                 + "</section>")
+        blocks = [self.fit(pages, name=name).select("div.step")[1]
+                  for name in ("Fitting", "N" * int(2.5 * width / (p.CHAR_MM * p.BOLD)))]
+        lines = [p.continued_mm(block.select_one(".continued-line").get_text(), width) for block in blocks]
+        heights = [self.height(block.find("img")) for block in blocks]
+        self.assertGreater(lines[1], lines[0])
+        self.assertAlmostEqual(heights[0] - heights[1], lines[1] - lines[0], delta=0.11)  # rounded to 0.1 mm
 
     def test_a_step_that_fits_says_nothing(self):
         self.fit("<p>1. Cut.</p>" + picture(1560, 1118))

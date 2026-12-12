@@ -7,9 +7,9 @@ review: 2026-11-10
 
 # Tiny Tapeout chip demo board wiring to a Raspberry Pi
 
-This page lists the two links between a Tiny Tapeout chip demo board and its Raspberry Pi: USB and the PMOD HAT ribbon.
+This page lists the two links between a Tiny Tapeout chip demo board and its Raspberry Pi: USB and the three ribbons to the PMOD HAT.
 What the board is, is on [The Tiny Tapeout chip demo boards](../overview/board.md).
-It holds no per-signal table of the ribbon.
+Pin n of a socket goes to pin n of its HAT port; the GPIO behind each pin is on [Raspberry Pi PMOD HAT](../../pmod/rpi-hat.md).
 
 ## The USB link
 
@@ -19,7 +19,7 @@ Item names a property of the link; Value is what the Raspberry Pi sees.
 | ---- | ----- |
 | Carries | the controller's USB CDC serial console, the MicroPython REPL |
 | USB name | "MicroPython Board in FS mode" |
-| VID:PID | `2e8a:0005` |
+| VID:PID | `2e8a:0005` or `2e8a:000f` |
 | Device | `/dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_<serial>-if00` |
 | udev symlink | `/dev/ttboard` to `/dev/ttyACM0` |
 | Owner of the port | the `fpgas-tt` daemon, which republishes it as a WebSocket on port 8765 |
@@ -28,8 +28,11 @@ Item names a property of the link; Value is what the Raspberry Pi sees.
 The daemon's endpoints are on [Serial port ownership on a Tiny Tapeout FPGA demo board](../../tt-fpga/overview/serial-port.md).
 The steps to stop and start it are in [How to free a Tiny Tapeout board's serial port from fpgas-tt](free-the-serial-port.md).
 
-## The PMOD HAT ribbon
+## The PMOD HAT ribbons
 
-A Digilent Pmod HAT ribbon brings the demo board's PMOD connectors onto the Raspberry Pi's GPIO header.
-The adapter is the [Raspberry Pi PMOD HAT](../../pmod/rpi-hat.md); the connectors are on [Tiny Tapeout PMOD layouts](../../pmod/tinytapeout.md).
-The cabling the `wiring` test expects is under [The wiring test](../../../verify/tt-fpga.md#the-wiring-test).
+```{include} ../../pmod/tinytapeout-cabling/ribbons.inc
+```
+
+The signal on each pin of a socket is on [Tiny Tapeout PMOD layouts](../../pmod/tinytapeout.md).
+The check tests this cabling wire by wire: [The wiring test](../../../verify/tt-fpga.md#the-wiring-test).
+How to install and run it is under [Checks](../overview/board.md#checks).
