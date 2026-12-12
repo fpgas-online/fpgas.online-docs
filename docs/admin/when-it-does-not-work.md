@@ -38,12 +38,13 @@ two pages that this page uses:
 - **Switch ports**, [the table of the ports](https://welland.fpgas.online/management/switches/): each port's power and link.
 
 A mouse held on a mark shows the reason. On a phone, open the Pi's own page instead. Under **Events**, open **JSON** in
-the row whose stage is `fpga-verified`.
+the row whose stage is `fpga-verified`. When the Pi last checked in is in the row **Seen**.
 
 A host's name says where it is plugged in: `pi-swS-pP` is switch `S`, port `P`, and its address is `10.21.S.P`. In the
 commands below, put your host's name and numbers in place of these. The page of the visitor's
-board names its host. [Logging in](../setup/access/logging-in.md) has the `ssh` command for a Pi and for the gateway,
-which is called `tweed` there.
+board names its host, and so does that page's address on welland.fpgas.online.
+[Logging in](../setup/access/logging-in.md) has the `ssh` command for a Pi and for the gateway, which is called `tweed`
+there.
 
 ## One board
 
@@ -93,7 +94,7 @@ If every board is gone, go to [All boards are gone from the list](#all-boards-ar
 
 | State | Meaning | What to do |
 |---|---|---|
-| ⟳ checking | the Pi started, and tests its board | wait, half an hour at most. Then power-cycle it once |
+| ⟳ checking | the Pi started, and tests its board | wait, half an hour at most. Then power-cycle it once. The same again: [stop here](#when-you-have-to-stop) |
 | ● operational | the board is on the list | ask the visitor to load the list again |
 | ! needs attention | something is wrong; the mark's reason says what | the next table |
 | ○ missing | not heard from for hours | go to [The board does not come back after a Reset](#the-board-does-not-come-back-after-a-reset) |
@@ -120,8 +121,8 @@ somebody at the site has to look: [stop here](#when-you-have-to-stop).
 | its Raspberry Pi "is on the setup / config port" | leave it: somebody is setting it up |
 | "it passed, but something else on its Raspberry Pi did not" | read that Pi's row in [the table of the Pis](https://welland.fpgas.online/fleet/) |
 
-**If the page says "This board is not ready"** instead, load it again after a few minutes. After half an hour, or at once if
-its Raspberry Pi "has stopped reporting", press **Power-cycle board** once.
+**If the page says "This board is not ready"** instead, load it again after a few minutes. After half an hour, or after
+fifteen minutes if its Raspberry Pi "has stopped reporting", press **Power-cycle board** once.
 
 **You should see** the Commander on the page again when the check has passed.
 
@@ -130,7 +131,7 @@ its Raspberry Pi "has stopped reporting", press **Power-cycle board** once.
 **Look first** at the clock. A Pi takes about two minutes to start, and then tests its board for some minutes more.
 After fifteen minutes, look at its State in [the table of the Pis](https://welland.fpgas.online/fleet/):
 
-- **⟳, or ! with a reason about the check or the board:** the Pi is back. Go to
+- **⟳, or ! with any reason but the next one:** the Pi is back, or somebody is working on it. Go to
   [My board is gone from the list](#my-board-is-gone-from-the-list).
 - **! with "it has stopped checking in", or ○:** the Pi is not back. Look at its port in
   [the table of the ports](https://welland.fpgas.online/management/switches/).
@@ -141,6 +142,7 @@ After fifteen minutes, look at its State in [the table of the Pis](https://wella
 | 🔍 (a magnifier) | the power is on, and nothing draws it | [stop here](#when-you-have-to-stop): somebody at the site has to look |
 | ! | the switch reports a fault on the port | [stop here](#when-you-have-to-stop) |
 | ⚡ (a flash), and the badge in Link reads `off` | the network is switched off | press that badge once to switch it on |
+| ⚡, and the badge reads `err` | the switch reports a fault on the link | [stop here](#when-you-have-to-stop) |
 | ⚡, and an empty badge | the Pi has power and does not start | power-cycle it once, as below |
 | ⚡, and a link | the Pi starts, and stops on the way | [When a Pi does not boot](../setup/netboot/not-booting.md) |
 
@@ -225,8 +227,15 @@ $ sudo certbot certificates
 
 **You should see** that name under `Domains:`, and `VALID` with the days left in the line `Expiry Date:`.
 
-**If it is valid there and the browser still warns,** or it has expired, follow
-[Certificates and the web at welland](../setup/gateway/certificates.md#check).
+**If it is valid there and the browser still warns,** nginx may still serve the old one. This loads the new one, and does
+nothing when nginx's configuration has a fault:
+
+```console
+$ sudo nginx -t && sudo systemctl reload nginx
+```
+
+**If it has expired,** [Certificates and the web at welland](../setup/gateway/certificates.md#renew-or-add-a-name) says how
+to renew it. **If the name is not listed, or the warning stays,** [stop here](#when-you-have-to-stop).
 
 ### Several boards behave oddly after an update
 
