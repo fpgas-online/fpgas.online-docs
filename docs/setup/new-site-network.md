@@ -26,6 +26,8 @@ A site is FPGA boards that anybody can use from a web page. A PC called the gate
 - **Visitors need no login.** Anybody who opens a board's page [has a terminal on its Pi](webapp.md), with full rights on that Pi. What they change in its system is gone when the Pi restarts. What they write to the FPGA board's own memory stays.
 - **The gateway needs a network of its own.** Strangers run their own programs on the Pis behind it. Ask for a separate network for the gateway, with no way from it to your own machines.
 
+[What a visitor of your site can do](new-site-safety.md) has the rest: what they reach, and how you stop it.
+
 ## What to ask for
 
 Each row is one thing to ask for. [What a site needs from its upstream network](upstream-gateway.md) has every port and address.
