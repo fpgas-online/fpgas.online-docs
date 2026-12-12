@@ -23,9 +23,9 @@ only the device string. Board names the card, and the other columns are its FPGA
 
 | Board          | FPGA     | Speed Grade | DDR3   | PCIe    |
 | -------------- | -------- | ----------- | ------ | ------- |
-| LiteFury       | XC7A100T-FBG484 | -2          | 512 MB | Gen2 x4 |
+| LiteFury       | XC7A100T-FGG484 | -2          | 512 MB | Gen2 x4 |
 | NiteFury       | XC7A200T-FBG484 | -2          | 512 MB | Gen2 x4 |
-| Acorn CLE-101  | XC7A100T-FBG484 | -2          | 512 MB | Gen2 x4 |
+| Acorn CLE-101  | XC7A100T-FGG484 | -2          | 512 MB | Gen2 x4 |
 | Acorn CLE-215  | XC7A200T-FBG484 | -2          | 1 GB   | Gen2 x4 |
 | Acorn CLE-215+ | XC7A200T-FBG484 | -3          | 1 GB   | Gen2 x4 |
 

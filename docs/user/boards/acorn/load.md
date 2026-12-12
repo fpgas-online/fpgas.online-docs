@@ -14,15 +14,12 @@ also empties `/home/pi`, uploads included.
 ## What you need
 
 - An Acorn's page, from [the welland list](https://welland.fpgas.online/fpgas/): a board whose label says Acorn.
-- A `.bit` file for the card on that page. It must be built for the card's FPGA:
-
-  | Card | FPGA | Ready design on the host |
-  |---|---|---|
-  | CLE-215+ | `xc7a200t-fbg484-3` | `acorn-cle-215p-sqrl_acorn.bit` |
-  | CLE-101 | `xc7a100t-fgg484-2` | `acorn-cle-101-sqrl_acorn.bit` |
+- A `.bit` file built for the FPGA of the card on that page: `xc7a200t-fbg484-3` on a CLE-215+, `xc7a100t-fgg484-2` on a
+  CLE-101.
 
 **No design of your own?** Load the ready one, which is [the fpgas.online Acorn design](../../../boards/acorn/overview/design.md).
-The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out step 1.
+The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out step 1. Its name is
+`acorn-cle-215p-sqrl_acorn.bit` for a CLE-215+, and `acorn-cle-101-sqrl_acorn.bit` for a CLE-101.
 
 **To make one,** start from a design that works. [The UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart)
 builds for every Acorn with openXC7, which is open source. The card's clock, LEDs and other pins are on
