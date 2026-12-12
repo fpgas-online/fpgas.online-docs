@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # How to connect an Arty A7 to its Raspberry Pi
 
-**You have an Arty A7 and a Raspberry Pi, and want every cable between them in place.** The USB cable alone is enough to load a design. The [check](packages.md) also needs the Ethernet adapter and the three ribbons, and fails a board without them.
+**You have an Arty A7 and a Raspberry Pi, and want every cable between them in place.** The USB cable alone is enough to load a design. The [check](packages.md) also needs the Ethernet adapter and the three ribbons, and fails a board without them. Without those parts, do steps 1 and 5 to 7, install the packages, and leave the check out.
 
 ```{image} cabling-figure/arty-a7-cabling.svg
 :alt: Three ribbons from the Arty A7 to the PMOD HAT on a Raspberry Pi, JA to JA, JB to JB, JC to JC, and the USB and Ethernet connectors
@@ -24,6 +24,7 @@ Both boards are drawn from above and to one scale. The length of the ribbons is 
 ## What you need
 
 - An Arty A7 and a Raspberry Pi with a 40-pin header, with the Pi's own power supply.
+- Raspberry Pi OS on the Pi's SD card, a network, and a login with `sudo`. Raspberry Pi's [getting started guide](https://www.raspberrypi.com/documentation/computers/getting-started.html) says how to write the card and switch ssh on.
 - A USB cable from Type-A to micro-USB that carries data, not only power.
 - For the check, a USB Ethernet adapter and a network cable. It is one adapter more than the Pi needs for its own network. On a Raspberry Pi 3B+, keep the built-in port for the Pi's own network ([why](wiring.md#the-ethernet-adapter)).
 - For the check, a [Digilent PMOD HAT](../../pmod/rpi-hat.md) and three ribbons that leave pins 6 and 12 free. Each needs a strip of pin header at both ends, two rows of five pins, because the ribbons and the sockets are both female.
