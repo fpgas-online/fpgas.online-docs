@@ -4,7 +4,7 @@
 Those designs are the UART SoC, pin-ID and the GPIO loopback. The FPGA drives K2 at its own baud rate, 1200 for pin-ID and 115200 for the UART SoC. The console reads those bytes as garbage, and some of them are **SysRq commands**: `reboot(b)`, `crash(c)`, `poweroff(o)`, `kill-all-tasks(i)`.
 :::
 
-Each row of the table is a kernel setting that keeps the console off the FPGA's UART, and where it is set. Check them on every host you set up and on a host that has been reinstalled.
+Each row of the table is a kernel setting that keeps the console off the FPGA's UART, and where fpgas.online's own root sets it. Check them on every host you set up and on a host that has been reinstalled.
 
 | Host | Setting | Set in |
 |------|---------|--------|

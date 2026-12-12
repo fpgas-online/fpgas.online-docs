@@ -41,5 +41,5 @@ configure the FPGA when the card powers on. How an image reaches the FPGA is on 
 
 ## The PCIe edge and the LEDs
 
-The card plugs into an M.2 M-key slot, which gives it PCIe and its power. The card also has four user LEDs and a 200 MHz system clock. The
+The card plugs into an M.2 M-key slot, which gives it PCIe and [its power](../setup/power.md). The card also has four user LEDs and a 200 MHz system clock. The
 pins of each are in [Acorn specifications](specifications.md).

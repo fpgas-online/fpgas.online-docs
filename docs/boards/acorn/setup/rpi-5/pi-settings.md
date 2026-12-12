@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # A Raspberry Pi 5's settings for an Acorn
 
-This page is for someone with an Acorn wired to a Raspberry Pi 5. It lists what the Pi must have set for the card's serial pair and for JTAG, and where the kernel console must not be. Why each setting is what it is is on [The serial port, the console and JTAG on a Raspberry Pi 5](serial-and-console.md). Which wire goes where is on [Acorn wiring on a Raspberry Pi 5](wiring.md).
+This page is for someone with an Acorn wired to a Raspberry Pi 5. It lists what the Pi must have set for the card's serial pair and for JTAG, and where the kernel console must not be. To set a Pi up, follow [How to set up a Raspberry Pi 5 for an Acorn](set-up-pi.md). Why each setting is what it is is on [The serial port, the console and JTAG on a Raspberry Pi 5](serial-and-console.md). Which wire goes where is on [Acorn wiring on a Raspberry Pi 5](wiring.md).
 
 ## The serial port
 
