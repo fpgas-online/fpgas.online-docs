@@ -25,7 +25,7 @@ Both boards are drawn from above and to one scale. The length of the ribbons is 
 
 - An Arty A7 and a Raspberry Pi with a 40-pin header, with the Pi's own power supply.
 - A USB cable from Type-A to micro-USB that carries data, not only power.
-- For the check, a USB Ethernet adapter and a network cable. It is one adapter more than the Pi needs for its own network. The Pi's built-in Ethernet port does not count.
+- For the check, a USB Ethernet adapter and a network cable. It is one adapter more than the Pi needs for its own network. On a Raspberry Pi 3B+, keep the built-in port for the Pi's own network ([why](wiring.md#the-ethernet-adapter)).
 - For the check, a [Digilent PMOD HAT](../../pmod/rpi-hat.md) and three ribbons that leave pins 6 and 12 free. Each needs a strip of pin header at both ends, two rows of five pins, because the ribbons and the sockets are both female.
 
 ## Steps
@@ -58,7 +58,7 @@ Each ribbon has to meet three conditions.
 - **Pins 6 and 12 stay free at both ends**, the two pins at the **VCC** end. A ribbon of ten wires on pins 1 to 5 and 7 to 11 leaves them free. The reason is under [Power](#power).
 - **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. That is for an ordinary ribbon, with both plugs on the same face.
 
-The colour at the edge of a ribbon does not say which pin is pin 1. To be sure, set a multimeter to continuity: the hole for pin 1 at one end has to buzz with the hole for pin 1 at the other.
+The colour at the edge of a ribbon does not say which pin is pin 1. To be sure, use a multimeter set to continuity, before you plug the ribbon in. Hold one plug against its socket on the Arty, the way round you will plug it, and mark the hole that faces pin 1. The hole at the other end that buzzes with it belongs on pin 1 of the HAT's port: mark it too.
 
 ## Power
 

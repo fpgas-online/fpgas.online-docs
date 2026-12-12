@@ -12,7 +12,7 @@ review: 2026-11-10
 The load writes your design into the Fomu's flash, in place of the last one, and starts it. Why the board leaves USB afterwards is on [Programming a Fomu EVT](../overview/programming.md).
 
 :::{warning}
-**The Fomu's check replaces your design.** With `fpgas-online-fomu` installed it runs at every start of the Pi. It loads its test designs the same way, and ends with the bootloader running. Keep your own copy of the `.bin` file, and load it again after the check.
+**The Fomu's check replaces your design.** With `fpgas-online-fomu` installed it runs at every start of the Pi. It loads its test designs the same way, and a check that passes ends with the bootloader running. Keep your own copy of the `.bin` file, and load it again after the check.
 :::
 
 ## What you need

@@ -47,7 +47,7 @@ To put the old bitstream back, run step 2 with `backup.bin` in place of `design.
 |---|---|---|
 | no `/dev/ttyUSB*` device at all | the Arty's FTDI is not on USB; a board in that state cannot be programmed or reached on its console | run `lsusb`. If it does not list the FT2232H, `0403:6010`, check the USB cable between the board and the Pi |
 | the design does not start after a power cycle | JP1 is open, so the FPGA does not read the flash | put the cap on JP1, then do the power cycle again |
-| `openFPGALoader` may not open the USB device | your user is not in the group `plugdev`, or the udev rule is missing | run the commands with `sudo` |
+| `openFPGALoader` may not open the USB device | the Arty was plugged in before the packages were installed; or your user is not in the group `plugdev` | unplug the USB cable and plug it in again. If that does not help, run the commands with `sudo` |
 
 ## Next
 

@@ -35,7 +35,7 @@ The FPGA's UART reaches the host through the FTDI FT2232H (channel B) as a USB s
 
 ## The Ethernet adapter
 
-The Ethernet test uses a USB Ethernet adapter on the Raspberry Pi connected to the Arty's RJ45 jack. The test takes the one adapter that the Pi does not use itself, and fails when there is none or more than one. The Ethernet port of the Pi does not count, also not on a Raspberry Pi 3B+, where it is on USB inside the Pi. The MII pins are on [Arty A7 specifications](../overview/specifications.md#mii-ethernet).
+The Ethernet test uses a USB Ethernet adapter on the Raspberry Pi connected to the Arty's RJ45 jack. The test takes the one adapter that the Pi does not use itself, and fails when there is none or more than one. The built-in Ethernet port of a Raspberry Pi 4 or 5 never counts as one. That of a Raspberry Pi 3B+ is on USB inside the Pi, and counts as soon as the Pi does not use it for its own network. A 3B+ on Wi-Fi with the adapter plugged in therefore has two, and the test fails. The MII pins are on [Arty A7 specifications](../overview/specifications.md#mii-ethernet).
 
 ## PMOD cables
 

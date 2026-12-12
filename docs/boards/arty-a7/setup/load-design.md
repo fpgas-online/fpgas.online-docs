@@ -39,7 +39,7 @@ This needs no `sudo`. A udev rule that comes with the fpgas.online openFPGALoade
 | What you see | Likely cause | Fix |
 |---|---|---|
 | no `/dev/ttyUSB*` device at all | the Arty's FTDI is not on USB; a board in that state cannot be programmed or reached on its console | run `lsusb`. If it does not list the FT2232H, `0403:6010`, check the USB cable between the board and the Pi |
-| `openFPGALoader` may not open the USB device | your user is not in the group `plugdev`, or the udev rule is missing | run the command with `sudo` |
+| `openFPGALoader` may not open the USB device | the Arty was plugged in before the packages were installed; or your user is not in the group `plugdev` | unplug the USB cable and plug it in again. If that does not help, run the command with `sudo` |
 | `done 0` | the file is damaged, or was made for another FPGA | check that the name after `-b` and the file are both for your Arty |
 
 ## Next

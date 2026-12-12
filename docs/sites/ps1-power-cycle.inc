@@ -7,7 +7,7 @@ $ grep ' 10.21.0.120 ' /var/lib/misc/dnsmasq.leases
 $ ip -4 neigh show 10.21.0.120
 ```
 
-A netbooted Pi may hold no lease while it runs (a lease is not renewed; fpgas.online-infra issue #230), so a
+A netbooted Pi may hold no lease while it runs: a root without `systemd-networkd` does not renew it. So a
 missing lease line does not mean the Pi is off. The neighbour entry names the MAC that last answered at the
 address; it can stay for a while after the Pi has gone, so it identifies the board but does not prove it is
 up. Someone may be using the board: a visitor's session ends with the power. Do not cycle pi19 (dead

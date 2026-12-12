@@ -69,7 +69,7 @@ These statements are read from the EVT2 board layout, which the drawing above is
 |---|---|---|
 | **Pwr** stays dark | The socket is not seated on the header | Switch the Pi off at once, and do steps 1 to 3 again |
 | `lsusb` does not list `1209:5bf0`, and **Pwr** is lit | More than 3 minutes have passed, or the USB contacts do not touch | Press **Reset** and run `lsusb` again. If it is still missing, switch the Pi off and do step 4 again |
-| `pinctrl get 17` shows `lo` | The socket is not seated, or the FPGA found no design in its flash | Switch the Pi off and do steps 1 to 3 again |
+| `pinctrl get 17` shows `lo` | The socket is not seated, or the FPGA found no design in its flash | Switch the Pi off and do steps 1 to 3 again. If it stays `lo`, the flash has no bootloader: a Fomu needs [foboot](https://github.com/im-tomu/foboot) in it |
 
 ## Next
 
