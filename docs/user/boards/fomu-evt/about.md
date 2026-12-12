@@ -20,7 +20,7 @@ USB device by itself, and it is programmed over USB DFU, not over JTAG
 ## The host
 
 At welland the Fomu EVT is on a Raspberry Pi, with a USB analyser between the board and its host
-([welland](../../../sites/welland.md)). It sits on the Pi's 40-pin header and plugs into the Pi's USB port.
+([welland](../../../sites/welland.md)). It sits on the Pi's 40-pin header, and a cable joins it to the Pi's USB.
 
 ## What the board page offers
 
@@ -30,13 +30,10 @@ A Fomu's page is the page every board has: a terminal, an upload, the camera and
 
 ## Loading a design: not possible today
 
-A visitor cannot load a design into the Fomu today. The page's upload only puts a file on the host, and nothing a
-visitor can run there loads it into the Fomu. The only way in is the Fomu's DFU bootloader, which waits about 3 minutes
-after the host powers up.
+A visitor cannot load a design into the Fomu today. The page's upload only puts a file on the host.
 
-At every boot the host's own check takes that window first. It loads its test design
-by DFU, and the Fomu leaves USB about 36 seconds into the boot. Your terminal connects after about two minutes, when the
-bootloader is gone. A Reset only repeats this
+The way in is the Fomu's DFU bootloader, which waits about 3 minutes after each reset of the Fomu. The host's check
+starts it again as its last step, but no visitor's load after that step has been tried on the welland board
 ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135),
 [docs issue #203](https://github.com/fpgas-online/fpgas.online-docs/issues/203)).
 
@@ -45,8 +42,10 @@ designs. The next load replaces it, and the bootloader itself is untouched.
 
 ## The design running now
 
-The host's check leaves its UART test design running. A design with no USB core, such as that one, is off USB, which is
-expected, not a fault. It talks over two pins on the Pi's header, which the Pi opens as `/dev/serial0`
+A check that passes ends by resetting the Fomu into its bootloader, which is on USB as `1209:5bf0`. About 3 minutes later
+the bootloader starts the design in the user image, which is the last test design that the check loaded. That design
+has no USB core, so the Fomu is off USB from then on. This is expected, not a fault. The design talks over two pins of
+the Pi's header, which the Pi opens as `/dev/serial0`
 ([Programming a Fomu EVT](../../../boards/fomu-evt/overview/programming.md)).
 
 ## Designs on the host
