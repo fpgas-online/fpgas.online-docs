@@ -24,8 +24,8 @@ Everyone on the page drives the same board, so a project you select replaces the
 3. Click the **Project** field and choose a project from the list. Type part of a title or an author to narrow the list.
    The **Index** field shows its number, and **Clock speed (Hz)** fills in with the project's own clock.
 4. Press **Select**. A project marked with a warning icon has a reason on the icon: hover over it to read it. A project
-   marked with a red error icon cannot be selected. **Select** also unticks
-   **ui_in** on the Interact tab.
+   marked with a red error icon cannot be selected. **Select** also unticks **ui_in**
+   on the Interact tab.
 
    ```{figure} ../screenshots/tt-commander-chip-config.png
    :alt: The Config tab: Project "TinyTapeout 7 Factory Test", Index 1, the Select button, and below them Clock speed, Preset and Set
