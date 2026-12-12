@@ -163,6 +163,34 @@ FIGURES = {
         "under": UNDER,
         "connectors": ((93.2, 37.0), (131.2, 53.0)),
     },
+    "tt-asic/overview/board-figure/tt-asic-board-v2.1.0": {
+        "demo": "demo-board-v2.1.0",
+        "breakout": "tt07-breakout-v1.1",
+        "colour": "TT07 breakout",
+        "ink": TT07,
+        "titles": ("With the TT07 chip in place", "With the breakout lifted off"),
+        "marks": {
+            "A": ("USB-C", (135.6, 50.4), (129.4, 54.2)),
+            "B": ("display", (163.6, 100.0), (156.4, 100.0)),
+            "C": ("DIP switches", (84.6, 85.0), None),
+            "D": ("CLOCK", (86.6, 114.4), (85.5, 106.2)),
+            "E": ("RESET", (76.9, 114.4), (78.0, 106.2)),
+            "F": ("BOOT", (54.9, 81.7), (64.0, 81.7)),
+            "G": ("INPUT", (84.4, 135.0), None),
+            "H": ("BIDIR", (107.2, 135.0), None),
+            "J": ("OUTPUT", (130.1, 135.0), None),
+            "K": ("breakout", (137.0, 92.0), None),
+            "L": ("chip", (116.9, 99.5), (116.9, 91.5)),
+            "M": ("analog sockets", (137.3, 69.2), (133.0, 74.0)),
+        },
+        "ringed": set(),
+        "under": {
+            "N": ("microcontroller", (107.5, 86.5), (116.6, 86.5)),
+            "P": ("flash", (105.2, 76.0), (111.9, 72.8)),
+            "Q": ("breakout connectors", (117.0, 108.0), None),
+        },
+        "connectors": ((98.3, 108.0), (135.7, 108.0)),
+    },
 }
 
 
