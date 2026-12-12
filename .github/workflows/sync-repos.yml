@@ -19,6 +19,8 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  # to start docs.yml on the pull request's branch
+  actions: write
 
 concurrency:
   group: sync-repos
@@ -60,8 +62,8 @@ jobs:
           git add -A docs
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
-      # A pull request opened with GITHUB_TOKEN does not trigger the Docs workflow, so build here, with the same
-      # strictness, before proposing the change.
+      # Build here, with the Docs workflow's strictness, before proposing the change: a sync that does not build
+      # is reported (below) and never becomes a pull request.
       - name: Build the docs with the new files
         id: build
         if: steps.diff.outputs.changed == 'true'
@@ -86,6 +88,15 @@ jobs:
           commit-message: "Sync the pages and files taken from the fpgas.online repositories"
           title: "Sync the pages and files taken from the fpgas.online repositories"
           body-path: pr-body.md
+
+      # GitHub holds the pull_request run of a pull request opened with GITHUB_TOKEN until a person approves it,
+      # so the pull request would have no checks. A workflow_dispatch run may be started with that token. Its
+      # check is on the branch's head commit, which is the pull request's.
+      - name: Start the pull request's checks
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref sync/repos
 
       - name: Report a failed sync
         if: failure() || steps.sync.outputs.status != '0'
@@ -117,3 +128,18 @@ jobs:
         run: |
           echo "tools/sync_repos.py exited $SYNC: see the 'sync: FAILED.' lines in the sync step"
           exit 1
+
+      # The published pages stay old for as long as the pull request waits, and nothing else says so.
+      - name: Fail the run when the pull request has waited two days
+        if: steps.pr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          created=$(gh pr view "$NUMBER" --repo "$GITHUB_REPOSITORY" --json createdAt --jq .createdAt)
+          age=$(( ($(date +%s) - $(date -d "$created" +%s)) / 86400 ))
+          echo "pull request $NUMBER has been open for $age days"
+          if [ "$age" -ge 2 ]; then
+            echo "::error::Pull request $NUMBER has waited $age days. docs.fpgas.online does not change until it is merged."
+            exit 1
+          fi
