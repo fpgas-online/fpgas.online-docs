@@ -7,7 +7,9 @@ review: 2026-11-10
 
 # How to connect an Arty A7 to its Raspberry Pi
 
-**You have an Arty A7 and a Raspberry Pi, and want every cable between them in place.** The USB cable alone is enough to load a design. The [check](packages.md) also needs the Ethernet adapter and the three ribbons, and fails a board without them. Without those parts, do steps 1 and 5 to 7, install the packages, and leave the check out.
+**You have an Arty A7 and a Raspberry Pi, and want every cable between them in place.** The USB cable alone is enough to load a design. The [check](packages.md) also needs the Ethernet adapter and the three ribbons, and fails a board without them.
+
+Without those parts, do steps 1 and 5 to 7, and install the packages without running the check. The packages also run it at every start of the Pi. It then fails, and it replaces the design in the FPGA: load your design again after each start.
 
 ```{image} cabling-figure/arty-a7-cabling.svg
 :alt: Three ribbons from the Arty A7 to the PMOD HAT on a Raspberry Pi, JA to JA, JB to JB, JC to JC, and the USB and Ethernet connectors

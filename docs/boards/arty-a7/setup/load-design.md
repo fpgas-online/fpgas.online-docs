@@ -14,7 +14,7 @@ This is a volatile load: the design is lost at the next power cycle. To keep a d
 What a correct run prints is waiting for a run: [test-designs issue #248](https://github.com/fpgas-online/fpgas.online-test-designs/issues/248).
 
 :::{warning}
-**Are the three ribbons on? Then pins 2, 3 and 4 of JA and of JB are the same wires**: the PMOD HAT joins them ([Raspberry Pi PMOD HAT](../../pmod/rpi-hat.md)). A design that drives both ends of one of them sets two outputs of the FPGA against each other. Take the ribbons off, with both boards off, unless your design is made for them.
+**Are the three ribbons on? Then pins 2, 3 and 4 of JA and of JB are the same wires**: the PMOD HAT joins them ([Raspberry Pi PMOD HAT](../../pmod/rpi-hat.md)). A design that drives both ends of one of them sets two outputs of the FPGA against each other. The other ribbon wires go to pins of the Pi. Take the ribbons off, with both boards off, unless your design is made for them.
 :::
 
 ## What you need
