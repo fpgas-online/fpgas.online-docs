@@ -42,6 +42,8 @@ On a CLE-101 leave out the test: do not load the `.bit`, and start at step 3. Lo
 
 Step 7 passes, and `lspci -nn -s 0001:01:00.0` lists the design's ID `10ee:7021` without any JTAG load.
 
+On a Pi that keeps its files, the Acorn check compares the flash with what it recorded. It ends in `fail` with `changed:` until you record the new image with `sudo fpgas-acorn-verify --no-publish --update`.
+
 ## If it fails
 
 - **The image does not boot, or the card does not come back.** Follow [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
