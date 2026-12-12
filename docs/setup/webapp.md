@@ -38,8 +38,6 @@ The board page (`fpga.html`) is one screen with everything on it:
 - **A status log** — a read-only text area fed by the status WebSocket, with a
   box for sending a test message and a "Check PoE" button that reads the switch
   port's power state.
-- **Where the board is** — the Pi's location and patch cable colour, so someone
-  standing in the room can find it.
 
 Some of that happens without being asked. `dcws.js`, the WebSocket client that
 ships with `pistat` but drives this `pibfpgas` page, checks the PoE state as
@@ -89,10 +87,10 @@ every browser watching it, with a lookup table that expands terse statuses into
 sentences ("Arty board detected", "ssh server started", and a warning that a
 kernel boot can take two minutes). The `ping` view runs `ping -c 3` at the board
 and streams each output line through the same group. The WebSocket end is
-`PiStatConsumer`, one group per board name. Neither view is authenticated:
-nginx proxies `/pistat/` unconditionally and both views are `@csrf_exempt`, so
-anyone who can reach the site can post a status line into a board's log or make
-the server ping a board.
+`PiStatConsumer`, one group per board name. Neither view needs a login.
+`ping` only accepts a Pi that the board pages offer. The status view accepts any
+name, so [anyone who can reach the site can post a line into a board's
+log](https://github.com/fpgas-online/fpgas.online-site/issues/189).
 
 **`pibdemos`** holds views that ssh to a Pi and run a demo. No URL reaches it:
 the demo buttons on the board page type into the terminal instead.
