@@ -42,8 +42,8 @@ see it**. The load goes into the FPGA's SRAM, so a reset brings back the image i
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 Uploads/design.bit
    ```
 
-6. Rescan the bus and list the card again. A design with a PCIe endpoint shows one line. A design without one shows none,
-   and the card stays off the bus until a Reset loads its flash image again.
+6. Rescan the bus and list the card again. A design with a PCIe endpoint shows one line. A design without one shows none.
+   The fpgas.online design on a CLE-101 shows none either. Then the card stays off the bus until a Reset loads its flash image again.
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/rescan

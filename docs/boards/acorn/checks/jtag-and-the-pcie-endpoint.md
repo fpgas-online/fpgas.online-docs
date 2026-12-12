@@ -24,10 +24,12 @@ Read-only operations (`--detect`, `--read-dna`, `--read-xadc`) do not reconfigur
 After a load the endpoint has to come back. The first way is a bus rescan. Where the rescan finds nothing, the second way is a re-probe of the slot's root complex. What works depends on the carrier and on the design that was loaded:
 
 - **A CM5 blade, kernel 6.12, the vendor XDMA image reloaded from flash with `openFPGALoader --reset`:** the rescan re-links at 5 GT/s x1 and enumerates. The re-probe works too.
-- **A CM5 blade, kernel 6.12, the LiteX `acorn-pcie` SoC:** the rescan finds nothing. The core's LTSSM sits at `0x2d`, and a root-port retrain or secondary-bus reset changes nothing. The re-probe links at 5 GT/s x1 and enumerates as `10ee:7021`.
+- **A CM5 blade, kernel 6.12, the LiteX `acorn-pcie` SoC on a CLE-101:** the rescan finds nothing. The core's LTSSM sits at `0x2d`, and a root-port retrain or secondary-bus reset changes nothing. The re-probe links at 5 GT/s x1 and enumerates as `10ee:7021`.
+- **The same blade and card, kernel 6.18:** neither the rescan nor the re-probe brought the endpoint back. After a reboot the blade kept restarting for two hours. The cause is not known ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)), so a blade in the fleet gets no load.
 - **A Pi 5 with an M.2 HAT, kernel 6.12, the LiteX SoC on a CLE-215+:** the rescan is enough. The link is up (LTSSM `0x16`, L0, 5 GT/s x1) the moment the load finishes, so no re-probe is needed.
+- **A Pi 5 with an M.2 HAT, the LiteX SoC on a CLE-101:** neither way works. The link goes down at the load and stays down. The same design links when the FPGA starts it from the card's flash. Why is open: [test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329).
 
-So try the rescan first, and re-probe only when `lspci` still shows nothing. The re-probe toggles PERST# by unbinding and rebinding the slot's root complex. That touches only the FPGA's PCI domain, because the RP1 southbridge (Ethernet, USB, GPIO) hangs off a different platform device. The platform device behind the slot is `1000110000.pcie` on a Pi 5 and on a CM5 blade.
+So try the rescan first, and re-probe only when `lspci` still shows nothing. On a CLE-101 in a Pi 5, have the FPGA load from its flash again, and then re-probe: [PCIe by hand, If it fails](pcie-by-hand.md#if-it-fails). The re-probe toggles PERST# by unbinding and rebinding the slot's root complex. That touches only the FPGA's PCI domain, because the RP1 southbridge (Ethernet, USB, GPIO) hangs off a different platform device. The platform device behind the slot is `1000110000.pcie` on a Pi 5 and on a CM5 blade.
 
 ## Why a blade needs its serial port off for JTAG
 
