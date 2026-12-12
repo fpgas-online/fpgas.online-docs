@@ -23,12 +23,19 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
 
 ## Steps
 
-1. On a Raspberry Pi 5, run `lspci -D -s 0001:01:00.0`, and go by what it prints:
+1. On a Raspberry Pi 5, run `lspci -D -nn -s 0001:01:00.0`, and go by what it prints:
 
    - No line: there is nothing to detach. Go to step 3.
-   - A line with **RP1** in it: stop. That is the Pi's own chip for its network, USB and GPIO, and step 2 would take it away. A kernel older than 6.12 can number it so. Run `sudo apt update && sudo apt full-upgrade`, restart the Pi, and do this step again.
-   - Any other line is the NeTV2's endpoint. Go on.
-2. On a Raspberry Pi 5, detach it with `echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove`. Run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.
+   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on.
+   - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older than 6.12 can number it so. Run `sudo apt update && sudo apt full-upgrade`, restart the Pi, and do this step again.
+
+2. On a Raspberry Pi 5, detach it. The command acts only on a Xilinx device, and prints its ID `0x10ee` first. Then run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.
+
+   ```console
+   $ CARD=/sys/bus/pci/devices/0001:01:00.0
+   $ grep -x 0x10ee $CARD/vendor && echo 1 | sudo tee $CARD/remove
+   ```
+
 3. On the Pi, find which FPGA your board has. Put your cable in place of `CABLE`. The `idcode` line reads `0x362d093` on an XC7A35T and `0x3631093` on an XC7A100T ([FPGA device variants](../overview/specifications.md#fpga-device-variants)).
 
    ```console

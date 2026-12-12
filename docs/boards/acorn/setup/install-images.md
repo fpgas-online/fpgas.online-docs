@@ -81,10 +81,10 @@ What the two images are is on [the fpgas.online Acorn design](../overview/design
    sha256sum factory.bin factory-2.bin
    ```
 
-5. On your own computer, copy the file off the Pi. Put your login and the Pi's name in place of `pi@HOST`. The checksum must be the one of step 4. Keep the file with the card's name.
+5. On your own computer, copy the file off the Pi. Put your login and the Pi's name in place of `pi@HOST`. The checksum must be the one of step 4. Keep the file with the card's name. If `acorn-factory.bin` is there already, the command copies nothing: give the old file another name first.
 
    ```console
-   $ scp pi@HOST:factory.bin acorn-factory.bin
+   $ test ! -e acorn-factory.bin && scp pi@HOST:factory.bin acorn-factory.bin
    $ sha256sum acorn-factory.bin
    ```
 

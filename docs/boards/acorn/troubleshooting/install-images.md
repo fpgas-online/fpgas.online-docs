@@ -34,8 +34,9 @@ Nothing has been written, so stopping is safe. A cut of the power, as in step 7,
 | `the flash's QUAD bit is clear` | The images load four bits at a time, and the tool cannot set that bit | Nothing was written. Stop, and say so in [an issue](https://github.com/fpgas-online/fpgas.online-test-designs/issues) |
 | The ssh connection ended | The write goes on inside `tmux` | Log in again and run `tmux attach -t acorn`. If you did not use `tmux`, the write may have stopped half way: run the whole of step 6 again |
 | A write or a `verify` ends in `RESULT: FAIL` | The slot does not hold the image | Run the whole of step 6 again. The design of step 3 is still running |
+| The Pi restarted, and the power stayed on | The design of step 3 may still run | If `lspci -nn -s 0001:01:00.0` shows `10ee:7021`, run the whole of step 6 again. On a Pi that starts from the network, first copy your saved file back to it as `factory.bin` |
 | The power went during the operational write | The golden slot still holds the factory image, which starts the card | Start again at step 1. Keep the copy you saved, and give the one you make in step 5 another name: the flash has changed |
-| The power went during the golden write | The card may not start | Follow [How to recover an Acorn with a bad image](recovery.md) |
+| The power went during the golden write | The card may not start | If `lspci -nn -s 0001:01:00.0` shows `10ee:7021`, run the Check of the install page first. If it shows no card, follow [How to recover an Acorn with a bad image](recovery.md) |
 
 ## Step 7 and the check
 
