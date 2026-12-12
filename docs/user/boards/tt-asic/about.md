@@ -30,21 +30,43 @@ cards.
 The boards you can use come first, with **Use this board** and the time their boot check passed. Other cards say **Read
 about it**:
 
-- **"not offered"**: the board is there, but its boot check did not pass. Its page says what failed, and keeps the camera
-  and the Power-cycle board button. It has no Commander.
+- **"not ready"**: its Raspberry Pi is restarting or has stopped reporting, or its boot check is running.
+- **"not offered"**: the board is there, but you cannot use it now. Mostly a boot check did not pass.
+- **"not identified"**: the boot check found a board and could not read what it is.
 - **"not connected"**: no such board is plugged in at the moment. Its page only describes it.
+
+## When a board cannot be used
+
+The page of such a board keeps the camera, unless the board is "not connected". It has no Commander, no Linux shell and no
+**Ping**. In their place it says why, and what helps. That is one of these:
+
+- **Wait.** Load the page again in a few minutes. If it says the same after half an hour, press **Power-cycle board**.
+- **Press Power-cycle board.** The board and its Raspberry Pi restart, and the boot check runs again. Load the page again
+  after a few minutes.
+- **Choose another board.** Somebody at the site has to look at this one, and a power cycle is unlikely to help.
+
+**The list of boards** leads to the boards you can use. **What the boot check said** opens the check's own words, which
+are for the people who repair the board.
 
 ## The board's page
 
 To send someone a link to one board, use `https://tinytapeout.fpgas.online/board/tt-<serial>/`, with the board's USB
 serial number. It leads to that board wherever it is plugged in.
 
-The page has the board's title, a tag for its kind, a link "<shuttle> chip page", and a status pill such as
-"board present · 1 viewer". It has a **Power-cycle board** button, which asks "Power-cycle this board? Anyone else using
-it will be interrupted.", a **Reset video** button and a **Ping** button. The camera sits beside the Tiny Tapeout
-Commander.
+The page has the board's title, a tag for its kind, and a status pill such as "board present · 1 viewer". Most boards
+have a link to their chip too, such as "tt07 chip page". The line "How to:" leads to this documentation.
+The page has three buttons:
 
-Below them are:
+- **Power-cycle board**, which asks "Power-cycle this board? Anyone else using it will be interrupted."
+- **Reset video**, which loads the slower camera stream again.
+- **Ping**, which asks whether the board's Raspberry Pi answers.
+
+The camera sits beside two tabs, **Commander** and **Linux shell**. The Commander is shown first. The shell is a
+terminal on the Raspberry Pi that carries the board, and it starts when you open its tab. Do not open the board's serial
+port in it. The Commander uses that port, for everyone on the page. **Restart the shell** ends the terminal and opens
+another.
+
+Below the camera and the tabs are:
 
 - **About this board**: the demo board's revision, the USB serial number and the boot check.
 - **Useful links**: Tiny Tapeout's guides and pinouts.
@@ -52,9 +74,9 @@ Below them are:
   [your own ssh client](../../own-ssh-client.md).
 - **Status log**: the Pi's boot messages, and the answers to Ping and Power-cycle board.
 
-The Commander has four tabs: **Config**, **Interact**, **Pinout** and **REPL**. Once it has connected, "Shuttle:" and
-"Firmware:" appear above the tabs, with a **Reconnect** button, and a **Debug log** sits below. Everyone who opens the
-page sees the same board. Other people may be driving it too.
+The Commander has four tabs of its own: **Config**, **Interact**, **Pinout** and **REPL**. Once it has connected,
+"Shuttle:" and "Firmware:" appear above the tabs, with a **Reconnect** button, and a **Debug log** sits below.
+Everyone who opens the page sees the same board. Other people may be driving it too.
 
 ## The safe idle state
 

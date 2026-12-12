@@ -7,9 +7,11 @@ review: 2026-11-10
 
 # How to reach a board with your own ssh client
 
-**You have a board's page open, and want a shell on its host from your own machine, or to copy files to it.** This
-works on welland.fpgas.online, ps1.fpgas.online and tinytapeout.fpgas.online. The terminal in a page on welland or ps1
-needs nothing of this.
+**You have a board's page open. You want a shell on its host from your own machine, or to copy files to it.** It
+works on welland.fpgas.online, ps1.fpgas.online and tinytapeout.fpgas.online.
+
+Each page also has a terminal of its own, which needs nothing of this. On tinytapeout.fpgas.online it is the
+**Linux shell** tab beside the Commander.
 
 ## What you need
 
@@ -26,10 +28,10 @@ Whatever you write on a host is gone after its next reset.
    form, with the host name and the port that the page shows:
 
    ```console
-   $ ssh -4 -p PORT pi@welland.fpgas.online
+   $ ssh -p PORT pi@welland.fpgas.online
    ```
 
-   Keep the `-4`: it makes `ssh` use IPv4, which both sites pass on to their boards. The ps1 command has no `-4`.
+   On welland and the Tiny Tapeout site this works over IPv4 and over IPv6. ps1 has only IPv4.
 3. The first time you connect, `ssh` asks whether to continue connecting. Type `yes`.
 4. Give the password. On welland and on the Tiny Tapeout site the page shows it next to the command. On ps1, `ssh`
    prints it in a banner before it asks for it.
@@ -38,7 +40,7 @@ Whatever you write on a host is gone after its next reset.
    The `*` sends every file in the folder into `Uploads` in the host's home folder:
 
    ```console
-   $ scp -4 -P PORT * pi@welland.fpgas.online:Uploads
+   $ scp -P PORT * pi@welland.fpgas.online:Uploads
    ```
 
 ## Check
@@ -56,6 +58,7 @@ After step 5, `ls Uploads` on the host lists the files you copied.
 | What you see | Likely cause | Fix |
 |---|---|---|
 | `Connection refused`, or no answer | the host is not up, for example after a reset | wait a few minutes, then connect again |
+| `ssh` waits a long time, then connects | your network has IPv6, but it does not work, and `ssh` tries it first | add `-4` after `ssh` or `scp`: it uses IPv4 only |
 | `Permission denied` | the password was mistyped | copy it again from the page or the banner |
 
 ## Next

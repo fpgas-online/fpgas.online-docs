@@ -70,7 +70,8 @@ no access to our repositories. A new page also needs [How to add a page](develop
    $ python -m http.server -d docs/_build/html
    ```
 
-   Then commit, and push the branch to your fork:
+   Then commit, and push the branch to your fork. In another repository, name the files you changed in place of
+   `docs tools`:
 
    ```console
    $ git add docs tools
