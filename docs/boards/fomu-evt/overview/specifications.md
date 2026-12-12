@@ -45,7 +45,7 @@ The board implements a full USB 1.1 Full Speed device with the ValentyUSB soft c
 | D+        | 34        | LVCMOS33     | USB data positive                       |
 | D-        | 37        | LVCMOS33     | USB data negative                       |
 | Pull-up   | 35        | LVCMOS33     | 1.5K resistor to D+: pulls it up for Full Speed |
-| Pull-down | 36        | LVCMOS33     | 1.5K resistor to D-. Named as in LiteX; the board's schematic uses it to pull D- up, for Low Speed |
+| Pull-down | 36        | LVCMOS33     | 1.5K resistor to D-. The row has LiteX's name; the board's net is `PU_CTRL_USBN` |
 
 ## Serial (UART)
 
