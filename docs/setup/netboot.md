@@ -10,8 +10,8 @@ find out why a Pi does not boot, go to the pages listed under [The tasks](#the-t
 A fleet Pi boots from the network, not from an SD card. (The Orange Pis boot the same root by another route, through a hub host: [Orange Pi H3 hosts](orange-pi.md).) Its boot ROM asks for DHCP,
 fetches its firmware and kernel over TFTP, and mounts one shared, read-only NFS root from the site's gateway,
 with a tmpfs on top that is thrown away at every reboot. This page describes what fpgas.online-infra builds
-(main, read 2026-10-07). ps1's gateway was not built by it as it stands: [The ps1 gateway and
-switch](../sites/ps1-gateway.md) has what was read there.
+(main, read 2026-10-07). ps1's gateway was not built by it as it stands. The [ps1 site
+page](../sites/ps1.md) describes what ps1 provides.
 
 ## The tasks
 
@@ -23,7 +23,7 @@ switch](../sites/ps1-gateway.md) has what was read there.
 
 (the-provisioning-container)=
 - [The provisioning container](netboot/update-root.md#how-the-root-is-built): gone. The root used to be built
-  on the gateway through a `piroot` account; it is now built in CI, and that account is deleted.
+  on the gateway through a `piroot` account. The `nfsroot-build.yml` CI workflow builds it instead, and that account is deleted.
 
 (when-a-pi-does-not-boot)=
 - [When a Pi does not boot](netboot/not-booting.md): where its boot stops.
@@ -83,7 +83,7 @@ Each entry in `switch.nos` is `{port, mac, sn, model, loc, cable_color}` (the sh
 root=/dev/nfs
 nfsroot=10.21.0.1:/srv/nfs/rpi/bookworm/root,nfsvers=3,tcp ro
 ip=dhcp rootwait consoleblank=0
-netconsole=@/,@10.21.0.1/
+netconsole=@/eth-uplink,@10.21.0.1/
 overlayroot=tmpfs
 console=tty1
 systemd.log_level=debug systemd.log_target=kmsg log_buf_len=1M printk.devkmsg=on
@@ -95,6 +95,13 @@ systemd.log_level=debug systemd.log_target=kmsg log_buf_len=1M printk.devkmsg=on
   the record names (C1-4) was an empty export table on the gateway, since fixed in the `nfs` role (fpgas.online-infra commit 7c353ec).
   The bookworm VM that CI uses does not reproduce the UDP hang, so it was found only on real hardware (rebuild
   record, 2026-08-25). The flag is in the shared template for every site, because there is one template.
+
+- **`netconsole=@/eth-uplink,@10.21.0.1/`**: the kernel log over UDP to the gateway. It names `eth-uplink`
+  because netconsole is a module (`netconsole.ko` in every Pi kernel of the root), which initramfs-tools loads
+  from this option *after* udev has renamed the NIC. With no interface named, netconsole takes `eth0`, which
+  no longer exists by then. A VM run on 16 October 2026 logged "netconsole: eth0 doesn't exist, aborting"
+  right after "eth-uplink: renamed from eth0 (while UP)" (fpgas.online-infra #300). On a Pi 3B+ it has been
+  `eth-uplink` since before #299, so the old form never bound there either.
 
 - **`overlayroot=tmpfs`**: the writable layer ([below](#the-nfs-root-is-shared-and-read-only)).
 
@@ -112,13 +119,127 @@ cmdline=cmdline-pi5.txt
 ```
 
 so the 40-pin header UART (`/dev/ttyAMA0`, wired to the FPGA on an Acorn host) is enabled and free of the
-console. The same file adds `dtoverlay=disable-wifi`, `dtoverlay=disable-bt`, `enable_uart=1`,
-`uart_2ndstage=1` and `eeprom_write_protect=1`, and puts the Pi 4's and Pi 5's USB-C port in gadget mode
+console. The same file adds `dtoverlay=disable-wifi`, `dtoverlay=disable-bt` and `eeprom_write_protect=1`,
+and removes `enable_uart=1` and `uart_2ndstage=1`, so the firmware sends nothing to the header pins (#261).
+It also puts the Pi 4's and Pi 5's USB-C port in gadget mode
 ([When a Pi does not boot](netboot/not-booting.md)). `config.txt` is served read-only, so these apply at every
 boot.
 
 The PS1 Compute Blades boot a separate trixie root and have `console=tty1` with `serial-getty@ttyAMA0` inactive:
-[Compute blades](../sites/ps1-boards.md) (from the earlier docs page, not re-checked).
+[Compute blades](../sites/ps1.md) (from the earlier docs page, not re-checked).
+
+(the-network-after-boot)=
+## The network after boot: systemd-networkd
+
+`ip=dhcp` makes the kernel take the port's address before userspace, because the NFS root is mounted over it. From
+then on systemd-networkd manages the network, IPv4 and IPv6 (fpgas.online-infra #230; decided 14 October
+2026). NetworkManager, `ifupdown` and `isc-dhcp-client` are purged from the root
+(`roles/onpi/tasks/networkd.yml`). Before that change, NetworkManager only took over the kernel's configuration
+("connected (externally)") and ran no DHCP client, so no board ever renewed its lease.
+
+**Which interface.** The interface that carries the NFS root is called `eth-uplink` on every model: the Pi 3B+,
+Pi 4B and CM4, Pi 5 and CM5, and the Orange Pi PC (fpgas.online-infra #299). Setup-pi's `11-eth-uplink.link`
+renames the board's onboard NIC in the initramfs, before `configure_networking` (see [interface
+naming](network.md#interface-naming-on-the-pi)), so the switches page shows `eth-uplink` as every board's LLDP
+port. At each boot `fpgas-uplink-network.service` runs before networkd, takes the interface that routes to the
+NFS server named in `nfsroot=`, and checks that it is `eth-uplink`. It writes
+`/run/systemd/network/10-fpgas-uplink.network`, which matches that interface alone by its MAC address. The MAC is
+the filter: nothing on the root creates a VLAN, bridge or veth that would share it. Every other interface stays
+unmanaged, for example the USB adapter that an FPGA's Ethernet test configures for itself.
+
+If there is no route to the server, the interface that routes there is not called `eth-uplink` (the `.link` did
+not match this board), or the interface has no MAC, the unit fails and networkd manages nothing.
+The kernel's address still carries the root. `systemd-networkd-wait-online` then waits its full 2 minutes for a
+managed interface that never comes, so everything ordered after `network-online.target` (the fleet agent among
+them) starts 2 minutes late. The failed unit is in `systemctl --failed`.
+
+**What the file sets** (`roles/onpi/files/usr/local/sbin/fpgas-uplink-network`; the reasons are from systemd
+252's source, the version in the root):
+
+| Setting | Why |
+|---|---|
+| `DHCP=ipv4` | networkd's DHCP client renews the lease at T1 (half the 5-minute per-port lease), so the gateway's lease shows that the board is alive |
+| `KeepConfiguration=yes` | networkd never drops the address or routes that the kernel set. It gives the DHCP address an infinite lifetime, ignores lease expiry ("DHCPv4 connection considered critical"), and keeps the address when it stops or restarts. It must be set here: networkd's own "yes on a network root" default checks `/` with `statfs`, and on these boards `/` is the tmpfs overlay (`overlayroot=tmpfs`), not NFS (systemd 252 `path_is_network_fs`) |
+| `IgnoreCarrierLoss=yes` | a lost carrier would otherwise make networkd remove the address it took over from the kernel, and `KeepConfiguration=` does not cover that case |
+| `ClientIdentifier=mac` | every board has the same machine-id, so the default client identifier, which is derived from it, would be the same on all of them |
+| `SendRelease=no` | a networkd restart does not make the gateway forget the board |
+| `UseHostname=yes`, `UseNTP=yes` | the name `pi-sw<s>-p<p>` and the time server both come from the gateway's DHCP |
+| `IPv6AcceptRA=no` plus `[Address]` `<base><s, two digits>::<p>/128` and `[Route]` `Gateway=<base><s, two digits>::ffff` | the port's IPv6 address and default route are static. They are computed from the port's IPv4 address, `<net>.<s>.<p>`, and the site's `pib_network6_base` (fixpi writes it to `/etc/fpgas-online/ipv6-base`). Advertised routes are not used: the gateway refreshes its advertisements on one port interface per switch prefix only, so an advertised route lapses (PR #251) |
+
+**Never taking the link down.** networkd must not take the uplink down or drop its address, at start, on a
+restart, on a carrier event, ever. That is what killed the NFS root on the blades at ps1. Their root is a different
+trixie root, which nothing in this repository builds. There, `systemd-network-generator` turned `ip=dhcp` into a
+DHCP-only `.network` (in our root's systemd 252 it is `91-default.network`), and networkd's network-root default did not apply under the overlay. networkd
+dropped the kernel's address as soon as it started, the root became unreachable, and the hardware watchdog reset
+the boards in a loop (systemd/systemd #44156, closed upstream as not a systemd bug). The guards:
+
+- `systemd-network-generator` is masked. Enabling networkd would otherwise enable it too, through
+  `Also=` in systemd 252's unit.
+- networkd `Requires=` and starts `After=` `fpgas-uplink-network.service`, so it does not start at all if our
+  file was not written.
+- The uplink's file sets nothing that makes networkd 252 take a link down: no `[Link] MACAddress=`, no bond,
+  no `ActivationPolicy=down`, no `BindCarrier=`, no MTU.
+
+verify-pi checks each of these:
+
+- `networkctl status` names `10-fpgas-uplink.network` for the uplink.
+- No other `.network` exists.
+- The generator is masked.
+- The uplink's `carrier_down_count` has not changed since before networkd started (`fpgas-uplink-network`
+  records it in `/run/fpgas-uplink-network.carrier`).
+
+The VM test also does each of these:
+
+- It restarts networkd, with the gateway pinging every 0.2 s. No gap of more than 1 s is allowed, and the
+  kernel log may show no link loss or NFS trouble.
+- It runs the negative control: the generator's DHCP-only file in place of ours does lose the board.
+- It boots the same root a second time and runs verify-pi again.
+
+**The overlay root.** Everything above is in the built root (`onpi`, `fixpi`) or is regenerated under `/run` at
+every boot: the uplink's `.network`, the carrier record, the leases, the state spool. Nothing on a running board
+installs, enables or writes configuration. verify-pi checks the overlay's tmpfs upper layer for any file
+under the network configuration's paths. Anything written there would be gone at the next boot
+(fpgas.online-infra #271).
+
+**Time.** systemd-timesyncd takes its server from the DHCP ntp-server option, which networkd passes on. That is
+its one source. `timesyncd.conf.d/fpgas.conf` names the gateway only as `FallbackNTP=` (`roles/fixpi/tasks/netboot.yml`).
+DNS is unchanged: `/etc/resolv.conf` is the gateway's address, which `ansible/ci-nfsroot.yml` writes, and networkd
+(without systemd-resolved) never writes the file.
+
+**State changes go to the site.** networkd-dispatcher runs `/usr/local/sbin/fpgas-network-state` at every
+administrative and operational state the uplink enters: every state the dispatcher knows (`onpi_networkd_states`).
+The dispatcher starts after the fleet agent, so states the uplink passed through before then are not sent. At its
+start it reports only the state each interface is in (its `--run-startup-triggers`), which at boot is normally
+`configured` and `routable`.
+The script sends one `network-state` record to the site on the fleet event topic,
+`fpgas/<site>/pi/<serial>/event`. The record holds:
+
+- the states;
+- every address with its lifetime;
+- the default routes;
+- the DHCP lease, including the last ACK time from networkd's lease file;
+- the hostname, the serial, the MAC, and the switch and port.
+
+The site keeps it as a boot event. A record the broker does not acknowledge, such as the one sent while the cable
+is out, waits under `/run/fpgas-network-state`. It goes out ahead of the next record, and within a minute anyway
+through `fpgas-network-state-flush.timer`. Each run stops after 30 s, and the dispatcher waits for it before
+handling the next state change.
+
+**What a lease line means.** A renewal changes no state, so it sends no record. The gateway's dnsmasq logs a
+`DHCPACK` for every renewal, so a current lease line means the board took or renewed its address within the last
+5 minutes. That is its boot only if it booted within those 5 minutes. A board running a root from before this
+change never renews, and its lease line lasts only 5 minutes after it boots. verify-pi checks for a renewal: a
+`DHCPACK` for the board at least 30 s after networkd last took its lease (at boot, or again after a networkd
+restart).
+
+**After the gateway's DHCP was down past the lease** the board still holds its address, so the gateway must not
+ping an address before offering it: the board would answer, and dnsmasq would refuse it its own address
+("no address available") until it rebooted. The gateway runs dnsmasq with `no-ping`
+(`roles/pxe/templates/dnsmasq-base.conf.j2`); a per-port range has one address for one device, so the ping could
+only ever find the board itself. `no-ping` applies to every range dnsmasq serves, because it has no per-range form.
+So the VLAN 1 quarantine range and a site's `dhcp_range` pool (ps1's 10.21.0.128 to .254) also lose the
+duplicate-address check. A device that holds one of those addresses statically could be handed the same address.
+Addresses fixed by `dhcp-host` entries were never pinged.
 
 ## The NFS root is shared and read-only
 

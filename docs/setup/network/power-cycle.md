@@ -13,16 +13,22 @@ a port only when it is needed.
 
 **First, check who is on the port.** The port is in the Pi's name: `pi-sw2-p46` is switch 2, port 46, at
 `10.21.2.46`. On the welland gateway, that address must be answered by the MAC of the Pi you mean (the table of
-6 October 2026 on [Hosts and boards at welland](../../sites/welland-boards.md#what-was-up-on-6-october-2026) gives each
+6 October 2026 on [Hosts and boards at welland](../../sites/welland.md) gives each
 port's MAC):
 
 ```console
-$ grep ' 10.21.2.46 ' /var/lib/misc/dnsmasq.leases
 $ ip -4 neigh show 10.21.2.46
+$ grep ' 10.21.2.46 ' /var/lib/misc/dnsmasq.leases
 ```
 
-A netbooted Pi never renews its DHCP lease, so 12 hours after it boots its lease is gone while it runs on
-(fpgas.online-infra issue #230). The neighbour entry names the MAC that last answered; it can stay after the
+A lease line means a device on that port took or renewed the address within the lease time (5 minutes). The
+gateway releases a port's leases when its link goes down or bounces, when the site power-cycles it or switches it
+off, and when the switch poller finds a lease on a port that has read down twice (`switch-poller.service`,
+`fpgas-release-port-lease`; each release is a `fpgas-lease-release` line in the gateway's journal). A Pi on a root
+with systemd-networkd renews its lease about every 150 s, so its line stays while it is up
+([The network after boot](../netboot.md#the-network-after-boot)). On an older root a netbooted Pi never renews, and
+its line exists only for the first 5 minutes after it boots (fpgas.online-infra issue #230), so check the neighbour
+entry first. The neighbour entry names the MAC that last answered; it can stay after the
 Pi has gone (it did while ports were off on 6 October 2026), so it identifies the board but does not prove it
 is up. If another MAC answers, stop: something was moved.
 
@@ -81,8 +87,8 @@ settings is skipped on a per-port gateway, by design (its comment in fpgas.onlin
 
 ## At ps1
 
-At ps1 the gateway, its switch and its power-cycling tool are Carl Karsten's own, not fpgas.online's; the
-procedure, with the checks to make first, is on [The ps1 gateway and switch: power
+At ps1 the gateway, its switch and its power-cycling tool belong to the ps1 site operator, not to fpgas.online.
+The procedure, with the checks to make first, is on [The ps1 gateway and switch: power
 control](../../sites/ps1-gateway.md#power-control).
 
 ## How long the board is gone
@@ -95,7 +101,7 @@ unexplained").
 
 The Pi netboots again: a kernel and a root over the network, not a resume from disk. The test automation
 allows about two minutes from power-on to SSH (`docs/verify-hardware.md` in fpgas.online-test-designs). [Acorns at
-welland](../../boards/acorn/installations/welland.md#reads-of-september-2026) records, from its reads of September
+welland](../../sites/welland.md) records, from its reads of September
 2026, that a Pi 5 there takes more than 90 seconds, and that a hung one draws about 0.4 W on its port instead of
 about 8 W; not measured again since. Earlier, on 2026-09-06, cycling all five NeTV2 ports on switch 1 and watching
 them netboot back took about 48 s; a Pi 3B+ is gone roughly a minute (from the earlier docs page, not re-checked).

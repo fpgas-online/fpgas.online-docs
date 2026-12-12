@@ -26,9 +26,7 @@ none of which this procedure produces.
 
 ## Adding a device of an existing type
 
-Five things change, and a sixth from the original checklist has collapsed into
-the second. Three of them still live in repositories rather than in these docs,
-and are called out as such.
+Three things change. Each lives in a repository or on the gateway, not in these docs, and is called out as such.
 
 ### 1. Gateway network configuration
 
@@ -46,9 +44,7 @@ all ([Two addressing schemes](network.md#two-addressing-schemes)). Instead:
 
 - Plug the board into the right port. The allocation rule on the S3300 is that
   port `N` carries Tiny Tapeout `N` for ports 1–10, the TT FPGA demo boards sit
-  on 33–36, and the Acorns on 29 and 43–48. Which of those ports are actually
-  occupied today is the
-  [Welland host tables](../sites/welland-boards.md), not this rule.
+  on 33–36, and the Acorns on 29 and 43–48. Which of those ports are occupied today is what each host's check reports, not this rule.
 - For a Tiny Tapeout board, add or enable its row in the `tt_boards` catalogue.
   That catalogue **stays in the infra repository**, in
   [`ansible/inventory/host_vars/fpgas.online.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/host_vars/fpgas.online.yml).
@@ -65,8 +61,7 @@ all ([Two addressing schemes](network.md#two-addressing-schemes)). Instead:
 :::{todo}
 Two claims in the upstream checklist disagree with these docs.
 
-Its port ranges are wider than the measured occupancy. The
-[Welland host tables](../sites/welland-boards.md) put TT ASIC boards
+Its port ranges are wider than the measured occupancy. The welland host records put TT ASIC boards
 on ports 3–8 only, with 9 and 10 reserved in the catalogue and nothing recorded
 on 1 or 2; and the Acorns on p29, p43, p44, p46, p47 and p48, with no p45. Is
 1–10 the standing allocation with four slots free, or has the range shrunk, and
@@ -80,30 +75,7 @@ run alone leaves the Pi copy stale until the `onpi` play runs. Confirm which,
 and fix the checklist.
 :::
 
-### 2. Site host table
-
-Add the new host to the right table on its site page —
-[Welland hosts and boards](../sites/welland-boards.md) or
-[PS1 hosts and boards](../sites/ps1-boards.md) — under the section
-for that board type (Arty, NeTV2, Fomu, TT FPGA, Acorn, and so on).
-
-Give hostname, switch port, IP, Pi model, board type or serial, and status.
-The tables carry more columns than that (MAC, board serial, revision), so fill
-what the section's own header row asks for.
-
-The old checklist had a separate step for the board's own document — "if the
-device doc has a host inventory section, add the new host". That step is gone,
-not skipped: board pages no longer carry host inventories. Each one links to
-the site page instead, so the site table is the only host list to edit.
-
-### 3. Board counts
-
-Update the deployed and pending counts in
-[Boards at a glance](../boards/index.md#boards-at-a-glance) for that board type
-and site. Deploying something that was pending means decrementing the pending
-count and incrementing the deployed one.
-
-### 4. Test runner configuration
+### 2. Test runner configuration
 
 This one **stays in the test-designs repository**. In
 [`verify_hardware.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify_hardware.py):
@@ -114,7 +86,7 @@ This one **stays in the test-designs repository**. In
   `PROGRAM_CMD` (or `HOST_PROGRAM_CMD`, for a host that programs differently
   from others of the same board type) covers it.
 
-### 5. PoE switch, physical
+### 3. PoE switch, physical
 
 On the PoE switch, enable PoE on the new port if it is not already enabled,
 then confirm the Pi netboots and gets an address. Power on that port is the
@@ -141,7 +113,7 @@ After all of the above:
    whichever tool that board needs; the per-board commands are in
    [Programming commands](#programming-commands) below.
 5. **Test.** Run `verify_hardware.py --host <new-host>` for the full suite.
-6. **Commit.** Commit the documentation changes.
+6. **Commit.** Commit the change to `verify_hardware.py`.
 
 The order in which a test actually exercises the board — boot, program, open
 the serial port, parse the result — is under
@@ -151,15 +123,12 @@ the serial port, parse the result — is under
 
 ```
 1. On val2: Add dhcp-host line to /etc/dnsmasq.d/pibs.conf
-2. Edit docs/sites/ps1-boards.md: Add row to the Arty A7 hosts table
-3. Edit docs/boards/index.md: Increment PS1 (deployed) count for Arty A7
-4. Edit verify_hardware.py: Add "ps1-piNN" to HOSTS dict
-5. Power on the RPi, verify PXE boot, run verify_hardware.py
-6. Commit and push
+2. Edit verify_hardware.py: Add "ps1-piNN" to HOSTS dict
+3. Power on the RPi, verify PXE boot, run verify_hardware.py
+4. Commit and push
 ```
 
-The original checklist suggests a commit message of the form "Add pi42 Arty A7
-to Welland site".
+The commit message says which host was added, in the form "Add pi42 Arty A7 to Welland site".
 
 :::{note}
 `pi42` is the legacy naming form. It is still correct at PS1, where a host is
@@ -241,14 +210,13 @@ for:
 | Arty | UART, DDR, Ethernet, SPI flash | none | The Arty's UART is on its own FTDI channel, so nothing on the Pi contends for it. |
 | Fomu | UART | `systemctl mask serial-getty@ttyAMA0`, then `stop`, then `fuser -k /dev/serial0` and `chmod 666 /dev/serial0` | `stop` alone is not enough — systemd restarts the getty — so the unit is masked to `/dev/null` first. `fuser` clears anything else holding the port, and the permissions revert to root-only when the getty lets go. |
 | Fomu | SPI flash | `systemctl stop 'serial-getty@*'`, `fuser -k`, `chmod 666`, then `pinctrl set 14 a4; pinctrl set 15 a4` if `pinctrl` exists | Same port cleanup, plus the Pi 5 GPIO fix below. |
-| Fomu | PMOD loopback | `rmmod spidev spi_bcm2835` | Same GPIO 7–11 clash as the Arty. |
 | NeTV2 | UART | `systemctl stop 'serial-getty@*'`; `pm2 stop all`; `pkill -f netv2-status`; `fuser -k`; `chmod 666`; `pinctrl set 14 a4; pinctrl set 15 a4` | Three different things hold the port: the serial login console, a pm2-managed `netv2-status.js` monitor that keeps sending `json on` to the FPGA BIOS, and whatever `fuser` finds left. On a Pi 5, GPIO 14/15 fall back to plain GPIO when the getty stops, so `pinctrl` puts them back on ALT4 (TXD0/RXD0); a Pi 3's mini-UART pins do not change function and need no such fix. |
 | NeTV2 | DDR, Ethernet, SPI flash | `systemctl stop serial-getty@ttyAMA0` | Only the login console is in the way. |
 | NeTV2 | PMOD loopback | none | The NeTV2 loopback is a one-bit serial loopback rather than a PMOD-HAT GPIO test, so it does not touch GPIO 7–11. |
 | Acorn | UART, DDR, SPI flash | `systemctl stop serial-getty@ttyAMA0` | As above. |
 | Acorn | PMOD loopback, PCIe enumeration | none | The loopback runs the NeTV2 one-bit serial path, and the PCIe test only reads the enumeration. |
 | TT FPGA | PMOD loopback | `rmmod spidev spi_bcm2835` | The loopback drives the FPGA through the PMOD HAT, over the same GPIO 7–11 the SPI modules claim. |
-| TT FPGA | UART, SPI flash | none | These go over the RP2350's USB CDC port, not the Pi's GPIO UART. |
+| TT FPGA | UART | none | These go over the RP2350's USB CDC port, not the Pi's GPIO UART. |
 
 A PoE cycle loses all of this: the mask, the unloaded modules and the pin
 functions are all runtime state on a read-only NFS root, so the pre-test is
@@ -263,9 +231,9 @@ first, then a per-host override, then the board default.
 | --- | --- | --- |
 | Arty | `openFPGALoader -b arty <bitstream>` | USB JTAG through the on-board FTDI. |
 | Fomu | `openFPGALoader -b fomu <bitstream>` | USB DFU. |
-| Acorn | `rmmod spidev spi_bcm2835 2>&1; openFPGALoader -c rp1pio --pins 10:9:11:8 <bitstream>` | GPIO bit-bang JTAG on the Pi's SPI0 pins, which is why the SPI modules come out first. openFPGALoader's pin order is TDI:TDO:TCK:TMS, so GPIO 10 (SPI0 MOSI) is TDI and GPIO 11 (SCLK) is TCK; see [Acorn wiring on a Raspberry Pi 5](../boards/acorn/wiring/rpi-5.md). As configured in the runner. On a host without `/dev/pio0` (the Welland Pi 5s) the `rp1pio` cable cannot run; use `--cable libgpiod` with the `gpiochip0` link, see [P1: JTAG](../boards/acorn/wiring/rpi-5-host.md#jtag-from-the-pi). |
-| TT FPGA | `python3 ~/tt_fpga_program.py /dev/ttyACM0 <bitstream>` | Through the RP2350 over USB CDC. The PMOD loopback design appends `--gpio-release`. |
-| NeTV2 on `rpi5-netv2` | `sudo openFPGALoader -c rp1pio --pins 27:22:4:17 <bitstream>` | RP1 GPIO bit-bang JTAG on the 40-pin header, in openFPGALoader's TDI:TDO:TCK:TMS pin order; see [JTAG via RPi GPIO](../boards/netv2.md#jtag-via-rpi-gpio). As configured in the runner. On a host without `/dev/pio0` (the Welland Pi 5s) the `rp1pio` cable cannot run; use `--cable libgpiod` with the `gpiochip0` link, see [P1: JTAG](../boards/acorn/wiring/rpi-5-host.md#jtag-from-the-pi). |
+| Acorn | `rmmod spidev spi_bcm2835 2>&1; openFPGALoader -c rp1pio --pins 10:9:11:8 <bitstream>` | GPIO bit-bang JTAG on the Pi's SPI0 pins, which is why the SPI modules come out first. openFPGALoader's pin order is TDI:TDO:TCK:TMS, so GPIO 10 (SPI0 MOSI) is TDI and GPIO 11 (SCLK) is TCK; see [Acorn wiring on a Raspberry Pi 5](../boards/acorn/setup/rpi-5/wiring.md). As configured in the runner. On a host without `/dev/pio0` (the Welland Pi 5s) the `rp1pio` cable cannot run; use `--cable libgpiod` with the `gpiochip0` link, see [P1: JTAG](../boards/acorn/setup/rpi-5/pi-settings.md#jtag-from-the-pi). |
+| TT FPGA | `openFPGALoader -b tt_fpga -d /dev/ttyACM0 <bitstream>` | Through the RP2350 over USB CDC, with the fpgas.online-fpga-tools build of openFPGALoader (build 0.0.post105 or later), which also starts the 50 MHz clock and releases the RP2350's shared pins after every load. |
+| NeTV2 on `rpi5-netv2` | `sudo openFPGALoader -c rp1pio --pins 27:22:4:17 <bitstream>` | RP1 GPIO bit-bang JTAG on the 40-pin header, in openFPGALoader's TDI:TDO:TCK:TMS pin order; see [NeTV2 wiring to a Raspberry Pi](../boards/netv2/setup/wiring.md#jtag). As configured in the runner. On a host without `/dev/pio0` (the Welland Pi 5s) the `rp1pio` cable cannot run; use `--cable libgpiod` with the `gpiochip0` link, see [P1: JTAG](../boards/acorn/setup/rpi-5/pi-settings.md#jtag-from-the-pi). |
 | NeTV2 on `rpi3-netv2` | `sudo openocd -f ~/netv2/alphamax-rpi.cfg -c 'init; pld load 0 <bitstream>; exit'` | BCM2835 GPIO bit-bang JTAG. `pld load 0` is OpenOCD 0.10.x syntax, device index 0. |
 | NeTV2 on the Welland pool hosts | the same OpenOCD command **without** `sudo` | The gateway hop already lands as root on those Pis. |
 
@@ -274,9 +242,9 @@ absolute one before handing it over, using the home directory of whichever
 account that host is reached as.
 
 Programming counts as successful if the command exits 0 **or** its output
-contains `done 1` in any letter case — openFPGALoader prints the FPGA's DONE
-status bit, while
-`tt_fpga_program.py` only reports through its exit code.
+contains `done 1` in any letter case: openFPGALoader prints the FPGA's DONE
+status bit for a JTAG load. Its TT FPGA load reports through its exit code,
+which is non-zero when the stream, the clock or the pin release failed.
 
 Failure on a Fomu is treated as a DFU timeout rather than a fault. The EVT's
 DFU bootloader gives up after roughly three minutes and loads the user
@@ -309,28 +277,22 @@ host keys were prefixed with a site name.
 
 ### TT FPGA programming
 
-The mechanism — the RP2350 taking the bitstream over `mpremote`, programming
-the iCE40 over SPI and then releasing the shared pins to high-Z — is on the
-[TT FPGA board page](../boards/tt-fpga.md#programming), with the pin numbers
-under [Pin mapping](../boards/tt-fpga.md#pin-mapping) and the HAT side on
+The mechanism — the RP2350 programming the iCE40 over SPI and then releasing
+the shared pins to high-Z — is on the
+[TT FPGA board page](../boards/tt-fpga/overview/programming.md), with the pin numbers
+under [Pin mapping](../boards/tt-fpga/overview/pin-mapping.md) and the HAT side on
 [Raspberry Pi PMOD HAT](../boards/pmod/rpi-hat.md).
 
 What the runner does differently is which of the two entry points it calls. For
-the PMOD loopback it programs in its own step, appending `--gpio-release` so
-the RP2350 drops off the shared traces before the Pi drives them. For the UART
+the PMOD loopback it programs in its own step with openFPGALoader, which leaves
+the RP2350 off the shared traces before the Pi drives them. For the UART
 and SPI-flash designs it does not program separately at all: it calls
 `tt_test_wrapper.py`, which programs the board, bridges its serial port and
 runs the test in one invocation, with a 240-second timeout instead of the
 120-second one that programming alone gets. Once the FPGA is configured the Pi
-reaches it through the PMOD HAT exactly as it does an Arty or a Fomu, so
+reaches it through the PMOD HAT exactly as it does an Arty, so
 programming is the only board-specific step.
 
-:::{note}
-The upstream `verify-hardware.md` carries its own iCE40 ↔ PMOD HAT ↔ Pi GPIO pin
-tables, and they do not agree with the measured tables on the board page. That
-disagreement is tracked in the todo under
-[Pin mapping](../boards/tt-fpga.md#pin-mapping); use the board page's tables.
-:::
 
 ### Result detection and exit code
 
@@ -350,25 +312,20 @@ Pi.
 :::{todo}
 The upstream
 [verify-hardware.md](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/verify-hardware.md)
-has drifted from the script on six points. The code is what is described
+has drifted from the script on four points. The code is what is described
 above. (1) It documents `ssh_type: "tweed"` with a hard-wired tweed hop; the
 code uses `ssh_type: "gateway"` with a `gateway` key selecting from a
-`GATEWAYS` table that also holds PS1 (lines 29–32, 293–299). (2) It says
-`EXTRA_UPLOADS` sends three helper scripts including `tt_pmod_wrapper.py`; the
-code sends two, `tt_fpga_program.py` and `tt_test_wrapper.py` (lines 273–278).
-(3) Its programming section has no Acorn entry, although `PROGRAM_CMD["acorn"]`
-exists (line 108), gives the OpenOCD config as `alphamax-rpi.cfg` rather than
-`~/netv2/alphamax-rpi.cfg`, and does not mention that the five Welland NeTV2
-pool hosts run it without `sudo` (lines 113–122). (4) It does not mention the
-PMOD design's `--gpio-release` programming override (line 253). (5) It calls
-`variant` NeTV2-only; `welland-pi2` is an Acorn carrying `"variant": "cle-215+"`
-(lines 68–71) and the variant-artifact selection at lines 407–413 is
-board-agnostic. (6) It glosses the `--pins 27:22:4:17` string as TCK:TDO:TDI:TMS;
+`GATEWAYS` table that also holds PS1.
+(2) Its programming section gives the OpenOCD config as `alphamax-rpi.cfg` rather than
+`~/netv2/alphamax-rpi.cfg` (`_NETV2_OPENOCD`), and does not mention that the five Welland NeTV2
+pool hosts run it without `sudo` (`PROGRAM_CMD` against `HOST_PROGRAM_CMD`). (3) It calls
+`variant` NeTV2-only; the Welland Acorn hosts (`welland-sw2-p…`) carry `"variant": "cle-215+"`,
+and the variant-artifact selection is board-agnostic. (4) It glosses the `--pins 27:22:4:17` string as TCK:TDO:TDI:TMS;
 openFPGALoader's order is TDI:TDO:TCK:TMS, as
-[JTAG via RPi GPIO](../boards/netv2.md#jtag-via-rpi-gpio) and
-[Acorn wiring on a Raspberry Pi 5](../boards/acorn/wiring/rpi-5.md#p1-jtag) both give it for the same pin strings,
-and GPIO 10 is SPI0 MOSI (TDI) with GPIO 11 the clock. Line numbers are
-`verify_hardware.py` on `main` as read on 2026-09-04.
+[NeTV2 wiring to a Raspberry Pi](../boards/netv2/setup/wiring.md#jtag) and
+[Acorn wiring on a Raspberry Pi 5](../boards/acorn/setup/rpi-5/wiring.md#p1-jtag) both give it for the same pin strings,
+and GPIO 10 is SPI0 MOSI (TDI) with GPIO 11 the clock. The names are those in
+`verify_hardware.py` on `main`, as read at test-designs b848279 (17 Oct 2026).
 :::
 
 ## Sources

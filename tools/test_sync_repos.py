@@ -34,12 +34,12 @@ def repos_with(**infra):
 class RewriteLinks(unittest.TestCase):
     def test_link_to_another_pulled_page_goes_to_it_and_keeps_the_fragment(self):
         self.assertEqual(rewrite("[i](identity.md#tiny-tapeout-fields)"), "[i](identity.md#tiny-tapeout-fields)")
-        self.assertEqual(rewrite("[g](verify-goals.md)"), "[g](goals.md)")
+        self.assertEqual(rewrite("[g](verify-goals.md)"), f"[g]({GH}/blob/main/docs/verify-goals.md)")
 
     def test_a_link_from_the_repository_root_is_resolved_there(self):
-        self.assertEqual(rewrite("[g](/docs/verify-goals.md#x)"), "[g](goals.md#x)")
+        self.assertEqual(rewrite("[g](/docs/verify-goals.md#x)"), f"[g]({GH}/blob/main/docs/verify-goals.md#x)")
         self.assertEqual(rewrite("[r](/verify/src/runner.py)"), f"[r]({GH}/blob/main/verify/src/runner.py)")
-        self.assertEqual(copied("[g](/docs/verify-goals.md)"), "[g](/verify/goals.md)")
+        self.assertEqual(copied("[g](/docs/identity.md)"), "[g](/verify/identity.md)")
         with self.assertRaises(s.Stop):
             rewrite("[x](/../elsewhere.md)")
 
@@ -49,7 +49,7 @@ class RewriteLinks(unittest.TestCase):
 
     def test_link_to_a_board_install_section_goes_to_the_board_page_here(self):
         self.assertEqual(rewrite("[a](hardware/acorn.md#installing-the-acorn-packages)"),
-                         "[a](../boards/acorn/packages.md#installing-the-acorn-packages)")
+                         "[a](../boards/acorn/setup/packages.md#installing-the-acorn-packages)")
 
     def test_other_heading_of_a_board_document_goes_to_github(self):
         self.assertEqual(rewrite("[a](hardware/acorn.md#clock)"), f"[a]({GH}/blob/main/docs/hardware/acorn.md#clock)")
@@ -68,15 +68,15 @@ class RewriteLinks(unittest.TestCase):
         self.assertEqual(rewrite(text), f"```bash\necho '[x](../verify/)'\n```\n[y]({GH}/tree/main/verify)")
 
     def test_a_fence_closes_only_with_its_own_character_and_length(self):
-        self.assertEqual(rewrite("~~~\n```\n~~~\n[g](verify-goals.md)"), "~~~\n```\n~~~\n[g](goals.md)")
+        self.assertEqual(rewrite("~~~\n```\n~~~\n[g](verify-goals.md)"), f"~~~\n```\n~~~\n[g]({GH}/blob/main/docs/verify-goals.md)")
         self.assertEqual(rewrite("````\n```\n[g](verify-goals.md)\n````\n[g](verify-goals.md)"),
-                         "````\n```\n[g](verify-goals.md)\n````\n[g](goals.md)")
+                         f"````\n```\n[g](verify-goals.md)\n````\n[g]({GH}/blob/main/docs/verify-goals.md)")
         self.assertEqual(rewrite("```\n~~~\n[g](verify-goals.md)\n```\n[g](verify-goals.md)"),
-                         "```\n~~~\n[g](verify-goals.md)\n```\n[g](goals.md)")
+                         f"```\n~~~\n[g](verify-goals.md)\n```\n[g]({GH}/blob/main/docs/verify-goals.md)")
 
     def test_a_link_whose_label_began_on_the_line_before_is_rewritten(self):
         self.assertEqual(rewrite("see [the\ngoals](verify-goals.md) and [x](identity.md)"),
-                         "see [the\ngoals](goals.md) and [x](identity.md)")
+                         f"see [the\ngoals]({GH}/blob/main/docs/verify-goals.md) and [x](identity.md)")
 
     def test_section_links_resolve_from_the_including_page(self):
         out = rewrite("[v](../verify.md#installing) [b](#via-jtag) [o](#own)", "docs/hardware/acorn.md",
@@ -114,7 +114,7 @@ class RewriteLinks(unittest.TestCase):
             "[d](https://github.com/fpgas-online/fpgas.online-test-designs/issues/127)\n"
             "```\n[e](https://docs.fpgas.online/en/latest/index.html)\n```\n"
             "https://docs.fpgas.online/en/latest/verify/fpgas-verify.html#common-failures as bare text\n"
-            "[f](../../../verify-goals.md) [g](gen.py) [h](#own) [i](#other)\n\n## Own")
+            "[f](../../../identity.md) [g](gen.py) [h](#own) [i](#other)\n\n## Own")
         self.assertEqual(
             copied(text),
             "[a](/verify/fpgas-verify.md#common-failures) [b](/boards/acorn/pcie-programming.md) "
@@ -122,7 +122,7 @@ class RewriteLinks(unittest.TestCase):
             "[d](https://github.com/fpgas-online/fpgas.online-test-designs/issues/127)\n"
             "```\n[e](https://docs.fpgas.online/en/latest/index.html)\n```\n"
             "https://docs.fpgas.online/en/latest/verify/fpgas-verify.html#common-failures as bare text\n"
-            f"[f](/verify/goals.md) [g]({GH}/blob/main/docs/wiring/acorn/generated/gen.py) [h](#own) "
+            f"[f](/verify/identity.md) [g]({GH}/blob/main/docs/wiring/acorn/generated/gen.py) [h](#own) "
             f"[i]({GH}/blob/main/docs/wiring/acorn/generated/x.md#other)\n\n## Own")
 
     def test_a_copied_file_shows_only_pictures_copied_beside_it(self):
@@ -166,6 +166,11 @@ class Section(unittest.TestCase):
         with self.assertRaisesRegex(s.Stop, "2 times"):
             s.section(self.TEXT + "\n## Next\n", "Next", "x.md")
         self.assertEqual(s.headings_twice(self.TEXT + "\n## Next\n```\n## Installing\n```\n"), ["## Next"])
+
+    def test_a_section_that_is_a_page_s_body_keeps_its_anchor_and_raises_its_headings(self):
+        part = "## Installing\n\n```bash\n### fenced\n#### deeper fenced\n```\n\n### Sub\n\n#### Deeper\n\nbody\n"
+        self.assertEqual(s.as_body(part, "Installing"),
+                         "(installing)=\n\n```bash\n### fenced\n#### deeper fenced\n```\n\n## Sub\n\n### Deeper\n\nbody\n")
 
     def test_fragments_in_ignores_fenced_code_and_reads_targets(self):
         self.assertEqual(s.fragments_in(self.TEXT + "(kept-id)=\n"), {"board", "installing", "sub", "next", "kept-id"})
@@ -282,10 +287,12 @@ class Ownership(unittest.TestCase):
 
     def test_the_tables_as_they_are_agree(self):
         s.check_tables()
-        self.assertEqual(list(s.REPOS), ["test-designs", "infra", "site", "tt", "setup-pi", "poe", "cam", "mechanical"])
+        self.assertEqual(list(s.REPOS), ["test-designs", "infra", "site", "tt", "setup-pi", "poe", "cam", "mechanical",
+                                          "tinytapeout-fpga-demos"])
         for name, repo in s.REPOS.items():
-            self.assertEqual(repo.full, f"fpgas-online/fpgas.online-{name}")
-            self.assertEqual(repo.empty(), name not in ("test-designs", "infra", "cam"), name)
+            want = f"fpgas-online/{name}" if repo.full_name else f"fpgas-online/fpgas.online-{name}"
+            self.assertEqual(repo.full, want)
+            self.assertEqual(repo.empty(), name not in ("test-designs", "infra", "cam", "tinytapeout-fpga-demos"), name)
 
     def test_a_toctree_lists_only_what_some_row_writes(self):
         a = s.Repo("a", PAGES={"x.md": s.Page("docs/a.md", own_dir=False)}, TOCTREES={"docs/a.md": [("G", "a/gone")]})
@@ -409,7 +416,7 @@ class LinksAcrossRepositories(unittest.TestCase):
 class Labels(unittest.TestCase):
     TITLES = {("repo", "test-designs", "docs/plans/design.md"): "The design",
               ("repo", "infra", "docs/deploy.md"): "Deploying",
-              ("page", "docs/verify/goals.md"): "fpgas-verify: what it must do",
+              ("page", "docs/verify/identity.md"): "Board identity",
               ("page", "docs/index.md"): "fpgas.online"}
 
     def titles(self, opens):
@@ -419,7 +426,7 @@ class Labels(unittest.TestCase):
         return rewrite(text, titles=self.titles, notes=notes)
 
     def test_a_file_name_as_link_text_becomes_the_title_of_the_page_the_link_opens(self):
-        self.assertEqual(self.page("[verify-goals.md](verify-goals.md#x)"), "[fpgas-verify: what it must do](goals.md#x)")
+        self.assertEqual(self.page("[identity.md](identity.md#x)"), "[Board identity](identity.md#x)")
         self.assertEqual(self.page("[`plans/design.md`](plans/design.md)"),
                          f"[The design]({GH}/blob/main/docs/plans/design.md)")
         self.assertEqual(self.page(f"[docs/deploy.md]({INFRA}/blob/main/docs/deploy.md)"),
@@ -427,14 +434,26 @@ class Labels(unittest.TestCase):
         self.assertEqual(self.page("[index.md](https://docs.fpgas.online/en/latest/index.html)"),
                          "[fpgas.online](../index.md)")
 
+    def test_a_published_address_of_a_page_that_moved_goes_to_the_page_that_took_its_place(self):
+        moved = {"boards/acorn/old": "boards/acorn/index", "boards/acorn/old#part": "boards/acorn/wiring#assembly",
+                 "boards/acorn/gone#part": "boards/acorn/index", "boards/acorn/split": "boards/acorn/wiring#assembly"}
+        site = "https://docs.fpgas.online/en/latest/boards/acorn"
+        with unittest.mock.patch.dict(s.MOVED, moved, clear=True):
+            out = rewrite(f"[a]({site}/old.html) [b]({site}/old.html#part) [c]({site}/old.html#other) "
+                          f"[d]({site}/gone.html#part) [e]({site}/split.html) [f]({site}/split.html#mine)")
+        # an entry's own "#fragment" is where a section went; a link to the page keeps the fragment it gave
+        self.assertEqual(out, "[a](../boards/acorn/index.md) [b](../boards/acorn/wiring.md#assembly) "
+                              "[c](../boards/acorn/index.md#other) [d](../boards/acorn/index.md) "
+                              "[e](../boards/acorn/wiring.md) [f](../boards/acorn/wiring.md#mine)")
+
     def test_the_label_names_what_the_rewritten_link_opens(self):
         # a section's document opens the page that includes the section, or, for another heading, the document
         # on GitHub: the label is the title of that one
-        titles = {("page", "docs/boards/acorn/packages.md"): "Acorn packages",
+        titles = {("page", "docs/boards/acorn/setup/packages.md"): "Acorn packages",
                   ("repo", "test-designs", "docs/hardware/acorn.md"): "Acorn (on GitHub)"}.get
         out = rewrite("[acorn.md](hardware/acorn.md#installing-the-acorn-packages) [acorn.md](hardware/acorn.md#clock)",
                       titles=lambda o: titles(o[:3]))
-        self.assertEqual(out, "[Acorn packages](../boards/acorn/packages.md#installing-the-acorn-packages) "
+        self.assertEqual(out, "[Acorn packages](../boards/acorn/setup/packages.md#installing-the-acorn-packages) "
                               f"[Acorn (on GitHub)]({GH}/blob/main/docs/hardware/acorn.md#clock)")
 
     def test_a_label_is_left_and_reported_when_the_title_cannot_be_read(self):
@@ -448,16 +467,16 @@ class Labels(unittest.TestCase):
         self.assertIn("not point at a file of a repository", notes[2])
 
     def test_other_labels_and_code_are_left_alone(self):
-        for text in ("[Goals](verify-goals.md)", "```\n[verify-goals.md](verify-goals.md)\n```"):
+        for text in ("[Goals](identity.md)", "```\n[identity.md](identity.md)\n```"):
             out = self.page(text)
             self.assertNotIn("what it must do", out, text)
-        self.assertEqual(rewrite("[verify-goals.md](verify-goals.md)"), "[verify-goals.md](goals.md)")
+        self.assertEqual(rewrite("[verify-goals.md](verify-goals.md)"), f"[verify-goals.md]({GH}/blob/main/docs/verify-goals.md)")
 
     def test_a_copied_file_s_labels_too(self):
         notes = []
-        self.assertEqual(copied(f"[verify-goals.md]({GH}/blob/main/docs/verify-goals.md)", titles=self.titles,
+        self.assertEqual(copied(f"[identity.md]({GH}/blob/main/docs/identity.md)", titles=self.titles,
                                 notes=notes),
-                         "[fpgas-verify: what it must do](/verify/goals.md)")
+                         "[Board identity](/verify/identity.md)")
         self.assertEqual(notes, [])
 
     def test_title_of_is_the_first_level_one_heading_outside_code(self):
@@ -473,11 +492,35 @@ class Wrappers(unittest.TestCase):
                 if isinstance(w.lead, s.Interim):
                     self.assertEqual((s.DOCS / w.dest).read_text(), s.wrapper_text(repo, w, w.lead.text), w.dest)
 
-    def test_the_acorn_building_guide_is_generated(self):
+    def test_the_acorn_cable_and_check_pages_are_generated(self):
         dests = {w.dest for w in s.TEST_DESIGNS.WRAPPERS}
-        for page in (s.DOCS / "docs/boards/acorn/building").rglob("*.md"):
-            self.assertIn(str(page.relative_to(s.DOCS)), dests)
-        self.assertIn("docs/boards/acorn/packages.md", dests)
+        for carrier in ("rpi-5", "compute-blade"):
+            for page in ("cables", "parts", "jtag-wires", "jtag-housing", "uart-wires", "uart-housing", "bench-check",
+                         "fitting"):
+                self.assertIn(f"docs/boards/acorn/setup/{carrier}/{page}.md", dests)
+            self.assertIn(f"docs/boards/acorn/checks/{carrier}.md", dests)
+        self.assertIn("docs/boards/acorn/setup/packages.md", dests)
+
+    def test_a_wrapper_sits_among_hand_written_pages_so_it_claims_only_its_own_path(self):
+        # an owned directory is emptied of what the sync does not list: the Acorn tree mixes both kinds of page
+        for w in s.TEST_DESIGNS.WRAPPERS:
+            self.assertFalse(w.own_dir, w.dest)
+
+    def test_every_wrapper_has_a_type_a_reader_and_a_title_that_fits(self):
+        titles = [w.title for w in s.TEST_DESIGNS.WRAPPERS]
+        self.assertEqual(len(titles), len(set(titles)))
+        for w in s.TEST_DESIGNS.WRAPPERS:
+            self.assertIn(w.kind, ("tutorial", "how-to", "reference", "explanation"), w.dest)
+            self.assertTrue(w.reader, w.dest)
+            self.assertLessEqual(len(w.title), 65, w.title)
+            self.assertEqual(w.title.startswith("How to "), w.kind == "how-to", w.title)
+
+    def test_a_wrapper_with_a_type_opens_with_its_front_matter(self):
+        w = s.Wrapper("docs/w/a.md", "How to a", s.Interim("**Lead.**"), kind="how-to", reader="someone doing a")
+        text = s.wrapper_text(s.REPOS["infra"], w, "**Lead.**")
+        self.assertTrue(text.startswith("---\ntype: how-to\nowner: infra maintainers\nreader: someone doing a\n"
+                                        f"review: {s.WRAPPER_REVIEW}\n---\n\n% This page is generated"), text)
+        self.assertRegex(text[:600], s.OUR_COMMENT)
 
     def test_interim_leads_are_listed_on_every_run(self):
         notes = []
@@ -629,3 +672,52 @@ class Alerts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GeneratedTables(unittest.TestCase):
+    INFO = """project:
+  title: "Counter"
+  description: "Counts up"
+  clock_hz: {clock}
+  top_module: "tt_um_{name}"
+pinout:
+  ui[0]: "Rate"
+  ui[1]: ""
+  uo[0]: "LED"
+"""
+
+    def table(self, **designs):
+        texts = {f"demos/tt_um_{n}/info.yaml": self.INFO.format(name=n, clock=c) for n, c in designs.items()}
+        return s.tt_demo_designs(texts, "fpgas-online/tinytapeout-fpga-demos", "abc123")
+
+    def test_one_row_per_design_with_its_used_inputs_clock_and_source(self):
+        rows = self.table(counter=10, other=1000000).splitlines()
+        self.assertEqual(len(rows), 4)
+        self.assertIn("Counter (`tt_um_counter`)", rows[2])
+        self.assertIn("`ui[0]`: Rate", rows[2])
+        self.assertNotIn("ui[1]", rows[2])  # an unused input is not listed
+        self.assertNotIn("uo[0]", rows[2])  # outputs are not inputs
+        self.assertIn("| 10 Hz |", rows[2])
+        self.assertIn("| 1,000,000 Hz |", rows[3])
+        self.assertIn("(https://github.com/fpgas-online/tinytapeout-fpga-demos/tree/abc123/demos/tt_um_counter)", rows[2])
+
+    def test_a_clock_of_zero_is_not_set(self):
+        self.assertIn("| not set |", self.table(free=0))
+
+    def test_a_field_a_cell_cannot_hold_stops_the_sync(self):
+        texts = {"demos/tt_um_x/info.yaml": self.INFO.format(name="x", clock=1).replace("Counts up", "a | b")}
+        with self.assertRaises(s.Stop):
+            s.tt_demo_designs(texts, "fpgas-online/tinytapeout-fpga-demos", "abc123")
+
+    def test_a_missing_key_or_bad_yaml_stops_the_sync_naming_the_file(self):
+        texts = {"demos/tt_um_x/info.yaml": self.INFO.format(name="x", clock=1).replace("  clock_hz: 1\n", "")}
+        with self.assertRaisesRegex(s.Stop, "tt_um_x/info.yaml has no"):
+            s.tt_demo_designs(texts, "fpgas-online/tinytapeout-fpga-demos", "abc123")
+        with self.assertRaisesRegex(s.Stop, "is not YAML"):
+            s.tt_demo_designs({"demos/tt_um_y/info.yaml": "project: [unclosed"}, "f/r", "c")
+
+    def test_a_repository_with_its_own_name_keeps_it(self):
+        self.assertEqual(s.TT_DEMOS.full, "fpgas-online/tinytapeout-fpga-demos")
+        self.assertEqual(s.INFRA.full, "fpgas-online/fpgas.online-infra")
+        self.assertIn("docs/user/boards/tt-fpga/generated/designs.md", s.TT_DEMOS.dests())
+        self.assertIn("docs/user/boards/tt-fpga/generated", s.TT_DEMOS.owned_dirs())

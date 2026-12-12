@@ -7,7 +7,7 @@ You want to see the options and commands of `fpgas-verify`, `fpgas-arty-verify`,
 `fpgas-acorn-verify`, `fpgas-acorn-debug` and `fpgas-acorn-flash` without installing them.
 Every fpgas-verify page is listed in [fpgas-verify](fpgas-verify.md).
 
-## `--help`
+## The help of each tool
 
 ```text
 $ fpgas-verify --help
@@ -72,7 +72,7 @@ options:
   --no-publish       send nothing to the fleet, even with publish = on
 
 tests in the boot check:
-  uart ddr spiflash ethernet pin-id
+  uart ddr flash ethernet wiring
 tests only fpgas-arty-debug runs:
   pmod
 
@@ -110,7 +110,7 @@ commands:
   test TEST     load TEST's design and run its test
 
 tests in the boot check:
-  uart ddr spiflash ethernet pin-id
+  uart ddr flash ethernet wiring
 tests only fpgas-arty-debug runs:
   pmod
 
@@ -118,7 +118,7 @@ examples:
   sudo fpgas-arty-debug detect
   fpgas-arty-debug list
   sudo fpgas-arty-debug test uart
-  sudo fpgas-arty-debug test pin-id -- --hat-port JA
+  sudo fpgas-arty-debug test wiring -- --hat-port JA
 ```
 
 ```text

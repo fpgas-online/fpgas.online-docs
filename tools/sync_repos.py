@@ -6,7 +6,8 @@ needs nothing else.
 Usage: sync_repos.py [--repo NAME ...] [--ref REF] [--check]
 
 Docs content lives in the repository it is about; these docs import it and keep only what has no other
-home. REPOS below has one entry per repository (fpgas-online/fpgas.online-<name>). For each one taken
+home. REPOS below has one entry per repository (fpgas-online/fpgas.online-<name>, unless a
+row gives its full name). For each one taken
 (every one, or those named with --repo), this resolves REF (default main; --ref only with exactly one
 --repo) to a commit, downloads every listed file at that commit, and makes each destination directory an
 exact copy: changed files are rewritten, files no longer listed are removed, and SOURCE records the
@@ -22,6 +23,8 @@ PAGES      whole Markdown documents, published as pages here. A value is the des
            in that directory: it claims only its own path.
 SECTIONS   one "## heading" section of a Markdown document, written as a fragment that a page here
            includes (each board's "Installing the ... Packages").
+BODIES     the pages among those whose whole body is the section: its own heading becomes a target and
+           the headings below it rise one level, so that they sit under the page's title.
 ALSO_HERE  documents not taken whole that have a page here on the same subject (a link to one goes there).
 TOCTREES   the hidden toctree appended to a pulled landing page.
 WRAPPERS   pages here that are only a title, a lead and includes of synced files. A wrapper may exist only
@@ -69,6 +72,7 @@ pins one commit for them.
 """
 import argparse
 import collections
+import json
 import posixpath
 import re
 import subprocess
@@ -78,11 +82,19 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import yaml
+
 DOCS = Path(__file__).resolve().parent.parent
 ORG = "fpgas-online"
 SOURCE = "SOURCE"
 # Where this site is published: a link to it from a pulled page is turned into a link inside the site.
 PUBLISHED = "https://docs.fpgas.online/en/latest/"
+WRAPPER_REVIEW = "2026-11-10"  # the review date in a wrapper page's front matter
+# tools/moved_pages.json: {old page or "old page#fragment": new page, with its "#fragment" if it has one}, as
+# document names. A repository that still writes a link by a page's old published address gets the page that
+# took its place. The site itself serves no redirect from an old address: an entry goes once no repository
+# writes the old address any more.
+MOVED = json.loads((DOCS / "tools" / "moved_pages.json").read_text())
 
 
 @dataclass(frozen=True)
@@ -130,6 +142,8 @@ class Wrapper:
     includes: tuple = ()
     toctree: Toctree = None
     own_dir: bool = True  # False: the page sits among pages of these docs and claims only its own path
+    kind: str = None  # the page's type, for its front matter: tutorial, how-to, reference, explanation, landing
+    reader: str = None  # who the page is for, for its front matter
 
 
 @dataclass
@@ -139,16 +153,21 @@ class Repo:
     PAGES: dict = field(default_factory=dict)      # source document: the page it becomes here (or a Page)
     # (source document, "## " heading): (fragment here, page including it)
     SECTIONS: dict = field(default_factory=dict)
+    BODIES: frozenset = frozenset()  # pages here whose whole body is one of the SECTIONS (see as_body)
     ALSO_HERE: dict = field(default_factory=dict)  # source document: the page here on the same subject
     TOCTREES: dict = field(default_factory=dict)   # page here: [(navigation title, document relative to it)]
     WRAPPERS: list = field(default_factory=list)   # [Wrapper]
+    # page here: (function, [source files]): a table made from the repository's data files, not copied text.
+    # The function takes ({source file: text}, full name, commit) and returns the Markdown.
+    TABLES: dict = field(default_factory=dict)
+    full_name: str = ""  # a repository not named fpgas.online-<name>
 
     @property
     def full(self):
-        return f"{ORG}/fpgas.online-{self.name}"
+        return self.full_name or f"{ORG}/fpgas.online-{self.name}"
 
     def empty(self):
-        return not (self.FILES or self.PAGES or self.SECTIONS or self.WRAPPERS)
+        return not (self.FILES or self.PAGES or self.SECTIONS or self.WRAPPERS or self.TABLES)
 
     def pages(self):
         """{source document: Page} of PAGES."""
@@ -158,32 +177,50 @@ class Repo:
         """Every path this repository's rows write here."""
         out = [f"{d}/{n}" for d, (_, names) in self.FILES.items() for n in names]
         out += [*(p.dest for p in self.pages().values()), *(d for d, _ in self.SECTIONS.values()),
-                *(w.dest for w in self.WRAPPERS)]
+                *(w.dest for w in self.WRAPPERS), *self.TABLES]
         return out
 
     def owned_dirs(self):
         return sorted({*self.FILES, *(posixpath.dirname(p.dest) for p in self.pages().values() if p.own_dir),
                        *(posixpath.dirname(d) for d, _ in self.SECTIONS.values()),
-                       *(posixpath.dirname(w.dest) for w in self.WRAPPERS if w.own_dir)})
+                       *(posixpath.dirname(w.dest) for w in self.WRAPPERS if w.own_dir),
+                       *(posixpath.dirname(d) for d in self.TABLES)})
 
     def lead_sources(self):
         return {w.lead.path for w in self.WRAPPERS if isinstance(w.lead, Lead)}
 
 
-_GUIDE = ("bom", "jtag-connector-1", "jtag-connector-2", "uart-connector-1", "uart-connector-2", "bench-check",
-          "fitting", "verifying-1", "verifying-2", "verifying-2b")
-
-
-def _guide_pages(*more):
-    """The visible toctree that ends an index page of the Acorn building guide."""
-    return Toctree((*_GUIDE, *more), heading="The pages of this guide", maxdepth=1, hidden=False)
-
+# The pages under a cables page, listed on it: the landing page above holds only the cables page itself.
+_CABLE_PAGES = Toctree(("parts", "jtag-wires", "jtag-housing", "uart-wires", "uart-housing", "bench-check"),
+                       heading="The pages that build the cables", maxdepth=1, hidden=False)
 
 _PS1_LOGIN = Include("docs/sites/ps1-login.inc", docs_owned=True)
 
 TEST_DESIGNS = Repo(
     "test-designs",
     FILES={
+        # The A2 diagram views of the card and the HAT, one per wiring step: labels only, no prose.
+        "docs/boards/acorn/views": (
+            "docs/wiring/acorn/generated/views",
+            [
+                "acorn.bottom.p1.png",
+                "acorn.bottom.p1-dark.png",
+                "acorn.bottom.p2.png",
+                "acorn.bottom.p2-dark.png",
+                "pi5-hat.top.header.png",
+                "pi5-hat.top.header-dark.png",
+                "pi5-hat.top.m2-slot.png",
+                "pi5-hat.top.m2-slot-dark.png",
+                "pi5-hat.top.p1-pins.png",
+                "pi5-hat.top.p1-pins-dark.png",
+                "pi5-hat.top.p2-pins.png",
+                "pi5-hat.top.p2-pins-dark.png",
+                "pi5-hat.top.pins-19-26.png",
+                "pi5-hat.top.pins-19-26-dark.png",
+                "pi5-hat.top.pins-5-10.png",
+                "pi5-hat.top.pins-5-10-dark.png",
+            ],
+        ),
         "docs/boards/acorn/generated": (
             "docs/wiring/acorn/generated",
             [
@@ -248,10 +285,18 @@ TEST_DESIGNS = Repo(
                 "acorn-cable-pi5-p2-dark.png",
                 "acorn-fit-blade.md",
                 "acorn-fit-pi5.md",
-                "acorn-cable-blade-fit.png",
-                "acorn-cable-blade-fit-dark.png",
-                "acorn-cable-pi5-fit.png",
-                "acorn-cable-pi5-fit-dark.png",
+                "acorn-cable-blade-reach.png",
+                "acorn-cable-blade-reach-dark.png",
+                "acorn-cable-pi5-reach.png",
+                "acorn-cable-pi5-reach-dark.png",
+                "acorn-cable-blade-fit-1.png",
+                "acorn-cable-blade-fit-1-dark.png",
+                "acorn-cable-blade-fit-2.png",
+                "acorn-cable-blade-fit-2-dark.png",
+                "acorn-cable-pi5-fit-1.png",
+                "acorn-cable-pi5-fit-1-dark.png",
+                "acorn-cable-pi5-fit-2.png",
+                "acorn-cable-pi5-fit-2-dark.png",
                 "acorn-cable-blade-shell-check.png",
                 "acorn-cable-blade-shell-check-dark.png",
                 "acorn-cable-pi5-shell-check.png",
@@ -270,13 +315,16 @@ TEST_DESIGNS = Repo(
                 "acorn-build-pi5-overview.md",
                 "acorn-build-pi5-uart-1.md",
                 "acorn-build-pi5-uart-2.md",
+                "acorn-check-about.md",
                 "acorn-check-blade-1.md",
+                "acorn-check-blade-tests.md",
                 "acorn-check-blade-2.md",
                 "acorn-check-blade-2b.md",
                 "acorn-check-blade-3.md",
                 "acorn-check-blade-wires.png",
                 "acorn-check-blade-wires-dark.png",
                 "acorn-check-pi5-1.md",
+                "acorn-check-pi5-tests.md",
                 "acorn-check-pi5-2.md",
                 "acorn-check-pi5-2b.md",
                 "acorn-check-pi5-wires.png",
@@ -293,18 +341,16 @@ TEST_DESIGNS = Repo(
         "docs/verify/more-results.md": "docs/verify/more-results.md",
         "docs/verify/help.md": "docs/verify/help.md",
         "docs/verify/tests.md": "docs/verify/tests.md",
+        # a section per check, generated in test-designs: the dashboards link each check's name here (site #140)
+        "docs/verify/checks.md": "docs/verify/checks.md",
         "docs/verify/tt-fpga.md": "docs/verify/tt-fpga.md",
         "docs/verify/acorn.md": "docs/verify/acorn.md",
         "docs/verify/acorn-power-cycle.md": "docs/verify/acorn-power-cycle.md",
         "docs/verify/idcode-and-dna.md": "docs/verify/idcode-and-dna.md",
-        "docs/verify/not-done-yet.md": "docs/verify/not-done-yet.md",
         "docs/verify/acorn-wiring.md": "docs/verify/acorn-wiring.md",
         "docs/verify/common-failures.md": "docs/verify/common-failures.md",
         "docs/verify/report-and-state.md": "docs/verify/report-and-state.md",
-        "docs/verify/fleet.md": "docs/verify/fleet.md",
-        "docs/verify/current-results.md": "docs/verify/current-results.md",
         "docs/identity.md": "docs/verify/identity.md",
-        "docs/verify-goals.md": "docs/verify/goals.md",
     },
     # On GitHub the landing page lists them itself; Sphinx needs them in a toctree to place them in the
     # sidebar under it.
@@ -317,30 +363,34 @@ TEST_DESIGNS = Repo(
             ("Reading the result: more", "more-results"),
             ("--help", "help"),
             ("What each check tests", "tests"),
+            ("Each check, one by one", "checks"),
             ("TT FPGA", "tt-fpga"),
             ("Acorn", "acorn"),
             ("Acorn: power-cycle check", "acorn-power-cycle"),
             ("JTAG IDCODE and DNA", "idcode-and-dna"),
-            ("Not done yet", "not-done-yet"),
             ("Checking an Acorn's wiring", "acorn-wiring"),
             ("Common failures", "common-failures"),
             ("The report and state", "report-and-state"),
-            ("In fpgas.online", "fleet"),
-            ("Current results", "current-results"),
         ],
     },
     SECTIONS={
         ("docs/hardware/acorn.md", "Installing the Acorn Packages"):
-            ("docs/boards/generated/install-acorn.md", "docs/boards/acorn/packages.md"),
+            ("docs/boards/generated/install-acorn.md", "docs/boards/acorn/setup/packages.md"),
         ("docs/hardware/arty-a7.md", "Installing the Arty Packages"):
-            ("docs/boards/generated/install-arty-a7.md", "docs/boards/arty-a7.md"),
+            ("docs/boards/generated/install-arty-a7.md", "docs/boards/arty-a7/setup/packages.md"),
         ("docs/hardware/netv2.md", "Installing the NeTV2 Packages"):
-            ("docs/boards/generated/install-netv2.md", "docs/boards/netv2.md"),
+            ("docs/boards/generated/install-netv2.md", "docs/boards/netv2/setup/packages.md"),
         ("docs/hardware/fomu-evt.md", "Installing the Fomu Packages"):
-            ("docs/boards/generated/install-fomu-evt.md", "docs/boards/fomu-evt.md"),
+            ("docs/boards/generated/install-fomu-evt.md", "docs/boards/fomu-evt/setup/packages.md"),
         ("docs/hardware/tt-fpga.md", "Installing the TT FPGA Packages"):
-            ("docs/boards/generated/install-tt-fpga.md", "docs/boards/tt-fpga.md"),
+            ("docs/boards/generated/install-tt-fpga.md", "docs/boards/tt-fpga/setup/packages.md"),
     },
+    # Each install section is the whole body of its board's "How to install …" how-to.
+    BODIES=frozenset({
+        "docs/boards/acorn/setup/packages.md", "docs/boards/arty-a7/setup/packages.md",
+        "docs/boards/netv2/setup/packages.md", "docs/boards/fomu-evt/setup/packages.md",
+        "docs/boards/tt-fpga/setup/packages.md",
+    }),
     # A link to one of them with no #fragment goes to that page; with a fragment it goes there only if the
     # fragment is a section taken above (the page's other headings are not the source's).
     ALSO_HERE={
@@ -350,201 +400,308 @@ TEST_DESIGNS = Repo(
     WRAPPERS=[
         # The Acorn building guide, and the Acorn's packages page around its install section.
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/bench-check.md',
-            'Compute Blade cables: bench check',
+            'docs/boards/acorn/setup/compute-blade/bench-check.md',
+            'How to check the cables on the bench (Compute Blade)',
             Interim('**You have built both cables for an Acorn on a Compute Blade. Before anything is '
                     'powered, a check on the host with a meter that ground reaches the plugs and that the 3.3 '
                     'V wire reaches nothing.**'),
             (Include('docs/boards/acorn/generated/acorn-build-blade-bench.md', relative_images=True),),
+            kind='how-to',
+            reader='someone who has built both cables for an Acorn on a Compute Blade',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/bom.md',
-            'Compute Blade cables: parts and tools',
+            'docs/boards/acorn/setup/compute-blade/parts.md',
+            'Parts and tools for the Compute Blade cables',
             Interim('**You are about to build the two cables for an Acorn on a Compute Blade: tick off every '
                     'line before you start.**'),
             (Include('docs/boards/acorn/generated/acorn-blade-bom.md'),),
+            kind='reference',
+            reader='someone gathering the parts and tools for the Compute Blade cables',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/fitting.md',
-            'Compute Blade cables: fitting',
+            'docs/boards/acorn/setup/compute-blade/fitting.md',
+            'How to fit the cables and the card (Compute Blade)',
             Interim('**Your two cables for an Acorn on a Compute Blade have passed the bench check, and you '
                     'are fitting them and the card.**'),
             (Include('docs/boards/acorn/generated/acorn-build-blade-fit.md', relative_images=True),),
+            kind='how-to',
+            reader='someone fitting the cables and the Acorn on a Compute Blade',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/index.md',
-            'Compute Blade cables: overview',
+            'docs/boards/acorn/setup/compute-blade/cables.md',
+            'The two cables on a Compute Blade',
             Interim('**You have an Acorn and a Compute Blade, and want to build the two cables between them, '
                     'fit them and check them.** An Acorn on a Raspberry Pi 5 has [its own '
-                    'guide](../rpi-5/index.md); nothing there is for a Compute Blade.'),
+                    'guide](../rpi-5/cables.md); nothing there is for a Compute Blade.'),
             (Include('docs/boards/acorn/generated/acorn-build-blade-overview.md', relative_images=True),),
-            _guide_pages("verifying-3"),
+            toctree=_CABLE_PAGES,
+            kind='explanation',
+            reader='someone with an Acorn and a Compute Blade who is about to build the two cables',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/jtag-connector-1.md',
-            'Compute Blade cables: JTAG connector 1, prepare the wires',
+            'docs/boards/acorn/setup/compute-blade/jtag-wires.md',
+            "How to prepare the JTAG cable's wires (Compute Blade)",
             Interim('**You have the parts for an Acorn on a Compute Blade and are making the first of its two '
-                    "cables, from the Acorn's P1 socket (JTAG). On this page: cut the bought cable in half, "
+                    "cables, from the Acorn's P1 socket (JTAG). On this page: check that each half reaches, cut the bought "
+                    "cable in half, "
                     'find wire 1, check it with a meter, cut back the wires that are not used, crimp the '
                     'rest.**'),
             (Include('docs/boards/acorn/generated/acorn-build-blade-jtag-1.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the JTAG cable for an Acorn on a Compute Blade',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/jtag-connector-2.md',
-            'Compute Blade cables: JTAG connector 2, fill and check the housing',
+            'docs/boards/acorn/setup/compute-blade/jtag-housing.md',
+            "How to fill the JTAG cable's housing (Compute Blade)",
             Interim('**You have the P1 cable for an Acorn on a Compute Blade with its wires flagged and '
                     'crimped, and are putting them into their housing. On this page: which wire goes in which '
                     'cavity, and a meter check of every wire.**'),
             (Include('docs/boards/acorn/generated/acorn-build-blade-jtag-2.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the JTAG cable for an Acorn on a Compute Blade',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/uart-connector-1.md',
-            'Compute Blade cables: UART connector 1, prepare the wires',
+            'docs/boards/acorn/setup/compute-blade/uart-wires.md',
+            "How to prepare the UART cable's wires (Compute Blade)",
             Interim('**You have the parts for an Acorn on a Compute Blade and are making the second of its '
                     "two cables, from the Acorn's P2 socket (the serial port). On this page: find wire 1, "
                     'check it with a meter, cut back the wires that are not used, solder the resistor into '
                     'the J2 wire, crimp the rest.**'),
             (Include('docs/boards/acorn/generated/acorn-build-blade-uart-1.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the UART cable for an Acorn on a Compute Blade',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/uart-connector-2.md',
-            'Compute Blade cables: UART connector 2, fill and check the housing',
+            'docs/boards/acorn/setup/compute-blade/uart-housing.md',
+            "How to fill the UART cable's housing (Compute Blade)",
             Interim('**You have the P2 cable for an Acorn on a Compute Blade with its wires flagged and '
                     'crimped, and are putting them into their housing. On this page: which wire goes in which '
                     'cavity, and a meter check of every wire.**'),
             (Include('docs/boards/acorn/generated/acorn-build-blade-uart-2.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the UART cable for an Acorn on a Compute Blade',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/verifying-1.md',
-            'Compute Blade cables: verifying 1, run the check and read the result',
-            Interim('**You have an Acorn on a Compute Blade, its two cables built and fitted, and want to '
-                    'know what the check on the blade says about the wiring. On a Compute Blade today it '
-                    'cannot yet prove the cables: the paragraph "What to expect on a Compute Blade today" '
-                    'below says why.**\n\nLog in to the blade first. At ps1:'),
+            'docs/boards/acorn/checks/compute-blade.md',
+            'How to run the Acorn check on a Compute Blade',
+            Interim('**You have an Acorn on a Compute Blade, its two cables built and fitted, and want to know '
+                    'what the check says about the wiring.**\n\nOn a Compute Blade the check cannot prove the '
+                    'cables while the card is not converted: [The Acorn check](about.md) says why. The bench '
+                    'check with a meter, before fitting, is what the cables rest on: [How to check the cables on '
+                    'the bench (Compute Blade)](../setup/compute-blade/bench-check.md).\n\nLog in to the blade '
+                    'first. At ps1:'),
             (_PS1_LOGIN, Include('docs/boards/acorn/generated/acorn-check-blade-1.md', relative_images=True)),
+            toctree=Toctree(("compute-blade-jtag",)),
+            kind='how-to',
+            reader='someone with an Acorn fitted on a Compute Blade who wants to check its wiring',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/verifying-2.md',
-            'Compute Blade cables: verifying 2, when a test fails',
+            'docs/boards/acorn/troubleshooting/compute-blade-failing-test.md',
+            'A failing Acorn test on a Compute Blade',
             Interim('**The check of your Acorn on a Compute Blade printed a failing line, and you want to '
                     'know which wire it means.**'),
             (Include('docs/boards/acorn/generated/acorn-check-blade-2.md', relative_images=True),),
+            kind='reference',
+            reader='someone whose Acorn check on a Compute Blade printed a failing line',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/verifying-2b.md',
-            'Compute Blade cables: verifying 2b, when the failure is not a wire',
+            'docs/boards/acorn/troubleshooting/compute-blade-other-messages.md',
+            'Other Acorn check messages on a Compute Blade',
             Interim('**The check of your Acorn on a Compute Blade printed a line that is not about one of the '
                     "cables' wires (the card's image, its memory, the tool itself), and you want to know what "
                     'it means.**'),
             (Include('docs/boards/acorn/generated/acorn-check-blade-2b.md', relative_images=True),),
+            kind='reference',
+            reader='someone whose Acorn check on a Compute Blade printed a message that is not about a wire',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/compute-blade/verifying-3.md',
-            'Compute Blade cables: verifying 3, what has been run on a Compute Blade',
+            'docs/boards/acorn/checks/compute-blade-jtag.md',
+            'How to make a Compute Blade boot ready for JTAG',
             Interim("**Your Compute Blade's check fails at `jtag` although the wiring is right, or you want "
                     'to know what to expect before you start: what has and has not been run on a blade, and '
                     'the pin JTAG shares with the serial port.**'),
             (Include('docs/boards/acorn/generated/acorn-check-blade-3.md', relative_images=True),),
+            kind='how-to',
+            reader='someone with an Acorn on a Compute Blade whose boot does not let JTAG run',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/bench-check.md',
-            'Raspberry Pi 5 cables: bench check',
+            'docs/boards/acorn/setup/rpi-5/bench-check.md',
+            'How to check the cables on the bench (Raspberry Pi 5)',
             Interim('**You have built both cables for an Acorn on a Raspberry Pi 5. Before anything is '
                     'powered, a check on the host with a meter that ground reaches the plugs and that the 3.3 '
                     'V wire reaches nothing.**'),
             (Include('docs/boards/acorn/generated/acorn-build-pi5-bench.md', relative_images=True),),
+            kind='how-to',
+            reader='someone who has built both cables for an Acorn on a Raspberry Pi 5',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/bom.md',
-            'Raspberry Pi 5 cables: parts and tools',
+            'docs/boards/acorn/setup/rpi-5/parts.md',
+            'Parts and tools for the Raspberry Pi 5 cables',
             Interim('**You are about to build the two cables for an Acorn on a Raspberry Pi 5: tick off every '
                     'line before you start.**'),
             (Include('docs/boards/acorn/generated/acorn-pi5-bom.md'),),
+            kind='reference',
+            reader='someone gathering the parts and tools for the Raspberry Pi 5 cables',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/fitting.md',
-            'Raspberry Pi 5 cables: fitting',
+            'docs/boards/acorn/setup/rpi-5/fitting.md',
+            'How to fit the cables and the card (Raspberry Pi 5)',
             Interim('**Your two cables for an Acorn on a Raspberry Pi 5 have passed the bench check, and you '
-                    'are fitting them and the card.**'),
+                    'are fitting them and the card.**\n\n'
+                    'The card goes in the M.2 slot of the HAT, marked here:\n\n'
+                    "![The M.2 HAT from above, with its M.2 slot marked](../../views/pi5-hat.top.m2-slot.png)"
+                    '{.only-light}\n\n'
+                    "![The M.2 HAT from above, with its M.2 slot marked](../../views/pi5-hat.top.m2-slot-dark.png)"
+                    '{.only-dark}\n\n'
+                    "The housings go on the HAT's 40-pin header, marked here with its pin 1. With the stacking header "
+                    "fitted, they go on the pins that come up through the HAT at these places:\n\n"
+                    "![The M.2 HAT from above, with its 40-pin header and pin 1 marked]"
+                    '(../../views/pi5-hat.top.header.png){.only-light width="400px"}\n\n'
+                    "![The M.2 HAT from above, with its 40-pin header and pin 1 marked]"
+                    '(../../views/pi5-hat.top.header-dark.png){.only-dark width="400px"}'),
             (Include('docs/boards/acorn/generated/acorn-build-pi5-fit.md', relative_images=True),),
+            kind='how-to',
+            reader='someone fitting the cables and the Acorn on a Raspberry Pi 5',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/index.md',
-            'Raspberry Pi 5 cables: overview',
+            'docs/boards/acorn/setup/rpi-5/cables.md',
+            'The two cables on a Raspberry Pi 5',
             Interim('**You have an Acorn and a Raspberry Pi 5, and want to build the two cables between them, '
                     'fit them and check them.** An Acorn on a Compute Blade has [its own '
-                    'guide](../compute-blade/index.md); nothing there is for a Raspberry Pi 5.'),
+                    'guide](../compute-blade/cables.md); nothing there is for a Raspberry Pi 5.'),
             (Include('docs/boards/acorn/generated/acorn-build-pi5-overview.md', relative_images=True),),
-            _guide_pages(),
+            toctree=_CABLE_PAGES,
+            kind='explanation',
+            reader='someone with an Acorn and a Raspberry Pi 5 who is about to build the two cables',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/jtag-connector-1.md',
-            'Raspberry Pi 5 cables: JTAG connector 1, prepare the wires',
+            'docs/boards/acorn/setup/rpi-5/jtag-wires.md',
+            "How to prepare the JTAG cable's wires (Raspberry Pi 5)",
             Interim('**You have the parts for an Acorn on a Raspberry Pi 5 and are making the first of its '
-                    "two cables, from the Acorn's P1 socket (JTAG). On this page: cut the bought cable in "
-                    'half, find wire 1, check it with a meter, cut back the wires that are not used, crimp '
+                    "two cables, from the Acorn's P1 socket (JTAG). On this page: check that each half reaches, cut the "
+                    'bought cable in half, find wire 1, check it with a meter, cut back the wires that are not used, crimp '
                     'the rest.**'),
             (Include('docs/boards/acorn/generated/acorn-build-pi5-jtag-1.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the JTAG cable for an Acorn on a Raspberry Pi 5',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/jtag-connector-2.md',
-            'Raspberry Pi 5 cables: JTAG connector 2, fill and check the housing',
+            'docs/boards/acorn/setup/rpi-5/jtag-housing.md',
+            "How to fill the JTAG cable's housing (Raspberry Pi 5)",
             Interim('**You have the P1 cable for an Acorn on a Raspberry Pi 5 with its wires flagged and '
                     'crimped, and are putting them into their housing. On this page: which wire goes in which '
                     'cavity, and a meter check of every wire.**'),
             (Include('docs/boards/acorn/generated/acorn-build-pi5-jtag-2.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the JTAG cable for an Acorn on a Raspberry Pi 5',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/uart-connector-1.md',
-            'Raspberry Pi 5 cables: UART connector 1, prepare the wires',
+            'docs/boards/acorn/setup/rpi-5/uart-wires.md',
+            "How to prepare the UART cable's wires (Raspberry Pi 5)",
             Interim('**You have the parts for an Acorn on a Raspberry Pi 5 and are making the second of its '
                     "two cables, from the Acorn's P2 socket (the serial port). On this page: find wire 1, "
                     'check it with a meter, cut back the wires that are not used, crimp the rest.**'),
             (Include('docs/boards/acorn/generated/acorn-build-pi5-uart-1.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the UART cable for an Acorn on a Raspberry Pi 5',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/uart-connector-2.md',
-            'Raspberry Pi 5 cables: UART connector 2, fill and check the housing',
+            'docs/boards/acorn/setup/rpi-5/uart-housing.md',
+            "How to fill the UART cable's housing (Raspberry Pi 5)",
             Interim('**You have the P2 cable for an Acorn on a Raspberry Pi 5 with its wires flagged and '
                     'crimped, and are putting them into their housing. On this page: which wire goes in which '
                     'cavity, and a meter check of every wire.**'),
             (Include('docs/boards/acorn/generated/acorn-build-pi5-uart-2.md', relative_images=True),),
+            kind='how-to',
+            reader='someone making the UART cable for an Acorn on a Raspberry Pi 5',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/verifying-1.md',
-            'Raspberry Pi 5 cables: verifying 1, run the check and read the result',
+            'docs/boards/acorn/checks/rpi-5.md',
+            'How to run the Acorn check on a Raspberry Pi 5',
             Interim('**You have an Acorn on a Raspberry Pi 5, its two cables built and fitted, and want to '
                     "know whether the wiring is right.**\n\nLog in to the Pi 5 first. At welland, the board's "
                     'page on <https://welland.fpgas.online/fpgas/> shows its ssh command under "Use your own '
                     'ssh client".'),
             (Include('docs/boards/acorn/generated/acorn-check-pi5-1.md', relative_images=True),),
+            kind='how-to',
+            reader='someone with an Acorn fitted on a Raspberry Pi 5 who wants to check its wiring',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/verifying-2.md',
-            'Raspberry Pi 5 cables: verifying 2, when a test fails',
+            'docs/boards/acorn/checks/about.md',
+            'The Acorn check',
+            Interim('**This page explains what the check of an Acorn is, what it does to the card, and what it can show on each carrier.**'),
+            (Include('docs/boards/acorn/generated/acorn-check-about.md', relative_images=True),),
+            kind='explanation',
+            reader='someone who wants to know what the Acorn check is before running it',
+            own_dir=False,
+        ),
+        Wrapper(
+            'docs/boards/acorn/checks/rpi-5-tests.md',
+            'Acorn tests and their wires on a Raspberry Pi 5',
+            Interim('**The tests of the Acorn check on a Raspberry Pi 5: the wires each test uses, and what a pass shows.**'),
+            (Include('docs/boards/acorn/generated/acorn-check-pi5-tests.md', relative_images=True),),
+            kind='reference',
+            reader='someone reading the result of an Acorn check on a Raspberry Pi 5',
+            own_dir=False,
+        ),
+        Wrapper(
+            'docs/boards/acorn/checks/compute-blade-tests.md',
+            'Acorn tests and their wires on a Compute Blade',
+            Interim('**The tests of the Acorn check on a Compute Blade: the wires each test uses, and what a pass shows.**'),
+            (Include('docs/boards/acorn/generated/acorn-check-blade-tests.md', relative_images=True),),
+            kind='reference',
+            reader='someone reading the result of an Acorn check on a Compute Blade',
+            own_dir=False,
+        ),
+        Wrapper(
+            'docs/boards/acorn/troubleshooting/rpi-5-failing-test.md',
+            'A failing Acorn test on a Raspberry Pi 5',
             Interim('**The check of your Acorn on a Raspberry Pi 5 printed a failing line, and you want to '
                     'know which wire it means.**'),
             (Include('docs/boards/acorn/generated/acorn-check-pi5-2.md', relative_images=True),),
+            kind='reference',
+            reader='someone whose Acorn check on a Raspberry Pi 5 printed a failing line',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/building/rpi-5/verifying-2b.md',
-            'Raspberry Pi 5 cables: verifying 2b, when the failure is not a wire',
+            'docs/boards/acorn/troubleshooting/rpi-5-other-messages.md',
+            'Other Acorn check messages on a Raspberry Pi 5',
             Interim('**The check of your Acorn on a Raspberry Pi 5 printed a line that is not about one of '
                     "the cables' wires (the card's image, its memory, the tool itself), and you want to know "
                     'what it means.**'),
             (Include('docs/boards/acorn/generated/acorn-check-pi5-2b.md', relative_images=True),),
+            kind='reference',
+            reader='someone whose Acorn check on a Raspberry Pi 5 printed a message that is not about a wire',
+            own_dir=False,
         ),
         Wrapper(
-            'docs/boards/acorn/packages.md',
-            'Acorn packages and the boot check',
-            Interim('**You have an Acorn on its host (a Raspberry Pi 5 with an M.2 HAT, or a CM4 or CM5 on a '
-                    'Compute Blade) and\nwant to install the fpgas.online packages for it, run the check, and '
-                    'identify or verify its flash with the\nflash tool (`id` and `verify`; writing the flash '
-                    'is on [Installing and updating the\nimages](designs/install-images.md)).**\n\nOn a '
-                    'Raspberry Pi 5, before the check is run: its `p2-uart` and `p2-serial` tests need the '
-                    "header's serial\nport on (`/dev/ttyAMA0`) and the kernel console off it: [the Pi's "
-                    'settings](wiring/rpi-5-host.md#the-serial-port).'),
+            'docs/boards/acorn/setup/packages.md',
+            'How to install the Acorn packages',
+            Interim('**You have an Acorn on a Raspberry Pi 5 and want its fpgas.online packages and its check.**'),
             (Include('docs/boards/generated/install-acorn.md'),),
+            kind='how-to',
+            reader='someone installing the packages for an Acorn on a Raspberry Pi 5',
             own_dir=False,
         ),
     ],
@@ -659,6 +816,45 @@ CAM = Repo(
     PAGES={"docs/camera.md": Page("docs/setup/pi/camera.md", **_SHARED)},
 )
 
+def tt_demo_designs(texts, full, commit):
+    """The Tiny Tapeout FPGA demo board's bundled designs, one row each, from their info.yaml."""
+    rows = ["| Design | What it does | Inputs | Clock | Source |", "|---|---|---|---|---|"]
+    for src in sorted(texts):
+        try:
+            info = yaml.safe_load(texts[src])
+            project, pinout = info["project"], info["pinout"]
+            name = project["top_module"]
+            for key in ("title", "description", "clock_hz"):
+                project[key]
+            if not isinstance(pinout, dict) or not isinstance(project["clock_hz"], int):
+                raise TypeError("a pinout mapping and a whole clock_hz")
+        except yaml.YAMLError as e:
+            raise Stop(f"{src} is not YAML: {e}") from e
+        except (KeyError, TypeError) as e:
+            raise Stop(f"{src} has no {e}: a design's info.yaml needs project (top_module, title, "
+                       f"description, clock_hz) and pinout") from e
+        inputs = "; ".join(f"`{pin}`: {use}" for pin, use in pinout.items() if pin.startswith("ui[") and use)
+        where = f"https://github.com/{full}/tree/{commit}/{posixpath.dirname(src)}"
+        cells = [f"{project['title']} (`{name}`)", project["description"], inputs or "none",
+                 f"{project['clock_hz']:,} Hz" if project["clock_hz"] else "not set",
+                 f"[{posixpath.dirname(src)}]({where})"]
+        if any("|" in c or "\n" in c for c in cells):
+            raise Stop(f"{src}: a field holds a line break or a '|', which a table cell cannot")
+        rows.append("| " + " | ".join(cells) + " |")
+    return "\n".join(rows) + "\n"
+
+
+# The designs bundled with the Tiny Tapeout FPGA demo boards' daemon, from their own repository.
+TT_DEMOS = Repo(
+    "tinytapeout-fpga-demos",
+    full_name=f"{ORG}/tinytapeout-fpga-demos",
+    TABLES={
+        "docs/user/boards/tt-fpga/generated/designs.md": (tt_demo_designs, [
+            f"demos/{name}/info.yaml" for name in ("tt_um_counter_7seg", "tt_um_factory_test", "tt_um_pwm_breathe",
+                                                 "tt_um_uart_hello", "tt_um_vga_pattern")]),
+    },
+)
+
 REPOS = {repo.name: repo for repo in (
     TEST_DESIGNS,
     INFRA,
@@ -668,6 +864,7 @@ REPOS = {repo.name: repo for repo in (
     Repo("poe"),
     CAM,
     Repo("mechanical"),
+    TT_DEMOS,
 )}
 
 
@@ -920,6 +1117,14 @@ def rewrite_links(text, src, at, ref, *, repo, own_fragments=None, strict_fragme
             # inside the site, which the build checks. (By its address it would be checked against what is
             # published, and a page added in the same change is not published yet.)
             page, _, fragment = target[len(PUBLISHED) :].partition("#")
+            if page.endswith(".html") and "?" not in page:
+                name = page.removesuffix(".html")
+                moved = MOVED.get(f"{name}#{fragment}") if fragment else None
+                if moved is not None:
+                    name, _, fragment = moved.partition("#")
+                elif name in MOVED:
+                    name = MOVED[name].partition("#")[0]
+                page = name + ".html"
             dest = "docs/" + page.removesuffix(".html") + ".md"
             if page.endswith(".html") and "?" not in page and ((DOCS / dest).exists() or dest in published):
                 return here(dest, fragment)
@@ -1013,6 +1218,19 @@ def section(text, heading, src):
     return "\n".join(lines[start:]).rstrip() + "\n"
 
 
+def as_body(part, heading):
+    """A section that is the whole body of a page here: its own "## heading" line, which would repeat the
+    page's title, gives way to a target of the same name, so that links to it still land, and every heading
+    below it rises one level, so that the section's "### " headings sit directly under the page's title."""
+    lines = part.split("\n")
+    code = in_code(lines)
+    out = [f"({slug(heading)})="]
+    for i, line in enumerate(lines[1:], start=1):
+        m = None if code[i] else re.match(r"(#{3,6}) ", line)
+        out.append(line[1:] if m else line)
+    return "\n".join(out)
+
+
 def headings_twice(text):
     """The "## " headings that text has more than once, outside fenced code."""
     lines = text.split("\n")
@@ -1049,6 +1267,11 @@ def marker(repo, src, what, ref):
             f"% by tools/sync_repos.py. Do not edit it here: change it in {repo.name}.\n\n")
 
 
+def table_marker(repo, srcs):
+    return (f"% This table is generated by tools/sync_repos.py from {', '.join(srcs)}\n"
+            f"% of https://github.com/{repo.full}. Do not edit it here: change those files.\n\n")
+
+
 def wrapper_marker(repo):
     return (f"% This page is generated by tools/sync_repos.py from its row in WRAPPERS ({repo.name}), from files\n"
             f"% of https://github.com/{repo.full}. Do not edit it here: change the row, or those files.\n\n")
@@ -1057,6 +1280,10 @@ def wrapper_marker(repo):
 def wrapper_text(repo, w, lead):
     """The page a WRAPPERS row makes, given its lead's text (already link-rewritten; None for no lead)."""
     blocks = [f"# {w.title}"]
+    front = ""
+    if w.kind:
+        front = (f"---\ntype: {w.kind}\nowner: {repo.name} maintainers\nreader: {w.reader}\n"
+                 f"review: {WRAPPER_REVIEW}\n---\n\n")
     if lead:
         blocks.append(lead.strip("\n"))
     for inc in w.includes:
@@ -1069,7 +1296,7 @@ def wrapper_text(repo, w, lead):
         options = (":hidden:\n" if t.hidden else "") + (f":maxdepth: {t.maxdepth}\n" if t.maxdepth else "")
         entries = "".join((f"{e[0]} <{e[1]}>\n" if isinstance(e, tuple) else f"{e}\n") for e in t.entries)
         blocks.append(f"```{{toctree}}\n{options}\n{entries}```")
-    return wrapper_marker(repo) + "\n\n".join(blocks) + "\n"
+    return front + wrapper_marker(repo) + "\n\n".join(blocks) + "\n"
 
 
 def source_text(repo, ref, commit):
@@ -1156,6 +1383,15 @@ def take(repo, ref, commit, titles_for, notes):
                                      own_fragments=fragments_in(text), files=set(names), titles=titles,
                                      notes=notes).encode("utf-8")
             wanted[DOCS / dest / name] = data
+    for dest, (make, srcs) in repo.TABLES.items():
+        data = {}
+        for src in srcs:
+            try:
+                data[src] = fetch(repo.full, commit, src).decode("utf-8")
+            except Missing as e:
+                missing.append(str(e))
+        if len(data) == len(srcs):
+            wanted[DOCS / dest] = (table_marker(repo, srcs) + make(data, repo.full, commit)).encode("utf-8")
     seen = collections.Counter(i for src in pages if src in texts for i in anchor_ids(texts[src]))
     shared = {i for i, n in seen.items() if n > 1}
     for src, dest in pages.items():
@@ -1163,6 +1399,9 @@ def take(repo, ref, commit, titles_for, notes):
             body = rewrite_links(texts[src], src, dest, ref, repo=repo.name, titles=titles, notes=notes)
             body = anchors_to_targets(alerts_to_admonitions(body), shared)
             wanted[DOCS / dest] = (marker(repo, src, "This page", ref) + body + toctree(dest, repo)).encode("utf-8")
+    stray = sorted(repo.BODIES - {page for _, page in repo.SECTIONS.values()})
+    if stray:
+        raise Stop(f"{repo.name}: BODIES names pages that no SECTIONS row writes: {', '.join(stray)}")
     for (src, heading), (dest, page) in repo.SECTIONS.items():
         if src in texts:
             try:
@@ -1170,6 +1409,8 @@ def take(repo, ref, commit, titles_for, notes):
             except Missing as e:
                 missing.append(str(e))
                 continue
+            if page in repo.BODIES:
+                part = as_body(part, heading)
             body = alerts_to_admonitions(rewrite_links(part, src, page, ref, repo=repo.name,
                                                        own_fragments=fragments_in(part), titles=titles, notes=notes))
             wanted[DOCS / dest] = (marker(repo, src, f'This section ("{heading}")', ref) + body).encode("utf-8")
@@ -1250,7 +1491,8 @@ def stale_files(repos=None):
         if not OUR_COMMENT.search(head) or rel in dests or posixpath.dirname(rel) in owned:
             continue
         m = (re.search(r"change it in ([\w-]+)\.", head) or re.search(r"WRAPPERS \(([\w-]+)\)", head)
-             or re.search(r"https://github\.com/" + ORG + r"/fpgas\.online-([\w.-]+)\n", head))
+             or re.search(r"https://github\.com/" + ORG + r"/fpgas\.online-([\w.-]+)\n", head)
+             or re.search(r"https://github\.com/" + ORG + r"/([\w.-]+)\. Do not edit", head))
         found.setdefault(m.group(1) if m else "?", []).append(rel)
     return found
 

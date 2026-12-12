@@ -51,6 +51,11 @@ exclude_patterns = [
     # pages with {include}, not built as pages of their own.
     "boards/acorn/generated/*.md",
     "boards/generated/*.md",
+    # The table generated from tinytapeout-fpga-demos, included by the bundled designs page.
+    "user/boards/tt-fpga/generated/*.md",
+    # A visitor cannot load a Fomu while the boot check takes its DFU window (test-designs #135): held out of the
+    # build until that lands (docs issue #203).
+    "user/boards/fomu-evt/load.md",
 ]
 
 # MyST already warns (myst.xref_missing) on a Markdown link to a page or

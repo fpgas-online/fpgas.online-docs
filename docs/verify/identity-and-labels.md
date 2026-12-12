@@ -27,7 +27,8 @@ the check, publishes anything or records any state.
   | Acorn | the running build, device DNA and flash identity over BAR0 (the check's `pcie-bar0`), and the IDCODE and DNA over P1 JTAG (`jtag`) |
   | Arty | the JTAG IDCODE and the device DNA ([the device DNA](idcode-and-dna.md#the-device-dna)) |
   | NeTV2 | the JTAG IDCODE, from the scan that finds it, and the device DNA |
-  | Fomu, TT FPGA | how the board was found (its USB serial) |
+  | Fomu | how the board was found: CDONE on its header, or foboot on USB. Its flash IDs (its label, `flash_uid`) come from the boot report: reading them resets the FPGA |
+  | TT FPGA | how the board was found (its USB serial) |
 
   A TT board's [Tiny Tapeout fields](identity.md#tiny-tapeout-fields) are not read live: they come from the
   boot report (see below).
@@ -53,19 +54,27 @@ the check, publishes anything or records any state.
   (acorn < arty < netv2).
 * A field only the boot check reads comes from the boot report, `/run/fpgas-online/verify.json`, when the
   board there is this one by a key no other board has: a TT board's `usb_serial`, the Arty's USB serial, the
-  Acorn's PCI slot, or the device DNA. These are the Arty's and NeTV2's flash fields, which need a design
-  loaded for openFPGALoader's SPI-over-JTAG bridge, and a TT board's Tiny Tapeout fields with
+  Acorn's PCI slot, or the device DNA. These are the Arty's and NeTV2's flash fields, which openFPGALoader reads
+  by loading its SPI-over-JTAG bridge in place of the running design (so `--identify`, which loads nothing,
+  never reads them), and a TT board's Tiny Tapeout fields with
   `tinytapeout_note` or `tinytapeout_error`, which need the port `fpgas-tt.service` holds. Those fields are
   listed in the board's `from_report`. An IDCODE names a part, not a board, so a board known only by its
   IDCODE (a NeTV2 whose DNA could not be read) gets nothing from the report: the fields stay missing, for
   the reason
   `no board-unique match in the boot report`.
+* The Fomu EVT has no such key: foboot has no USB serial, and reading its flash resets it. It sits on the Pi's
+  own header, so there is at most one per host, and changing it means powering the Pi off, which runs the boot
+  check again. So its flash fields, and its label `flash_uid`, come from the one Fomu in the boot report. With
+  none there the reason is `this board is not in the boot report`, and with two (which no Pi has),
+  `no board-unique match in the boot report`.
 * The exit status is 0 when every board's identity is whole (no field missing, no `<field>_error`), 1
   otherwise. Each missing field is printed on stderr with why. The document is printed either way; readers
   use it and ignore the exit status.
-* For an Arty or a NeTV2, `--identify` always exits 1 for now: their labels need the flash's unique ID
-  (`flash_uid`), and neither the boot check nor `--identify` reads it yet (see [Not done yet](not-done-yet.md#not-done-yet)).
-  Their IDCODE and device DNA, and any flash fields the boot report has for them, are still in the document.
+* For an Arty or a NeTV2, `--identify` exits 0 only when the boot report has the flash fields rpi-hwid's label
+  needs: `flash_jedec` and `flash_uid_state`, then `flash_uid` when the state is `read` or `flash_uid_note`
+  when it is `none` (the Arty also needs its USB serial). A state of `blank`, or `none` with no note
+  (openFPGALoader knows no unique ID command for the part), leaves the label refused, and `--identify` exits 1
+  naming `flash_uid_state` or `flash_uid_note`. Their IDCODE and device DNA are in the document either way.
 * For a TT board, `--identify` exits 0 only when the boot report has the fields rpi-hwid's Tiny Tapeout label
   needs (`mcu`, `chip`, `demoboard`, `demoboard_version`, `sdk`, besides `usb_serial`). So it exits 1 when
   rpi-hwid was not installed at boot.
