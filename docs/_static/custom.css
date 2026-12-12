@@ -76,6 +76,53 @@ article[role=main] table.docutils:not(.nowrap) td code.message-code {
 article[role=main] table.docutils td code.message-code span.pre {
   white-space: nowrap;
 }
+/* A table too wide for the page because of its whole code (the SSH key on
+   "tweed", a command beside a message) holds its words off the page. In such
+   a table (table_fit.js marks it squeezed, and only if that makes it fit)
+   each long whole code (long-whole, more than 20 characters) scrolls on one
+   line in a box of its own, never narrower than 20 characters, and the
+   table fits. A shadow at the box's edge shows there is more of it. A table
+   that fits the page is left as it is. */
+article[role=main] table.docutils.squeezed td code.long-whole {
+  display: inline-grid;
+  grid-template-columns: minmax(20ch, max-content);
+  vertical-align: bottom;
+  overflow-x: auto;
+  --edge: var(--color-inline-code-background);
+  --shade: color-mix(in srgb, var(--color-foreground-primary) 40%, transparent);
+  background:
+    linear-gradient(to right, var(--edge) 40%, transparent) left / 1.5em 100% no-repeat local,
+    linear-gradient(to left, var(--edge) 40%, transparent) right / 1.5em 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--shade), transparent) left / 0.6em 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / 0.6em 100% no-repeat scroll,
+    var(--edge);
+}
+/* On a narrow screen a table with a message column (verifying 2 and 2b,
+   the common failures) is one cell under the other, each the full width: a
+   message and its meaning side by side left either a few words a line. A
+   whole code too long for the width scrolls on one line in its own box. */
+@media (max-width: 40em) {
+  article[role=main] table.docutils.message-table,
+  article[role=main] table.docutils.message-table > * > tr,
+  article[role=main] table.docutils.message-table > * > tr > * {
+    display: block;
+  }
+  article[role=main] table.docutils.message-table > * > tr > * {
+    border-left: none;
+    border-right: none;
+  }
+  article[role=main] table.docutils.message-table > * > tr > :last-child {
+    padding-left: 1.25rem;
+  }
+  article[role=main] table.docutils.message-table > tbody > tr {
+    border-top: 2px solid var(--color-foreground-border);
+  }
+  article[role=main] table.docutils.message-table td code:not(.message-code) {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: bottom;
+  }
+}
 
 /* -- Pictures --------------------------------------------------------------
    No panel behind pictures. Every drawing brings its own paper and comes in

@@ -51,11 +51,30 @@ def mark_message_code(table: nodes.table) -> None:
                 for literal in cells[index].findall(nodes.literal):
                     if any(c.isspace() for c in literal.astext()):
                         literal["classes"].append("message-code")
+    table["classes"].append("message-table")
+
+
+# A whole code span (any code in a table's body that is not message-code) longer than this many characters is
+# marked long-whole. Only in a table too wide for the page (docs/_static/table_fit.js) does it scroll in a box
+# of its own, never narrower than WHOLE_MIN characters (docs/_static/custom.css, "Tables"). A shorter span is
+# never put in such a box: the box's minimum would make it wider than it is.
+WHOLE_MIN = 20
+
+
+def mark_long_whole(table: nodes.table) -> None:
+    """Mark each whole code span in the table's body longer than WHOLE_MIN characters as long-whole."""
+    if "nowrap" in table["classes"]:
+        return
+    for body in table.findall(nodes.tbody):
+        for literal in body.findall(nodes.literal):
+            if "message-code" not in literal["classes"] and len(literal.astext()) > WHOLE_MIN:
+                literal["classes"].append("long-whole")
 
 
 def _mark(app, doctree, docname):
     for table in doctree.findall(nodes.table):
         mark_message_code(table)
+        mark_long_whole(table)
 
 
 def setup(app):
