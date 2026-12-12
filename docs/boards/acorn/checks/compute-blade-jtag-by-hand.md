@@ -91,7 +91,7 @@ idcode 0x3631093 (XC7A100T, an Acorn CLE-101 or LiteFury)
 idcode 0x3636093 (XC7A200T, a CLE-215+ or NiteFury)
 ```
 
-Never pass `--write-flash` here. An SRAM load is lost at power-off, so a reboot restores whatever is in flash.
+Never pass `--write-flash` here. An SRAM load is lost at power-off, and the FPGA then loads its flash again. A reboot of the blade may not cut the card's power.
 
 ## If it fails
 
