@@ -11,6 +11,13 @@ review: 2026-11-10
 run**. The Fomu's bootloader waits for a load for about 3 minutes after the host starts. A reset or a reboot empties
 `/home/pi`, uploads included.
 
+:::{admonition} Not possible today
+:class: warning
+
+The Fomu waits for a load only for a short time after a restart, and whether a visitor can use that time is open:
+[A Fomu EVT on fpgas.online](about.md#loading-a-design-not-possible-today). These steps are for the day that it works.
+:::
+
 ## What you need
 
 - A Fomu EVT's page, from [the welland list](https://welland.fpgas.online/fpgas/): a board whose label says Fomu.

@@ -7,23 +7,43 @@ review: 2026-11-10
 
 # Using a board
 
+**New here? Start with a Tiny Tapeout FPGA demo board.** It has designs that start with one button, and you need only a
+browser: [How to run a bundled design](tt-fpga/run-design.md). After that, [run a design of your own](tt-fpga/own-bitstream.md)
+on the same board.
+
 ## The boards
 
 The boards to use at a given moment are on the lists of [welland](https://welland.fpgas.online/fpgas/),
 [ps1](https://ps1.fpgas.online/fpgas/) and [Tiny Tapeout](https://tinytapeout.fpgas.online/).
 
-A board is on a list only while its check passes.
+Each board is tested when its Raspberry Pi starts, and it is on a list only while it passes that test, the boot check.
+Several visitors can use one board at the same time, so it may change under you. Is somebody else busy on it? Choose another.
 
+- [Tiny Tapeout FPGA demo board](tt-fpga/index.md): an FPGA, which becomes the design that you load. Run a bundled design, or your own.
 - [Acorn](acorn/index.md): an Acorn on welland, and how to load a design onto it.
-- [Tiny Tapeout FPGA demo board](tt-fpga/index.md): run a bundled design, or load your own.
 - [Fomu EVT](fomu-evt/index.md): a Fomu EVT on welland, and why a visitor cannot load a design onto it today.
-- [Tiny Tapeout chip demo boards](tt-asic/index.md): select a project in the chip on tinytapeout.fpgas.online, and drive it.
+- [Tiny Tapeout chip demo boards](tt-asic/index.md): a chip that was made with many people's projects in it. Select one of them, and drive it.
 
 These are being made ready at welland ([the work that is left](../../sites/welland.md#what-the-site-plans-to-provide)). Look for one on the
 list before you build a design for it:
 
 - [NeTV2](netv2/index.md): how to load a design onto one.
 - [Arty A7](arty-a7/index.md): how to load a design onto one.
+
+## Words on these pages
+
+Each row is a word that the boards' pages use.
+
+| Word | What it means |
+|---|---|
+| Host | The Raspberry Pi that a board is joined to. The terminal on a board's page is a shell on it. |
+| Bitstream | The file that makes an FPGA into your design. Its name ends in `.bit` or `.bin`. |
+| SRAM | The memory that an FPGA works from. A design loaded there is gone when the board loses its power. |
+| Flash | Memory that keeps a design without power. The board starts with it. |
+| JTAG | Wires through which the host loads a design into the FPGA. |
+| PCIe | The slot that an Acorn plugs into. It joins the card to its host. |
+| PoE | The network cable gives the host its power. So a site can switch a host off and on. |
+| Commander | The panel on a Tiny Tapeout board's page that chooses a design, sets its clock and drives its inputs. |
 
 ## Every board's page
 

@@ -31,7 +31,7 @@ acorn-holly's page on welland, 12 Dec 2026, with the password hidden.
 | How to load your own design | The link under the buttons opens the steps for this type of board. | On a Fomu EVT the link says that no design can be loaded yet. |
 | Reset | "Turn it off and on again: Reset" cuts the host's power and restores it. | [How to reset a board](reset.md). Everything written on the host is gone after it. |
 | Check PoE | Writes the host's power state in the status box, for example `status: PoE on`. | It also runs once when the page opens. |
-| ping | Sends three pings to the host and writes each reply line in the status box. | |
+| Ping | Sends three pings to the host and writes each reply line in the status box. | |
 | Status box | Shows the power state, the host's boot messages, the ping replies and the page's connection to the site. Every clock on the page is UTC. | The text field and "Send" post a message to everyone on this board's page. It appears there after the word `visitor:`. |
 | reconnect, reset video player | Connect the status box again; reload the slower camera stream. | |
 | Accessing directly | The `ssh` and `scp` commands for your own machine, and the camera's address, each with a button that copies it. | [How to reach a board with your own ssh client](../own-ssh-client.md). |

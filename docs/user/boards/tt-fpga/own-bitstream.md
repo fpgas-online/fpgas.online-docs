@@ -20,6 +20,17 @@ You want your design to run on that board**.
 
 Do you have a `.bin` for this board already? Go to [Load it](#load-it).
 
+**No design yet?** Take the counter that comes with the boards, and change it. Fetch it into an empty directory:
+
+```console
+$ curl -fLO https://raw.githubusercontent.com/fpgas-online/tinytapeout-fpga-demos/main/demos/tt_um_counter_7seg/src/project.v
+```
+
+Its top module is `tt_um_counter_7seg`, and its outputs `uo_out[0]` to `uo_out[6]` are the segments a to g of the board's
+display. Change the shape of a digit in its `case` table, and you see on the camera that the design is yours. In step 2 below,
+write `tt_um_counter_7seg` in place of `tt_um_my_design`. When you load it, give it another **Name**, such as
+`tt_um_my_counter`: the page refuses the name of a bundled design. Then set the clock to 10 Hz.
+
 ## Build it
 
 The demo board's FPGA is a Lattice iCE40UP5K. Your design needs two files around it: a wrapper, which joins your

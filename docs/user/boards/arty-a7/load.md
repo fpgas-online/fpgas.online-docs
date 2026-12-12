@@ -25,6 +25,10 @@ are for welland only: the ps1 list shows host names, not board types ([the board
 - A `.bit` file for the Arty A7-35T, whose FPGA is an XC7A35T, here `design.bit`. The list has no other Arty A7: the boot check
   passes only [that FPGA](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/boards/arty.py).
 
+**No design of your own?** The host has one that sends back each character it gets on its serial port:
+`/usr/share/fpgas-online/arty/bitstreams/uart-test-arty/digilent_arty.bit`. Leave out step 1, and write that path in place of
+`Uploads/design.bit` in step 2. The camera shows nothing of it: `done 1` is the proof that it runs.
+
 ## Steps
 
 1. Choose `design.bit` with the page's file chooser, then press **upload**. It goes into `/home/pi/Uploads/` on the host.
@@ -45,6 +49,7 @@ are for welland only: the ps1 list shows host names, not board types ([the board
 | What you see | Likely cause | Fix |
 |---|---|---|
 | no `/dev/ttyUSB*` device at all | the Arty's USB chip is not on the host's USB | run `lsusb` in the terminal. If it does not list `0403:6010`, the FT2232H, the host cannot reach the board, and a visitor cannot fix that: the cause is the USB cable between the board and its host |
+| your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for an Arty A7 |
 
 More causes are on [How to load a design onto an Arty A7](../../../boards/arty-a7/setup/load-design.md#if-it-fails).
