@@ -32,9 +32,9 @@ The board page (`fpga.html`) is one screen with everything on it:
 - **The camera** — the board's HLS stream, played inline.
 - **The terminal** — a WebSSH iframe connected to the Pi as the `pi` user,
   filling most of the page.
-- **Upload** — a form that is meant to take a file and drop it into the Pi's
-  `Uploads` directory over SFTP. It does not work; see
-  [Known gaps](#known-gaps).
+- **Upload** — a form that takes a file and writes it into the Pi's `Uploads`
+  directory over SFTP. When the Pi cannot be reached, the page says so and says
+  whether any of the file arrived.
 - **A status log** — a read-only text area fed by the status WebSocket, with a
   box for sending a test message and a "Check PoE" button that reads the switch
   port's power state.
@@ -54,13 +54,8 @@ into `Uploads`, and a playlist URL for a desktop player.
 ```console
 $ ssh -p <port> pi@<site>
 $ scp -P <port> * pi@<site>:Uploads
-$ vlc https://<site>/live/pi<N>.m3u8
+$ vlc https://<site>/live/<hostname>.m3u8
 ```
-
-The `vlc` line is legacy-only. The template hard-codes `pi<port>` into it, which
-is the hostname a board has only on a site still using the flat numbering; on a
-per-port-VLAN site the playlist is `pi-sw<switch>-p<port>.m3u8`, which is what
-the page's own video element uses. See [Known gaps](#known-gaps).
 
 The Tiny Tapeout board page is laid out the same way but built from different
 parts — the chip, the RP2040 and the Pi-side daemon behind it are
@@ -99,18 +94,15 @@ nginx proxies `/pistat/` unconditionally and both views are `@csrf_exempt`, so
 anyone who can reach the site can post a status line into a board's log or make
 the server ping a board.
 
-**`pibdemos`** is the server-side counterpart of the demo buttons: views that ssh
-to a Pi and run `openFPGALoader` or stage a LiteX Linux image. It is in the
-repository, but it is not in `INSTALLED_APPS` and no urlconf includes it, so
-nothing on the deployed site reaches it — the demo buttons go through the
-terminal instead. See [Known gaps](#known-gaps).
+**`pibdemos`** holds views that ssh to a Pi and run a demo. No URL reaches it:
+the demo buttons on the board page type into the terminal instead.
 
-**`pibup`** is the upload form. It is meant to take the file and the board's
-switch port, look the board's IP up in the `pibfpgas` model, open an SFTP
-session to the Pi as `pi`, write the file into `Uploads` and redirect to a
-success page. As shipped it cannot: the view reads a form field the form no
-longer declares, so the POST raises before the transfer starts. See
-[Known gaps](#known-gaps).
+**`pibup`** is the upload form. `?host=` names the board by its registered
+hostname. The view accepts only a board the board pages offer, opens an SFTP
+session to its Pi as `pi`, writes the file into `Uploads` and redirects to a
+success page. It answers 400 without a host, 404 for a board that is not
+offered, 502 when the Pi does not answer or the transfer stops, and 503 when the
+site has no usable password for the Pis.
 
 **`ttsite`** is the Tiny Tapeout catalogue: an index that buckets boards into
 ASIC, FPGA-emulation and KianV sections, a board page, a curated documentation
@@ -146,11 +138,11 @@ the apps it includes:
 | --- | --- | --- |
 | `/` | — | a redirect to the board grid. nginx answers first with `301 /fpgas`, no trailing slash; Django's own `RedirectView` on the same path targets `/fpgas/` and is never reached |
 | `/fpgas/` | `pibfpgas` | the board grid, one card per board |
-| `/fpgas/pi<N>.html` | `pibfpgas` | the board page, `<N>` being the switch port the Pi is plugged into |
-| `/fpgas/tt.html` | `pibfpgas` | the legacy Tiny Tapeout page, rendered for port 21 |
+| `/fpgas/<hostname>.html` | `pibfpgas` | the board page, named by the Pi's registered hostname, such as `pi-sw2-p46` (`pi9` at a site with flat numbering) |
+| `/fpgas/tt.html` | `pibfpgas` | the older Tiny Tapeout page, for a board on port 21 |
 | `/pistat/stat/<name>/<status>` | `pistat` | accepts a status from a Pi and fans it out to that board's WebSocket group |
 | `/pistat/ping/<name>` | `pistat` | pings the board and streams each line to the group |
-| `/pibup/upload` | `pibup` | the upload form; the SFTP write on POST does not work |
+| `/pibup/upload` | `pibup` | the upload form; a POST writes the file to the Pi over SFTP |
 | `/pibup/success` | `pibup` | the post-upload confirmation |
 | `/snmp/status` | `snmp_switch` | read one port's PoE state |
 | `/snmp/toggle` | `snmp_switch` | power-cycle one port |
@@ -178,8 +170,7 @@ Tiny Tapeout host (`tinytapeout.fpgas.online`), from `ttsite/urls.py`:
 | `/pistat/…`, `/pibup/…`, `/snmp/…`, `/admin/` | as above | re-included so the existing apps keep working on this host |
 
 This host has its own vhost, so the paths beside Django differ. `/static/` is
-served from the static root by an `alias` (the default vhost has no such
-location); `/ws/pistat/` goes to daphne as on the other host; the shared
+served from the static root by an `alias`, as on the default vhost; `/ws/pistat/` goes to daphne as on the other host; the shared
 `live-hls` include supplies `/live/`; and a generated
 `<domain>-ws-boards.conf` adds one `location = /ws/board/<slug>/serial` per
 live board, each proxied straight to that board's Pi daemon — which is what the
@@ -252,7 +243,7 @@ the same role — one file each for `pibfpgas`, `pistat`, `pibup` and
 upgrade headers, and the `pibfpgas` include carries the `301 /fpgas` redirect.
 The vhost itself is a `root` pointing at the static directory and an `include`
 of that directory, so a path with no include is unreachable no matter what the
-urlconf says — which is why `/admin/` and `/static/` do not work on this host.
+urlconf says — which is why `/admin/` does not work on this host.
 
 The Tiny Tapeout host is a separate role, `ttsite`, which runs only where
 `tt_boards` is defined. It renders the board catalogue to
@@ -295,250 +286,3 @@ All the application contributes is the URL. The board model derives
 `stream_url` as `/live/<hostname>.m3u8` — `pi<port>` on a flat-numbered site,
 `pi-sw<switch>-p<port>` on a per-port-VLAN one — and the templates drop that
 into a video.js `<source>`. Nothing else in the request path is Django's.
-
-## Gateway API
-
-A separate service, `fpgas.online-gw`, is meant to take over everything the web
-tier currently does by reaching into the Pi network itself: board inventory with
-absolute stream, serial and API URLs, per-board pass-through to the Pi daemon,
-PoE control by board slug, and a WebSocket event stream fed by the `pistat`
-pings, the DHCP hook and the netconsole listener. The address derivation from a
-board slug would live only there, so that a front end — the co-located site or a
-remote aggregator — never touches the private network or the switch credentials.
-It is planned, not deployed: `main` in that repository is a scaffold, and the
-README says the API and its configuration land with the implementation on the
-`impl-api` branch. There is nothing to document yet beyond the intent.
-
-## Known gaps
-
-- **The classic upload form is broken end to end.** `UploadFileForm` declares
-  only `file`; its `run` field is commented out. `pibup.pibup` still does
-  `run = form.cleaned_data['run']` on a valid POST, so every upload raises
-  `KeyError` before the SFTP session is opened. The form renders on the board
-  page and the button works — nothing arrives on the Pi. The Tiny Tapeout
-  bitstream upload is a different code path and is unaffected.
-- **`pibfpgas` looks boards up by port alone.** The `one` view is
-  `get_object_or_404(Pi, port=pino)`, and the model has no unique constraint on
-  `port`. On a flat-numbered site the port is unique and this is fine; on a
-  per-port-VLAN site the identity is `(switch, port)`, so two boards on the same
-  port number of different switches are indistinguishable to the URL, and the
-  page returns 500 for both: `get_object_or_404` catches only `DoesNotExist`, so
-  the `MultipleObjectsReturned` that `QuerySet.get()` raises propagates. The
-  URLs are `pi<N>.html` with no switch in them at all.
-- **The direct-access `vlc` command is legacy-only.** `fpga.html` hard-codes
-  `/live/pi{{pi.port}}.m3u8` in the click-to-copy block while the page's own
-  video element uses `pi.stream_url`, which is `/live/pi-sw<s>-p<p>.m3u8` on a
-  per-port-VLAN site. Copying the command from a Welland board page gives a
-  playlist that does not exist.
-- **`/static/` is dead on the default vhost.** That vhost sets
-  `root <static_dir>` and has no `location /static/`, so a request for
-  `/static/x` resolves to `<static_dir>/static/x` and 404s. The classic
-  templates work around it by loading their JavaScript and CSS from the site
-  root (`/dcws.js`, `/demos.js`, `/pib.css`) rather than from `STATIC_URL`. The
-  Tiny Tapeout vhost has the `alias` the default one is missing, which is why
-  the Commander embed and `board.js` load there.
-- **`pistat`'s ping view assumes the legacy names.** It derives the address by
-  slicing the digits off a `pi<N>` name and building `10.21.0.<100+N>`, so it
-  works only for hosts on the flat network under the old numbering. The
-  hyphenated per-site hostnames are not supported, and the site README says so.
-  The page's own JavaScript makes the same assumption: it builds `pi<N>` from
-  the switch port for both the WebSocket group and the ping URL.
-- **`pibdemos` is installed but not wired up.** It is absent from
-  `INSTALLED_APPS`, no urlconf includes it, and the infra role renders no nginx
-  location for it even though the app carries a `/demos/` include of its own.
-  Its README is still the brainstorm it started as ("Give the user some push
-  button candy", "boot micro python (no idea how they will interact with
-  it...)"), and the role file that would deploy it says only that the pip
-  install is handled elsewhere. The demo buttons work through the terminal, so
-  nothing is visibly broken; the app is just dead code with a README that reads
-  like a plan.
-- **Two READMEs are still the setuptools example.** `pibfpgas/README.md` and
-  `pibup/README.md` both read "This is a simple example package. You can use
-  Github-flavored Markdown to write your content."
-- **Templates still link to the retired wiki.** The board grid's "Get Started"
-  and "Behind the scenes" buttons point at `github.com/CarlFK/pici/wiki`, and
-  `tt.html`'s "Edit this page" link and its "Host" section point at the
-  monorepo's own paths, which no longer exist after the split.
-- **`tt.html` is hard-coded to one board.** The `tt` view is
-  `return one(request, 21, 'tt.html')` — port 21, literally. It predates
-  `ttsite`, which does the same job from the database.
-- **The board page has empty links.** Two entries under "Toolchains", for
-  OpenXC7 and for Vivado, have `href=""` and go nowhere.
-- **Two templates pull assets from another project's docs site.** `fpga.html`
-  and `tt.html` load jQuery, a stylesheet and a script from
-  `f4pga-examples.readthedocs.io`, so the pages depend on an unrelated
-  documentation build staying up and serving those exact paths.
-
-:::{todo}
-`fpgas.online-site`'s README is out of date on two points and nobody has
-decided which way to fix them (read 2026-09-03): it lists `pibdemos` as a live
-app, although it is in no `INSTALLED_APPS`, routed by neither `urls.py`, and
-given no nginx include by infra — the demo buttons work by typing into the
-WebSSH iframe (`demos.js`); and it names only `TTSITE_COMMANDER_VERSION`, while
-the code and the `ttsite` role carry a second `TTSITE_COMMANDER_LEGACY_VERSION`
-bundle (see [Deployment](webapp.md#deployment)). Either the README follows the code or
-the code follows the README. The four code faults listed above — the broken
-classic upload form, the unauthenticated `csrf_exempt` `/pistat/` views,
-`pibfpgas.views.one` looking boards up by port alone, and `fpga.html`'s
-hard-coded legacy `vlc .../live/pi<N>.m3u8` URL — are open the same way: fix
-them in `fpgas.online-site` or record that the classic site is frozen.
-:::
-
-## Sources
-
-fpgas.online-site, `main`:
-
-- [`README.md`](https://github.com/fpgas-online/fpgas.online-site/blob/main/README.md)
-  — the app table, the host split and `TTSITE_HOST`, the `ttsite_loadboards`
-  invocation and what `--prune` does, the `TTSITE_COMMANDER_VERSION` pin and the
-  "bundle not deployed" notice, the three daemon-proxy endpoints with their
-  status codes and the 256 KiB cap, the `refreshDesigns()` and 0.2.0 note, the
-  `pistat` ping legacy-hostname note, the deployment path `/srv/www/pib/`, and
-  the description of what the wheel ships and what `local_settings.py` is.
-- [`pib/settings.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pib/settings.py)
-  — `INSTALLED_APPS` (which does not contain `pibdemos`) and the middleware list
-  with `TTSiteHostMiddleware` first.
-- [`pib/urls.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pib/urls.py),
-  [`pibfpgas/src/pibfpgas/urls.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/urls.py),
-  [`pistat/src/pistat/urls.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pistat/src/pistat/urls.py),
-  [`pibup/src/pibup/urls.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibup/src/pibup/urls.py),
-  [`pibdemos/src/pibdemos/urls.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibdemos/src/pibdemos/urls.py)
-  and [`ttsite/src/ttsite/urls.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/ttsite/src/ttsite/urls.py)
-  — the URL map for both hosts, and the fact that nothing includes `pibdemos`.
-- [`pibfpgas/src/pibfpgas/views.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/views.py)
-  — the three views, the lookup by `port` alone, the port-as-board-id comment,
-  and `tt` calling `one` with a literal 21.
-- [`pibfpgas/src/pibfpgas/pis.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/pis.py)
-  — the `Pi` record, which has replaced `models.py`: the `(switch, port)`
-  identity parsed from a registered hostname, and the derived `hostname`, `ip`,
-  `ssh_port` and `stream_url` properties for both the flat and the
-  per-port-VLAN schemes.
-- [`pibfpgas/src/pibfpgas/templates/index.html`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/templates/index.html)
-  and [`fpga.html`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/templates/fpga.html)
-  — the card grid and its video element; the control, demo, camera, terminal,
-  upload, log and cable-colour blocks; the "Accessing directly" commands; the
-  empty toolchain hrefs; the wiki links; and the readthedocs assets.
-- [`pibfpgas/src/pibfpgas/static/demos.js`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/static/demos.js)
-  — the demo buttons sending commands into the terminal rather than to a view,
-  and the exact commands.
-- [`pistat/src/pistat/static/dcws.js`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pistat/src/pistat/static/dcws.js)
-  — which button calls which endpoint (`/snmp/toggle` for Reset, `/snmp/status`
-  for Check PoE, `/pistat/ping/pi<N>` for ping), the status check on connect,
-  and the automatic terminal reconnect and video reload.
-- [`pistat/src/pistat/views.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pistat/src/pistat/views.py),
-  [`routing.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pistat/src/pistat/routing.py)
-  and [`consumers.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pistat/src/pistat/consumers.py)
-  — the group fan-out, the humanising table, the ping loop with its
-  `10.21.0.<100+N>` derivation, and the WebSocket path.
-- [`pibup/src/pibup/views.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibup/src/pibup/views.py)
-  and [`forms.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibup/src/pibup/forms.py)
-  — the intended flow (model lookup by port, SFTP write into `Uploads`) and the
-  commented-out `run` field the view still reads, which is what breaks the POST.
-- [`pibdemos/src/pibdemos/views.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibdemos/src/pibdemos/views.py),
-  [`nginx/pibdemos.conf`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibdemos/nginx/pibdemos.conf)
-  and [`README.md`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibdemos/README.md)
-  — the ssh-based demo views, the unused `/demos/` location, and the brainstorm
-  README.
-- [`pibfpgas/README.md`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/README.md)
-  and [`pibup/README.md`](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibup/README.md)
-  — the two unedited example-package READMEs.
-- [`ttsite/src/ttsite/middleware.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/ttsite/src/ttsite/middleware.py)
-  — the host comparison and the `request.urlconf` switch.
-- [`ttsite/src/ttsite/views.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/ttsite/src/ttsite/views.py)
-  — the three board buckets, the per-board Commander flavour, the
-  `can_power_cycle` condition on switch 1, the status cache, and the 404/502
-  behaviour of the proxies.
-- [`ttsite/src/ttsite/docs_links.py`](https://github.com/fpgas-online/fpgas.online-site/blob/main/ttsite/src/ttsite/docs_links.py)
-  and the [`index.html`](https://github.com/fpgas-online/fpgas.online-site/blob/main/ttsite/src/ttsite/templates/ttsite/index.html),
-  [`board.html`](https://github.com/fpgas-online/fpgas.online-site/blob/main/ttsite/src/ttsite/templates/ttsite/board.html)
-  and [`docs.html`](https://github.com/fpgas-online/fpgas.online-site/blob/main/ttsite/src/ttsite/templates/ttsite/docs.html)
-  templates — the curated link sections, the "Be nice" text, the board page
-  furniture, the gallery and upload form with its 256 KiB cap, and the
-  "everyone sees the same board" note.
-- [`CLAUDE.md`](https://github.com/fpgas-online/fpgas.online-site/blob/main/CLAUDE.md)
-  — the app summaries and the deployment paragraph.
-
-fpgas.online-poe, `main`:
-
-- [`src/snmp_switch/urls.py`](https://github.com/fpgas-online/fpgas.online-poe/blob/main/src/snmp_switch/urls.py)
-  and [`views.py`](https://github.com/fpgas-online/fpgas.online-poe/blob/main/src/snmp_switch/views.py)
-  — the four power views and the `pistat` notification on every state change.
-
-fpgas.online-infra, `main`:
-
-- [`ansible/roles/site/tasks/main.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/tasks/main.yml)
-  — the include order of the role.
-- [`ansible/roles/site/tasks/fpgas-online-site.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/tasks/fpgas-online-site.yml)
-  — the two pip installs with `state: forcereinstall`, the app servers and
-  `channels-redis` in the same file, and the ordering rationale. The file's only
-  comment explains the restart notification, not the flag; why
-  `forcereinstall` is needed for a git requirement is this page's inference,
-  flagged as such above.
-- [`ansible/roles/site/tasks/django.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/tasks/django.yml)
-  — the directories, the copy of the project files out of the wheel and why,
-  `local_settings.py` created with `force: false`, the once-generated
-  `.secret_key` that Ansible never rotates, the `ALLOWED_HOSTS` and
-  `CSRF_TRUSTED_ORIGINS` derivations, the generated `manage.py`, and the
-  `migrate` / `collectstatic` / `loaddata` tasks with the fixture history. Which
-  tasks carry `notify: restart django services` and which do not is read off the
-  task list directly.
-- [`ansible/roles/site/tasks/nginx.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/tasks/nginx.yml)
-  and the [`templates/includes/`](https://github.com/fpgas-online/fpgas.online-infra/tree/main/ansible/roles/site/templates/includes)
-  files — the four location includes, the gunicorn socket, the daphne `/ws/`
-  proxy and the `/` to `/fpgas` redirect.
-- [`ansible/roles/site/tasks/fpgas-online-site.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/tasks/fpgas-online-site.yml)
-  and [`snmp.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/tasks/snmp.yml)
-  — the site and PoE packages installed in one `pip` task, so there are no
-  per-app task files any more (`snmp.yml` only populates `/etc/environment`).
-  [`pistat.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/tasks/pistat.yml)
-  installs redis and, on a gateway without per-port switches, the dnsmasq `send_stat.conf` hook. A per-port
-  gateway gets `lease-events.conf` instead: [What runs on a gateway, service by service](gateway/services.md).
-- [`ansible/roles/site/templates/vhost.conf.j2`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/site/templates/vhost.conf.j2)
-  and [`roles/ttsite/templates/vhost.conf.j2`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/ttsite/templates/vhost.conf.j2)
-  / [`ws-board.conf.j2`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/ttsite/templates/ws-board.conf.j2)
-  — the default vhost's bare `root` with no `/static/` location and no
-  `location /`, against the Tiny Tapeout vhost's `/static/` alias, `/ws/pistat/`,
-  `/api/`, `location /` catch-all and `client_max_body_size 1m`, plus the
-  generated per-board `location = /ws/board/<slug>/serial` proxies.
-- [`ansible/roles/ttsite/tasks/main.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/ttsite/tasks/main.yml),
-  [`boards.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/ttsite/tasks/boards.yml),
-  [`django.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/ttsite/tasks/django.yml),
-  [`embed.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/ttsite/tasks/embed.yml)
-  and [`nginx.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/ttsite/tasks/nginx.yml)
-  — the checksum assertion, the catalogue render and load, the `TTSITE_*` lines,
-  the bundle download and unpack including the legacy flavour, and the webroot
-  certificate flow.
-- [`ansible/roles/wssh/tasks/main.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/wssh/tasks/main.yml)
-  and its nginx include — webssh in its own venv behind a systemd socket, and
-  the `/wssh/` location.
-- [`ansible/roles/stream_server/tasks/main.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/stream_server/tasks/main.yml),
-  [`base.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/stream_server/tasks/base.yml),
-  [`back.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/stream_server/tasks/back.yml)
-  and the [`pib.conf.j2`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/stream_server/templates/pib.conf.j2)
-  / [`live-hls.conf.j2`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/stream_server/templates/live-hls.conf.j2)
-  templates — the RTMP modules, the single worker, the publish restriction, the
-  tmpfs `fstab` line, and the `/live` location with `no-cache`.
-- [`ansible/inventory/group_vars/all/site.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/group_vars/all/site.yml),
-  [`group_vars/all/ttsite.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/group_vars/all/ttsite.yml),
-  [`host_vars/fpgas.online.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/host_vars/fpgas.online.yml)
-  and [`host_vars/ps1.fpgas.online.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/host_vars/ps1.fpgas.online.yml)
-  — `django_dir`, `static_dir`, `django_project_name`, `ttsite_domain` and the
-  two `fixture_path` values.
-- [`docs/superpowers/runbooks/2026-08-23-tweed-web-deploy.md`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/runbooks/2026-08-23-tweed-web-deploy.md)
-  — the catalogue path from inventory to `ttsite_loadboards --prune`, the embed
-  version and SHA-256 pin, the Phase 2 rollout with embed 0.2.0, and the
-  `--tags django` rollback with `local_settings.py` never overwritten.
-
-fpgas.online-gw, `main`:
-
-- [`README.md`](https://github.com/fpgas-online/fpgas.online-gw/blob/main/README.md)
-  — the planned endpoints and event stream, the slug-to-address derivation
-  living only in the gateway, the `board-access` deployment sketch, and the
-  statement that the full API documentation lands with the `impl-api` branch.
-
-fpgas.online-cam, `main`:
-
-- [`README.md`](https://github.com/fpgas-online/fpgas.online-cam/blob/main/README.md)
-  — the capture scripts and the deb that feed the RTMP endpoint. It names the
-  `cam/pi` role for installation and lists `cam/stream-server` only among the
-  infra roles; the gateway-side behaviour above is from that role itself.

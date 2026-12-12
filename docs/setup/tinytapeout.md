@@ -236,16 +236,6 @@ and `bundle/VERSION`. CI lints, runs the index-derivation unit tests, runs the
 cocotb bench of every demo that has one, and builds the full bundle and a trial
 deb on every push.
 
-:::{todo}
-The design spec lists six demos plus a stretch goal (`tt_um_wokwi_example` and
-`tt_um_kianv_fpga` in addition to the five above), and describes the build as
-`tt_fpga.py harden` per demo. What shipped is the five designs above, built by
-the repository's own `tools/build.py` with the `tt-fpga-compiler` harness.
-Reconcile `docs/superpowers/specs/2026-08-22-tinytapeout-fpgas-online-design.md`
-§8 with `tinytapeout-fpga-demos/README.md`, or record that the spec is
-superseded there.
-:::
-
 ## The Commander fork
 
 The embedded Commander is `fpgas-online/tt-commander-app`, a fork of
@@ -325,16 +315,6 @@ newer, because the design gallery calls `refreshDesigns()` after a run or an
 upload. The download, the checksum pin and the static layout are under
 [Deployment](webapp.md#deployment).
 
-:::{todo}
-The fork's README documents only the `embed-vX.Y.Z` release line and does not
-mention the second, legacy embed bundle that the `ttsite` role also downloads
-and that the catalogue's `commander` key selects — see
-[Deployment](webapp.md#deployment). Meanwhile
-[Tiny Tapeout shuttles and their demo boards](../boards/tt-asic/overview/shuttles.md) still records the pre-2.x
-board as unsupported by the Commander pending that work. Confirm which is current and document the legacy
-bundle in `README.fpgas-online.md`, or drop it here.
-:::
-
 ## Rolling releases
 
 `fpgas-online-tt` and `fpgas-online-tt-demos` are rolling releases with no
@@ -346,96 +326,3 @@ pull into the repository, and how a Pi installs from it — are on
 [Packages](../packages.md). The Commander embed does not go through APT at all:
 it is a release tarball fetched by the infra role, pinned by version and SHA-256
 in the inventory.
-
-## Not yet implemented
-
-Phases 1 and 2 of the design spec — the ASIC boards end to end, then the
-FPGA emulation boards — have shipped. What has not:
-
-- **KianV boot-to-Linux.** The spec's phase 3 is a one-click boot of the KianV
-  RISC-V SoC with the Linux console shown in the Commander terminal, bridged
-  from the chip's UART by the demo board's controller. It needs a hardware spike
-  first — whether the pins land on a hardware UART or need a PIO one, and what
-  baud is achievable — before the sequence is encoded as a daemon task. Neither
-  `POST /kianv/boot` nor the fork's `kianv` kind exists yet, and both READMEs
-  say so.
-- **Verilog compiled on the Pi.** The spec reserves `POST /build` as later
-  work, taking Verilog instead of a finished bitstream. It needs an arm64 NFS
-  root, because oss-cad-suite only ships `linux-arm64`, and the root is still
-  built from an armhf image. The spec numbers this step inconsistently: §11
-  lists it under phase 4, while §5.3 and §7.3 still label it phase 2. Either
-  way it has not shipped.
-- **PMOD HAT features.** The spec's topology has each Pi carrying a PMOD HAT
-  alongside the USB link, explicitly reserved and unused by everything above.
-  Driving pins or capturing logic from the Pi is listed as later work.
-- **The gateway API.** A separate service is meant to take over the
-  slug-to-address derivation and the per-board pass-through so that no front end
-  touches the private network. It is planned, not deployed — see
-  [Gateway API](webapp.md#gateway-api).
-- **The transport abstraction upstream.** Offering the `SerialTransport` seam
-  back to `TinyTapeout/tt-commander-app` is listed as later work in the spec;
-  the fork is kept rebaseable on upstream for that reason.
-
-:::{todo}
-The design spec's own open items are still open: the KianV UART bridge spike,
-recording which demo-board revision and firmware version sits on each port in
-the catalogue, the heads-up to the Tiny Tapeout team about hosting a public
-Commander instance under their logo, and the armhf-versus-arm64 decision for the
-Pi root. Track them where they belong rather than in the spec.
-:::
-
-## Sources
-
-fpgas.online-infra, `main`:
-
-- [`docs/superpowers/specs/2026-08-22-tinytapeout-fpgas-online-design.md`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/specs/2026-08-22-tinytapeout-fpgas-online-design.md)
-  — the component diagram reproduced above, the addressing and camera-name
-  derivations, the "nginx and Django only" split of the gateway, the single-owner
-  bridge rule, the firewall rule that limits tcp/8765 to the gateway, the board
-  model's fields, the `--prune` seeding step, the power-cycle button on the board
-  page, the phasing, and the not-yet-implemented list including `POST /build`,
-  the PMOD HAT reservation and the open items.
-- [`ansible/roles/onpi/tasks/tt.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/onpi/tasks/tt.yml)
-  — the two packages installed at `state: latest`, that no catalogue goes into the Pi root (it was rendered from the
-  `ttsite` role's own template before), and `fpgas-tt.service` enabled only where the
-  site defines Tiny Tapeout boards.
-- [`ansible/inventory/host_vars/fpgas.online.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/host_vars/fpgas.online.yml)
-  — the shape of the `tt_boards` list only: which keys exist and what each one
-  is for. No values from that file are reproduced here; the boards themselves
-  are listed on the [Welland](../sites/welland.md) page.
-
-fpgas.online-tt, `main`:
-
-- [`README.md`](https://github.com/fpgas-online/fpgas.online-tt/blob/main/README.md)
-  (as packaged in `fpgas-online-tt` 0.0.post71, read on 6 October 2026)
-  — the device open and retry, the `WS /serial` fan-out with its 256 KiB
-  slow-client drop, the 1001 and 1011 close codes, the `/health` payload, how the
-  daemon learns what the board is from the boot check's report, the three FPGA
-  routes with their error shapes, that nothing writes to the demo board's
-  filesystem, the files left from before October 2026, the idle display, the
-  install commands, and the rolling-release description.
-
-tinytapeout-fpga-demos, `main`:
-
-- [`README.md`](https://github.com/fpgas-online/tinytapeout-fpga-demos/blob/main/README.md)
-  — the package and its install path, the current five-demo set, the per-demo
-  project layout, the harness and its origin, the yosys/nextpnr-ice40/icepack
-  commands, the `7E AA 99 7E` preamble check, `index.json` and `VERSION`, and
-  the CI jobs.
-
-tt-commander-app, `fpgas-online`:
-
-- [`README.fpgas-online.md`](https://github.com/fpgas-online/tt-commander-app/blob/fpgas-online/README.fpgas-online.md)
-  — the fork's branch layout, `mountCommander` and its handle, the options table
-  reproduced verbatim above, what the embed does and does not do to the host
-  page, the `fpga` kind's Config and Pinout behaviour, the wire protocol and
-  close codes, the reconnect back-off, the multi-viewer paragraph quoted above,
-  the one-widget-per-page rule, and the `embed-vX.Y.Z` releases 0.1.0 and 0.2.0.
-
-fpgas.online-site, `main`:
-
-- [`README.md`](https://github.com/fpgas-online/fpgas.online-site/blob/main/README.md)
-  — the `ttsite_loadboards` invocation, what `--prune` and `--allow-empty` do,
-  the `TTSITE_COMMANDER_VERSION` pin with its "bundle not deployed" notice and
-  the 0.2.0 floor for FPGA boards, and the three daemon-proxy endpoints. The
-  rest of that README is covered on [The web application](webapp.md).

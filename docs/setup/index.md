@@ -70,5 +70,3 @@ take that picture apart:
 - [The Tiny Tapeout stack](tinytapeout.md) — the `fpgas-tt` daemon, the board
   catalogue, the demo bitstreams and the Commander fork behind
   `tinytapeout.fpgas.online`.
-- [Verifying a deployment](verification.md) — what to change when adding
-  another device of a type the fleet already has, and how to prove it works.
