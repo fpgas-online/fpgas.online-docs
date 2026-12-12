@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You want to know which NeTV2 signal goes to which Raspberry Pi pin.**
 
-The NeTV2 stacks on the Pi's 40-pin header, so these connections are direct GPIO wires. The board's own pins are on [NeTV2 specifications](../overview/specifications.md).
+The NeTV2's 20-pin socket goes on pins 1 to 20 of the Pi's 40-pin header, so these connections are direct GPIO wires. The board's own pins are on [NeTV2 specifications](../overview/specifications.md).
 
 ## JTAG
 
@@ -34,7 +34,7 @@ Signal is the NeTV2's serial signal, FPGA pin its ball, and RPi GPIO and RPi hea
 
 ## Secondary UART on the PCIe hax pins
 
-Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are LVCMOS33. These pins give a second serial channel and are reachable only over the PCIe connector, so only on a Raspberry Pi 5.
+Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are LVCMOS33. These pins give a second serial channel. On a Raspberry Pi 5 they are reachable over the PCIe connector. They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8.
 
 | Signal | FPGA Pin | PCIe Hax Pin |
 | ------ | -------- | ------------ |

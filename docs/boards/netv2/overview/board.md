@@ -11,7 +11,7 @@ review: 2026-11-10
 
 Its pins and figures are on [NeTV2 specifications](specifications.md). Its wires are on [NeTV2 wiring to a Raspberry Pi](../setup/wiring.md). How a design reaches it is on [Programming a NeTV2](programming.md).
 
-The NeTV2 is a Xilinx Artix-7 video overlay and processing board produced by Alphamax (Kosagi). It stacks on a Raspberry Pi's 40-pin header. These pages cover it on a Raspberry Pi 3B+ and on a Raspberry Pi 5.
+The NeTV2 is a Xilinx Artix-7 video overlay and processing board produced by Alphamax (Kosagi). It stacks on the first 20 pins of a Raspberry Pi's 40-pin header. These pages cover it on a Raspberry Pi 3B+ and on a Raspberry Pi 5.
 
 :::{admonition} Figure to come
 :class: placeholder
@@ -26,10 +26,10 @@ The board carries these parts, each with its pins on [NeTV2 specifications](spec
 - An Artix-7 FPGA, an XC7A35T by default or an XC7A100T on the large variant.
 - 512 MB of DDR3 SDRAM on a 32-bit bus.
 - An Ethernet PHY with an RMII interface, for 100Base-T.
-- Two HDMI inputs and two HDMI outputs.
-- A full-size SD slot and a quad SPI flash.
-- Six user LEDs.
-- A PCIe connector for x1, x2 or x4.
+- Two HDMI inputs and two HDMI outputs. Three have a full-size (Type A) socket; output 1 has a micro (Type D) one.
+- A micro-SD slot and an 8 MB quad SPI flash.
+- Six user LEDs, as three pairs of a red and a green one.
+- A PCIe x4 card edge, which also works with x1 or x2.
 
 ## How it sits on its Raspberry Pi
 
