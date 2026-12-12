@@ -6,7 +6,8 @@
   "sha256": "59edfa33efa08d156b114d842a46d1f1941aadc5d1bbe121e6800c1f8f007fea",
   "copyright": "(C) 2024 Pat Deegan, Copyright (C) 2024 Tiny Tapeout",
   "licence": "Apache License 2.0",
-  "changed": "12 December 2026: only the outline, some parts and some of the printing are taken from it, redrawn in flat colours"
+  "changed": "12 December 2026: only the outline, some parts and some of the printing are taken from it, redrawn in flat colours",
+  "also": "this file also keeps the nets of some parts, for the tests"
  },
  "outline": [[156.0, 131.5], [62.5, 131.5], [61.72, 131.4], [61.0, 131.1], [60.38, 130.62], [59.9, 130.0],
    [59.6, 129.28], [59.5, 128.5], [59.5, 56.5], [59.6, 55.72], [59.9, 55.0], [60.38, 54.38], [61.0,
@@ -284,5 +285,35 @@
    2.0, 270.0, true], ["SPI CTRL", 67.7, 120.1, 8.5, 2.0, 270.0, true], ["SPI PER", 67.7, 97.5, 7.44,
    2.0, 270.0, true], ["TinyTapeout 06+", 80.1, 62.91, 22.95, 2.7, 0.0, false], ["ui_in", 86.54,
    122.4, 5.53, 1.5, 0.0, false], ["uio", 110.54, 122.4, 3.31, 1.5, 0.0, false], ["uo_out", 129.49,
-   122.4, 6.63, 1.5, 0.0, false], ["v2.1.0", 84.95, 70.2, 5.1, 1.0, 0.0, false]]
+   122.4, 6.63, 1.5, 0.0, false], ["v2.1.0", 84.95, 70.2, 5.1, 1.0, 0.0, false]],
+ "circuit": {
+  "SW1": {"1": "Net-(C1-Pad2)", "2": "+3V3"},
+  "SW2": {"1": "GND", "2": "Net-(R13-Pad1)"},
+  "SW3": {"1": "Net-(R14-Pad1)", "2": "boot_mode"},
+  "SW4": {"1": "Net-(R11-Pad2)", "2": "Net-(R10-Pad2)", "3": "Net-(R6-Pad2)", "4": "Net-(R5-Pad2)",
+   "5": "Net-(R4-Pad2)", "6": "Net-(R3-Pad2)", "7": "Net-(R2-Pad2)", "8": "Net-(R1-Pad2)",
+   "9": "ui_in7", "10": "ui_in6", "11": "ui_in5", "12": "ui_in4", "13": "ui_in3", "14": "ui_in2",
+   "15": "ui_in1", "16": "ui_in0"},
+  "D1": {"1": "GND", "2": "Net-(D1-A)"},
+  "D2": {"1": "GND", "2": "Net-(D2-A)"},
+  "D3": {"1": "Net-(D3-K)", "2": "Net-(D3-A)"},
+  "Q1": {"1": "Net-(Q1-G)", "2": "GND", "3": "Net-(D3-K)"},
+  "R18": {"1": "+3V3", "2": "Net-(D3-A)"},
+  "R50": {"1": "+1V8", "2": "Net-(Q1-G)"},
+  "R17": {"1": "+3V3", "2": "Net-(D2-A)"},
+  "R15": {"1": "+5V", "2": "Net-(D1-A)"},
+  "R11": {"1": "+3V3", "2": "Net-(R11-Pad2)"},
+  "R10": {"1": "+3V3", "2": "Net-(R10-Pad2)"},
+  "R6": {"1": "+3V3", "2": "Net-(R6-Pad2)"},
+  "R5": {"1": "+3V3", "2": "Net-(R5-Pad2)"},
+  "R4": {"1": "+3V3", "2": "Net-(R4-Pad2)"},
+  "R3": {"1": "+3V3", "2": "Net-(R3-Pad2)"},
+  "R2": {"1": "+3V3", "2": "Net-(R2-Pad2)"},
+  "R1": {"1": "+3V3", "2": "Net-(R1-Pad2)"},
+  "R14": {"1": "Net-(R14-Pad1)", "2": "GND"},
+  "R8": {"1": "+3V3", "2": "Net-(R13-Pad1)"},
+  "R13": {"1": "Net-(R13-Pad1)", "2": "~{project_rst}"},
+  "R7": {"1": "Net-(C1-Pad2)", "2": "GND"},
+  "R12": {"1": "project_clk", "2": "Net-(C1-Pad2)"}
+ }
 }

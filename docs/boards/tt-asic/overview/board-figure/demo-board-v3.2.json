@@ -6,7 +6,8 @@
   "sha256": "9374f5001465dd7ef4009351f0c3963d2cb3321e313f4bb7033535036c93753f",
   "copyright": "(C) 2025 Pat Deegan, (C) 2025 TinyTapeout",
   "licence": "Apache License 2.0",
-  "changed": "12 December 2026: only the outline, some parts and some of the printing are taken from it, redrawn in flat colours"
+  "changed": "12 December 2026: only the outline, some parts and some of the printing are taken from it, redrawn in flat colours",
+  "also": "this file also keeps the nets of some parts, for the tests"
  },
  "outline": [[70.2, 17.5], [148.8, 17.5], [149.63, 17.61], [150.4, 17.93], [151.06, 18.44], [151.57, 19.1],
    [151.89, 19.87], [152.0, 20.7], [152.0, 94.3], [151.89, 95.13], [151.57, 95.9], [151.06, 96.56],
@@ -300,5 +301,31 @@
    5.95, 1.0, 0.0, false], ["RUN", 149.53, 86.2, 3.06, 1.0, 0.0, true], ["Tiny Tapeout", 92.24,
    79.22, 24.48, 2.2, 0.0, false], ["USB", 145.6, 42.62, 1.91, 0.8, 0.0, false], ["ui_in", 90.83,
    89.78, 5.95, 1.2, 0.0, false], ["uio", 114.72, 89.78, 3.57, 1.2, 0.0, false], ["uo_out", 135.73,
-   89.78, 7.14, 1.2, 0.0, false], ["v3.2", 110.4, 82.6, 3.4, 1.0, 90.0, false]]
+   89.78, 7.14, 1.2, 0.0, false], ["v3.2", 110.4, 82.6, 3.4, 1.0, 90.0, false]],
+ "circuit": {
+  "SW1": {"1": "Net-(R3-Pad2)", "2": "Net-(R4-Pad2)", "3": "Net-(R5-Pad2)", "4": "Net-(R6-Pad2)",
+   "5": "Net-(R7-Pad2)", "6": "Net-(R8-Pad2)", "7": "Net-(R9-Pad2)", "8": "Net-(R10-Pad2)",
+   "9": "ui_in7", "10": "ui_in6", "11": "ui_in5", "12": "ui_in4", "13": "ui_in3", "14": "ui_in2",
+   "15": "ui_in1", "16": "ui_in0"},
+  "SW2": {"1": "Net-(R13-Pad1)", "2": "BOOT"},
+  "SW3": {"1": "man_clk", "2": "+3V3"},
+  "SW4": {"1": "GND", "2": "Net-(R19-Pad2)"},
+  "D3": {"1": "GND", "2": "Net-(D3-A)"},
+  "D4": {"1": "GND", "2": "Net-(D4-A)"},
+  "D5": {"1": "GND", "2": "Net-(D5-A)"},
+  "R60": {"1": "RPLED", "2": "Net-(D5-A)"},
+  "R18": {"1": "+3V3", "2": "Net-(D4-A)"},
+  "R17": {"1": "VBUS", "2": "Net-(D3-A)"},
+  "R19": {"1": "+3V3", "2": "Net-(R19-Pad2)"},
+  "R22": {"1": "Net-(R19-Pad2)", "2": "~{project_rst}"},
+  "R13": {"1": "Net-(R13-Pad1)", "2": "GND"},
+  "R3": {"1": "+3V3", "2": "Net-(R3-Pad2)"},
+  "R4": {"1": "+3V3", "2": "Net-(R4-Pad2)"},
+  "R5": {"1": "+3V3", "2": "Net-(R5-Pad2)"},
+  "R6": {"1": "+3V3", "2": "Net-(R6-Pad2)"},
+  "R7": {"1": "+3V3", "2": "Net-(R7-Pad2)"},
+  "R8": {"1": "+3V3", "2": "Net-(R8-Pad2)"},
+  "R9": {"1": "+3V3", "2": "Net-(R9-Pad2)"},
+  "R10": {"1": "+3V3", "2": "Net-(R10-Pad2)"}
+ }
 }

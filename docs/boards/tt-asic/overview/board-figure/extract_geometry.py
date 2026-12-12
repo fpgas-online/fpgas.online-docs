@@ -20,6 +20,7 @@ import kicad_layout as kicad  # noqa: E402
 DEMO = "https://github.com/TinyTapeout/tt-demo-pcb"
 BREAKOUT = "https://github.com/TinyTapeout/breakout-pcb"
 CHANGED = "12 December 2026: only the outline, some parts and some of the printing are taken from it, redrawn in flat colours"
+ALSO = "this file also keeps the nets of some parts, for the tests"
 
 SMALL = re.compile(r"(C|D|F|FB|L|R|U|Y)\d+")  # not a via, a fiducial, a solder bridge or a logo
 
@@ -30,6 +31,7 @@ SMALL = re.compile(r"(C|D|F|FB|L|R|U|Y)\d+")  # not a via, a fiducial, a solder 
 #           the levers of the DIP switches, the pin 1 mark of the display, the pins of a PMOD socket, two sockets in one
 #           footprint. The numbers are from that same drawing (the layer F.Fab of the footprint).
 # nets      the parts whose nets are kept, so that a test can tell one socket or switch from another
+# circuit   the parts that a test follows to their signals: the DIP switches, the buttons and the LEDs
 # words     the printing that the figure shows
 BOARDS = {
     "demo-board-v1.2.1": {
@@ -41,6 +43,7 @@ BOARDS = {
             "copyright": "(C) 2023, 2024 Pat Deegan, Copyright (C) 2024 Tiny Tapeout",
         },
         "nets": "J3 J5 J6 SW4",
+        "circuit": "SW1 SW2 SW3 SW4 D1 D2 D3 D4",
         "display": "U1",
         "named": "J15 U1 U4 U5 U6 U7 SW1 SW2 SW3 SW4 J3 J5 J6 J1 J2 J8 J17 J9 J10 J12 J13 J14 J16 J18 J4 "
         "MT1 MT2 MT3 MT4 D1 D2 D3 D4 Y1",
@@ -65,6 +68,7 @@ BOARDS = {
             "copyright": "(C) 2024 Pat Deegan, Copyright (C) 2024 Tiny Tapeout",
         },
         "nets": "J3 J5 J6 SW4",
+        "circuit": "SW1 SW2 SW3 SW4 D1 D2 D3",
         "display": "U1",
         "named": "J20 U1 U5 U6 SW1 SW2 SW3 SW4 J3 J5 J6 J1 J2 J8 J17 J9 J10 J12 J13 J14 J16 J18 J4 "
         "MT1 MT2 MT3 MT4 D1 D2 D3 Y1",
@@ -89,6 +93,7 @@ BOARDS = {
             "copyright": "(C) 2025 Pat Deegan, (C) 2025 TinyTapeout",
         },
         "nets": "J11 J12 J13 SW1",
+        "circuit": "SW1 SW2 SW3 SW4 D3 D4 D5",
         "display": "U2",
         "named": "J1 U2 U3 U4 SW1 SW2 SW3 SW4 J5 J11 J12 J13 J14 J16 J7 J8 J10 J9 J6 J4 MT1 MT2 D3 D4 D5 Y1 U1",
         "bodies": {
@@ -111,6 +116,7 @@ BOARDS = {
             "sha256": "8c83e4384137ed3aabdeda593b81c3b09d0b2a2ea77872eb6328e6221df82992",
             "copyright": "(C) 2025 Pat Deegan",
         },
+        "circuit": "D1 D3",
         "named": "U1 U2 D1 D3 J3 X1 TP5 TP6",
         "bodies": {},
         "words": "FabricFox FPGASIC|v2.0|iCE40UP5K|FPGA ASIC simulator|tinytapeout.com",
@@ -189,7 +195,7 @@ def geometry(board, spec):
     (left, top), _, (right, bottom), _ = kicad.extent(edge)
     lines = kicad.drawn(board, "F.SilkS", 0.15, 3)  # a layout can have some beside the board: they are left out
     lines = [line for line in lines if any(left < x < right and top < y < bottom for x, y in line)]
-    return {
+    out = {
         "source": spec["source"] | {"licence": "Apache License 2.0", "changed": CHANGED},
         "outline": edge,
         "parts": parts,
@@ -198,6 +204,10 @@ def geometry(board, spec):
         "printed shapes": kicad.filled(board, "F.SilkS"),
         "printed words": printing(board, spec["words"].split("|")),
     }
+    if "circuit" in spec:
+        out["source"]["also"] = ALSO
+        out["circuit"] = kicad.circuit(board, spec["circuit"].split())
+    return out
 
 
 if __name__ == "__main__":
