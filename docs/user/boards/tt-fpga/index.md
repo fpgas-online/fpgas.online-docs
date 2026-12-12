@@ -9,7 +9,7 @@ review: 2026-11-10
 
 - [A Tiny Tapeout FPGA demo board on fpgas.online](about.md): the board, and what its page offers.
 - [How to run a bundled design](run-design.md): a design from the board's list, running in a click.
-- [How to load your own bitstream](own-bitstream.md): your design, uploaded and loaded.
+- [How to run your own design](own-bitstream.md): from your Verilog to the board.
 - [The bundled designs](designs.md): each design, its inputs, its clock and its source.
 - [Tiny Tapeout FPGA demo board](../../../boards/tt-fpga/index.md), under Admin documentation: setting one up.
 

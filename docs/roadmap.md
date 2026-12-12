@@ -36,7 +36,7 @@ under [Sites](sites/index.md).
 ## Reaching a board
 
 - A board reached by `ssh` under its own name, with no port number: [infra issue #191](https://github.com/fpgas-online/fpgas.online-infra/issues/191).
-- A board reached directly over IPv6: [infra issue #222](https://github.com/fpgas-online/fpgas.online-infra/issues/222).
+- A board reached directly over IPv6: [infra issue #188](https://github.com/fpgas-online/fpgas.online-infra/issues/188).
 - Exclusive use of a board for an automated system, through an API: [api issue #1](https://github.com/fpgas-online/fpgas.online-api/issues/1).
 - One front page for every site: [todo issue #13](https://github.com/fpgas-online/todo/issues/13).
 

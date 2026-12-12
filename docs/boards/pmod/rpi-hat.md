@@ -110,7 +110,7 @@ The Parameter column names an electrical property and the Value column gives it.
 | Logic voltage             | 3.3V (supplied by RPi's 3.3V rail)      |
 | Max current per GPIO pin  | 16 mA (RPi BCM2835/BCM2711 limit)       |
 | Total GPIO current budget | ~50 mA across all pins (RPi limitation) |
-| VCC on PMOD connectors    | 3.3V (from RPi 3.3V rail)               |
+| VCC on PMOD connectors    | 3.3V (the HAT's 3.3V rail)              |
 | Input threshold (low)     | ~0.8V                                   |
 | Input threshold (high)    | ~1.3V                                   |
 
@@ -134,7 +134,7 @@ Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same
 | JB       | JB      | **BIDIR** (`uio`)       |
 | JC       | JC      | **OUTPUT** (`uo_out`)   |
 
-The Arty A7 uses 12-pin PMOD cables. The ribbons of a Tiny Tapeout board have to leave pins 6 and 12 free: [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling) has a figure of them, with the ports of the HAT and pin 1 of each.
+The ribbons leave pins 6 and 12 free, so that they do not join the 3.3 V supplies of the two boards. Figures with the ports of the HAT and pin 1 of each are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and on [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling) of a Tiny Tapeout board.
 
 Pin 1 to pin 1 is the design, not a guarantee for any individual cable. The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. Arty JC pins 1 and 2 read in the reverse of the documented order there, which follows the Arty's connector and not a cable.
 

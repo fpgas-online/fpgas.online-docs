@@ -70,6 +70,7 @@
   "boards/netv2": "boards/netv2/index",
   "boards/netv2#installing-the-netv2-packages": "boards/netv2/setup/packages#installing-the-netv2-packages",
   "boards/fomu-evt": "boards/fomu-evt/index",
+  "boards/fomu-evt/checks/stop-serial-console": "boards/fomu-evt/setup/pi-settings",
   "boards/fomu-evt#installing-the-fomu-packages": "boards/fomu-evt/setup/packages#installing-the-fomu-packages",
   "boards/tt-asic": "boards/tt-asic/index",
   "boards/tt-fpga": "boards/tt-fpga/index",
