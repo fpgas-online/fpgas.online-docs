@@ -961,9 +961,15 @@ def chapter_name(title: str) -> str:
 
 def first_words(text: str, most: int = 12) -> str:
     """The first words of a step, to name it: its first clause without the step's number, at most most words,
-    and with a small first letter unless the first word is a name like "P1" or "GND"."""
+    and with a small first letter unless the first word is a name like "P1" or "GND". A clause of one or two words
+    before a comma says too little ("GND, TCK, TDO, ..."): the clauses after it go with it, up to three words."""
     text = re.sub(r"^\d+\.\s+", "", " ".join(text.split()))
-    words = re.split(r"[,;:]|\.(?:\s|$)", text, maxsplit=1)[0].split()
+    clauses = re.split(r"[;:]|\.(?:\s|$)", text, maxsplit=1)[0].split(",")
+    words = clauses[0].split()
+    for clause in clauses[1:]:
+        if len(words) >= 3 or not words:
+            break
+        words = [*words[:-1], words[-1] + ",", *clause.split()]
     said = " ".join(words[:most]) + ("\u2026" if len(words) > most else "")
     if words and not any(c.isupper() or c.isdigit() for c in words[0][1:]):
         said = said[:1].lower() + said[1:]
@@ -1329,7 +1335,7 @@ def check_steps(sheets: list[str], page: str) -> list[str]:
             for count, end in enumerate(tail.find_all("span", class_="step-mark"), 1):
                 sheet = sheet_of(end)
                 if sheet != last:
-                    problems.append(f"{name}: paragraph {count} kept after its last picture (on sheet {last}) "
+                    problems.append(f"{name}: paragraph or list {count} kept after its last picture (on sheet {last}) "
                                     f"ends on sheet {sheet}: \u201c{first_words(visible(end.parent.get_text(' ')))}\u201d")
     return problems
 

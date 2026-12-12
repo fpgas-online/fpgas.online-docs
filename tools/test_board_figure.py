@@ -41,6 +41,10 @@ class Places(unittest.TestCase):
         box = ElementTree.fromstring(view().box((35, 23), (5, 2), "red"))
         self.assertEqual([box.get(k) for k in ("x", "y", "width", "height")], ["60", "58", "20", "8"])
 
+    def test_several_polygons_are_one_element(self):
+        square = [(25, 20), (26, 20), (26, 21)]
+        self.assertEqual(view().several([square, square], "red").count("M30,50L34,50L34,54Z"), 2)
+
 
 class Callouts(unittest.TestCase):
     MARKS = {"A": ("USB", (30, 25), None), "B": ("LED", (50, 25), (60, 25)), "C": ("pads", (80, 25), None)}

@@ -27,7 +27,7 @@ Parameter names the figure, and Value gives it.
 | Controller | RP2350B (on demo PCB) |
 | USB | USB-C (via the controller) |
 | Display | 7-segment LED display |
-| DIP switches | Configuration switches |
+| DIP switches | 8, on the `ui_in` pins |
 | PMOD headers | 3 (2x standard PMOD following the Digilent spec, and the bidirectional `uio` one) |
 | I/O voltage | 3.3V |
 
@@ -108,6 +108,7 @@ Item names the property and Value gives it.
 |------|-------|
 | Connected to | the `ui_in` pins |
 | Use | manual input to the FPGA design during development and testing |
+| On | lever down, towards the board, as the arrow at **ON** on the switch shows; it drives the input high |
 
 ## Programming interface
 

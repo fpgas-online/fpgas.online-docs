@@ -1,7 +1,10 @@
+import io
 import json
 import sys
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import check_links as c  # noqa: E402
@@ -171,6 +174,52 @@ class AskGitHub(unittest.TestCase):
         result = c.verdict("https://github.com/fpgas-online/x", a.get, a.sleep)
         self.assertTrue(result.startswith("broken (GitHub API gave no answer"), result)
         self.assertIn("502, 500, 503, 500", result)
+
+    def test_a_branch_with_a_slash_in_its_name_works(self):
+        a = Answers("404", "404", "200")
+        self.assertEqual(c.verdict("https://github.com/fpgas-online/x/blob/fix/a/docs/y.md#L3", a.get, a.sleep), "ok")
+        self.assertEqual(a.paths, [
+            "repos/fpgas-online/x/contents/a/docs/y.md?ref=fix",
+            "repos/fpgas-online/x/contents/docs/y.md?ref=fix/a",
+            "repos/fpgas-online/x/contents/y.md?ref=fix/a/docs",
+        ])
+        a = Answers("404", "200")
+        self.assertEqual(c.verdict("https://github.com/fpgas-online/x/tree/fix/a", a.get, a.sleep), "ok")
+        self.assertEqual(a.paths[1], "repos/fpgas-online/x/contents/?ref=fix/a")
+
+    def test_a_removed_file_is_broken_under_every_reading_of_its_branch(self):
+        a = Answers("404", "404")
+        result = c.verdict("https://github.com/fpgas-online/x/blob/main/docs/y.md", a.get, a.sleep)
+        self.assertEqual(result, "broken (GitHub API 404 for repos/fpgas-online/x/contents/docs/y.md?ref=main)")
+        self.assertEqual(len(a.paths), 2)
+        self.assertEqual(c.longer_refs("https://github.com/fpgas-online/x/blob/main/y.md"), [])
+        self.assertEqual(c.longer_refs("https://github.com/fpgas-online/x/issues/4"), [])
+        self.assertEqual(c.longer_refs("https://github.com/fpgas-online"), [])
+
+    def test_the_run_stops_asking_once_the_api_is_silent(self):
+        lines = "\n".join(line(f"https://github.com/fpgas-online/x/issues/{n}", info="500 Server Error") for n in (1, 2, 3))
+        a = Answers("200", "500", "500", "500", "500")
+        with mock.patch.object(c.Path, "read_text", return_value=lines), mock.patch("sys.stdout", io.StringIO()) as out:
+            self.assertEqual(c.main(["check_links.py", "output.json"], a.get, a.sleep), 1)
+        self.assertEqual(len(a.paths), 5)  # the third link is not asked
+        self.assertIn("issues/3 (500 Server Error); broken (not asked", out.getvalue())
+        self.assertIn("2 broken link(s)", out.getvalue())
+
+    def test_fetch_gives_the_status_or_no_answer_and_sends_the_token(self):
+        error = lambda code: urllib.error.HTTPError("u", code, "", {}, None)  # noqa: E731
+        answer = mock.MagicMock()
+        answer.__enter__.return_value.status = 200
+        for given, wanted in (
+            (answer, "200"), (error(404), "404"), (error(500), "500"),
+            (urllib.error.URLError("no route"), "no answer (<urlopen error no route>)"),
+            (TimeoutError("timed out"), "no answer (timed out)"),
+        ):
+            with mock.patch.object(c.urllib.request, "urlopen", side_effect=[given]) as urlopen:
+                self.assertEqual(c.fetch("repos/fpgas-online/x", "a-token"), wanted)
+            request = urlopen.call_args.args[0]
+            self.assertEqual(request.full_url, "https://api.github.com/repos/fpgas-online/x")
+            self.assertEqual(request.get_header("Authorization"), "Bearer a-token")
+            self.assertEqual(urlopen.call_args.kwargs, {"timeout": 30})
 
     def test_any_other_answer_stops_the_run_and_never_counts_as_working(self):
         for status in ("401", "403", "301", "422"):
