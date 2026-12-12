@@ -67,13 +67,37 @@ class NeTV2Programming(unittest.TestCase):
                     for c, d in zip(other, other[1:]):
                         self.assertFalse(crosses(a, b, c, d), f"{a}{b} and {c}{d}")
 
-    def test_the_tools_are_those_of_the_page(self):
-        page = (NETV2 / "overview" / "programming.md").read_text()
-        for contents in self.figure.files().values():
-            words = " ".join(re.findall(r">([^<]+)</text>", contents))
-            for tool in ("openFPGALoader", "OpenOCD", "libgpiod", "rp1pio", "bcm2835gpio", "PCIe"):
-                self.assertIn(tool, words)
-                self.assertIn(tool, page)
+    def test_each_pi_has_the_tool_of_its_page(self):
+        """By hand: the command of the load page. The check: the prose of the figure's page."""
+        hand, check = {}, {}
+        for title, cards in self.figure.TOOLS:
+            for who, first, tool, how in cards:
+                (hand if who.startswith("by hand") else check)[title] = (tool, how.split()[1], first)
+        for title, name in (("Raspberry Pi 3 or 4", "load-pi-3b-plus.md"), ("Raspberry Pi 5", "load-pi-5.md")):
+            page = (NETV2 / "setup" / name).read_text()
+            tool, cable, first = hand[title]
+            self.assertRegex(page, rf"\n\d\. [^\n]*`sudo {tool} --cable {cable} ", name)
+            self.assertEqual(bool(first), bool(re.search(r"\n\d\. [^\n]*detach", page)), name)
+            self.assertIsNone(check[title][2], "the check detaches nothing")
+        page = " ".join((NETV2 / "overview" / "programming.md").read_text().split())
+        for title, tool, how in (
+            ("a Raspberry Pi 3 or 4", "OpenOCD", "bcm2835gpio"),
+            ("a Raspberry Pi 5 the check", "openFPGALoader", "rp1pio"),
+        ):
+            self.assertRegex(page, rf"{title}[^#]{{0,60}}{tool} with the `{how}`")
+            self.assertEqual(check[title.split(" ", 1)[1].removesuffix(" the check")][:2], (tool, how))
+
+    def test_the_alt_text_names_the_wires_and_is_the_same_in_both_themes(self):
+        one, other = re.findall(r"^:alt: (.+)$", (NETV2 / "overview" / "programming.md").read_text(), re.M)
+        self.assertEqual(one, other)
+        said = re.findall(r"(\w+) on (GPIO\d+), pin (\d+)", one)
+        self.assertEqual(said, [(w.signal, w.gpio, str(w.pin)) for w in self.figure.jtag()])
+
+    def test_the_words_of_a_card_stay_inside_it(self):
+        for _, cards in self.figure.TOOLS:
+            for who, first, tool, how in cards:
+                for text, size, room in ((who, 13, 20), (first or "", 13, 26), (tool, 16, 20), (how, 13, 20)):
+                    self.assertLess(0.68 * size * len(text), self.figure.COLUMN - room - 8, text)
 
     def test_the_words_stay_inside_the_sheet(self):
         """A letter of the font is about 0.6 of its size wide, a bold one 0.7."""

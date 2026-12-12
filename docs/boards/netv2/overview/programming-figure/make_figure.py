@@ -39,27 +39,28 @@ PALETTE = bf.PALETTE | {
     "SRST": ("#6a6f76", "#9aa1aa"),
     "on signal": ("#ffffff", "#131416"),
 }
-# column: (title, the step before a load or None, [(who loads, the tool, how it drives the pins)])
+# column: (title, [(who loads, what has to be done first or None, the tool, how it drives the pins)])
 TOOLS = [
     (
         "Raspberry Pi 3 or 4",
-        None,
         [
-            ("by hand, on a Pi 3B+", "openFPGALoader", "cable libgpiod"),
-            ("the check on the host", "OpenOCD", "adapter bcm2835gpio"),
+            ("by hand, on a Pi 3B+", None, "openFPGALoader", "cable libgpiod"),
+            ("the check, to load", None, "OpenOCD", "adapter bcm2835gpio"),
         ],
     ),
     (
         "Raspberry Pi 5",
-        "first detach the PCIe endpoint",
-        [("by hand, and the check", "openFPGALoader", "cable rp1pio")],
+        [
+            ("by hand", "first detach it from PCIe", "openFPGALoader", "cable rp1pio"),
+            ("the check, to load", None, "openFPGALoader", "cable rp1pio"),
+        ],
     ),
 ]
-WIDTH, HEIGHT = 560, 658
+WIDTH, HEIGHT = 560, 694
 COLUMN, GAP = 262, 12  # the width of a column of tools, and between the two
-HEADER_TOP, PITCH, LEFT = 326, 50, 55  # the Pi's header: the y of its outer row, pin to pin, the x of pin 1
-TILES_TOP, TILE = 486, (76, 40)  # the JTAG signals
-BOARD_TOP = 574
+HEADER_TOP, PITCH, LEFT = 362, 50, 55  # the Pi's header: the y of its outer row, pin to pin, the x of pin 1
+TILES_TOP, TILE = 522, (76, 40)  # the JTAG signals
+BOARD_TOP = 610
 
 
 class Wire(NamedTuple):
@@ -94,8 +95,8 @@ def path_of(wire, index):
     x, y = pin_at(wire.pin)
     to, end = tile_at(index)
     if wire.pin % 2:
-        return [(x, y), (x, 400), (to, 440), (to, end)]
-    return [(x, y), (x + PITCH / 2, y + 17), (x + PITCH / 2, 400), (to, 440), (to, end)]  # between two lower pins
+        return [(x, y), (x, 436), (to, 476), (to, end)]
+    return [(x, y), (x + PITCH / 2, y + 17), (x + PITCH / 2, 436), (to, 476), (to, end)]  # between two lower pins
 
 
 def box(x, y, wide, high, fill, edge, round_=6):
@@ -124,30 +125,29 @@ def layer(y, name, what, ink):
 
 def tools(ink):
     out = layer(16, "Tool", "what you or the check runs on the Pi", ink)
-    for i, (title, first, cards) in enumerate(TOOLS):
+    for i, (title, cards) in enumerate(TOOLS):
         x, middle = 12 + i * (COLUMN + GAP), 12 + i * (COLUMN + GAP) + COLUMN / 2
         out += [
-            box(x, 34, COLUMN, 208, ink["paper"], ink["card edge"], 10),
+            box(x, 34, COLUMN, 244, ink["paper"], ink["card edge"], 10),
             bf.words(middle, 54, title, 15, ink["words"]),
         ]
         y = 72
-        if first:
-            out.append(box(x + 10, y, COLUMN - 20, 30, ink["warning"], ink["warning edge"]))
-            out.append(bf.words(middle, y + 15, first, 13, ink["words"]))
-            out.append(arrow(middle, y + 31, y + 50, ink["card edge"]))
-            y += 52
-        for who, tool, how in cards:
-            out.append(box(x + 10, y, COLUMN - 20, 74, ink["card"], ink["card edge"]))
-            out.append(bf.words(middle, y + 14, who, 12, ink["note"]))
-            out.append(bf.words(middle, y + 36, tool, 16, ink["words"]))
-            out.append(bf.words(middle, y + 58, how, 13, ink["words"], bold=False))
-            y += 84
-        out.append(arrow(middle, 243, 266, ink["card edge"]))
+        for who, first, tool, how in cards:
+            high = 112 if first else 76
+            out.append(box(x + 10, y, COLUMN - 20, high, ink["card"], ink["card edge"]))
+            out.append(bf.words(middle, y + 15, who, 13, ink["note"]))
+            if first:
+                out.append(box(x + 17, y + 28, COLUMN - 34, 28, ink["warning"], ink["warning edge"]))
+                out.append(bf.words(middle, y + 42, first, 13, ink["words"]))
+            out.append(bf.words(middle, y + high - 38, tool, 16, ink["words"]))
+            out.append(bf.words(middle, y + high - 16, how, 13, ink["words"], bold=False))
+            y += high + 10
+        out.append(arrow(middle, 279, 302, ink["card edge"]))
     return out
 
 
 def header(ink, wires):
-    out = layer(282, "Connection", "pins 1 to 20 of the Pi's 40-pin header, from above", ink)
+    out = layer(318, "Connection", "pins 1 to 20 of the Pi's 40-pin header, from above", ink)
     out.append(box(12, HEADER_TOP - 26, WIDTH - 24, 86, ink["Pi"], ink["Pi edge"], 10))
     out.append(box(LEFT - 22, HEADER_TOP - 18, PITCH * 9 + 44, 70, ink["body"], ink["metal"], 4))
     for i, wire in enumerate(wires):
@@ -165,8 +165,8 @@ def header(ink, wires):
         out.append(bf.words(x, y, str(pin), 12, ink["on signal"] if pin in used else ink["metal"]))
     for i, wire in enumerate(wires):
         x, _ = tile_at(i)
-        out.append(box(x - 33, 444, 66, 22, ink["paper"], ink["paper"], 3))
-        out.append(bf.words(x, 455, wire.gpio, 13, ink["words"]))
+        out.append(box(x - 33, 480, 66, 22, ink["paper"], ink["paper"], 3))
+        out.append(bf.words(x, 491, wire.gpio, 13, ink["words"]))
     return out
 
 
@@ -193,7 +193,7 @@ def board(ink):
         bf.words(
             12,
             BOARD_TOP + 72,
-            "An arrow points the way the signal goes: TDO is the FPGA's answer.",
+            "Four signals go to the FPGA. TDO is its answer.",
             13,
             ink["note"],
             "start",
