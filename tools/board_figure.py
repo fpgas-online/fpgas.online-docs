@@ -71,6 +71,11 @@ class View:
     def polygon(self, points, fill, more=""):
         return f'<polygon points="{self.points(points)}" fill="{fill}"{more}/>'
 
+    def several(self, polygons, fill, more=""):
+        """Polygons of one colour as one element, such as the pads of a chip."""
+        path = "".join("M" + self.points(points).replace(" ", "L") + "Z" for points in polygons)
+        return f'<path d="{path}" fill="{fill}"{more}/>'
+
     def line(self, points, stroke, width, more=""):
         """An open line through the points; `width` is in drawing units."""
         path = self.points(points)
