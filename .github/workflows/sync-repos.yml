@@ -19,8 +19,9 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
-  # to start docs.yml on the pull request's branch
+  # to start docs.yml on the pull request's branch, and to show on the pull request that it has not ended
   actions: write
+  statuses: write
 
 concurrency:
   group: sync-repos
@@ -93,6 +94,8 @@ jobs:
       # so the pull request would have no checks. A workflow_dispatch run may be started with that token. Its
       # check is on the branch's head commit, which is the pull request's. Asked of that commit and not of what the
       # step above did, so that a start that failed is tried again the next day, when nothing has changed.
+      # GitHub does not list that check on the pull request, so a commit status says it there: pending from here on, and
+      # the result from the last job of docs.yml.
       - name: Start the pull request's checks
         id: checks
         if: steps.pr.outputs.pull-request-number
@@ -102,7 +105,10 @@ jobs:
         run: |
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/docs.yml/runs?event=workflow_dispatch&head_sha=${HEAD:?}" --jq .total_count)
           echo "commit $HEAD has $runs runs of docs.yml"
-          if [ "$runs" = 0 ]; then gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref sync/repos; fi
+          if [ "$runs" = 0 ]; then
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f context="build (started by the sync)" -f state=pending -f description="waiting for docs.yml"
+            gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref sync/repos
+          fi
 
       # The published pages stay old for as long as the pull request waits, and nothing else says so.
       - name: Fail the run when the pull request has waited two days

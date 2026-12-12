@@ -55,3 +55,21 @@ jobs:
         with:
           name: html
           path: docs/_build/html
+
+  # A run started by workflow_dispatch has its check on the commit, but GitHub does not list that check on the pull
+  # request: one that does not build would look green there. It does list a commit status. sync-repos.yml sets the same
+  # one to pending before it starts the run.
+  report:
+    needs: build
+    if: always() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.build.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$RESULT" = success ]; then state=success; else state=failure; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f context="build (started by the sync)" -f state="$state" -f description="build: $RESULT" -f target_url="$RUN_URL"
