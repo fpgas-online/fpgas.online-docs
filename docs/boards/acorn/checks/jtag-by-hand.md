@@ -27,8 +27,7 @@ On a CLE-101 do steps 2 and 3 only. The load of step 4 takes that card off the P
 
 1. On the Pi, detach the card's PCIe endpoint, so that the load cannot remove it under the host ([why](jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load)); `lspci` no longer lists the card.
 
-   ```console
-   $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
+   ```{include} ../inc/detach-pi5.inc
    ```
 
 2. On the Pi, make sure `gpiochip0` is the header's GPIO chip, because the `libgpiod` cable opens `/dev/gpiochip0`.

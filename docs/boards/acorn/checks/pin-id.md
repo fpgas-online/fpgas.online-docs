@@ -47,8 +47,12 @@ This procedure is waiting for its run: [test-designs issue #229](https://github.
    ([why](jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load)). Link the header's GPIO chip as
    `gpiochip0`, because the `libgpiod` cable opens `gpiochip0`. The link stays afterwards: the Acorn tools expect it.
 
+   ```{include} ../inc/detach-pi5.inc
+   ```
+
+   Then look at the header's GPIO chip:
+
    ```console
-   $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
    $ sudo gpiodetect
    $ ls -l /dev/gpiochip0
    ```

@@ -37,8 +37,7 @@ The boot check does the reading part by itself (`pcie-link`, `pcie-bar0`): [Acor
 
 2. On the Pi, detach the card's PCIe endpoint before any JTAG load ([why](jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load)); the card no longer shows in `lspci`.
 
-   ```console
-   $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
+   ```{include} ../inc/detach-pi5.inc
    ```
 
 3. On the Pi, make sure `gpiochip0` is the header's GPIO chip, because the `libgpiod` cable opens `gpiochip0`.

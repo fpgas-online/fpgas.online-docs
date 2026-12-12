@@ -39,8 +39,7 @@ This procedure is waiting for its run: [test-designs issue #230](https://github.
 
 2. On the Pi, detach the card's PCIe endpoint, as before every JTAG load ([why](jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load)); the card no longer shows in `lspci`.
 
-   ```console
-   $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
+   ```{include} ../inc/detach-pi5.inc
    ```
 
 3. On the Pi, make sure `gpiochip0` is the header's GPIO chip, because the `libgpiod` cable opens `gpiochip0`.
