@@ -58,7 +58,8 @@ than the fpgas.online one are in service:
 - **The vendor (RHS Research) XDMA sample image** (`10ee:7011`): x4-capable, two
   BARs, also not LiteX.
 
-A board on either needs the fpgas.online Acorn design loaded into SRAM over JTAG before its flash can be written.
+A CLE-215+ on either needs the fpgas.online Acorn design loaded into SRAM over JTAG before its flash can be written
+through PCIe. On a CLE-101 in a Raspberry Pi 5 that way does not work ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
 A board whose JTAG does not answer cannot be moved off it.
 
 ## SPI flash layout

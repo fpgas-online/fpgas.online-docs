@@ -9,7 +9,11 @@ review: 2026-11-10
 
 **You have an Acorn on a Raspberry Pi 5 and want to load the fpgas.online design and bring the card back.**
 
-The boot check does the reading part by itself (`pcie-link`, `pcie-bar0`): [Acorn tests and their wires on a Raspberry Pi 5](rpi-5-tests.md). The design is built for the CLE-215+, the CLE-215 and the CLE-101. On a Compute Blade the addresses and the way back differ: [How to check an Acorn's PCIe link by hand on a Compute Blade](pcie-by-hand-compute-blade.md).
+:::{important}
+**On a CLE-101, do step 1 only.** It shows which image the card runs, and loads nothing. After the load of step 4 the card does not come back on the bus. On the CLE-101 tried on a Pi 5, the design linked only when the FPGA started it from flash ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
+:::
+
+The boot check does the reading part by itself (`pcie-link`, `pcie-bar0`): [Acorn tests and their wires on a Raspberry Pi 5](rpi-5-tests.md). On a Compute Blade the addresses and the way back differ: [How to check an Acorn's PCIe link by hand on a Compute Blade](pcie-by-hand-compute-blade.md).
 
 ## What you need
 
@@ -46,7 +50,10 @@ The boot check does the reading part by itself (`pcie-link`, `pcie-bar0`): [Acor
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 $SOC
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
+
+   `openFPGALoader` leaves the JTAG pins driven; the second line makes them inputs again.
 
 5. On the Pi, rescan the bus; the link is up the moment the load finishes, so the rescan enumerates the card.
 
@@ -72,16 +79,24 @@ Xilinx Corporation Device [10ee:7021]
 
 - **The Acorn is not in step 1:** the M.2 card or the HAT's FPC cable is loose; reseat both and read `dmesg | grep -i pci`.
 - **The Pi reboots or SSH drops during the load:** the endpoint was still enumerated; detach it (step 2) before every load.
-- **Step 6 shows nothing:** the card did not link; re-probe the slot's root complex with the lines below, then run step 6 again.
-- **`bind` fails with `No such device`, and the driver logs `link down`:** the link was down, so the root port `0001:00:00.0` is gone. Load a design that links (or `openFPGALoader --reset`), then `bind` again.
+- **You loaded a CLE-101 and step 6 shows nothing:** the card is off the bus, as the top of this page says. Step 2 must have detached it before the load. Then run the first block below, which loads the FPGA from its flash again, and after it the re-probe. The card then shows the ID it had in step 1.
+- **Step 6 shows nothing on another card:** the card did not link; re-probe the slot's root complex with the second block below, then run step 6 again.
+- **`bind` fails with `No such device`, and the driver logs `link down`:** the link was down, so the root port `0001:00:00.0` is gone. Run the first block below, then only the `bind` line of the second.
 - **The card still does not link:** check that the build's I/O report has the lane on B10 and B6.
 
-The re-probe finds the platform device behind the slot, `1000110000.pcie`, then unbinds and binds it. `lspci -nn -s 0001:01:00.0` then shows the card:
+Load the FPGA from its flash again, and make the JTAG pins inputs. Do this only while `lspci` does not show the card: a
+reset under a card that is on the bus reboots the Pi.
 
 ```console
-$ RC=$(readlink -f /sys/bus/pci/devices/0001:00:00.0 | grep -o '[0-9a-f]*\.pcie')
-$ echo $RC | sudo tee /sys/bus/platform/drivers/brcm-pcie/unbind
-$ echo $RC | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind
+$ openFPGALoader --cable libgpiod --pins 10:9:11:8 --reset
+$ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
+```
+
+Re-probe the slot. `1000110000.pcie` is the root complex behind the M.2 HAT on every Pi 5.
+
+```console
+$ echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/unbind
+$ echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind
 $ lspci -nn -s 0001:01:00.0
 0001:01:00.0 Memory controller [0580]: Xilinx Corporation Device [10ee:7021]
 ```
