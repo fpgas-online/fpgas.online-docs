@@ -41,8 +41,16 @@ serial number. It leads to that board wherever it is plugged in.
 
 The page has the board's title, a tag for its kind, a link "<shuttle> chip page", and a status pill such as
 "board present · 1 viewer". It has a **Power-cycle board** button, which asks "Power-cycle this board? Anyone else using
-it will be interrupted.", and a **Reset video** button. The camera sits beside the Tiny Tapeout Commander. Below are
-"About this board" and a "Status log".
+it will be interrupted.", a **Reset video** button and a **Ping** button. The camera sits beside the Tiny Tapeout
+Commander.
+
+Below them are:
+
+- **About this board**: the demo board's revision, the USB serial number and the boot check.
+- **Useful links**: Tiny Tapeout's guides and pinouts.
+- **Accessing directly**: the camera's address for your own player, and the command for
+  [your own ssh client](../../own-ssh-client.md).
+- **Status log**: the Pi's boot messages, and the answers to Ping and Power-cycle board.
 
 The Commander has four tabs: **Config**, **Interact**, **Pinout** and **REPL**. Once it has connected, "Shuttle:" and
 "Firmware:" appear above the tabs, with a **Reconnect** button, and a **Debug log** sits below. Everyone who opens the

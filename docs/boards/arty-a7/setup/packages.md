@@ -9,5 +9,7 @@ review: 2026-11-10
 
 **You have an Arty A7 on its Raspberry Pi and want to install its fpgas.online packages and run the check.**
 
+The check needs every cable of [How to connect an Arty A7 to its Raspberry Pi](connect.md): USB, the Ethernet adapter and the three ribbons. A board without the adapter or the ribbons fails it. **The check replaces the design that runs in the FPGA**, in step 2 below and at every later start of the Pi. It leaves the flash as it is, and the design in the flash is back after the next power cycle.
+
 ```{include} ../../generated/install-arty-a7.md
 ```
