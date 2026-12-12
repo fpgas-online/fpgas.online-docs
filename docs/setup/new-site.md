@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # What you need to set up your own fpgas.online site
 
-This page lists what to buy and which accounts and skills a site takes. It is for someone at a makerspace or a university. What to ask of the person who runs your network is on a page of its own: [What to ask your network for](new-site-network.md). Neither page says how to set anything up, and this one ends with [what is not ready](#what-is-not-ready).
+This page lists what to buy and which accounts and skills a site takes. It is for someone at a makerspace or a university. What to ask of the person who runs your network is on a page of its own: [What to ask your network for](new-site-network.md). What strangers can do on a site is on [What a visitor of your site can do](new-site-safety.md). None of these pages says how to set anything up, and this one ends with [what is not ready](#what-is-not-ready).
 
 A site is FPGA boards that anybody can use from a web page. Each board sits on its own Raspberry Pi. A PC called the gateway starts the Pis over the network and serves the web pages. A switch with Power over Ethernet (PoE) gives each Pi its network and its power on one cable.
 
