@@ -24,13 +24,15 @@ A Raspberry Pi 5 with the Waveshare PoE M.2 HAT+ (B) can be fed in one of two wa
 | PoE, through the network cable and the HAT | a switch port or an injector to IEEE 802.3af or 802.3at ([Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B))) |
 | USB-C, into the Pi | [Raspberry Pi's 27 W supply](https://www.raspberrypi.com/products/27w-power-supply/), the one its maker recommends for a Pi 5 |
 
+On PoE the HAT also puts 12 V on a 2-pin header of its own. Nothing on these pages goes there, and 12 V on a housing or a wire can destroy the card and the Pi.
+
 On PoE the HAT feeds the Pi 5 V through the 40-pin header. Waveshare does not say that USB-C may be plugged in as well. Raspberry Pi's [HAT+ specification](https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf) asks such a HAT only to tolerate USB-C power by accident.
 
 Never connect a supply to the header's 3.3 V pins. Raspberry Pi's [HAT design guide](https://github.com/raspberrypi/hats/blob/master/designguide.md) forbids it under all circumstances.
 
 ## A Compute Blade
 
-A Compute Blade is fed over PoE. Only its DEV model also has a USB-C port. That port takes a supply of 5 V and at least 2 A ([Uptime Lab's page on power](https://docs.computeblade.com/blade/getting-started/power)). The Extension Port and the UART header carry 5 V on some of their pins: [the blade's pins](compute-blade/blade-settings.md) marks them.
+A Compute Blade is fed over PoE. Only its DEV model also has a USB-C port. That port takes a supply of 5 V and at least 2 A ([Uptime Lab's page on power](https://docs.computeblade.com/blade/getting-started/power)). That page does not say whether both may be plugged in at once, so use one. The Extension Port and the UART header carry 5 V on some of their pins: [the blade's pins](compute-blade/blade-settings.md) marks them.
 
 ## Before the card goes in or comes out
 

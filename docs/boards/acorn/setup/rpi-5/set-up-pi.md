@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # How to set up a Raspberry Pi 5 for an Acorn
 
-**You want a Raspberry Pi 5's header serial port free for an Acorn.** Do this before the card's cables are on the Pi's header.
+**You want a Raspberry Pi 5 ready for an Acorn, with its serial port free and its PCIe port on.** Do this before the card's cables are on the Pi's header.
 
 The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A Pi that starts from fpgas.online's network has these settings already: [A Raspberry Pi 5's settings for an Acorn](pi-settings.md) lists them.
 
@@ -29,16 +29,17 @@ The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A
    $ sudo cp /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.before-acorn
    ```
 
-2. Open `config.txt` with `sudo nano /boot/firmware/config.txt` and add these lines at its end. They switch the header's serial port on, which a Pi 5 leaves off.
+2. Open `config.txt` with `sudo nano /boot/firmware/config.txt` and add these lines at its end. The first setting switches the header's serial port on. The second switches the PCIe port on, as [Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B)) asks. A Pi 5 leaves both off.
 
    ```text
    [pi5]
    dtoverlay=uart0-pi5
+   dtparam=pciex1
 
    [all]
    ```
 
-3. Open `cmdline.txt` with `sudo nano /boot/firmware/cmdline.txt`. Replace `console=serial0,115200` with `console=ttyAMA10,115200`, the Pi 5's own debug connector. Do the same to any `console=ttyAMA0` item. Leave everything else as it is, and keep the file on one line.
+3. Open `cmdline.txt` with `sudo nano /boot/firmware/cmdline.txt`. Replace `console=serial0,115200` with `console=ttyAMA10,115200`, the Pi 5's own debug connector. Do the same to any `console=ttyAMA0` item. If the file has neither, change nothing in it. Leave everything else as it is, and keep the file on one line.
 
 4. Switch SysRq off for every start.
 
@@ -60,7 +61,7 @@ The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A
 |---|---|---|
 | No `/dev/ttyAMA0` | The overlay line is missing, or is not under `[pi5]` | Do step 2 again, then restart |
 | `console=serial0` is still there | `cmdline.txt` was not saved, or another copy was changed | Do step 3 again on `/boot/firmware/cmdline.txt`, then restart |
-| The Pi does not start | `cmdline.txt` is not one line | Put the Pi's card in another computer, and copy `cmdline.txt.before-acorn` over `cmdline.txt` |
+| The Pi does not start | `cmdline.txt` is not one line, or `config.txt` has a bad line | Put the Pi's card in another computer, and copy both `.before-acorn` files over the originals |
 
 To undo all of it, put the two copies back, remove the SysRq file and restart:
 
@@ -73,5 +74,6 @@ $ sudo reboot
 
 ## Next
 
+- [Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B))
 - [The two cables on a Raspberry Pi 5](cables.md)
 - [Power for an Acorn](../power.md)
