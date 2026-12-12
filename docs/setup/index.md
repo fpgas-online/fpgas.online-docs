@@ -59,8 +59,8 @@ set up your own fpgas.online site](new-site.md).
   and why the two sites lay that out differently.
 - Bootloader EEPROM, by machine: [a Raspberry Pi 5](bootloader-eeprom-pi5.md)
   (check it, upgrade a locked one) and [a Compute Module in a Compute
-  Blade](bootloader-eeprom-compute-module.md) (does it need anything). [What
-  was measured and what is not known](bootloader-eeprom.md) is behind both.
+  Blade](bootloader-eeprom-compute-module.md) (does it need anything). [The
+  lock](bootloader-eeprom-lock.md) is explained on its own page.
 - [What runs on a Pi host](pi.md) — the packages, systemd units and boot-time
   settings that building the root leaves behind on every host.
 - [Orange Pi H3 hosts](orange-pi.md) — how seven non-Raspberry boards boot the

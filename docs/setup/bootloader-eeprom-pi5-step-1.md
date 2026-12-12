@@ -93,14 +93,25 @@ nvme0n1 476.9G Samsung SSD 980
 sdb      29.7G STORAGE DEVICE
 ```
 
-The next commands erase everything on the card. Put your card's name in the
-first line in place of `sdX`, and check it twice: the wrong name erases
-another disk. (For a name like `mmcblk0` the second line is
-`PART=${DISK}p1`.) The `umount` lets go of the card if your desktop opened it
-by itself; "not mounted" from it is fine.
+Put your card's name in the first line in place of `sdX`. The second line checks
+that the disk is small enough to be a card (128 GB or less), and forgets the name if it is not:
 
 ```console
 $ DISK=/dev/sdX
+$ [ "$(lsblk -bdno SIZE $DISK)" -lt 140000000000 ] && echo "size of a card: go on" || DISK=
+size of a card: go on
+```
+
+:::{danger}
+**Stop if it did not print "size of a card: go on".** The name is then a bigger disk, or no disk. Look at `lsblk` again.
+The next commands erase everything on the disk you named. A second small disk passes this check too, so compare the name
+with the new line of `lsblk` once more.
+:::
+
+For a name like `mmcblk0` the first line is `PART=${DISK}p1`. The `umount` lets go of the card if your desktop opened it
+by itself; "not mounted" from it is fine.
+
+```console
 $ PART=${DISK}1
 $ sudo umount ${DISK}*
 $ sudo wipefs -a $DISK

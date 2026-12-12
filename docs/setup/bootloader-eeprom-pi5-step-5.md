@@ -59,13 +59,9 @@ Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/Fi
 ```
 
 5. Plug the network cable in, on the same switch port: the port this Pi
-   normally lives on. (Some sites keep one port aside for bringing up new
-   Pis, an EEPROM service port. A Pi plugged in there is never locked: not
-   that port.)
+   normally lives on. Do not use the site's setup port, where a Pi
+   starts without the lock. At welland that is port 1 of either fleet switch;
+   at another site, ask whoever runs it.
 
-:::{warning}
-Leave the Pi alone for two minutes now. It starts from the network and locks
-its flash again while it starts; do not pull the cable during that time. (The
-two Pis we read after an upgrade on 6 October 2026 were already locked when
-read, 40 and 100 seconds after they started.)
-:::
+6. Wait two minutes and leave the cable in. The Pi starts from the network and
+   locks its flash again while it starts.

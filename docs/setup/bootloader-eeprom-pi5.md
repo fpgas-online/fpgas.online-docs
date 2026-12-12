@@ -40,8 +40,8 @@ installed. First check; upgrade only if the check says NOT DONE.
   solder, or get tweezers ready.
 
 (step-4-card-in-network-cable-in-wait-60-seconds)=
-- [Step 4: card in, network cable in, wait 60
-  seconds](bootloader-eeprom-pi5-step-4.md): the Pi writes its new bootloader.
+- [Step 4: card in, network cable in, wait for the green
+  light](bootloader-eeprom-pi5-step-4.md): the Pi writes its new bootloader.
 
 (step-5-cable-out-card-out-bridge-off-cable-in)=
 - [Step 5: cable out, card out, bridge off, cable

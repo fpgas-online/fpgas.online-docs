@@ -9,8 +9,7 @@ review: 2027-01-12
 
 **You have a Raspberry Pi 5 whose [check](bootloader-eeprom-pi5-check.md) says
 NOT DONE, and want to give it the fleet's bootloader and lock it again, with
-the Pi in your hands.** (How far each step has been tried by us is listed under
-[What has been run](bootloader-eeprom.md#what-has-been-run).)
+the Pi in your hands.**
 
 ```{image} bootloader-eeprom/kit.svg
 :alt: The things to have on the bench, each drawn with its name, from the Pi 5 to a multimeter. The list below names them
@@ -25,11 +24,14 @@ the Pi in your hands.** (How far each step has been tried by us is listed under
 ```
 
 - The Pi 5, out of its case, with its underside in reach.
-- A microSD card of any size. Everything on it is erased.
+- A microSD card of 128 GB or less. Everything on it is erased.
 - A Linux computer with a card reader, internet, `git`, `python3` and `sha256sum`.
 - A soldering iron and solder. Or fine tweezers, or a short wire, to hold on two pads.
 - If you solder: desoldering braid to take the bridge off again, and a multimeter to check the bridge before power.
 - The Pi's own network cable, on its switch port. It also powers the Pi.
+
+Three fleet Pis have been upgraded with a card. A card exactly as step 1 makes it has
+not been tried on a Pi: [what is not known](https://github.com/fpgas-online/fpgas.online-docs/issues/232).
 
 The six steps, one page each, in this order:
 

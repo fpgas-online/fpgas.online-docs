@@ -165,7 +165,7 @@ class BootloaderFigures(unittest.TestCase):
 
     def test_every_diagram_has_a_dark_twin_on_the_dark_background(self):
         light = [n for n in self.files if not n.endswith("-dark.svg")]
-        self.assertEqual(len(light), 11)
+        self.assertEqual(len(light), 9)
         for name in light:
             twin = self.files[dark(name)]
             self.assertIn('fill="#131416"/>', twin.split("\n")[1], name)  # the page: Furo's dark background

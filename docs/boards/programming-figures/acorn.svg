@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 484" width="480" height="484" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="480" height="484" fill="#ffffff"/>
+<text x="123" y="29" font-size="15" text-anchor="middle" font-weight="700" fill="#1b1f24">On any card</text>
+<text x="357" y="29" font-size="15" text-anchor="middle" font-weight="700" fill="#1b1f24">With our design running</text>
+<text x="14" y="57" font-size="13" letter-spacing="1" fill="#57606a">TOOL</text>
+<rect x="14" y="66" width="218" height="70" rx="8" fill="#dbeafe"/>
+<text x="123" y="95" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">openFPGALoader</text>
+<text x="123" y="117" font-size="16" text-anchor="middle" fill="#1b1f24">or OpenOCD</text>
+<rect x="248" y="66" width="218" height="70" rx="8" fill="#dbeafe"/>
+<text x="357" y="106" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">spi_flash.py</text>
+<path d="M123 136V163" stroke="#57606a" stroke-width="2.5"/>
+<path d="M117 161h12l-6 9z" fill="#57606a"/>
+<path d="M357 136V163" stroke="#57606a" stroke-width="2.5"/>
+<path d="M351 161h12l-6 9z" fill="#57606a"/>
+<text x="14" y="161" font-size="13" letter-spacing="1" fill="#57606a">CONNECTION</text>
+<rect x="14" y="170" width="218" height="70" rx="8" fill="#fde8d4"/>
+<text x="123" y="199" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">GPIO pins to P1</text>
+<text x="123" y="221" font-size="16" text-anchor="middle" fill="#1b1f24">a cable from the Pi</text>
+<rect x="248" y="170" width="218" height="70" rx="8" fill="#fde8d4"/>
+<text x="357" y="199" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">M.2 slot</text>
+<text x="357" y="221" font-size="16" text-anchor="middle" fill="#1b1f24">of the Raspberry Pi</text>
+<path d="M123 240V267" stroke="#57606a" stroke-width="2.5"/>
+<path d="M117 265h12l-6 9z" fill="#57606a"/>
+<path d="M357 240V267" stroke="#57606a" stroke-width="2.5"/>
+<path d="M351 265h12l-6 9z" fill="#57606a"/>
+<text x="14" y="265" font-size="13" letter-spacing="1" fill="#57606a">PROTOCOL</text>
+<rect x="14" y="274" width="218" height="92" rx="8" fill="#e6dff7"/>
+<text x="123" y="303" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">JTAG</text>
+<text x="123" y="325" font-size="16" text-anchor="middle" fill="#1b1f24">PCIe endpoint</text>
+<text x="123" y="347" font-size="16" text-anchor="middle" fill="#1b1f24">detached first</text>
+<rect x="248" y="274" width="218" height="92" rx="8" fill="#e6dff7"/>
+<text x="357" y="303" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">PCIe</text>
+<text x="357" y="325" font-size="16" text-anchor="middle" fill="#1b1f24">reads and writes</text>
+<text x="357" y="347" font-size="16" text-anchor="middle" fill="#1b1f24">of BAR0</text>
+<path d="M123 366V393" stroke="#57606a" stroke-width="2.5"/>
+<path d="M117 391h12l-6 9z" fill="#57606a"/>
+<path d="M357 366V393" stroke="#57606a" stroke-width="2.5"/>
+<path d="M351 391h12l-6 9z" fill="#57606a"/>
+<text x="14" y="391" font-size="13" letter-spacing="1" fill="#57606a">LANDS IN</text>
+<rect x="14" y="400" width="218" height="70" rx="8" fill="#d8f0de"/>
+<text x="123" y="429" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">FPGA SRAM</text>
+<text x="123" y="451" font-size="16" text-anchor="middle" fill="#1b1f24">lost without power</text>
+<rect x="248" y="400" width="218" height="70" rx="8" fill="#d8f0de"/>
+<text x="357" y="429" font-size="19" text-anchor="middle" font-weight="700" fill="#1b1f24">SPI flash</text>
+<text x="357" y="451" font-size="16" text-anchor="middle" fill="#1b1f24">kept without power</text>
+</svg>

@@ -8,6 +8,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # sync-repos.yml starts this on the branch of its own pull request (see there).
+  workflow_dispatch:
 
 permissions:
   contents: read
