@@ -30,11 +30,15 @@ from check_links import raw_file  # noqa: E402
 
 extensions = [
     "table_code",               # the code in a message column of a table may wrap at its spaces
+    "copied_pages",             # a page copied from another repository says so, and is edited there
     "myst_parser",              # Markdown
     "sphinx_copybutton",        # copy button on code blocks -- these docs are
                                 # full of commands meant to be pasted
     "sphinx.ext.intersphinx",
 ]
+
+# docs/_templates: the line that copied_pages puts at the end of a page
+templates_path = ["_templates"]
 
 source_suffix = {
     ".md": "markdown",
@@ -45,6 +49,7 @@ source_suffix = {
 # which are working documents for contributors rather than published pages.
 exclude_patterns = [
     "_build",
+    "_templates",
     "Thumbs.db",
     ".DS_Store",
     "requirements.txt",

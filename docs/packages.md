@@ -34,10 +34,14 @@ Each source repository builds its own `.deb` in CI and publishes it; the APT
 repository pulls them in. Nothing needs write access to the source repositories
 and no source repository needs a token for the APT repository.
 
-1. A push to `main` builds the package and attaches it to a rolling GitHub
-   Release in the source repository.
+1. A push to `main` builds the package and attaches it to a GitHub Release in the source repository. That is one
+   release for each build (`build-<version>`), or the release of the version series (`v0.0`).
 2. The `apt` repository pulls every `.deb` not already in its pool from all such releases,
-   regenerates the index, signs it, and republishes.
+   regenerates the index, signs it, and republishes. GitHub starts this on a schedule, hours apart.
+   [The README of `apt`](https://github.com/fpgas-online/apt#how-it-works) says how to start it at once.
+3. A Pi at welland boots from an NFS root, and gets the package with the next root. CI builds that root with the newest
+   packages, and an operator deploys it ([Updating the NFS root](setup/netboot/update-root.md)).
+   [The root at ps1](sites/ps1-gateway.md) is not made this way.
 
 Versions come from `git describe`: `X.Y` exactly at a `vX.Y` tag, `X.Y.postN`
 N commits later. Every push therefore produces a higher version that apt upgrades to,

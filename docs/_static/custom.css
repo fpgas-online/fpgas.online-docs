@@ -183,3 +183,15 @@ article[role=main] table.docutils td code.path span.part {
    panel behind a picture would only ever show through a transparent one,
    and on the dark theme that is exactly what it must not do (Tim, 7 Oct
    2026: "Giant white diagrams on a dark-mode site is bad"). */
+
+/* -- Copied pages -----------------------------------------------------------
+   The line at the end of a page whose text comes from another repository
+   (docs/_templates/page.html). */
+.copied-notice {
+  color: var(--color-foreground-secondary);
+  border-top: 1px solid var(--color-background-border);
+  padding-top: 0.75em;
+}
+.copied-notice code {
+  overflow-wrap: anywhere;
+}
