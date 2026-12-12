@@ -31,6 +31,7 @@ The controller is an **RP2040** on demo boards **v1** (TT03p5 to TT05) and **v2*
 ```
 
 The drawing is demo board revision **v3.2**, seen from above, with revision **v3.2** of the breakout that carries a sky130 chip.
+To match the drawing, turn the board until the USB-C connector is at the upper right and the PMOD sockets are at the bottom edge.
 The upper view is the board as it is used.
 The lower view is the same demo board without the breakout, which covers the microcontroller.
 Pin 1 of each PMOD socket is the ringed one, at the right end of the upper row.
@@ -41,7 +42,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | ------ | ---- | -------------- |
 | A      | USB-C connector | Powers the board and connects the controller to the Pi. |
 | B      | 7-segment display | Shows `uo_out`: one output for each segment and one for the point. |
-| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. |
+| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. On is the lever pushed down, towards the board, as the arrow at **ON** on the switch shows. |
 | D      | Button **CLOCK** | Gives the design a clock edge by hand, when the controller is not driving the clock. |
 | E      | Button **RESET** | Pulls the reset of the design low while it is pressed. |
 | F      | Button **BOOT** | Held while the board gets power, it starts the controller in its USB boot loader. |
@@ -55,13 +56,17 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | P      | SPI flash | Stores the firmware and the files of the controller, and keeps them without power. |
 | Q      | Breakout sockets | The two sockets that the breakout plugs into. |
 
+The three yellow LEDs of the demo board have their names printed beside them.
+**USB** is lit while the USB-C connector supplies 5 V, and **3v3** while the 3.3 V supply is on.
+The firmware of the controller switches **RP2**, which is on its GPIO 11.
+
 The breakout is blue on some boards and yellow-green on others.
 Its revision v3.1 has the same parts in the same places, and **TT Sky25A** printed on it.
 The breakout of a GlobalFoundries chip (a TTGF shuttle) is green and has its parts in other places; the demo board under it is the same.
 
-The drawing is adapted from two board layouts of Tiny Tapeout, copyright 2025 Pat Deegan and Tiny Tapeout: the [demo board v3.2](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/tinytapeout-demo.kicad_pcb) and the [sky130 breakout v3.2](https://github.com/TinyTapeout/breakout-pcb/blob/6e3725f7fc5707d0cbe7632c39b867da740d10d7/breakout-sky-qfn/breakout-sky-qfn.kicad_pcb).
-Both are under the [Apache License 2.0](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/LICENSE).
-They were changed: redrawn in flat colours with the tracks left out, some printing left out and some enlarged.
+The drawing is adapted from two board layouts of Tiny Tapeout: the [demo board v3.2](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/tinytapeout-demo.kicad_pcb), © 2025 Pat Deegan and © 2025 TinyTapeout, and the [sky130 breakout v3.2](https://github.com/TinyTapeout/breakout-pcb/blob/6e3725f7fc5707d0cbe7632c39b867da740d10d7/breakout-sky-qfn/breakout-sky-qfn.kicad_pcb), © 2025 Pat Deegan and © 2025 Tiny Tapeout.
+Both are under the Apache License 2.0: [licence of the demo board](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/LICENSE), [licence of the breakout](https://github.com/TinyTapeout/breakout-pcb/blob/6e3725f7fc5707d0cbe7632c39b867da740d10d7/LICENSE).
+They were changed on 12 December 2026: redrawn in flat colours with the tracks left out, some printing left out and some enlarged.
 
 ## The chip's connectors
 

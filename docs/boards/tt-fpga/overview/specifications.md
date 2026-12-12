@@ -108,6 +108,7 @@ Item names the property and Value gives it.
 |------|-------|
 | Connected to | the `ui_in` pins |
 | Use | manual input to the FPGA design during development and testing |
+| On | lever down, towards the board, as the arrow at **ON** on the switch shows; it drives the input high |
 
 ## Programming interface
 

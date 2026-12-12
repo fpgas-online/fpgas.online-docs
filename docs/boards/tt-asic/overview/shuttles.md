@@ -13,6 +13,10 @@ It does not say which boards are deployed; the public site for them is <https://
 ## Shuttles and controllers
 
 The demo PCB version is fixed by the shuttle: v1 (RP2040) carries TT03p5 to TT05, v2 (RP2040) carries TT06 to TT08 and v3 (RP2350) carries TT09 onwards.
+For TT04 to TT08, Tiny Tapeout's [list of earlier demo boards](https://github.com/TinyTapeout/tt-demo-pcb/blob/bbf3dd1f771d5aed249b07ddf130b3ddc8261d60/doc/historic/README.md) gives the revision that each shuttle shipped with.
+For TT03p5, the [README of its breakout boards](https://github.com/TinyTapeout/breakout-pcb/blob/91a2bf189b53b0523ef83e2edc4d76c770e7d5b4/README.md) says that the shuttle used the breakout of TT04 and TT05.
+From TT06 on the breakout is wider, so that an earlier one fits only a v1 board.
+
 TT02 and TT03 have an earlier demo PCB, whose [board layout](https://github.com/TinyTapeout/tt123-demo-pcb) has no microcontroller: its USB-C connector supplies power only.
 Chip page is the shuttle's page on tinytapeout.com; a dash means there is none that opens.
 Controller is the microcontroller on the demo PCB, with the demo PCB version where it is known.

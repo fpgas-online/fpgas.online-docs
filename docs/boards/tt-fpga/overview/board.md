@@ -23,7 +23,7 @@ The Tiny Tapeout (TT) FPGA demo board is a Lattice iCE40UP5K "FabricFox" FPGA br
 :class: only-dark
 ```
 
-The drawing is demo board revision **v3.2** with revision **v2.0** of the breakout, seen from above. The upper view is the board as it is used. The lower view is the same demo board without the breakout, which covers the microcontroller. Pin 1 of each PMOD socket is the ringed one, at the right end of the upper row.
+The drawing is demo board revision **v3.2** with revision **v2.0** of the breakout, seen from above. To match the drawing, turn the board until the USB-C connector is at the upper right and the PMOD sockets are at the bottom edge. The upper view is the board as it is used. The lower view is the same demo board without the breakout, which covers the microcontroller. Pin 1 of each PMOD socket is the ringed one, at the right end of the upper row.
 
 Each row gives a letter of the drawing, the part it marks and what the part is for. The words in bold are printed on the board.
 
@@ -31,7 +31,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | ------ | ---- | -------------- |
 | A      | USB-C connector | Powers the board and connects the controller to the Pi. |
 | B      | 7-segment display | Shows `uo_out`: one output for each segment and one for the point. |
-| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. |
+| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. On is the lever pushed down, towards the board, as the arrow at **ON** on the switch shows. |
 | D      | Button **CLOCK** | Gives the design a clock edge by hand, when the controller is not driving the clock. |
 | E      | Button **RESET** | Pulls the reset of the design low while it is pressed. |
 | F      | Button **BOOT** | Held while the board gets power, it starts the controller in its USB boot loader. |
@@ -45,7 +45,9 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | P      | SPI flash | Stores the firmware and the files of the controller, and keeps them without power. |
 | Q      | Breakout sockets | The two sockets that the breakout plugs into. |
 
-The drawing is adapted from two board layouts of Tiny Tapeout, copyright 2025 Pat Deegan: the [demo board v3.2](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/tinytapeout-demo.kicad_pcb) and the [FPGA breakout v2.0](https://github.com/TinyTapeout/breakout-pcb/blob/6e564bd96f34484271e52cbf11c8657a527b4db9/ASIC-simulator/ttdbv3-fpga-ICE40UP5k/ttdbv3-fpga-ICE40UP5k.kicad_pcb). Both are under the [Apache License 2.0](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/LICENSE). They were changed: redrawn in flat colours with the tracks left out, some printing left out and some enlarged.
+The three yellow LEDs of the demo board have their names printed beside them. **USB** is lit while the USB-C connector supplies 5 V, and **3v3** while the 3.3 V supply is on. The firmware of the controller switches **RP2**, which is on its GPIO 11. The breakout has one more LED, at the upper right of the FPGA, with no name. It is lit while the FPGA holds no design and goes out when one is loaded (signal `CDONE`).
+
+The drawing is adapted from two board layouts of Tiny Tapeout: the [demo board v3.2](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/tinytapeout-demo.kicad_pcb), © 2025 Pat Deegan and © 2025 TinyTapeout, and the [FPGA breakout v2.0](https://github.com/TinyTapeout/breakout-pcb/blob/6e564bd96f34484271e52cbf11c8657a527b4db9/ASIC-simulator/ttdbv3-fpga-ICE40UP5k/ttdbv3-fpga-ICE40UP5k.kicad_pcb), © 2025 Pat Deegan. Both are under the Apache License 2.0: [licence of the demo board](https://github.com/TinyTapeout/tt-demo-pcb/blob/d830790ca1dc9b7cfdb0bc341b329b2fcda0a943/LICENSE), [licence of the breakout](https://github.com/TinyTapeout/breakout-pcb/blob/6e564bd96f34484271e52cbf11c8657a527b4db9/LICENSE). They were changed on 12 December 2026: redrawn in flat colours with the tracks left out, some printing left out and some enlarged.
 
 ## The two boards
 
