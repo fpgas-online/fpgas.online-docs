@@ -33,7 +33,7 @@ Each row is a thing to buy or borrow, and how many a site takes. The sections be
 | Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3 |
 | Raspberry Pi | 1 for each board |
 | PoE HAT that fits that Pi | 1 for each Pi |
-| Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi) |
+| Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi), if you do not use a splitter |
 | FPGA board, with the cables that its page lists | at least 1 |
 | Camera, with the cable that fits the Pi | 1 for each board you want visitors to see |
 | Network cable | 1 for each Pi, 2 for the gateway, 1 for the switch's management, and what the board's page lists |
@@ -100,7 +100,7 @@ The network jack takes power only through a HAT, and a HAT is made for certain m
 **Some boards need the header too.** A NeTV2, a Fomu EVT and a [PMOD HAT](../boards/pmod/rpi-hat.md) sit on the same 40 pins as the PoE HAT. Choose one of two ways:
 
 - **An extra-tall header under the PoE HAT.** This is a set of two: one for the 40 pins and one for the 4 PoE pins. The 40 pins must reach through the HAT to the board above it. Take a set whose seller names your PoE HAT, because a set for another HAT may not fit.
-- **A PoE splitter, for a Pi 4.** This box sits in the network cable and feeds the Pi's own USB-C socket. The header stays free. [Waveshare's 25 W splitter](https://www.waveshare.com/poe-splitter-25w-type-c.htm) is made for a Pi 4.
+- **A PoE splitter, for a Pi 4.** This box sits in the network cable and feeds the Pi's own USB-C socket. The header stays free. Waveshare shows [its 25 W splitter](https://www.waveshare.com/poe-splitter-25w-type-c.htm) on a Pi 4.
 
 **Do not use a borrowed Pi 4 or Pi 5 without asking.** The site tells its Pis to [write-protect their bootloader](netboot.md#eeprom-write-protect) when they start. To undo that on a Pi 5, you join two pads on the board.
 
