@@ -1,153 +1,105 @@
-# Contributing to these docs
+---
+type: how-to
+owner: documentation maintainers
+reader: someone who wants to correct or add to a docs.fpgas.online page
+review: 2026-11-10
+---
 
-Pages are Markdown, parsed by [MyST](https://myst-parser.readthedocs.io/), so
-ordinary Markdown works and the Sphinx-specific pieces are available when you
-want them.
+# How to change these docs
 
-## Build locally
+This page takes you from a sentence that is wrong to its correction on docs.fpgas.online. It is for anyone: you need
+no access to our repositories. A new page also needs [How to add a page](developer/about-these-docs/add-page.md).
 
-```console
-$ python3 -m venv .venv && . .venv/bin/activate
-$ pip install -r docs/requirements.txt
-$ sphinx-build -b html docs docs/_build/html
-$ python3 -m http.server -d docs/_build/html
-```
+## What you need
 
-Read the Docs builds with `fail_on_warning: true`, so a warning locally is a
-failed build there. The usual causes are a page missing from a `toctree` and a
-link to a file that has moved.
+- A GitHub account.
+- To build the docs on your computer: git, and Python 3.12 with its `venv` module. A fix of a few words needs neither.
 
-## The MyST bits worth knowing
+## Steps
 
-Admonitions use colon fences, so they need no indentation:
+(find-the-file)=
 
-```markdown
-:::{warning}
-Reconfiguring the FPGA while its PCIe endpoint is enumerated crashes the host.
-:::
-```
+1. Find the file to change. Many pages here are copies from the repository they are about, and a change made to a copy
+   is undone by the next copy. The last line of the page tells you which kind you have:
 
-Directives that take content use the same form with backticks:
+   | The last line of the page | Change |
+   |---|---|
+   | there is none | the page's file in [fpgas.online-docs](https://github.com/fpgas-online/fpgas.online-docs), under `docs/` |
+   | "This page is copied from ..." | the file that the line links to, in that repository |
+   | "Part of this page is copied from ..." | for that part, the file or the repository that the line links to; for the rest, the page's file in fpgas.online-docs |
+   | "This page is generated from ..." | the file in that repository that holds the words. Search the repository for them. The title and the first paragraph are in [`tools/sync_repos.py`](https://github.com/fpgas-online/fpgas.online-docs/blob/main/tools/sync_repos.py): change them there and in the page alike, because a test compares the two |
 
-````markdown
-```{toctree}
-:maxdepth: 2
+   Does the file you found begin with a line that says it is generated? Change what that line names. The Acorn's wiring
+   sheets, pin tables and parts lists all come from one such file:
+   [Changing the wiring](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/wiring/acorn/README.md#changing-the-wiring).
 
-sites/index
-```
-````
+2. For a fix of a few words, press the pencil at the top of the page. GitHub opens the right file and makes your own
+   copy of the repository, a fork. Change the words, press **Commit changes...**, then **Propose changes**, and go on
+   with step 7. A generated page has no pencil.
 
-Headings get anchors down to three levels, so you can link to a section of
-another page directly:
+3. For anything larger, press **Fork** on the repository's page on GitHub. Then clone your fork and make a branch. The
+   address here is for fpgas.online-docs:
 
-```markdown
-See [the steps](boards/acorn/checks/compute-blade-jtag-by-hand.md#steps).
-```
+   ```console
+   $ git clone https://github.com/<you>/fpgas.online-docs.git
+   $ cd fpgas.online-docs
+   $ git switch -c fix-<what>
+   ```
 
-Wide tables scroll sideways rather than being split. A table of dense
-identifier data — MAC addresses, device DNAs, serial numbers, board models —
-should also be told not to wrap, or the browser shreds every column to a few
-characters wide and each row becomes several lines tall:
+4. Change the file. How a link, a wide table or a drawing is written is on
+   [Markdown on this site](developer/about-these-docs/markdown.md). The words we avoid are in
+   [What a page contains](developer/about-these-docs/page-contents.md#6-words).
 
-````markdown
-```{rst-class} nowrap
-```
+5. For a file in fpgas.online-docs, install the tools once, then run the two commands that the check of your pull request
+   runs. For a file in another repository, that repository's README says how to check a change, and GitHub's
+   **Preview** tab shows you the page.
 
-| Host | RPi MAC | RPi Model |
-|---|---|---|
-````
+   ```console
+   $ python3.12 -m venv .venv && . .venv/bin/activate
+   $ pip install -r docs/requirements.txt
+   $ python -m unittest discover -s tools -p 'test_*.py'
+   $ sphinx-build -b html -W --keep-going docs docs/_build/html
+   ```
 
-Leave the class off tables whose cells hold prose; those should wrap normally.
+   The tests end with `OK`, the build with `build succeeded`. With `-W` a warning is an error, as it is for us.
 
-## Drawings: one for each theme
+6. Look at your page as a reader sees it, at `http://localhost:8000`. Then commit, and push the branch to your fork:
 
-The site has a light and a dark theme, and a drawing made on white paper is a
-bright slab on the dark one. So every drawing (a PNG or SVG diagram, not a
-photograph) comes in two, made by its generator from one palette: `<name>` on
-light paper and `<name>-dark` on the dark theme's background, and a page shows
-both, each with the theme's class for it:
+   ```console
+   $ python -m http.server -d docs/_build/html
+   $ git commit -a -m "<what was wrong>"
+   $ git push -u origin fix-<what>
+   ```
 
-````markdown
-![What the drawing shows](picture.png){.only-light}
-![What the drawing shows](picture-dark.png){.only-dark}
+7. Open a pull request against `main`. Say what was wrong and how you know. That is all a
+   [small fix](developer/about-these-docs/review.md#a-small-fix) needs.
 
-```{image} picture.svg
-:alt: What the drawing shows
-:class: only-light
-```
+## Check
 
-```{image} picture-dark.svg
-:alt: What the drawing shows
-:class: only-dark
-```
-````
+What happens after you open a pull request in fpgas.online-docs:
 
-A picture that links to its full-size file carries the class on the link,
-`[![What it shows](sheet.png)](sheet.svg){.only-light}`, so that the hidden
-one's link is hidden too; a `{figure}` carries it as `:figclass:`, so that its
-caption goes with it. An annotated photograph (labels or a caption band drawn
-on it) is a drawing in this sense and has a dark twin too.
+- **The checks run.** On your first pull request they wait until a maintainer lets them start. `build` runs the two commands
+  above, then follows every link. A broken link into our own repositories and sites fails it.
+- **You can see your page.** The check `docs/readthedocs.org:fpgasonline-docs` links to the whole site built with your change.
+- **A maintainer reviews it and merges it**, with a merge commit. You have nothing more to do.
+- **It is published.** Read the Docs builds `main` after each merge, as <https://docs.fpgas.online/en/latest/>.
 
-The theme shows the one that fits its mode, and the printed booklet takes the
-light one. `tools/test_dark_twins.py` fails if a drawing on a page has no dark
-twin. A plain photograph is the same in both themes.
+A pull request for a copied page is reviewed and merged in the repository you changed. A daily workflow then copies
+the page and opens a pull request here. Your change is published when a maintainer merges that one.
 
-## What belongs here
+## If it fails
 
-This site is for things that outlive a single change: how the hardware is
-wired, why a setting is the way it is, and what to do when something breaks.
+- `document isn't included in any toctree`: a new page has no entry on the page above it. See
+  [How to add a page](developer/about-these-docs/add-page.md).
+- `'myst' cross-reference target not found`: a link to a page or a heading that does not exist, often one that was renamed.
+- `test_dark_twins` fails: a drawing has no version for the dark theme. See
+  [Drawings](developer/about-these-docs/markdown.md#drawings-one-for-each-theme).
+- A fact you could not settle: leave it out of the page. Open an issue in the repository that owns the page, and say what
+  would settle it.
 
-Things that do **not** belong here:
+## Next
 
-- Anything the code already states plainly. Document the surprise, not the
-  syntax.
-- Per-host inventory that a tool generates. Link to the generator instead.
-- Secrets, or anything that is only true until the next deploy.
-
-When a page records a measurement — a pinout, a device ID, a fault — say when
-it was taken and on which host. A pinout with no date is impossible to trust
-later.
-
-## Printing pages
-
-`tools/print_pages.py` renders published pages to one PDF, on A4 or US Letter,
-for the bench or for someone who needs it on paper. It fetches the pages from
-the live site, so the paper says what the site says: to change the print, change
-the page and publish it.
-
-```console
-$ uv run tools/print_pages.py --paper A4 --title "Wiring an Acorn to a Raspberry Pi 5" \
-    --output acorn-pi5.pdf boards/acorn/setup/rpi-5/parts "boards/acorn/setup/rpi-5/wiring#p2-serial-pair-and-spare-gpios,p1-jtag"
-```
-
-A page is given by its path, and may be cut down to sections named by their
-anchors. Chapters are numbered; each carries its source URL and the commit the
-site was built from, the cover lists the sheet each starts on, and every sheet's
-foot carries the commit and a page number. Links are numbered, with their
-addresses listed at the end of each chapter. An image drawn at least 1200 px wide (a
-wiring sheet; for a PNG, which the site renders at double size, 2400 px) stays
-in the text at the column's width as an overview, and is printed once at full
-size on a landscape sheet of its own at the end of its chapter; the line under
-each small copy names that sheet. A paragraph that holds only a picture is kept
-whole, and on the sheet of the paragraph before it, so a step and its picture
-are not parted. `--help` lists the rest:
-boxes of notes on the cover (several in one file, separated by a line of
-dashes; a box whose lines are written `1.`, `2.`, ... prints as a numbered
-list), a last sheet, PDFs to append. Appended PDFs are not renumbered and must
-already be on the chosen paper, or the run stops. The tool needs
-`google-chrome-stable` and `pdftotext` (poppler-utils, for the cover's sheet
-numbers), `pdfinfo` (also poppler-utils) to find a wide picture's sheet, and
-`pdfunite` and `pdfinfo` for `--append`.
-
-## Changing the Acorn's wiring
-
-The Acorn's wiring sheets, cable pictures, pin tables and parts lists are generated in fpgas.online-test-designs from one
-file, `docs/wiring/acorn/wiring.toml`. Change that file there, never the generated files here. The commands are in
-[Changing the wiring](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/wiring/acorn/README.md#changing-the-wiring). The daily sync then opens
-a pull request here with the changed pages and pictures. A new picture or page also needs its row in
-`tools/sync_repos.py`.
-
-## Something you could not settle
-
-A page holds no open questions. File each one as an issue in the repository that owns the page, and say in it what
-would settle the question. The `{todo}` directive is not loaded, so a page that uses it does not build.
+- [How to add a page](developer/about-these-docs/add-page.md)
+- [What a page contains](developer/about-these-docs/page-contents.md)
+- [Repositories](repositories.md)
+- [The roadmap](roadmap.md), where every line has an issue you can work on

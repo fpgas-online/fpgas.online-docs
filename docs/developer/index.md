@@ -7,16 +7,18 @@ review: 2026-11-10
 
 # Developer documentation
 
+- [How to change these docs](../contributing.md): correct a page, build the docs, open a pull request.
 - [About these docs](about-these-docs/index.md): how the documentation is structured, written and reviewed.
 - [Repositories](../repositories.md): what each repository is for, what it publishes and where it runs.
-- [Contributing to these docs](../contributing.md): build the docs, add a page, print a page.
+- [How to print pages of these docs](print-pages.md): one PDF for the bench.
 - [Board identity](../verify/identity.md): the fields that describe a board, and where they appear.
 
 ```{toctree}
 :hidden:
 
+../contributing
 about-these-docs/index
 ../repositories
-../contributing
+print-pages
 ../verify/identity
 ```
