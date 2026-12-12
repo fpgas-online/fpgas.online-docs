@@ -19,15 +19,32 @@ makes, and Runs on is where that ends up. How the packages reach a host is on [P
 
 | Repository | Responsible for | Publishes | Runs on |
 |---|---|---|---|
-| [fpgas.online-infra](https://github.com/fpgas-online/fpgas.online-infra) | Ansible playbooks, inventory and roles for a whole site: the gateway (DHCP, TFTP, NFS, nginx, the web application, camera relay, web terminal) and the Pi NFS root, which is built on the gateway rather than configured on running Pis. Its CI boots an emulated fleet against a real gateway build. See [The gateway host](setup/gateway.md) and [Netboot](setup/netboot.md) | nothing; it deploys | the operator's machine, against the gateway |
+| [fpgas.online-infra](https://github.com/fpgas-online/fpgas.online-infra) | Ansible playbooks, inventory and roles for a whole site: the gateway (DHCP, TFTP, NFS, nginx, the web application, camera relay, web terminal) and the Pi NFS root, which its CI builds as an image and the gateway pulls ([Updating the NFS root](setup/netboot/update-root.md)). Its CI boots a virtual Pi from that image against a real gateway build. See [The gateway host](setup/gateway.md) and [Netboot](setup/netboot.md) | the NFS root image, `ghcr.io/fpgas-online/nfsroot` | the operator's machine, against the gateway |
 | [fpgas.online-site](https://github.com/fpgas-online/fpgas.online-site) | The Django web application: the board list, each board's page, bitstream upload, the web terminal, power buttons, and the Tiny Tapeout site. See [The web application](setup/webapp.md) | no package; `fpgas.online-infra` deploys it from the repository | the gateway |
 | [fpgas.online-poe](https://github.com/fpgas-online/fpgas.online-poe) | Switching PoE ports off and on over SNMP: a Python library, the Django views behind the power buttons, and command-line tools | no package; `fpgas.online-infra` deploys it from the repository | the gateway |
 | [fpgas.online-gw](https://github.com/fpgas-online/fpgas.online-gw) | The gateway's board-access service: board inventory, status, power, serial and events over HTTP, so a web front end never touches the Pi network, the switch credentials or redis | no package yet | written to run on the gateway |
 | [fpgas.online-e2e-tests](https://github.com/fpgas-online/fpgas.online-e2e-tests) | Browser tests that use the live sites as a visitor does: open board pages, press the buttons, type in the web terminal, watch the camera, upload a bitstream. Needs no secrets | nothing | CI, or any machine with a browser |
+| [fpgas.online-mcp](https://github.com/fpgas-online/fpgas.online-mcp) | A skill and an MCP server with which an AI agent uses the boards: it lists them, claims one, runs commands on its host and switches its power off and on | the Python package [`fpgas-online-mcp`](https://pypi.org/project/fpgas-online-mcp/) on PyPI | the computer of the person whose agent uses the boards |
 | [nfsroot-watchdog](https://github.com/fpgas-online/nfsroot-watchdog) | Rebooting NFS-root machines whose root changed underneath them, one at a time and only once the update is finished | Debian packages `nfsroot-watchdog` (client) and `nfsroot-watchdog-server`, in its own signed apt repository | the gateway (server) and the Pis (client) |
 | [fpgas-online.github.io](https://github.com/fpgas-online/fpgas-online.github.io) | The landing page at <https://fpgas.online>. Static HTML, no build step | GitHub Pages | GitHub |
 | [sshpiper](https://github.com/fpgas-online/sshpiper) | A fork of sshpiper, an ssh reverse proxy, kept for reaching a board by its own name ([infra issue #191](https://github.com/fpgas-online/fpgas.online-infra/issues/191)) | nothing | not deployed |
 | [fpgas.online-api](https://github.com/fpgas-online/fpgas.online-api) | A public HTTPS API for leasing a board, uploading, running commands and reading the camera. **Design only: there is no code yet** | nothing yet | not deployed |
+
+## What a visitor sees, and what it needs
+
+A change to one part often needs a change to another. You see is the part, Comes from the repository to look in first,
+and Needs the repositories it does not work without.
+
+| You see | Comes from | Needs |
+|---|---|---|
+| a board's page | site | [poe, which is one of its Python dependencies](https://github.com/fpgas-online/fpgas.online-site/blob/main/pyproject.toml); the reports that setup-pi's agent sends from the Pi; infra, which installs it |
+| the power button | poe, [inside the site](setup/webapp.md) | the site's rule for [which ports can be switched](https://github.com/fpgas-online/fpgas.online-site/blob/main/pibfpgas/src/pibfpgas/poe.py) |
+| the camera picture | cam, on the Pi | infra's [stream server](https://github.com/fpgas-online/fpgas.online-infra/tree/main/ansible/roles/stream_server), which relays it on the gateway |
+| the result of the check at boot | test-designs | fpga-tools, for the [loader](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/packaging/debs/build_debs.py); [rpi-hwid](setup/pi.md#packages), for the identity of the Pi and some boards |
+| the Tiny Tapeout serial console | [tt, on the Pi](setup/tinytapeout.md) | the site, which embeds tt-commander-app; the [check's report, which says what the board carries](https://github.com/fpgas-online/fpgas.online-tt/blob/main/README.md) |
+
+A change to a package reaches a Pi in three steps. The repository that builds it publishes it through a package repository.
+Infra's CI then [installs it in the NFS root image](setup/pi.md#packages). Last, an operator deploys that image to the site.
 
 ## On the Pi hosts
 
@@ -63,7 +80,7 @@ makes, and Runs on is where that ends up. How the packages reach a host is on [P
 | [apt](https://github.com/fpgas-online/apt) | The package repository. It pulls each source repository's published packages on a schedule; no source repository holds a token for it. See [Packages](packages.md) | <https://apt.fpgas.online> | GitHub Pages |
 | [rpi-qemu](https://github.com/fpgas-online/rpi-qemu) | A patched QEMU whose Raspberry Pi 4B has working Ethernet, so a Pi can netboot in emulation. It is what lets `fpgas.online-infra` test a site in CI without hardware | packages for CI | CI |
 | [fpgas.online-mechanical](https://github.com/fpgas-online/fpgas.online-mechanical) | Dimensioned drawings of the boards, adapters and accessories, and the plates and drill templates that mount them, including camera mounts | drawings | not deployed |
-| [fpgas.online-docs](https://github.com/fpgas-online/fpgas.online-docs) | This site. See [Contributing](contributing.md) | <https://docs.fpgas.online> | Read the Docs |
+| [fpgas.online-docs](https://github.com/fpgas-online/fpgas.online-docs) | This site. See [How to change these docs](contributing.md) | <https://docs.fpgas.online> | Read the Docs |
 | [.github](https://github.com/fpgas-online/.github) | The organisation's profile page on GitHub | the profile | GitHub |
 | [todo](https://github.com/fpgas-online/todo) | An issue tracker for work that belongs to no single repository | issues | GitHub |
 
