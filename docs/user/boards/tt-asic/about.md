@@ -15,7 +15,7 @@ tinytapeout.fpgas.online. It does not cover setting one up, which is
 
 A chip demo board is a Tiny Tapeout demo board with a manufactured shuttle chip on it, real silicon. The board carries a
 microcontroller that runs the Tiny Tapeout MicroPython SDK. The SDK selects the project inside the chip and drives its
-clock and reset. The controller is an RP2040 on a TT06 to TT08 board and an RP2350 on a TT09 board
+clock and reset. A board up to TT08 has an RP2040. A TT09, TTSKY or TTGF board has an RP2350
 ([Tiny Tapeout shuttles and their demo boards](../../../boards/tt-asic/overview/shuttles.md)).
 
 ## Which boards you can use
