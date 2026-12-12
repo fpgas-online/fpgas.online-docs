@@ -13,7 +13,7 @@ The steps have not been run on a card in this form. They follow [the project's o
 
 Read the name on the card first. These cards are not for this page:
 
-- **CLE-215 or NiteFury:** they have the same IDCODE as a CLE-215+, so neither the steps nor the flash tool stops you.
+- **CLE-215 or NiteFury:** they have the same IDCODE as a CLE-215+, so step 2 and the flash tool do not stop you.
 - **CLE-101 or LiteFury:** the design of step 3 does not come up on PCIe on a Pi 5 ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
 - **Any card on a Compute Blade:** [the Acorn check](../checks/about.md) says why.
 
