@@ -30,8 +30,8 @@ the Pi in your hands.**
 - If you solder: desoldering braid to take the bridge off again, and a multimeter to check the bridge before power.
 - The Pi's own network cable, on its switch port. It also powers the Pi.
 
-Three fleet Pis have been upgraded with a card. A card exactly as step 1 makes it has
-not been tried on a Pi: [what is not known](https://github.com/fpgas-online/fpgas.online-docs/issues/232).
+Three fleet Pis have been upgraded with a card, none of them with one made exactly as step 1
+makes it: [what is not known](https://github.com/fpgas-online/fpgas.online-docs/issues/232).
 
 The six steps, one page each, in this order:
 
