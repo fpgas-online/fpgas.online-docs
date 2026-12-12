@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 658" width="560" height="658" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="560" height="658" fill="#131416"/>
+<text x="12" y="16" dy=".36em" font-size="16" text-anchor="start" font-weight="700" fill="#e3e6ea">Tool</text>
+<text x="67.6" y="16" dy=".36em" font-size="13" text-anchor="start" fill="#a9b0b9">what you or the check runs on the Pi</text>
+<rect x="12" y="34" width="262" height="208" rx="10" fill="#131416" stroke="#6b7480" stroke-width="1.4"/>
+<text x="143" y="54" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#e3e6ea">Raspberry Pi 3 or 4</text>
+<rect x="22" y="72" width="242" height="74" rx="6" fill="#23262b" stroke="#6b7480" stroke-width="1.4"/>
+<text x="143" y="86" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#a9b0b9">by hand, on a Pi 3B+</text>
+<text x="143" y="108" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader</text>
+<text x="143" y="130" dy=".36em" font-size="13" text-anchor="middle" fill="#e3e6ea">cable libgpiod</text>
+<rect x="22" y="156" width="242" height="74" rx="6" fill="#23262b" stroke="#6b7480" stroke-width="1.4"/>
+<text x="143" y="170" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#a9b0b9">the check on the host</text>
+<text x="143" y="192" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#e3e6ea">OpenOCD</text>
+<text x="143" y="214" dy=".36em" font-size="13" text-anchor="middle" fill="#e3e6ea">adapter bcm2835gpio</text>
+<path d="M143 243V257" stroke="#6b7480" stroke-width="4"/><path d="M136 257H150L143 266Z" fill="#6b7480"/>
+<rect x="286" y="34" width="262" height="208" rx="10" fill="#131416" stroke="#6b7480" stroke-width="1.4"/>
+<text x="417" y="54" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#e3e6ea">Raspberry Pi 5</text>
+<rect x="296" y="72" width="242" height="30" rx="6" fill="#43300f" stroke="#d99a3a" stroke-width="1.4"/>
+<text x="417" y="87" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">first detach the PCIe endpoint</text>
+<path d="M417 103V113" stroke="#6b7480" stroke-width="4"/><path d="M410 113H424L417 122Z" fill="#6b7480"/>
+<rect x="296" y="124" width="242" height="74" rx="6" fill="#23262b" stroke="#6b7480" stroke-width="1.4"/>
+<text x="417" y="138" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#a9b0b9">by hand, and the check</text>
+<text x="417" y="160" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader</text>
+<text x="417" y="182" dy=".36em" font-size="13" text-anchor="middle" fill="#e3e6ea">cable rp1pio</text>
+<path d="M417 243V257" stroke="#6b7480" stroke-width="4"/><path d="M410 257H424L417 266Z" fill="#6b7480"/>
+<text x="12" y="282" dy=".36em" font-size="16" text-anchor="start" font-weight="700" fill="#e3e6ea">Connection</text>
+<text x="130" y="282" dy=".36em" font-size="13" text-anchor="start" fill="#a9b0b9">pins 1 to 20 of the Pi's 40-pin header, from above</text>
+<rect x="12" y="300" width="536" height="86" rx="10" fill="#2b6340" stroke="#6fa585" stroke-width="1.4"/>
+<rect x="33" y="308" width="494" height="70" rx="4" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<path d="M205 360L205 400L158 440L158 486" fill="none" stroke="#131416" stroke-width="8" stroke-linejoin="round"/>
+<path d="M205 360L205 400L158 440L158 486" fill="none" stroke="#e07a4a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M305 360L305 400L246 440L246 486" fill="none" stroke="#131416" stroke-width="8" stroke-linejoin="round"/>
+<path d="M305 360L305 400L246 440L246 486" fill="none" stroke="#a585d8" stroke-width="4" stroke-linejoin="round"/>
+<path d="M355 360L355 400L334 440L334 486" fill="none" stroke="#131416" stroke-width="8" stroke-linejoin="round"/>
+<path d="M355 360L355 400L334 440L334 486" fill="none" stroke="#35a596" stroke-width="4" stroke-linejoin="round"/>
+<path d="M405 360L405 400L422 440L422 486" fill="none" stroke="#131416" stroke-width="8" stroke-linejoin="round"/>
+<path d="M405 360L405 400L422 440L422 486" fill="none" stroke="#5d9be6" stroke-width="4" stroke-linejoin="round"/>
+<path d="M455 326L480 343L480 400L510 440L510 486" fill="none" stroke="#131416" stroke-width="8" stroke-linejoin="round"/>
+<path d="M455 326L480 343L480 400L510 440L510 486" fill="none" stroke="#9aa1aa" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="55" cy="360" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="55" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">1</text>
+<circle cx="55" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="55" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">2</text>
+<circle cx="105" cy="360" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="105" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">3</text>
+<circle cx="105" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="105" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">4</text>
+<circle cx="155" cy="360" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="155" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">5</text>
+<circle cx="155" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="155" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">6</text>
+<circle cx="205" cy="360" r="13" fill="#e07a4a" stroke="#f1f3f5" stroke-width="1.4"/>
+<text x="205" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#131416">7</text>
+<circle cx="205" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="205" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">8</text>
+<circle cx="255" cy="360" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="255" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">9</text>
+<circle cx="255" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="255" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">10</text>
+<circle cx="305" cy="360" r="13" fill="#a585d8" stroke="#f1f3f5" stroke-width="1.4"/>
+<text x="305" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#131416">11</text>
+<circle cx="305" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="305" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">12</text>
+<circle cx="355" cy="360" r="13" fill="#35a596" stroke="#f1f3f5" stroke-width="1.4"/>
+<text x="355" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#131416">13</text>
+<circle cx="355" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="355" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">14</text>
+<circle cx="405" cy="360" r="13" fill="#5d9be6" stroke="#f1f3f5" stroke-width="1.4"/>
+<text x="405" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#131416">15</text>
+<circle cx="405" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="405" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">16</text>
+<circle cx="455" cy="360" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="455" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">17</text>
+<circle cx="455" cy="326" r="13" fill="#9aa1aa" stroke="#f1f3f5" stroke-width="1.4"/>
+<text x="455" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#131416">18</text>
+<circle cx="505" cy="360" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="505" y="360" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">19</text>
+<circle cx="505" cy="326" r="13" fill="#15171a" stroke="#b4bac3" stroke-width="1.4"/>
+<text x="505" y="326" dy=".36em" font-size="12" text-anchor="middle" font-weight="700" fill="#b4bac3">20</text>
+<rect x="125" y="444" width="66" height="22" rx="3" fill="#131416" stroke="#131416" stroke-width="1.4"/>
+<text x="158" y="455" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">GPIO4</text>
+<rect x="213" y="444" width="66" height="22" rx="3" fill="#131416" stroke="#131416" stroke-width="1.4"/>
+<text x="246" y="455" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">GPIO17</text>
+<rect x="301" y="444" width="66" height="22" rx="3" fill="#131416" stroke="#131416" stroke-width="1.4"/>
+<text x="334" y="455" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">GPIO27</text>
+<rect x="389" y="444" width="66" height="22" rx="3" fill="#131416" stroke="#131416" stroke-width="1.4"/>
+<text x="422" y="455" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">GPIO22</text>
+<rect x="477" y="444" width="66" height="22" rx="3" fill="#131416" stroke="#131416" stroke-width="1.4"/>
+<text x="510" y="455" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">GPIO24</text>
+<text x="12" y="497" dy=".36em" font-size="16" text-anchor="start" font-weight="700" fill="#e3e6ea">Protocol</text>
+<text x="12" y="518" dy=".36em" font-size="13" text-anchor="start" fill="#a9b0b9">JTAG</text>
+<rect x="120" y="486" width="76" height="40" rx="6" fill="#e07a4a" stroke="#e3e6ea" stroke-width="1.4"/>
+<text x="158" y="506" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#131416">TCK</text>
+<path d="M158 527V563" stroke="#e07a4a" stroke-width="4"/><path d="M151 563H165L158 572Z" fill="#e07a4a"/>
+<rect x="208" y="486" width="76" height="40" rx="6" fill="#a585d8" stroke="#e3e6ea" stroke-width="1.4"/>
+<text x="246" y="506" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#131416">TMS</text>
+<path d="M246 527V563" stroke="#a585d8" stroke-width="4"/><path d="M239 563H253L246 572Z" fill="#a585d8"/>
+<rect x="296" y="486" width="76" height="40" rx="6" fill="#35a596" stroke="#e3e6ea" stroke-width="1.4"/>
+<text x="334" y="506" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#131416">TDI</text>
+<path d="M334 527V563" stroke="#35a596" stroke-width="4"/><path d="M327 563H341L334 572Z" fill="#35a596"/>
+<rect x="384" y="486" width="76" height="40" rx="6" fill="#5d9be6" stroke="#e3e6ea" stroke-width="1.4"/>
+<text x="422" y="506" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#131416">TDO</text>
+<path d="M422 572V536" stroke="#5d9be6" stroke-width="4"/><path d="M415 536H429L422 527Z" fill="#5d9be6"/>
+<rect x="472" y="486" width="76" height="40" rx="6" fill="#9aa1aa" stroke="#e3e6ea" stroke-width="1.4"/>
+<text x="510" y="506" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#131416">SRST</text>
+<path d="M510 527V563" stroke="#9aa1aa" stroke-width="4"/><path d="M503 563H517L510 572Z" fill="#9aa1aa"/>
+<rect x="12" y="574" width="536" height="56" rx="10" fill="#2a3f63" stroke="#6f88b5" stroke-width="1.4"/>
+<text x="280" y="592" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#f1f3f5">NeTV2: the FPGA's JTAG port</text>
+<text x="280" y="613" dy=".36em" font-size="13" text-anchor="middle" fill="#f1f3f5">the design goes into the FPGA's SRAM</text>
+<text x="12" y="646" dy=".36em" font-size="13" text-anchor="start" fill="#a9b0b9">An arrow points the way the signal goes: TDO is the FPGA's answer.</text>
+</svg>

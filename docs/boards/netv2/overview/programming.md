@@ -11,11 +11,15 @@ review: 2026-11-10
 
 This page keeps the protocol, the connection and the tool apart. The commands are on [How to load a design into a NeTV2 on a Raspberry Pi 3B+](../setup/load-pi-3b-plus.md) and [on a Raspberry Pi 5](../setup/load-pi-5.md).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{figure} programming-figure/netv2-programming.svg
+:figclass: only-light
+:alt: The three layers of programming a NeTV2. The tool: on a Raspberry Pi 3 or 4 openFPGALoader with the libgpiod cable by hand, and OpenOCD with the bcm2835gpio adapter in the check; on a Raspberry Pi 5 openFPGALoader with the rp1pio cable for both, after the PCIe endpoint is detached. The connection: TCK on GPIO4, pin 7; TMS on GPIO17, pin 11; TDI on GPIO27, pin 13; TDO on GPIO22, pin 15; SRST on GPIO24, pin 18. The protocol: JTAG, with TDO the only signal from the FPGA to the Pi
+```
 
-The three layers of programming a NeTV2: JTAG as the protocol, the Pi's GPIO header as the connection, openFPGALoader and OpenOCD as the tools. Tracked in [test-designs issue #245](https://github.com/fpgas-online/fpgas.online-test-designs/issues/245).
-:::
+```{figure} programming-figure/netv2-programming-dark.svg
+:figclass: only-dark
+:alt: The three layers of programming a NeTV2. The tool: on a Raspberry Pi 3 or 4 openFPGALoader with the libgpiod cable by hand, and OpenOCD with the bcm2835gpio adapter in the check; on a Raspberry Pi 5 openFPGALoader with the rp1pio cable for both, after the PCIe endpoint is detached. The connection: TCK on GPIO4, pin 7; TMS on GPIO17, pin 11; TDI on GPIO27, pin 13; TDO on GPIO22, pin 15; SRST on GPIO24, pin 18. The protocol: JTAG, with TDO the only signal from the FPGA to the Pi
+```
 
 ## The protocol
 
