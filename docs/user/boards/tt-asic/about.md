@@ -55,7 +55,7 @@ To send someone a link to one board, use `https://tinytapeout.fpgas.online/board
 serial number. It leads to that board wherever it is plugged in.
 
 The page has the board's title, a tag for its kind, and a status pill such as "board present · 1 viewer". Most boards
-have a link "<shuttle> chip page" too. The line "How to:" leads to this documentation. The page has three buttons:
+have a link to their chip too, such as "tt07 chip page". The line "How to:" leads to this documentation. The page has three buttons:
 
 - **Power-cycle board**, which asks "Power-cycle this board? Anyone else using it will be interrupted."
 - **Reset video**, which loads the slower camera stream again.
