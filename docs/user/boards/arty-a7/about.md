@@ -37,9 +37,8 @@ its console.
 ## What the board page offers
 
 An Arty's page is the page every board has: a terminal, an upload, the camera and a Reset
-([the board page](../board-page.md)). The page's Demo buttons and its Useful links are written for the Arty A7, and
-only for it ([site issue #104](https://github.com/fpgas-online/fpgas.online-site/issues/104),
-[site issue #105](https://github.com/fpgas-online/fpgas.online-site/issues/105)).
+([the board page](../board-page.md)). Beside those, an Arty's page has four Demo buttons, which type ready-made
+commands into the terminal.
 
 ## Loading a design
 

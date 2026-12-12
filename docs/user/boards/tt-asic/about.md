@@ -21,10 +21,17 @@ clock and reset. The controller is an RP2040 on a TT06 to TT08 board and an RP23
 ## Which boards you can use
 
 Only boards that are connected can be used. The index of [tinytapeout.fpgas.online](https://tinytapeout.fpgas.online/)
-shows which are connected; no page of this site lists them. Under **Tiny Tapeout ASIC boards**, a connected board's card
-has **Use this board**. A card that shows "not connected", or a status and "Read about it", opens a page with no controls.
+shows which are connected; no page of this site lists them.
+
+Under **Tiny Tapeout ASIC boards** each board has its own card, named by its chip and its USB serial number: "Tiny
+Tapeout 7, board ...". Two boards with the same chip are two cards. The boards you can use come first, with **Use this
+board** and the time their boot check passed. A card that shows "not connected", or a status and "Read about it", opens
+a page with no controls.
 
 ## The board's page
+
+To send someone a link to one board, use `https://tinytapeout.fpgas.online/board/tt-<serial>/`, with the board's USB
+serial number. That address always leads to that board.
 
 The page has the board's title, a tag for its kind, a link "<shuttle> chip page", and a status pill such as
 "board present · 1 viewer". It has a **Power-cycle board** button, which asks "Power-cycle this board? Anyone else using
