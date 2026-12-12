@@ -52,4 +52,4 @@ ps1.fpgas.online runs an older version of the page.
 | Camera | No low-latency view, only the slower stream, and no box saying when there is no picture. |
 | Check PoE, Reset | Their answer goes to the browser's console, not to the status box. |
 | Status box | Does not connect again by itself; use "reconnect". |
-| Accessing directly | The `ssh` command has no `-4`, the login banner prints the password, and there are no copy buttons. |
+| Accessing directly | The login banner prints the password, not the page, and there are no copy buttons. |
