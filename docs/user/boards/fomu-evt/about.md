@@ -12,8 +12,9 @@ setting one up, which is [Fomu EVT](../../../boards/fomu-evt/index.md) under Adm
 
 ## The board
 
-The Fomu is a tiny FPGA board that fits inside a USB Type-A port. The EVT revision is built around a Lattice iCE40UP5K
-with native USB. The board enumerates as a USB device by itself, and it is programmed over USB DFU, not over JTAG
+The Fomu is a tiny FPGA board that fits inside a USB Type-A port. The EVT is a larger board made to test its
+design, 90 mm by 50 mm. It is built around the same FPGA, a Lattice iCE40UP5K with native USB. The board enumerates as a
+USB device by itself, and it is programmed over USB DFU, not over JTAG
 ([The Fomu EVT board](../../../boards/fomu-evt/overview/board.md)).
 
 ## The host
