@@ -30,11 +30,23 @@ Adapted from the [NeTV2 layout](https://github.com/AlphamaxMedia/netv2-mainboard
 
 ## Steps
 
-1. Lay the Pi on a flat surface, face up, with its SD card end on the side where the NeTV2's Ethernet jack (K) will be.
+1. Unplug every power supply from both boards. Lay the Pi on a flat surface, face up, with its SD card end on the side where the NeTV2's Ethernet jack (K) will be.
 2. Hold the NeTV2 over the Pi with its Ethernet jack (K) over the Pi's SD card end. Its sockets **TX0** and **RX0** are then over the Pi's USB end, and the Pi lies wholly under the board.
 3. Move the board until four of its holes are over the Pi's four mounting holes. Its socket (E, on the lower face) is then over the first 20 pins of the Pi's header, the half at the SD card end.
 4. Lower the board so that the socket goes onto pins 1 to 20 of the header, and press until the socket is seated.
-5. POWER: see fo-docs.
+5. Connect **one** power supply, as in the next section.
+
+## Power: one supply, never two
+
+The NeTV2 and the Pi share one 5 V wire, the Pi's pins 2 and 4, so one supply runs both. Two supplies that are on at once work against each other, and nothing on the NeTV2 keeps them apart. A Raspberry Pi 3B+ has no protection at its own supply input either ([Raspberry Pi's HAT guide](https://github.com/raspberrypi/hats/blob/master/designguide.md#back-powering-the-pi-via-the-gpio-header)).
+
+| Pi | Connect | Leave unconnected |
+| -- | ------- | ----------------- |
+| Raspberry Pi 3B+ | The 12 V, 12 W supply with a 2.1 mm x 5.5 mm plug that the maker's drawings name, in the NeTV2's power socket (M) | The Pi's own supply |
+| Raspberry Pi 5 | The Pi's own supply, 5 V and 5 A | The NeTV2's power socket (M) |
+
+- **Why a Pi 5 uses its own supply:** the NeTV2's 5 V converter gives at most 3 A for both boards ([its data sheet](https://www.ti.com/lit/ds/symlink/tps54327.pdf)).
+- **A PCIe slot that gives 12 V is a supply too.** Its 12 V and the power socket are the same wire.
 
 ## Check
 
