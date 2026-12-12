@@ -24,6 +24,7 @@ CHANGED = "12 December 2026: only the outline, some parts and some of the printi
 SMALL = re.compile(r"(C|D|F|FB|L|R|U|Y)\d+")  # not a via, a fiducial, a solder bridge or a logo
 
 # source    the layout and its licence
+# display   the part with the seven segments
 # named     the parts the figure names or draws with their pads; every other fitted part is drawn as its extent
 # bodies    (x1, y1, x2, y2) in the part's own frame, where the layout's drawing of the part holds more than its body:
 #           the levers of the DIP switches, the pin 1 mark of the display, the pins of a PMOD socket, two sockets in one
@@ -31,6 +32,54 @@ SMALL = re.compile(r"(C|D|F|FB|L|R|U|Y)\d+")  # not a via, a fiducial, a solder 
 # nets      the parts whose nets are kept, so that a test can tell one socket or switch from another
 # words     the printing that the figure shows
 BOARDS = {
+    "demo-board-v1.2.1": {
+        "source": {
+            "repository": DEMO,
+            "path": "tinytapeout-demo.kicad_pcb",
+            "commit": "8aad3f8bb6765c99c4cf347453e7250df3942ced",
+            "sha256": "1f0280291cfb1c56936780e859494e26e61870a930f0387baf1f94139c9ee413",
+            "copyright": "(C) 2023, 2024 Pat Deegan, Copyright (C) 2024 Tiny Tapeout",
+        },
+        "nets": "J3 J5 J6 SW4",
+        "display": "U1",
+        "named": "J15 U1 U4 U5 U6 U7 SW1 SW2 SW3 SW4 J3 J5 J6 J1 J2 J8 J17 J9 J10 J12 J13 J14 J16 J18 J4 "
+        "MT1 MT2 MT3 MT4 D1 D2 D3 D4 Y1",
+        "bodies": {
+            "J15": (-4.47, -4.4, 4.47, 2.1),
+            "U1": (-6, -4, 6, 4),
+            "J3": (-12.57, -1.27, -4.06, 13.97),
+            "J5": (-12.57, -1.27, -4.06, 13.97),
+            "J6": (-12.57, -1.27, -4.06, 13.97),
+            "J16": (-2.54, -25.4, 2.54, 25.4),  # two rows of 20 pins, 2.54 mm apart: the layout draws only their pads
+            "J18": (-2.54, -25.4, 2.54, 25.4),
+        },
+        "words": "TinyTapeout 4+|v1.2.1|INPUT|Input |CLOCK|RESET|BOOT|BIDIR|OUTPUT|SPI BI/UART|SPI PER|SPI CTRL|"
+        "OFF|ON|1V8|3V3|5V|POWER GOOD|0|1|2|3|4|5|6|7",
+    },
+    "demo-board-v2.1.0": {
+        "source": {
+            "repository": DEMO,
+            "path": "tinytapeout-demo.kicad_pcb",
+            "commit": "a799acb3886b682b0f86c2f4d6155c08b5c505de",
+            "sha256": "59edfa33efa08d156b114d842a46d1f1941aadc5d1bbe121e6800c1f8f007fea",
+            "copyright": "(C) 2024 Pat Deegan, Copyright (C) 2024 Tiny Tapeout",
+        },
+        "nets": "J3 J5 J6 SW4",
+        "display": "U1",
+        "named": "J20 U1 U5 U6 SW1 SW2 SW3 SW4 J3 J5 J6 J1 J2 J8 J17 J9 J10 J12 J13 J14 J16 J18 J4 "
+        "MT1 MT2 MT3 MT4 D1 D2 D3 Y1",
+        "bodies": {
+            "SW4": (-4.8, -11.6, 4.6, 11.6),  # the same part as SW1 of demo board v3.2, whose layout draws its body
+            "U1": (-6, -4, 6, 4),
+            "J3": (-12.57, -1.27, -4.06, 13.97),
+            "J5": (-12.57, -1.27, -4.06, 13.97),
+            "J6": (-12.57, -1.27, -4.06, 13.97),
+            "J16": (-2.54, -25.4, 2.54, 25.4),  # two rows of 20 pins, 2.54 mm apart: the layout draws only their pads
+            "J18": (-2.54, -25.4, 2.54, 25.4),
+        },
+        "words": "TinyTapeout 06+|v2.1.0|INPUT|CLOCK|RESET|BOOT|BIDIR|OUTPUT|ui_in|uio|uo_out|CARRIER BOARD|"
+        "SPI BI/UART|SPI PER|SPI CTRL|1V8|3V3|5V|POWER GOOD|0|1|2|3|4|5|6|7",
+    },
     "demo-board-v3.2": {
         "source": {
             "repository": DEMO,
@@ -40,6 +89,7 @@ BOARDS = {
             "copyright": "(C) 2025 Pat Deegan, (C) 2025 TinyTapeout",
         },
         "nets": "J11 J12 J13 SW1",
+        "display": "U2",
         "named": "J1 U2 U3 U4 SW1 SW2 SW3 SW4 J5 J11 J12 J13 J14 J16 J7 J8 J10 J9 J6 J4 MT1 MT2 D3 D4 D5 Y1 U1",
         "bodies": {
             "SW1": (-4.8, -11.6, 4.6, 11.6),
@@ -77,6 +127,32 @@ BOARDS = {
         "bodies": {},
         "words": "ASIC|QFN breakout|for Sky130|v3.2|tinytapeout.com|GND|VCCD|VDDIO|VDDA",
     },
+    "tt04-breakout-v3.3": {
+        "source": {
+            "repository": BREAKOUT,
+            "path": "breakout-tt04-qfn/breakout-tt04-qfn.kicad_pcb",
+            "commit": "2034d73da277f79a68a5e45b69daf372aac5cb3b",
+            "sha256": "16610328cfc66d25240b63107aa98fa8f3cab360ca7907353623ef7cc1f32fbf",
+            "copyright": "(C) 2023, 2024 Pat Deegan, Copyright (C) 2024 Tiny Tapeout",
+        },
+        "named": "U1",
+        "bodies": {},
+        "words": "TT RUN 04|QFN breakout|for TT04+|v3.3|tinytapeout.com",
+    },
+    "tt07-breakout-v1.1": {
+        "source": {
+            "repository": BREAKOUT,
+            "path": "breakout-tt07-qfn/breakout-tt07-qfn.kicad_pcb",
+            "commit": "01742d023b850aa0f886a89bf1da5e0c47255bb0",
+            "sha256": "eb9a49a98c68352b3d7a5da0e4dca83bbb4aeb04d123dc573a3912e8e70b6850",
+            "copyright": "(C) 2024 Pat Deegan, Copyright (C) 2024 Tiny Tapeout",
+        },
+        "nets": "J2 J3 J4 J5 J6 J7 J8 J9 J10 J11 J12 J13",
+        "named": "U1 J1 J2 J3 J4 J5 J6 J7 J8 J9 J10 J11 J12 J13",
+        "bodies": {},
+        "words": "TT RUN 07|QFN and analog breakout|for TT06+|v1.1|tinytapeout.com|CTRL|"
+        "A0|A1|A2|A3|A4|A5|B0|B1|B2|B3|B4|B5",
+    },
 }
 
 
@@ -100,7 +176,7 @@ def geometry(board, spec):
                 part["nets"] = kicad.nets(footprint)
             if not kicad.fitted(footprint):
                 part["not fitted"] = True
-            if name == "U2" and "SW1" in named:  # the display: its seven segments
+            if name == spec.get("display"):  # its seven segments
                 part["segments"] = kicad.shapes(footprint)
             if f"{name} right" in bodies:
                 part["second body"] = kicad.body(footprint, bodies[f"{name} right"])
@@ -109,12 +185,16 @@ def geometry(board, spec):
     missing = set(named) - set(parts)
     if missing:
         raise SystemExit(f"the layout has no {sorted(missing)}")
+    edge = kicad.outline(board)
+    (left, top), _, (right, bottom), _ = kicad.extent(edge)
+    lines = kicad.drawn(board, "F.SilkS", 0.15, 3)  # a layout can have some beside the board: they are left out
+    lines = [line for line in lines if any(left < x < right and top < y < bottom for x, y in line)]
     return {
         "source": spec["source"] | {"licence": "Apache License 2.0", "changed": CHANGED},
-        "outline": kicad.outline(board),
+        "outline": edge,
         "parts": parts,
         "others": sorted(others),
-        "printed lines": [kicad.rounded(p) for p in kicad.drawn(board, "F.SilkS", 0.15, 3)],
+        "printed lines": [kicad.rounded(p) for p in lines],
         "printed shapes": kicad.filled(board, "F.SilkS"),
         "printed words": printing(board, spec["words"].split("|")),
     }
