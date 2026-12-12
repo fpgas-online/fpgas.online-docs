@@ -33,6 +33,8 @@ Parameter names a property of the board, and Value gives it.
 
 Variant is the name the pages and CI use, Device string is the Vivado part, and JTAG IDCODE is what the JTAG scan reads. Both variants share the FGG484 package and identical pin assignments, so every table on this page applies to either. CI builds the bitstreams `*-netv2-a7-35t` and `*-netv2-a7-100t`.
 
+`openFPGALoader --detect` prints the IDCODE without its leading zero and without its version ([the JTAG IDCODE](../../../verify/idcode-and-dna.md#the-jtag-idcode)).
+
 | Variant  | Device string       | JTAG IDCODE  |
 | -------- | ------------------- | ------------ |
 | `a7-35`  | `xc7a35t-fgg484-2`  | `0x0362D093` |

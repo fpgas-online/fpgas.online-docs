@@ -18,20 +18,21 @@ On these hosts the FPGA's serial TX pin is the Pi's kernel console UART. A bitst
 ## What you need
 
 - A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag).
+- The Pi set up as on [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md).
 - openFPGALoader on the Pi, which [the NeTV2 packages](packages.md) install.
-- A bitstream, here `design.bit`.
+- A bitstream, here `design.bit`. The test bitstreams that the NeTV2 packages install are a first one to try ([A NeTV2 on fpgas.online](../../../user/boards/netv2/about.md#designs-on-the-host)).
 
 ## Steps
 
-1. On the Pi, run `sysctl kernel.sysrq` and `cat /proc/cmdline`. If `kernel.sysrq` does not read 0, run `sudo sysctl -w kernel.sysrq=0`. If the command line has `console=serial0`, do not load: the host is safe only without it.
+1. On the Pi, run `sysctl kernel.sysrq` and `cat /proc/cmdline`. If `kernel.sysrq` does not read 0, run `sudo sysctl -w kernel.sysrq=0`, which holds until the next reboot. If the command line has `console=serial0`, do not load: the host is safe only without it. Step 3 of [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md) removes it.
 2. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --detect` to see the FPGA answer on JTAG.
-3. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 design.bit` to load the bitstream. The effective JTAG clock is about 5 MHz, so a load is slow.
+3. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 design.bit` to load the bitstream. The `libgpiod` cable bit-bangs the pins, so a load is slow.
 
 The pin order is `TDI:TDO:TCK:TMS`.
 
 ## Check
 
-Step 2 lists the FPGA of an XC7A35T board as `idcode 0x0362d093` with IR length 6. The part and its IDCODE are in [FPGA device variants](../overview/specifications.md#fpga-device-variants).
+Step 2 lists the FPGA of an XC7A35T board as `idcode 0x362d093` with `irlength 6`, the IDCODE without its leading zero. An XC7A100T board prints `idcode 0x3631093`. The part and its IDCODE are in [FPGA device variants](../overview/specifications.md#fpga-device-variants).
 
 In step 3, the load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why.
 

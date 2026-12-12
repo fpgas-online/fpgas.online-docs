@@ -18,20 +18,15 @@ Connection names the link and Value gives it.
 | Connection | Value |
 |------------|-------|
 | Cable | USB-C from the demo PCB to the Raspberry Pi |
-| Device | `/dev/ttyACM0` (VID:PID `2e8a:0005`, MicroPython Board in FS mode) |
+| Device | `/dev/ttyACM0` (VID:PID `2e8a:0005` or `2e8a:000f`, MicroPython Board in FS mode) |
 | Symlink | `/dev/ttboard`, which the Pi daemon opens |
 
 ## PMOD HAT cabling
 
-The check expects this cabling, wire by wire: [fpgas-verify: the Tiny Tapeout demo boards](../../../verify/tt-fpga.md#the-wiring-test).
+```{include} ../../pmod/tinytapeout-cabling/ribbons.inc
+```
 
-HAT Port is the connector on the PMOD HAT. TT Bus is the signal group on it, and Driven By the side that drives it.
-
-| HAT Port | TT Bus | Driven By |
-|----------|--------|-----------|
-| JA | `ui_in` | the Raspberry Pi |
-| JB | `uio` | either, through the third PMOD header of the demo PCB |
-| JC | `uo_out` | the FPGA |
+The check tests this cabling wire by wire: [The wiring test](../../../verify/tt-fpga.md#the-wiring-test).
 
 ## Shared GPIOs of JA and JB
 
@@ -53,5 +48,5 @@ Three `ui_in` signals and three `uio` signals are electrically connected at the 
 | Design that drives `uio[1,2,3]` | also drives `ui_in[1,2,3]`, so the Raspberry Pi must leave GPIO10, GPIO9 and GPIO11 as inputs or it fights the FPGA |
 | Raspberry Pi that drives `ui_in[1,2,3]` | also drives `uio[1,2,3]`, so those `uio` bits must be inputs in the design |
 | Bidirectional I/O test | cannot test `uio[1,2,3]` independently of `ui_in[1,2,3]` |
-| SPI kernel modules | `rmmod spidev spi_bcm2835` unloads them, because GPIO7-11 overlap with HAT JA pins 1-4 and JB pins 1-4 |
+| SPI kernel modules | `sudo rmmod spidev spi_bcm2835` unloads them, because GPIO7-11 overlap with HAT JA pins 1-4 and JB pins 1-4 |
 | Unshared `uio` bits | `uio[0]` and `uio[4:7]` are on JB pins 1 and 7-10, use unique RPi GPIOs and work correctly |

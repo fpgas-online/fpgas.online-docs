@@ -313,8 +313,8 @@ def connectors(board):
     return out
 
 
-def dip_switches(board, name):
-    """The body and a lever for each switch.
+def levers(part):
+    """The middle and the size of the lever of each DIP switch, all of them off.
 
     v2 and v3: the levers are beside the pads of the left side, with the size and the place that the layout of v3.2
     draws. On is the lever down, towards the board: the arrow at ON in the maker's drawings of both parts that the
@@ -322,15 +322,18 @@ def dip_switches(board, name):
     v1: the levers slide on the top, left for OFF and right for ON, which is printed above them. They are drawn off,
     as in the picture of the board in tt-demo-pcb (doc/img/tt04-demoboard-render.jpg); their size is a sign.
     """
-    part, ink, view = board.parts[name], board.ink, board.view
-    middle = board.centre(name)[0]
+    middle = bf.middle(part["body"])[0]
     left = [at for *_, centres in part["pads"] for at in centres if at[0] < middle]
     slide = max(x for x, _ in part["body"]) - min(x for x, _ in part["body"]) < 7
-    levers = [((middle - 0.8, y), (1.5, 1.3)) if slide else ((x - 0.1, y), (3.0, 1.8)) for x, y in left]
+    return [((middle - 0.8, y), (1.5, 1.3)) if slide else ((x - 0.1, y), (3.0, 1.8)) for x, y in left]
+
+
+def dip_switches(board, name):
+    part, ink, view = board.parts[name], board.ink, board.view
     return [
         board.pads(name),
         view.polygon(part["body"], ink["body"]),
-        "".join(view.box(at, size, ink["printing"], 1) for at, size in levers),
+        "".join(view.box(at, size, ink["printing"], 1) for at, size in levers(part)),
     ]
 
 

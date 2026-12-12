@@ -30,13 +30,22 @@ SOURCE = {
     "notices": "Copyrights: CERN OHL v1.2. Patents: Apache 2.0. (printed on the board) The layout and geometry.json are "
     "provided as is, without any express or implied warranty: section 5 of the licence",
     "changed": "12 December 2026: only the outline, the pads of some parts and some of the printing are taken from it",
+    "also": "this file also keeps the nets of some parts (circuit), for the tests",
 }
 # The parts the figure names or draws whole; every other part on the upper face is drawn as its pads' extent.
 NAMED = (
     "U10F U11D U10D U10C U10E J10E J11E J10H J11H J12H P10H P12H JP10P P10P P10C P11C P11H P14H P15H P10F P13H "
     "D10F D11F D12F D11P SW10C"
 ).split()
-PRINTED = ("NeTV2 MVP", "PVT1B - 07/18", "TX0", "RX0", "TX1", "OVERLAY", "FAN (12V)", "PROG")
+PRINTED = ("NeTV2 MVP", "PVT1B - 07/18", "TX0", "RX0", "TX1", "OVERLAY", "FAN (12V)", "PROG") + (
+    "FUSB", "PWR", "SNOOP", "SOURCE", "HAX7", "HAX8", "GND", "3V", "RX", "TX", "JTAG", "MODE"
+)
+# The parts that a test follows to their signals: those of the key, and what stands between them and those signals.
+CIRCUIT = (
+    "SW10C D10F D11F D12F D11P P10C P10F P10P P11C P11H P14H P15H JP10P J10H J11H J12H P10H P12H U10F "
+    "Q10P R15F R16F R17F R18F R19E R20E R21E R28H R30H R32P"
+).split()
+SIGNALS = ("FPGA_LED", "FUSB_", "FAN_PWM")  # of the FPGA's balls, only those on these nets are kept
 # Of a ball grid only the corner balls are kept: they give the place and the turn of the chip.
 CORNERS = {"U10F": ("A1", "A22", "AB22", "AB1"), "U11D": ("A1", "A9", "T9", "T1"), "U10D": ("A1", "A9", "T9", "T1")}
 NO_PART = 0xFFFF
@@ -154,13 +163,14 @@ def main(path):
     while at + 4 <= len(records):
         (text,), at = blocks(records, at, 1)
         nets.append(fields(text)["NAME"])
-    others, mounting, socket = {}, [], {}
+    others, mounting, circuit = {}, [], {name: {} for name in CIRCUIT}
     for part, net, label, layer, x, y, w, h, hole, shape, angle in pads(data("Pads6")):
         name = names[part] if part != NO_PART else None
         if name is None and hole >= 2.4:
             mounting.append([x, y, hole])
-        if name == "P11C":
-            socket[label] = nets[net] if net != NO_PART else None
+        signal = nets[net] if net != NO_PART else None
+        if name in CIRCUIT and label != "0" and (name != "U10F" or (signal or "").startswith(SIGNALS)):
+            circuit[name][label] = signal
         if name in CORNERS and label not in CORNERS[name]:
             continue
         if name in NAMED:
@@ -180,11 +190,11 @@ def main(path):
         "source": SOURCE,
         "outline": outline(fields(data("Board6"))),
         "parts": parts,
-        "nets of P11C": socket,
         "holes": sorted(mounting),
         "printed outlines": printed_outlines(data("Tracks6"), names),
         "others": sorted(boxes),
         "printing": sorted(printing(data("Texts6"))),
+        "circuit": circuit,
     }
 
 
