@@ -148,4 +148,3 @@ The full Raspberry Pi GPIO to PMOD pin to FPGA pin mappings for each board are o
 
 - [PMOD interface](index.md)
 - [Digilent PMOD HAT reference manual](https://digilent.com/reference/add-ons/pmod-hat/reference-manual): the HAT's own manual.
-- Digilent PMOD HAT Product Page: <https://digilent.com/shop/pmod-hat-adapter/>
