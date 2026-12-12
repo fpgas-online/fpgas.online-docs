@@ -14,13 +14,18 @@ This page explains the software behind [tinytapeout.fpgas.online](https://tinyta
 A board's page has a camera and the Commander, a program in the page that drives the board. The Commander is made by Tiny Tapeout for a board on your own USB port. Ours has the same buttons, but its bytes go over the network.
 
 ```
-browser ──https──▶ gateway ── nginx ──┬─ the pages ──────────────▶ ttsite, a Django application
-                                      ├─ the Commander's files
-                                      ├─ the camera
-                                      ├─ the Commander's bytes ───▶ fpgas-tt on the board's Pi, port 8765
-                                      └─ load, upload, list ──▶ ttsite ──▶ the same fpgas-tt
-                                                                             │
-                                                                             └─ /dev/ttboard ─▶ the demo board
+browser
+  │ https
+gateway: nginx
+  ├─ pages, loads, uploads ─▶ ttsite
+  │                            │ http
+  ├─ camera                    │
+  ├─ the Commander's files     │
+  └─ the Commander's bytes     │
+       │ WebSocket             │
+Pi: fpgas-tt, port 8765 ◀──────┘
+  │ /dev/ttboard
+demo board
 ```
 
 - **The gateway opens no serial port and builds nothing.** The Commander's bytes pass through nginx alone. Loads and uploads go through `ttsite`, which checks their size and that they come from the page.
@@ -37,7 +42,7 @@ The daemon holds the port for as long as it runs. A tool of your own needs the p
 
 | Design | Where it is on the Pi | After a restart of the Pi |
 |---|---|---|
-| Bundled designs | the package `fpgas-online-tt-demos` | there |
+| Bundled designs | a package in the Pis' root | there |
 | The VGA library | sent by the site when a visitor picks one | gone, and sent again |
 | A visitor's upload | kept by the daemon | gone |
 
