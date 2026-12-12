@@ -11,13 +11,11 @@ review: 2026-11-10
 run**. The load goes into the FPGA's SRAM, so a reset or a power cycle ends it. A reset or a reboot also empties
 `/home/pi`, uploads included.
 
-:::{admonition} No Arty A7 was in service when this was checked
+:::{admonition} Look for one on the list first
 :class: warning
 
-On 11 October 2026 the welland list showed no Arty A7; a board is listed only while its check passes
-([infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125)). The steps below are for a board
-that is back on that list. They cover welland only: the ps1 list shows host names, not board types
-([the board page](../board-page.md)).
+The welland list often has no Arty A7 ([infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125)).
+These steps are for welland only: the ps1 list shows host names, not board types ([the board page](../board-page.md)).
 :::
 
 ## What you need
