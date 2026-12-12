@@ -2,8 +2,7 @@
 
 **You have a Raspberry Pi 5 whose [check](bootloader-eeprom-pi5-check.md) says
 NOT DONE, and want to give it the fleet's bootloader and lock it again, with
-the Pi in your hands.** (How far each step has been tried by us is listed under
-[What has been run](bootloader-eeprom.md#what-has-been-run).)
+the Pi in your hands.**
 
 ```{image} bootloader-eeprom/kit.svg
 :alt: What you need: the Pi 5 with its underside reachable, a microSD card, a Linux computer with a card reader, something to bridge two pads, the Pi's network cable on its switch port
@@ -16,6 +15,9 @@ the Pi in your hands.** (How far each step has been tried by us is listed under
 :width: 100%
 :class: only-dark
 ```
+
+One fleet Pi has been upgraded with a card. A card exactly as step 1 makes it has
+not been tried on a Pi: [what is not known](https://github.com/fpgas-online/fpgas.online-docs/issues/232).
 
 The six steps, one page each, in this order:
 

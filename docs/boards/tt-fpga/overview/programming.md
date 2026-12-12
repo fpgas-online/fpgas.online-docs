@@ -11,11 +11,17 @@ review: 2026-11-10
 
 This page keeps the protocol, the connection and the tools apart. The pins are on [Tiny Tapeout FPGA demo board specifications](specifications.md#programming-interface). The port a tool must own is explained on [Serial port ownership on a Tiny Tapeout FPGA demo board](serial-port.md).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{image} ../../programming-figures/tt-fpga.svg
+:alt: openFPGALoader or the fpgas-tt daemon, USB-C to the RP2350, iCE40 SPI configuration, then SRAM, lost without power
+:width: 600px
+:class: only-light
+```
 
-The three layers: iCE40 SPI configuration as the protocol, USB-C and RP2350 GPIO as the connection, host scripts and daemon as the tools. Tracked in [test-designs issue #256](https://github.com/fpgas-online/fpgas.online-test-designs/issues/256).
-:::
+```{image} ../../programming-figures/tt-fpga-dark.svg
+:alt: openFPGALoader or the fpgas-tt daemon, USB-C to the RP2350, iCE40 SPI configuration, then SRAM, lost without power
+:width: 600px
+:class: only-dark
+```
 
 ## The protocol
 

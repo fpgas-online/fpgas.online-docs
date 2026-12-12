@@ -25,7 +25,7 @@ browser ──https──▶ gateway (nginx, vhost tinytapeout.fpgas.online)
                     ├─ /ws/pistat/<pi>/               existing daphne status socket (unchanged)
                     ├─ /ws/board/<slug>/serial  ─ws─▶ 10.21.<s>.<p>:8765/serial   fpgas-tt daemon on the Pi
                     └─ /api/board/<slug>/…     ─http▶ 10.21.<s>.<p>:8765/…            │
-                                                                                      ├─ /dev/ttboard → RP2040 (MicroPython SDK) → TT chip / iCE40
+                                                                                      ├─ /dev/ttboard → RP2 (MicroPython SDK) → TT chip / iCE40
                   snmp toggle (existing) ──▶ switch PoE ──▶ Pi power                  └─ (later) PMOD HAT GPIO, Verilog build
 ```
 

@@ -9,11 +9,17 @@ review: 2026-11-10
 
 **You want to know how a design reaches an Arty A7.** Three layers answer it: the protocol, the cable and the tool. The commands are on [How to load a design onto an Arty A7](../setup/load-design.md) and [How to write a design into an Arty A7's flash](../setup/write-flash.md).
 
-:::{admonition} Figure to come
-:class: placeholder
+```{image} ../../programming-figures/arty-a7.svg
+:alt: openFPGALoader, a USB cable, JTAG, then SRAM, lost without power, or the SPI flash with --write-flash, kept
+:width: 600px
+:class: only-light
+```
 
-The three layers of programming an Arty A7: JTAG, the USB cable to the FTDI chip's channel A, and openFPGALoader. Tracked in [docs issue #138](https://github.com/fpgas-online/fpgas.online-docs/issues/138).
-:::
+```{image} ../../programming-figures/arty-a7-dark.svg
+:alt: openFPGALoader, a USB cable, JTAG, then SRAM, lost without power, or the SPI flash with --write-flash, kept
+:width: 600px
+:class: only-dark
+```
 
 ## The protocol
 

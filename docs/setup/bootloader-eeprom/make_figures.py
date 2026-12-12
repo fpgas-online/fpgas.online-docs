@@ -456,7 +456,7 @@ def kit():
              ("4  A soldering iron and solder", "OR fine tweezers or a short wire to hold"),
              ("5  Desoldering braid", "if you solder: to take the bridge off again"),
              ("6  The Pi's own network cable", "on its switch port; it also powers the Pi"),
-             ("7  A multimeter", "optional: to check the bridge")]
+             ("7  A multimeter", "if you solder: to check the bridge before power")]
     for i, (title, what) in enumerate(items):
         y = 60 + i * 62
         box(body, 20, y, 910, 52, "surface-plain")
