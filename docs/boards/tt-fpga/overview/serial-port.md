@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You want to use a demo board's serial port from a tool of your own, and want to know who holds it.**
 
-The steps to stop and start the owner are on [How to stop the fpgas-tt daemon and start it again](../setup/stop-daemon.md). How the daemon is installed and configured is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md).
+The steps to stop and start the owner are on [How to stop the fpgas-tt daemon and start it again](../setup/stop-daemon.md). How the daemon fits into the site is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), and its options are in its [README](https://github.com/fpgas-online/fpgas.online-tt/blob/main/README.md).
 
 ## The port and its owner
 
