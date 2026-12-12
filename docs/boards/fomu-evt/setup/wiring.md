@@ -52,16 +52,16 @@ Each row gives a Pi UART, the kernel device it is and when the GPIO header uses 
 
 The login console on the port is stopped by [How to stop the serial login console before a Fomu UART test](../checks/stop-serial-console.md).
 
-## The PMOD connectors and the loopback gateware
+## The PMOD pins and the loopback gateware
 
-The loopback gateware uses `pmoda_n` as input and `pmodb_n` as output. Their pins are under PMODA_N and PMODB_N on [Fomu EVT specifications](../overview/specifications.md#pmod-connectors). Each row of the table gives a connector and its loopback role.
+The loopback gateware uses `pmoda_n` as input and `pmodb_n` as output, the names of LiteX. Their pins are on [Fomu EVT specifications](../overview/specifications.md#pmod). Each row of the table gives a LiteX connector, its loopback role and where its pins go on an EVT2.
 
-| Connector | Role            | Note                                             |
+| Connector | Role            | Where its pins go                                |
 | --------- | --------------- | ------------------------------------------------ |
-| `pmoda_n` | loopback input  |                                                  |
-| `pmodb_n` | loopback output | shares pins with `touch_pins`, the touch pads    |
+| `pmoda_n` | loopback input  | three PMOD holes, and the Pi's GPIO 18 (`pmoda_n:3`) |
+| `pmodb_n` | loopback output | the four touch pads                              |
 
-Neither connector reaches a pin of the Raspberry Pi's header on an EVT.
+No output of the loopback reaches a pin of the Raspberry Pi's header, so the Pi can read nothing back.
 
 ### Not a loopback on the EVT
 
@@ -76,7 +76,7 @@ No net joins the two. The check's `pmod` and `pin-id` tests assume the PMOD HAT'
 
 The Pi lines that an iCE40 design can drive on this board are:
 
-- the six `dbg` pins, on GPIO 2, 3, 4, 18, 22 and 7;
+- the six [debug signals](../overview/specifications.md#debug-signals), on GPIO 2, 3, 4, 18, 22 and 7;
 - the UART, on GPIO 14 and 15;
 - the SPI pins it shares with its flash, on GPIO 8-11, 24 and 25.
 
