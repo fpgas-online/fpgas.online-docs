@@ -22,16 +22,19 @@ The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out st
 `acorn-cle-215p-sqrl_acorn.bit` for a CLE-215+, and `acorn-cle-101-sqrl_acorn.bit` for a CLE-101.
 
 **To make one,** start from a design that works. [The UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart)
-builds for every Acorn with openXC7, which is open source. The card's clock, LEDs and other pins are on
-[Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
+builds for every Acorn with openXC7, which is open source. In a copy of that repository on your own computer, run
+`uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build`, with `--variant cle-101` for that
+card. It changes nothing that the camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host. The
+card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
 
 ## Steps
 
 1. Upload the file with the page's **upload** button. It goes into `/home/pi/Uploads/` on the host.
-2. In the page's terminal, list the card; it shows one line, at `0001:01:00.0`.
+2. In the page's terminal, list the card. Two lines say which card it is: `1e24:021f` is a CLE-215+, and `1e24:0101` a
+   CLE-101.
 
    ```console
-   $ lspci -nn -s 0001:01:00.0
+   $ lspci -vnn -s 0001:01:00.0 | head -2
    ```
 
 3. Detach the card from the PCIe bus. The card no longer shows in `lspci`. The host's PCIe controller does not survive a
@@ -52,14 +55,14 @@ builds for every Acorn with openXC7, which is open source. The card's clock, LED
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 Uploads/design.bit
    ```
 
-   Or load the ready one, here for a CLE-215+:
+   Or load the ready one, here for a CLE-215+. On a CLE-101 it runs, but the card is gone from `lspci` until a Reset:
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
    ```
 
-6. Rescan the bus and list the card again. A design with a PCIe endpoint shows one line. A design without one shows none.
-   The fpgas.online design on a CLE-101 shows none either. Then the card stays off the bus until a Reset loads its flash image again.
+6. Rescan the bus and list the card again. The ready design on a CLE-215+ shows one line, with `10ee:7021`. A design
+   without PCIe shows none, and the card stays off the bus until a Reset loads its flash image again.
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/rescan
@@ -70,7 +73,7 @@ builds for every Acorn with openXC7, which is open source. The card's clock, LED
 
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
 STAT register printed under it says why. Then watch the card's LEDs on the page's camera. The ready design is the one that
-most cards already run from their flash, so after that load the LEDs look as they did before.
+a converted card already runs from its flash, so after that load the LEDs look as they did before.
 
 ## If it fails
 
