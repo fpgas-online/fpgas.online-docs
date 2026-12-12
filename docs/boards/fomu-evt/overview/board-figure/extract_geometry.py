@@ -3,7 +3,7 @@
 
     uv run --no-project docs/boards/fomu-evt/overview/board-figure/extract_geometry.py tomu-fpga.kicad_pcb
 
-The layout is archive/evt/pcb/tomu-fpga.kicad_pcb of https://github.com/im-tomu/fomu-hardware at SOURCE["commit"].
+The layout is SOURCE["path"] of https://github.com/im-tomu/fomu-hardware at SOURCE["commit"], which is its tag evt2.
 The site's build never runs this: make_figure.py reads geometry.json. Every position is in millimetres, in the
 layout's own coordinates (y grows downwards), seen from the side the parts are on.
 """
@@ -17,17 +17,17 @@ import sys
 HERE = pathlib.Path(__file__).parent
 SOURCE = {
     "repository": "https://github.com/im-tomu/fomu-hardware",
-    "path": "archive/evt/pcb/tomu-fpga.kicad_pcb",
-    "commit": "9fdebede731c1d963335d65d25c7663cb934f925",
-    "same file as": "hardware/pcb/tomu-fpga.kicad_pcb of branch evt, 7d5a97d22493feb496b069068fee3863eee7215d",
-    "sha256": "a3cf4f746b81389b3f5ebf3fb73a71262b2e7f152cc2c5d0c9fd83b0a495e98e",
-    "revision": "EVT3b",
-    "licence": "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+    "path": "hardware/pcb/tomu-fpga.kicad_pcb",
+    "commit": "eb55fbad839508fc041374c11f132946465fbc1f",
+    "tag": "evt2",
+    "sha256": "c7e5e2731d16206e390c0930d0be8578ca7e906ea07cddcbf3c3afef617e57a7",
+    "revision": "EVT2",
+    "licence": "BSD 3-Clause, Copyright 2018 Sean Cross: LICENSE.fomu-hardware beside this file",
     "changed": "only the outline, the pads of some parts and some of the printing are taken from it",
 }
 # The parts the figure names or draws whole; every other fitted part is drawn as its footprint's extent.
-NAMED = ("U9", "U5", "U4", "U10", "SW2", "SW4", "SW3", "SW1", "J3", "J2", "J1", "D1")
-PRINTED = ("PMODa", "PMODb", "Raspberry Pi", "GND", "3.3V")  # gr_text of the top printing that the figure shows
+NAMED = ("U9", "U5", "U4", "U10", "SW2", "SW4", "SW3", "SW1", "J3", "J1", "D1")
+PRINTED = ("PMOD", "Raspberry Pi", "GND", "3.3V")  # gr_text of the top printing that the figure shows
 
 
 def parse(text):
@@ -132,7 +132,6 @@ def geometry(board):
     missing = set(NAMED) - set(parts)
     if missing or set(bare) != {"F.Mask", "B.Mask"}:
         raise SystemExit(f"not the layout this was written for: missing {missing}, bare copper on {set(bare)}")
-    tongue = [z for z in every(board, "zone") if every(z, "layer")[0][1] == "B.Mask"]
     return {
         "source": SOURCE,
         "outline": outline(board),
@@ -140,7 +139,6 @@ def geometry(board):
         "others": sorted(others),
         "printing": printing,
         "bare pads": {"3.3V, above": bare["F.Mask"], "GND, below": bare["B.Mask"]},
-        "bare tongue, below": rounded(map(float, c[1:]) for c in every(every(tongue[0], "polygon")[0], "pts")[0][1:]),
     }
 
 
