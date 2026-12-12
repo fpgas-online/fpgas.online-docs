@@ -1,0 +1,10 @@
+{#- The theme's page, with a line above its footer on a page whose text comes from another repository. The line is
+    made by docs/_ext/copied_pages.py. It is outside the article, so a printed page does not carry it. -#}
+{% extends "!page.html" %}
+
+{% block footer %}
+{%- if copied_notice %}
+<p class="copied-notice">{{ copied_notice }} <a href="{{ pathto("contributing") }}#find-the-file">How to change it</a></p>
+{%- endif %}
+{{ super() }}
+{% endblock footer %}
