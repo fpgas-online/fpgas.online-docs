@@ -7,84 +7,112 @@ review: 2026-11-10
 
 # How to install the fpgas.online images on an Acorn
 
-You have an Acorn on a Raspberry Pi 5 whose JTAG answers. You want its flash to hold the fpgas.online golden and operational images. This page covers a Raspberry Pi 5. A card on a Compute Blade is not covered: its conversion was begun and stopped, as [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213) describes.
+**You have an Acorn CLE-215+ on a Raspberry Pi 5 whose JTAG answers. You want its flash to hold the fpgas.online golden and operational images.**
 
-**These steps are for a CLE-215+.** They do not work on a CLE-101: on a Pi 5 its design is not on the PCIe bus after the load of step 1, and the later steps reach the flash through PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). Leave the card on the image it has. A CLE-101's flash has been written over JTAG instead, once; there are no steps for it ([test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206)).
+Only a CLE-215+ on a Raspberry Pi 5 can follow these steps:
 
-What the two images are is on [the fpgas.online Acorn design](../overview/design.md). What to do when an image is bad is on [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
+- **CLE-101 or LiteFury:** leave the image it has. On a Pi 5 the CLE-101 design is not on the PCIe bus after the load of step 2. The later steps need it there ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). There are no steps for writing its flash over JTAG ([test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206)).
+- **A card on a Compute Blade:** do not convert it there. [The Acorn check](../checks/about.md) says why.
+
+What the two images are is on [the fpgas.online Acorn design](../overview/design.md).
 
 ## What you need
 
-- The Acorn on a Raspberry Pi 5 with the M.2 HAT, wired for JTAG ([Acorn wiring on a Raspberry Pi 5](rpi-5/wiring.md)).
-- The packages `fpgas-online-acorn-tools` and `fpgas-online-acorn-bitstreams` ([How to install the Acorn packages](packages.md)). The tools package installs `spi_flash.py` as `/usr/bin/fpgas-acorn-flash`, so on a host with the packages `sudo fpgas-acorn-flash id` is `sudo python3 spi_flash.py id`.
-- The images in `/usr/share/fpgas-online/acorn-pcie/images/`, where `manifest.json` lists them. The operational image (`sqrl_acorn_operational.bin` below) is `acorn-cle-215p-sqrl_acorn_operational.bin` there. The golden image (`sqrl_acorn_fallback.bin` below) is `acorn-cle-215p-golden-sqrl_acorn_fallback.bin`.
-- The card's PCIe address, `<bdf>` below: `0001:01:00.0` on a Raspberry Pi 5 with the M.2 HAT.
-- A way to PoE-cycle the host's switch port, for step 9.
-- The load command of [How to run JTAG by hand on an Acorn on a Raspberry Pi 5](../checks/jtag-by-hand.md).
-- The rescan command of [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](../checks/pcie-by-hand.md).
+- The Acorn on a Raspberry Pi 5 with both cables, and the packages on the Pi ([How to install the Acorn packages](packages.md)). They bring the flash tool `fpgas-acorn-flash` and both flash images.
+- The kernel console off the card's serial port, and SysRq off ([How to set up a Raspberry Pi 5 for an Acorn](rpi-5/set-up-pi.md)). The design of step 2 sends on that port. A console there reads stray bytes as SysRq commands, which can restart the Pi in the middle of a write.
+- Your own computer with `ssh` and `scp` to the Pi, and 32 MiB free for the copy of the factory flash.
+- Power that stays on until step 6. The design of step 2 is in the FPGA's SRAM, so a power cut removes it.
+- At a site, the site operator's agreement to write this card's flash.
 
 ## Steps
 
-The tool is [`spi_flash.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/boards/acorn/spi_flash.py). How it reaches the flash is on [Reaching an Acorn's flash through PCIe](flash-access.md).
+1. On the Pi, check the console, SysRq and JTAG. No `console=` item may name `serial0` or `ttyAMA0`, and the second line must print `0`.
 
-Steps 5, 8 and 10 give no command: [docs issue #126](https://github.com/fpgas-online/fpgas.online-docs/issues/126) holds what is missing. The warm boot's mechanism is under [Multiboot](../overview/design.md#multiboot).
-
-1. On the Pi, prove JTAG with `--detect`, detach the endpoint and load the operational `.bit` into SRAM, then rescan: PCIe enumerates `10ee:7021`.
-
-   The `libgpiod` cable opens `gpiochip0`, which must be the header's GPIO chip.
+   ```console
+   $ cat /proc/cmdline
+   $ sysctl -n kernel.sysrq
+   ```
 
    ```{include} ../inc/gpiochip0.inc
    ```
 
-   Then prove JTAG, detach the endpoint, load the operational `.bit` and rescan. `openFPGALoader` leaves the JTAG pins driven, so they go back to inputs.
+   Read the IDCODE. It must be `idcode 0x3636093`. With another one, or with none, stop here.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 --detect
-   # Expected on a CLE-215+: idcode 0x3636093 (XC7A200T). No idcode line, or no output: stop here.
+   ```
+
+2. On the Pi, take the card off the PCIe bus, load the operational design into SRAM and bring the card back. The factory design cannot write its own flash, and this load changes nothing in the flash. The last line must show `10ee:7021`.
+
+   ```console
    $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
-   $ sudo openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
+   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
    $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    $ echo 1 | sudo tee /sys/bus/pci/rescan
    $ lspci -nn -s 0001:01:00.0
-   # Expected: 10ee:7021
    ```
 
-2. Read the flash ID with `sudo python3 spi_flash.py id`: S25FL256S, RDID `01 02 19 4d 01 80`, 32 MiB, QUAD bit set.
-3. Dump the flash twice with `sudo python3 spi_flash.py dump factory.bin` and compare the two dumps: their SHA-256 is identical. Keep one as the backup of the factory contents, which is the only copy.
-4. Write the operational image with `sudo python3 spi_flash.py write sqrl_acorn_operational.bin 0x400000 --idcode 0x3636093`: it is erased, programmed and verified.
-5. Warm-boot to `0x400000` over ICAP, endpoint detached, triggered over the UART bridge: the operational image runs from flash. `BOOTSTS = 0x105` means no fallback and no error.
+3. On the Pi, read the flash's identity, then read the whole flash twice. `id` must show `"size_bytes": 33554432` and `"quad_enabled": true`. The two checksums must be the same.
 
-The operational image runs from flash. The golden image goes in next.
+   ```console
+   $ sudo fpgas-acorn-flash id
+   $ sudo fpgas-acorn-flash dump factory.bin
+   $ sudo fpgas-acorn-flash dump factory-2.bin
+   $ sha256sum factory.bin factory-2.bin
+   ```
 
-:::{danger}
-**If writing the golden slot goes wrong, JTAG is the only way back.** Go on only if step 1 showed that `--detect` answers.
-:::
+4. On your own computer, copy the file off the Pi and compare its checksum with step 3's. Put your login and the Pi's name in place of `pi@HOST`. On a Pi that boots from the network, `/home/pi` is in memory and is gone at the next restart.
 
-6. Load the golden `.bit` into SRAM as in step 1, and check it: UART, PCIe and flash access all work.
-7. From the golden design, write the golden slot with `sudo python3 spi_flash.py write sqrl_acorn_fallback.bin 0x0 --idcode 0x3636093 --i-know-this-writes-golden`: both slots are verified again.
-8. Warm-boot to `0x0` over ICAP: the golden image chain-loads the operational one.
-9. PoE-cycle the host's switch port and wait more than 90 s. The card shows `10ee:7021`, subsystem `1e24:021f`, 5 GT/s x1, and the UART, PCIe, P2 GPIO and flash checks pass.
-10. Reset the SoC's CPU and read the BIOS log from the crossover UART through BAR0, after `setpci -s <bdf> COMMAND=0002:0002`. The log shows DDR3 1 GiB at 800 MT/s, read leveling clean on both modules, and `Memtest OK`.
+   ```console
+   $ scp pi@HOST:factory.bin acorn-factory.bin
+   $ sha256sum acorn-factory.bin
+   ```
+
+   Go on only when the checksum on your computer is the one of step 3. This file is the only way back to what the card held. Keep it with the card's name.
+
+   :::{danger}
+   **Step 5 replaces the image the card starts from.** If a write goes wrong, JTAG is the only way back. Do not cut the power or restart the Pi until both writes print `RESULT: PASS`.
+   :::
+
+5. On the Pi, write the operational image, then the golden one, and check both. Each command starts only if the one before it passed, and each prints `RESULT: PASS`.
+
+   ```console
+   $ cd /usr/share/fpgas-online/acorn-pcie/images
+   $ sudo fpgas-acorn-flash write acorn-cle-215p-sqrl_acorn_operational.bin 0x400000 --idcode 0x3636093 &&
+     sudo fpgas-acorn-flash write acorn-cle-215p-golden-sqrl_acorn_fallback.bin 0x0 --idcode 0x3636093 --i-know-this-writes-golden &&
+     sudo fpgas-acorn-flash verify acorn-cle-215p-sqrl_acorn_operational.bin 0x400000 &&
+     sudo fpgas-acorn-flash verify acorn-cle-215p-golden-sqrl_acorn_fallback.bin 0x0
+   ```
+
+6. Take the card's power away, so that the FPGA starts from its flash.
+
+   ```{include} ../inc/power-cycle.inc
+   ```
+
+7. On the Pi, run the check.
+
+   ```console
+   $ sudo fpgas-acorn-verify --no-publish
+   ```
 
 ## Check
 
-The card passes when each of these shows:
-
-- `idcode 0x3636093 (XC7A200T)` from `--detect`, and `10ee:7021` after each rescan.
-- `BOOTSTS = 0x105` (no fallback, no error) after the warm boot to `0x400000`.
-- `10ee:7021`, subsystem `1e24:021f`, 5 GT/s x1 after the PoE cycle.
-- `Memtest OK` in the BIOS log.
+The first line starts with `fpgas-verify: pass`, and the card's lines include `flash 0x000000 match` and `flash 0x400000 match`. The card started from the golden image, which handed over to the operational one ([Multiboot](../overview/design.md#multiboot)).
 
 ## If it fails
 
-- **No `idcode` line at step 1, or no output.** JTAG does not answer. Stop, and follow [Acorn wiring faults on a Raspberry Pi 5](../troubleshooting/rpi-5-wiring.md).
-- **`spi_flash.py` refuses a write before erasing.** The image does not match the slot. The golden slot wants the flavour that chain-loads `0x400000`, and the operational slot the one with the watchdog. Both need the IDCODE of the part that is there. Address `0x0` also needs `--i-know-this-writes-golden`. Use the right file.
-- **The old configuration still runs after `sudo reboot`.** A reboot need not drop the M.2 rail, so the FPGA can keep its configuration. PoE-cycle the host's switch port, as in step 9.
-- **An image is bad after a write.** Follow [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
+| What you see | Likely cause | Fix |
+|---|---|---|
+| No `idcode` line in step 1 | JTAG does not answer | Stop: without JTAG there is no way back from a bad write. Follow [Acorn wiring faults on a Raspberry Pi 5](../troubleshooting/rpi-5-wiring.md) |
+| The Pi restarts in step 2 | The card was still on the PCIe bus, or the kernel console is on its serial port | Do step 1 again, then step 2 from its first line |
+| `flash did not identify itself` in step 3 | The design of step 2 is not running, or the packages are old | Run `sudo apt update && sudo apt upgrade`, then do step 2 again |
+| `the flash's QUAD bit is clear` in step 5 | The images load from the flash four bits at a time, and the tool cannot set that bit | Stop. Nothing was written. Say so in [an issue](https://github.com/fpgas-online/fpgas.online-test-designs/issues) |
+| The power went before step 5 | The card lost the design of step 2 | Nothing was written. Start again at step 1 |
+| A write or a `verify` ends in `RESULT: FAIL` | The slot does not hold the image | Keep the power on and run step 5 again |
+| The card is missing, or the check fails, after step 6 | An image in the flash is bad | Follow [How to recover an Acorn with a bad image](../troubleshooting/recovery.md) |
 
 ## Next
 
 - [How to update the operational image of an Acorn](update-operational-image.md)
-- [How to generate multiboot bitstreams by hand](multiboot-bitstreams.md)
 - [Reaching an Acorn's flash through PCIe](flash-access.md)
 - [How to recover an Acorn with a bad image](../troubleshooting/recovery.md)
