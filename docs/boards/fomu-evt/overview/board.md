@@ -38,7 +38,7 @@ The drawing is revision EVT3b, which has **Tomu FPGA EVT3** printed on it. Each 
 | 9      | **PMODb** | Holes for a second half-PMOD. Its four signals are the touch pads' own. |
 | 10     | **Raspberry Pi** header | The socket underneath goes on the Pi's 40-pin header. It carries power, reset, CDONE, the SPI flash, the UART and the six debug signals. Pin 1 is the square one. |
 | 11     | Power LED **Pwr** | Lit while the board has power. |
-| 12     | **3.3V** and **GND** pads | Bare metal to measure the supply on: 3.3 V on the upper face, ground underneath. |
+| 12     | **3.3V** and **GND** pads | Bare metal to measure the supply on: 3.3 V on the upper face, ground on the lower one, behind the printed box. |
 
 The drawing is adapted from the [Fomu EVT board layout](https://github.com/im-tomu/fomu-hardware/blob/9fdebede731c1d963335d65d25c7663cb934f925/archive/evt/pcb/tomu-fpga.kicad_pcb) by the Fomu project, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It was changed: redrawn in flat colours with the tracks left out, some printing left out and the rest enlarged. The drawing is under the same licence.
 
