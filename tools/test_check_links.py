@@ -128,9 +128,17 @@ class RawFiles(unittest.TestCase):
         self.assertEqual(c.github_page(self.RAW), self.PAGE)
         self.assertEqual(c.github_page("https://digilent.com/x"), "https://digilent.com/x")
 
-    def test_a_missing_file_of_ours_fails(self):
-        ours, others, ask = c.broken([line(self.RAW)])
-        self.assertEqual((len(ours), others, ask), (1, [], []))
+    def test_a_missing_file_of_ours_fails_and_so_does_one_that_timed_out(self):
+        raw = c.raw_file(self.PAGE)
+        for entry in (line(raw), line(raw, status="timeout", info="timed out")):
+            ours, others, ask = c.broken([entry])
+            self.assertEqual((len(ours), others, ask), (1, [], []), entry)
+
+    def test_a_file_on_a_branch_with_a_slash_in_its_name_is_found_again(self):
+        raw = c.raw_file("https://github.com/mithro/openFPGALoader/blob/fpgas-online/master/README.md")
+        a = Answers("404", "200")
+        self.assertEqual(c.verdict(c.github_page(raw), a.get, a.sleep), "ok")
+        self.assertEqual(a.paths[1], "repos/mithro/openFPGALoader/contents/README.md?ref=fpgas-online/master")
 
     def test_a_file_of_ours_that_was_not_judged_is_asked_of_the_api_by_its_page(self):
         for info in ("500 Server Error: x", "429 Client Error: Too Many Requests"):

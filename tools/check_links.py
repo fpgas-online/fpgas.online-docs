@@ -26,7 +26,8 @@ The link check does not ask github.com for a file's page (`/blob/`): it asks
 raw.githubusercontent.com for the file itself (raw_file() below, called from
 docs/conf.py). github.com limits the rate of page requests, and told the check to
 wait for most of its run. So a broken link to a file is reported by its raw
-address; the page and the line are those of the link.
+address, and once only: at the first page and line that link the file. Search
+docs/ for its name to find the others.
 
 github.com answers the Actions runner's page requests with 500s and 429s that
 say nothing about the link (docs #216 lost 22 links of ours to 500s in one
