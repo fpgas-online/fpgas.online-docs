@@ -16,6 +16,12 @@ article[role=main] table.docutils {
     linear-gradient(270deg, rgba(128, 128, 128, .55), transparent) right / 1em 100% no-repeat scroll;
 }
 
+/* Furo paints the header row in a solid colour, which would hide the shadow
+   there: the same shade, see-through. */
+article[role=main] table.docutils th {
+  background: color-mix(in srgb, var(--color-foreground-primary) 4%, transparent);
+}
+
 /* Host inventory tables are dense identifier data: MAC, DNA, serial, model.
    Letting those cells wrap shreds every column to a few characters, so the
    tables marked `{rst-class} nowrap` keep each cell on one line and scroll
@@ -36,11 +42,11 @@ article[role=main] table.docutils.nowrap th {
 @media (min-width: 63em) {
   /* Each level of the menu is indented further, so its entries wrap more the
      deeper it is opened. The menu gets wider with the deepest level that is
-     open and visible (Furo's checkbox of each entry), never more than about a
-     quarter of the window, and narrow again when the levels are closed. */
+     open and visible (Furo's checkbox of each entry), never more than 30 %
+     of the window, and narrow again when the levels are closed. */
   .sidebar-drawer {
     --menu: 15em;
-    --menu-now: max(15em, min(var(--menu), 26vw));
+    --menu-now: max(15em, min(var(--menu), 30vw));
     flex: 0 0 var(--menu-now);
     width: var(--menu-now);
     justify-content: flex-start;
