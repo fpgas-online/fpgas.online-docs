@@ -31,8 +31,8 @@ only the device string. Board names the card, and the other columns are its FPGA
 
 The CLE-215+ is equivalent to the NiteFury but with 1 GB DDR3 (against 512 MB) and speed grade -3 (against -2).
 
-The package differs with the FPGA: FGG484 for the XC7A100T and FBG484 for the XC7A200T. The two have the same
-footprint ([7 Series overview, DS180](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview), table 5), so one PCB takes either.
+The package differs with the FPGA: FGG484 for the XC7A100T and FBG484 for the XC7A200T. One PCB takes either, because their
+footprints are the same ([7 Series overview, DS180](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview), table 5).
 `sqrl_acorn.py` names them the same way: `xc7a100t-fgg484-2` for the CLE-101.
 
 The LiteFury is the same board as the CLE-101. The table and that fact come from the [NiteFury and LiteFury repository](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury) and the
