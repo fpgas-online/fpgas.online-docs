@@ -92,7 +92,7 @@ class NeTV2Programming(unittest.TestCase):
         self.assertEqual(one, other)
         self.assertLessEqual(len(one), 150)
         wires = self.figure.jtag()
-        self.assertEqual(re.findall(r"\d+", one), [str(w.pin) for w in wires])
+        self.assertEqual(re.findall(r"\b\d+\b", one), [str(w.pin) for w in wires])
         self.assertEqual(re.findall(r"TCK|TMS|TDI|TDO|SRST", one), [w.signal for w in wires])
 
     def test_the_words_of_a_card_stay_inside_it(self):
