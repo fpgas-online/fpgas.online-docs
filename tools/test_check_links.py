@@ -26,9 +26,6 @@ class Broken(unittest.TestCase):
             "https://raw.githubusercontent.com/mithro/apt-repo-action/main/action.yml",
             "https://fpgas-online.github.io/apt/",
             "https://ghcr.io/fpgas-online/rpi-qemu",
-            # shaped like a board's live page, but on a host that has none
-            "https://docs.fpgas.online/board/tt-fpga/",
-            "https://docs.fpgas.online/fpgas/pi3.html",
         ):
             ours, others, _ = c.broken([line(uri)])
             self.assertEqual((len(ours), others), (1, []), uri)
@@ -47,20 +44,18 @@ class Broken(unittest.TestCase):
             self.assertEqual(c.broken([line(uri)])[0], [], uri)
             self.assertEqual(len(c.broken([line(uri)])[1]), 1, uri)
 
-    def test_a_board_that_is_down_does_not_fail_the_documentation(self):
+    def test_a_board_page_that_is_gone_fails_like_any_other_page_of_ours(self):
+        # a page named for a port or a host is gone whenever no board passes its check there (docs issues 105
+        # and 108), and the documentation is wrong until it links a page that stays
         for uri in (
-            "https://welland.fpgas.online/fpgas/pi-sw2-p34.html",
+            "https://welland.fpgas.online/fpgas/pi-sw2-p48.html",
             "https://ps1.fpgas.online/fpgas/pi3.html",
             "https://tinytapeout.fpgas.online/board/fpga-2/",
-        ):
-            self.assertEqual(c.broken([line(uri)])[0], [], uri)
-        # the list of boards, and a file beside the board pages, are not a board's page
-        for uri in (
+            "https://welland.fpgas.online/fleet/0cd35697db04a4ab/",
             "https://welland.fpgas.online/fpgas/",
-            "https://welland.fpgas.online/fpgas/static/site.css",
-            "https://tinytapeout.fpgas.online/board/fpga-2/other/page.html",
         ):
-            self.assertEqual(len(c.broken([line(uri)])[0]), 1, uri)
+            ours, others, _ = c.broken([line(uri)])
+            self.assertEqual((len(ours), others), (1, []), uri)
 
     def test_a_rate_limited_request_proves_nothing(self):
         info = "429 Client Error: Too Many Requests for url: https://github.com/fpgas-online/x"

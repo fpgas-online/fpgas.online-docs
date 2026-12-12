@@ -14,10 +14,13 @@ A link of ours that timed out fails too: the check could not show that it
 works. So does a link check that judged nothing (an empty output.json is what
 a check that died leaves behind).
 
-Not ours to fail on, although on our sites: a board's live page
-(`https://welland.fpgas.online/fpgas/pi-sw2-p34.html`), which answers 404
-whenever that board is not up; and any link the check could not judge because
-the server limited the rate of requests (429).
+A board's live page (`https://welland.fpgas.online/fpgas/pi-sw2-p34.html`)
+answers 404 whenever that board is not up, so a page must not link one: link
+the list of boards, or the Pi's own page under `/fleet/`. It fails as any other
+link of ours does.
+
+Not ours to fail on, although on our sites: any link the check could not judge
+because the server limited the rate of requests (429).
 
 github.com answers the Actions runner's page requests with 500s and 429s that
 say nothing about the link (docs #216 lost 22 links of ours to 500s in one
@@ -43,11 +46,6 @@ OURS = re.compile(
     r"((www\.)?github\.com|raw\.githubusercontent\.com|ghcr\.io)/(fpgas-online|mithro)(/|$)"
     r"|(fpgas-online|mithro)\.github\.io([:/?#]|$)"
     r"|([a-z0-9-]+\.)*fpgas\.online([:/?#]|$))",
-    re.I,
-)
-# https://welland.fpgas.online/fpgas/pi-sw2-p34.html, https://tinytapeout.fpgas.online/board/fpga-2/
-LIVE_BOARD_PAGE = re.compile(
-    r"^https?://((welland|ps1)\.fpgas\.online/fpgas/pi[a-z0-9-]*\.html|tinytapeout\.fpgas\.online/board/[a-z0-9-]+/?)$",
     re.I,
 )
 RATE_LIMITED = re.compile(r"^429\b")  # the info starts with the status: "429 Client Error: ..."
@@ -168,7 +166,7 @@ def broken(lines):
         if entry["status"] == "broken" and OUR_GITHUB.match(uri) and NOT_JUDGED.search(entry["info"]):
             ask.append((where, uri))
             continue
-        fails = OURS.match(uri) and not LIVE_BOARD_PAGE.match(uri) and not RATE_LIMITED.search(entry["info"])
+        fails = OURS.match(uri) and not RATE_LIMITED.search(entry["info"])
         if entry["status"] == "timeout" and not fails:
             continue  # somebody else's slow site: not even a warning
         (ours if fails else others).append(where)
