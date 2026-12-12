@@ -33,6 +33,7 @@ PICTURE = {"figure", "image"}
 ALT = re.compile(r"^[ >]*:alt:(.*)$")
 OPTION_OR_END = re.compile(r"^[ >]*(?::[\w-]+:.*)?$")
 IMAGE = re.compile(r"!\[((?:[^\[\]]|\[[^\]]*\])*)\]\(")
+INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)")
 HTML_IMAGE = re.compile(r"<img\b[^>]*>?")
 # Ways to show a picture whose text this file does not read. No page uses one.
 UNREAD = re.compile(r"!\[[^\]]*\]\[|<img\b[^>]*$|^[ >]*\.\. (?:image|figure)::")
@@ -84,6 +85,7 @@ def alternative_texts(text: str) -> list[tuple[int, str]]:
             found[-1][1] += " " + line.strip(" >")
         else:
             in_alt = False
+            line = INLINE_CODE.sub("", line)
             if UNREAD.search(line):
                 raise ValueError(f"line {number}: write the picture as a {{figure}} or {{image}}, or as ![text](file), "
                                  "so that its alternative text can be checked")
@@ -154,6 +156,7 @@ class AlternativeText(unittest.TestCase):
                          [(1, ""), (4, ""), (5, "")])
         self.assertEqual(alternative_texts("```text\n![](b.png)\n```\n"), [])
         self.assertEqual(alternative_texts("```{code-block} md\n![](b.png)\n```\n"), [])
+        self.assertEqual(alternative_texts("Write `![](b.png)` or `<img`.\n"), [])
 
     def test_a_picture_after_another_is_read(self):
         """The first one's closing fence must not open a code block that hides the second."""
