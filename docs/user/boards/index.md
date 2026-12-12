@@ -19,8 +19,8 @@ The boards to use at a given moment are on the lists of [welland](https://wellan
 Each board is tested when its Raspberry Pi starts, and it is on a list only while it passes that test, the boot check.
 Several visitors can use one board at the same time, so it may change under you. Is somebody else busy on it? Choose another.
 
-- [Acorn](acorn/index.md): an Acorn on welland, and how to load a design onto it.
 - [Tiny Tapeout FPGA demo board](tt-fpga/index.md): an FPGA, which becomes the design that you load. Run a bundled design, or your own.
+- [Acorn](acorn/index.md): an Acorn on welland, and how to load a design onto it.
 - [Fomu EVT](fomu-evt/index.md): a Fomu EVT on welland, and why a visitor cannot load a design onto it today.
 - [Tiny Tapeout chip demo boards](tt-asic/index.md): a chip that was made with many people's projects in it. Select one of them, and drive it.
 
