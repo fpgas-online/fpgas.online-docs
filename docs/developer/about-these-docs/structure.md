@@ -66,9 +66,10 @@ A page's source lives in the repository it is about. A page about a board's wiri
 generator, and a page about the gateway lives with the gateway's code. Pages about the site as a whole, such as
 this section, live in the documentation repository.
 
-The docs build pulls each page in from its own repository, and nothing is copied by hand. A change to a pulled
-page is made in its own repository. It travels in the same pull request as the code change that made the page
-wrong.
+A workflow copies these pages into the documentation repository every day, and opens a pull request there when one
+changed. A change to a copied page is made in its own repository. It travels in the same pull request as the code change that
+made the page wrong. It appears here once the next copy is merged. A line at the foot of a copied page names its source, and
+[How to change these docs](../../contributing.md#steps) says which file to change.
 
-A moved or renamed page leaves a redirect. Readers arrive from search and from old links, so an address that
-once worked keeps working. The build refuses a rename that has no redirect.
+A moved or renamed page needs a redirect. Readers arrive from search and from old links, so an address that once worked
+has to keep working. No check looks for a missing redirect, so name the old address in your pull request.
