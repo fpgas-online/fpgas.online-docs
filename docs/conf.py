@@ -98,6 +98,8 @@ html_theme_options = {
 # pages carry host inventory tables up to nine columns wide.
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
+# A table too wide for the page because of its whole code lets that code scroll in its own box (the script says when).
+html_js_files = ["table_fit.js"]
 
 # -- Intersphinx ------------------------------------------------------------
 
