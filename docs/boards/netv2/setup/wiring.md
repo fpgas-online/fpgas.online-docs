@@ -49,7 +49,7 @@ Pins 1, 17 and 19 have no connection on the NeTV2. Pins 21 to 40 are beyond its 
 
 These are the Pi's pin numbers. **The numbers printed on the NeTV2 beside its socket are others.** In each pair the two change places: its 1 is the Pi's 2, and its 2 is the Pi's 1. [The NeTV2 board](../overview/board.md) shows where the Pi lies under it.
 
-The NeTV2 makes its 5 V itself, from its power socket or the PCIe slot. The same wire goes to the Pi's 5 V pins. A NeTV2 with power therefore feeds the Pi, and a Pi with power feeds the NeTV2's 5 V.
+The NeTV2 makes its 5 V itself, from its power socket or the PCIe slot. The same wire goes to the Pi's 5 V pins. A NeTV2 with power therefore feeds the Pi, and a Pi with power feeds the NeTV2's 5 V. Only one of them may have a supply connected ([Power: one supply, never two](put-on-pi.md#power-one-supply-never-two)).
 
 ## Secondary UART on the PCIe hax pins
 

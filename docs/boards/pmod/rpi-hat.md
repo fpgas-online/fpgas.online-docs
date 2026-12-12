@@ -116,21 +116,27 @@ The Parameter column names an electrical property and the Value column gives it.
 
 The PMOD HAT has no level shifters or buffers, so signals pass directly from the Raspberry Pi GPIO to the PMOD connectors. The 3.3V logic level and the current limits of the Raspberry Pi GPIO therefore apply directly.
 
+:::{warning}
+**Never connect a supply to the HAT's power jack and one to the Raspberry Pi at the same time.** The Digilent manual says so, and it asks you to disconnect the first supply fully before you connect the other.
+:::
+
 ## Boards that use the HAT
 
 The HAT is fitted to hosts with an Arty A7, a Tiny Tapeout FPGA demo board or a [Tiny Tapeout chip demo board](../tt-asic/index.md) attached. It connects the Raspberry Pi's GPIO pins to the PMOD connectors on these boards. The Raspberry Pi can then drive and read their I/O pins for GPIO loopback, SPI and UART tests.
 
 ### Wiring
 
-Ribbon cables connect straight through between matching port names. The HAT Port column is the port on the HAT, FPGA Board Port is the port it joins and Cable is the cable type.
+Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same name. A Tiny Tapeout demo board prints other names on its sockets. HAT Port is the port on the HAT, and the other columns are the port or socket that it joins on each board.
 
-| HAT Port | FPGA Board Port | Cable       |
-| -------- | --------------- | ----------- |
-| JA       | JA              | 12-pin PMOD |
-| JB       | JB              | 12-pin PMOD |
-| JC       | JC              | 12-pin PMOD |
+| HAT Port | Arty A7 | Tiny Tapeout demo board |
+| -------- | ------- | ----------------------- |
+| JA       | JA      | **INPUT** (`ui_in`)     |
+| JB       | JB      | **BIDIR** (`uio`)       |
+| JC       | JC      | **OUTPUT** (`uo_out`)   |
 
-Straight through is the design, not a guarantee for any individual cable. The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. Arty JC pins 1 and 2 read in the reverse of the documented order there, which follows the Arty's connector and not a cable.
+The Arty A7 uses 12-pin PMOD cables. The ribbons of a Tiny Tapeout board have to leave pins 6 and 12 free: [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling) has a figure of them, with the ports of the HAT and pin 1 of each.
+
+Pin 1 to pin 1 is the design, not a guarantee for any individual cable. The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. Arty JC pins 1 and 2 read in the reverse of the documented order there, which follows the Arty's connector and not a cable.
 
 The full Raspberry Pi GPIO to PMOD pin to FPGA pin mappings for each board are on these pages:
 

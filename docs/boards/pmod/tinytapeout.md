@@ -21,7 +21,7 @@ Tiny Tapeout projects have three groups of 8 signals, 24 in all. Signal Group is
 
 ## Demo board PMOD connectors
 
-The TT demo board has three 12-pin PMOD connectors on the bottom edge, one per signal group. The diagram shows the board from the top, with the connectors in the order ui_in, uio, uo_out.
+The TT demo board has three 12-pin PMOD connectors on the bottom edge, one per signal group. The diagram shows the board from the top, with the connectors in the order ui_in, uio, uo_out. The ribbons from them to a Raspberry Pi are drawn on [Tiny Tapeout FPGA demo board wiring to a Raspberry Pi](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
 ```text
 ┌─────────────────────────────────────────┐

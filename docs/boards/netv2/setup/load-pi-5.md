@@ -19,9 +19,10 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 
 ## What you need
 
-- A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with its PCIe link in the Pi 5's PCIe connector.
-- The `openfpgaloader-fpgasonline-git` package, which carries the `rp1pio` cable ([What runs on a Pi host](../../../setup/pi.md)). The apt repository is added as on [fpgas-verify: installing it](../../../verify/installing.md).
-- A bitstream, here `design.bit`.
+- A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with its PCIe link in the Pi 5's PCIe connector. Connect the link while the Pi is shut down and unplugged.
+- The fpgas.online build of openFPGALoader, which carries the `rp1pio` cable ([What runs on a Pi host](../../../setup/pi.md)). `dpkg -l 'openfpgaloader*'` lists it as `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git`. The apt repository is added as on [fpgas-verify: installing it](../../../verify/installing.md).
+- The Pi set up as on [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md).
+- A bitstream, here `design.bit`. The test bitstreams that the NeTV2 packages install are a first one to try ([A NeTV2 on fpgas.online](../../../user/boards/netv2/about.md#designs-on-the-host)).
 
 ## Steps
 
@@ -42,7 +43,7 @@ After step 4, `lspci -D -s 0001:01:00.0` lists the NeTV2 as a Xilinx device, if 
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| openFPGALoader does not know the `rp1pio` cable | The openFPGALoader build lacks it; the `openfpgaloader-fpgasonline-git` package has it | Install the package, or run the same command with `--cable libgpiod`, which is slower because the RP1 adds latency to GPIO access |
+| openFPGALoader does not know the `rp1pio` cable | The openFPGALoader build lacks it; the fpgas.online build has it | Install that build, or run the same command with `--cable libgpiod`, which is slower because the RP1 adds latency to GPIO access |
 | The Pi crashes or drops off during the load | The endpoint was still enumerated | Detach it as in step 2, then load again |
 
 ## Next
