@@ -27,8 +27,7 @@ On a CLE-101 do steps 2 and 3 only. The load of step 4 takes that card off the P
 
 1. On the Pi, detach the card's PCIe endpoint, so that the load cannot remove it under the host ([why](jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load)); `lspci` no longer lists the card.
 
-   ```console
-   $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
+   ```{include} ../inc/detach-pi5.inc
    ```
 
 2. On the Pi, make sure `gpiochip0` is the header's GPIO chip, because the `libgpiod` cable opens `/dev/gpiochip0`.
@@ -66,7 +65,7 @@ A load over JTAG lands in SRAM and works on every variant. An SRAM load is lost 
 
 ## If it fails
 
-- **`JTAG init failed with: Unable to open gpio chip`:** the `gpiochip0` link of step 2 is missing; link the chip again.
+- **`JTAG init failed with: Unable to open gpio chip`:** the `gpiochip0` link of step 2 is missing; link the chip again. If the link is there, your user is not in the group `gpio`: run `sudo usermod -aG gpio $USER` and log in again.
 - **No `idcode` line from `--detect`, but PCIe enumerates:** the P1 cable is unmated or miswired; check TCK for the Acorn's pull-up and reseat P1.
 - **`Open file … FAIL` in under 0.1 s:** the bitstream is gone. `/home/pi` is a memory overlay (`overlayroot=tmpfs`) that loses its files at reboot; copy it again.
 - **The Pi drops SSH and reboots during the load:** the endpoint was still enumerated; detach it (step 1) before every load.
