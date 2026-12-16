@@ -22,6 +22,12 @@ link of ours does.
 Not ours to fail on, although on our sites: any link the check could not judge
 because the server limited the rate of requests (429).
 
+One host of ours only warns when it cannot be reached: ps1.fpgas.online, the
+site at ps1. It is run at that site, which this project does not touch, so a
+refused connection or a timeout there says nothing about this repository and
+cannot be fixed from it. Any other answer from it (a 404: a page renamed or
+removed) still fails, as for any link of ours. UNREACHABLE_ONLY_WARNS below.
+
 The link check does not ask github.com for a file's page (`/blob/`): it asks
 raw.githubusercontent.com for the file itself (raw_file() below, called from
 docs/conf.py). github.com limits the rate of page requests, and told the check to
@@ -58,6 +64,10 @@ OURS = re.compile(
 RATE_LIMITED = re.compile(r"^429\b")  # the info starts with the status: "429 Client Error: ..."
 NOT_JUDGED = re.compile(r"^(429|5\d\d)\b")  # "500 Server Error: ...": the server did not say whether the link works
 OUR_GITHUB = re.compile(r"^https?://github\.com/(fpgas-online|mithro)(/|$)", re.I)
+# The one host of ours that only warns when it cannot be reached (see the module's docstring): the site at ps1.
+UNREACHABLE_ONLY_WARNS = re.compile(r"^https?://ps1\.fpgas\.online([:/?#]|$)", re.I)
+# How the link check words a server that could not be reached: no connection, or no answer in time.
+UNREACHABLE = re.compile(r"NewConnectionError|ConnectTimeout|ReadTimeout|Connection refused|timed out", re.I)
 
 GITHUB_FILE = re.compile(r"^https://github\.com/([^/?#]+)/([^/?#]+)/blob/([^?#]+)")
 RAW_FILE = re.compile(r"^https://raw\.githubusercontent\.com/([^/?#]+)/([^/?#]+)/([^?#]+)")
@@ -190,6 +200,9 @@ def broken(lines):
             ask.append((where, page))
             continue
         fails = OURS.match(uri) and not RATE_LIMITED.search(entry["info"])
+        if fails and UNREACHABLE_ONLY_WARNS.match(uri) and (entry["status"] == "timeout" or UNREACHABLE.search(entry["info"])):
+            others.append(where)  # the site at ps1 could not be reached: a warning, never a failure
+            continue
         if entry["status"] == "timeout" and not fails:
             continue  # somebody else's slow site: not even a warning
         (ours if fails else others).append(where)
