@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You have an Acorn wired to a Compute Blade and want the P2 balls to send their own names.**
 
-This page is for a blade the site operator has taken out of service for it; on a blade in the fleet the load is not run ([test-designs issue #241](https://github.com/fpgas-online/fpgas.online-test-designs/issues/241) records what has been run on a blade; [test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237) is the run of these by-hand procedures).
+This page is for a blade the site operator has taken out of service for it; on a blade in the fleet the load is not run ([test-designs issue #241](https://github.com/fpgas-online/fpgas.online-test-designs/issues/241) records what has been run on a blade; [test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237) asks for the run of these by-hand procedures).
 
 Only K2 and J2 answer on a blade, because J5 and H5 are not connected. On a Raspberry Pi 5 the load differs: [How to run the pin ID test on an Acorn on a Raspberry Pi 5](pin-id.md).
 
