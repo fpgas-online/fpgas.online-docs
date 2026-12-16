@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/upstream-gateway/outbound.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/upstream-gateway/outbound.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Outbound, from the gateway and the Pis

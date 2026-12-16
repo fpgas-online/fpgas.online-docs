@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/gateway/deploy.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/gateway/deploy.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Deploying to a gateway

@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/upstream-gateway/ipv4.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/upstream-gateway/ipv4.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # The uplink and inbound IPv4
@@ -45,7 +45,7 @@ Notes on the table:
   on: the gateway's virtual hosts are selected by it.
 - A design of 3 October 2026 adds ports 2222 to 2224 and logins by board name on tcp 22, through an ssh proxy on the
   upstream router. None of it is built, and a site needs none of it
-  ([Design: per-board SSH names and a username-routing SSH proxy](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/superpowers/specs/2026-10-03-ssh-username-proxy-design.md)).
+  ([Design: per-board SSH names and a username-routing SSH proxy](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/specs/2026-10-03-ssh-username-proxy-design.md)).
 
 ### Keep ssh closed until the first deploy
 
@@ -67,7 +67,7 @@ port with two digits. For the Pi on switch 2, port 7:
 
 Forward only the ports of Pis that visitors may use, one rule for each. **Never forward a setup port**: port
 `setup_port` of **every** switch (port 1 at Welland) is a setup port, where a Pi has its restrictions lifted
-([The setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/pi/setup-port.md)). The gateway forwards it like any other port. With `setup_port` 1 these are
+([The setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/setup-port.md)). The gateway forwards it like any other port. With `setup_port` 1 these are
 `<s>0122` and `<s>0144` for each switch: 10122 and 10144 on switch 1, 20122 and 20144 on switch 2. If your router takes
 only ranges, use one range for each switch and start it after the setup port: 10222 to 14822 covers ports 2 to 48 of
 switch 1, and 20222 to 24822 those of switch 2. Such a range also opens the second port (`44`) of those Pis. Over IPv6 the same port numbers apply, at `2001:db8:0:2100::1`

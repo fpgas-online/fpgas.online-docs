@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/pi/boot-config.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/boot-config.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Boot-time configuration

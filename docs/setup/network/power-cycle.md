@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/network/power-cycle.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/network/power-cycle.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Power-cycling a board
@@ -101,12 +101,12 @@ faults on a Raspberry Pi 5](../../boards/acorn/troubleshooting/rpi-5-wiring.md))
 
 **Cycle a port before believing a small load.** A switch can report power on a port with nothing connected: on
 2026-08-28 one read `delivering`, 1.1 to 1.4 W. Switching PoE off and on cleared it to `searching` and 0 mW
-([the Orange Pi hardware record](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/hardware/2026-08-28-orange-pi-h3-boards.md)).
+([the Orange Pi hardware record](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/hardware/2026-08-28-orange-pi-h3-boards.md)).
 
 ## After an NFS root update
 
 A Pi that booted before the root was replaced fails to open the new files (`ESTALE`); [The NFS root is shared
 and read-only](../netboot.md#the-nfs-root-is-shared-and-read-only) says why. Each Pi's watchdog reboots it on its own once it sees a newer root. The
 reboots are 20 s apart by switch port, and a two-switch site is done within about 40 minutes
-([`nfsroot_generation`](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/ansible/roles/nfsroot_generation/README.md)). To have a board back sooner,
+([`nfsroot_generation`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/nfsroot_generation/README.md)). To have a board back sooner,
 power-cycle its port as above.
