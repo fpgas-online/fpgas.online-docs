@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/network/isolation.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/network/isolation.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Checking isolation
@@ -47,7 +47,7 @@ No ICMP from the other Pi may appear. If any does, stop: the firewall did not co
 Move a Pi from one port to another free port on the same switch, here port 7 to port 3 of switch 1, and power
 it up there (a reboot, not a DHCP renew, so the IPv6 state is fresh). A pass is the Pi coming back as
 `pi-sw1-p3` at `10.21.1.3` and `2404:e80:a137:2101::3` with nothing changed but the cable. Move it back and it
-reverts. Port 1 of each switch is [the setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/pi/setup-port.md), which boots a different tree: do not use it
+reverts. Port 1 of each switch is [the setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/setup-port.md), which boots a different tree: do not use it
 here.
 
 ## 3. An unknown device is quarantined

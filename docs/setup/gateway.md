@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/gateway.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/gateway.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # The gateway host

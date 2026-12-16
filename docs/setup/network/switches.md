@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/network/switches.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/network/switches.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Converging the switches
@@ -6,7 +6,7 @@
 **You want welland's two switches to carry the VLANs the inventory says (after adding a switch, changing a
 port range, or replacing a switch), and to know the converge did what it should.** ps1 has no per-port
 VLANs and nothing on this page applies to it: its switch, a Netgear FS728TPv2, is a Plus-series unit
-that the per-port design put out of scope ([VLAN-per-port network design for fpgas.online](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/superpowers/specs/2026-08-14-vlan-per-port-network-design.md),
+that the per-port design put out of scope ([VLAN-per-port network design for fpgas.online](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/specs/2026-08-14-vlan-per-port-network-design.md),
 lines 6 and 25).
 
 ## What the converge does

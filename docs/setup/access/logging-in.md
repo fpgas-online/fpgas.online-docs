@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/access/logging-in.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/access/logging-in.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Logging in
@@ -30,6 +30,6 @@ To get the automation key on a controller, extract `vault_ansible_ssh_private_ke
 to `~/.ssh/fpgas.online-ansible` (mode 0600), and put the public half beside it
 as `~/.ssh/fpgas.online-ansible.pub`. `automation_user` derives the public key
 from the private one and refuses to converge if they differ.
-[`ansible/ssh.cfg`](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/ansible/ssh.cfg) makes Ansible offer only that key
+[`ansible/ssh.cfg`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/ssh.cfg) makes Ansible offer only that key
 (`IdentityFile`, and `IdentityAgent none` so no agent keys are offered) and
 gives it its own known_hosts file (`~/.config/fpgas-online/ansible_known_hosts`).

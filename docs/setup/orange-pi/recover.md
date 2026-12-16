@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/orange-pi/recover.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/orange-pi/recover.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Reading, checking and recovering an Orange Pi
@@ -49,7 +49,7 @@ only.
 
 With the OTG link dead for the whole boot, a board boots fully, both console units are active, and `sshd` answers 96 s
 after power-on. When the link comes back, the gadget enumerates at once and the log resumes ([the hardware
-record](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/hardware/2026-08-28-orange-pi-h3-boards.md)).
+record](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/hardware/2026-08-28-orange-pi-h3-boards.md)).
 
 ## Check a board
 
@@ -97,4 +97,4 @@ host as above.
   the kernel at boot.
 - **Ports 18, 20 and 23 did not answer on 6 October 2026** after the root update. Nobody has looked into why.
 
-The measurements are in the [hardware record](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/hardware/2026-08-28-orange-pi-h3-boards.md).
+The measurements are in the [hardware record](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/hardware/2026-08-28-orange-pi-h3-boards.md).

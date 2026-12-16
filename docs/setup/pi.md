@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/pi.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # What runs on a Pi host
@@ -21,7 +21,7 @@ not build ([The ps1 gateway and switch](../sites/ps1-gateway.md)).
 - [Boot-time configuration](pi/boot-config.md).
 
 (setup-port)=
-- [The setup / config port](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/pi/setup-port.md): port 1 of each switch, where a Pi boots with nothing locked and is never offered.
+- [The setup / config port](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/setup-port.md): port 1 of each switch, where a Pi boots with nothing locked and is never offered.
 
 (model-differences)=
 - [Model differences and serial consoles](pi/models.md): Pi 3B+, Pi 4, Pi 5, CM4 and CM5, and freeing the header UART.
@@ -106,7 +106,7 @@ before the file was added has none. Every Pi sends it with its registration.
 | `fxload`, `openwince-jtag`, `uhubctl`, `i2c-tools` | USB firmware loading, older JTAG tools, USB hub port control, I²C (the identity probe uses it). |
 | `tio`, `minicom`, `picocom`, `screen`, `tmux`, `vim`, `git`, `tree`, `ack`, `rsync`, `sshfs` | Serial terminals and a shell to work in. |
 | `nmap`, `tcpdump` | Network diagnosis. |
-| `rfkill`, `iw`, `wpasupplicant` | The radios' tools, for a Pi on [the setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/pi/setup-port.md), where the radios are left on. |
+| `rfkill`, `iw`, `wpasupplicant` | The radios' tools, for a Pi on [the setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/setup-port.md), where the radios are left on. |
 | `networkd-dispatcher` | Runs the fleet's script at each change of the network's state (`onpi`, `networkd.yml`). |
 | `ssh-import-id`, `software-properties-common` | Nothing on the Pi uses them. The gateway writes the Pis' keys instead ([Accounts and logins](access.md)). |
 | `python3-full`, `python3-venv`, `python3-pip`, `python3-dev`, `pipx`, `python3-serial`, `python3-rpi.gpio`, `python3-numpy`, `python3-tqdm` | Python and the libraries the test scripts use. |

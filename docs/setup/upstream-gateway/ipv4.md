@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/upstream-gateway/ipv4.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/upstream-gateway/ipv4.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # The uplink and inbound IPv4
@@ -44,7 +44,7 @@ Notes on the table:
   and not the auxiliary ports (as seen in October 2026). The per-board port scheme differs between sites: Welland uses `<s><pp>22`
   and `<s><pp>44`, and PS1's legacy scheme uses `<100+N>22` and `<100+N>44`.
 - The tcp 22 and 2222 to 2224 rows are from the ssh proxy design
-  ([Design: per-board SSH names and a username-routing SSH proxy](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/superpowers/specs/2026-10-03-ssh-username-proxy-design.md))
+  ([Design: per-board SSH names and a username-routing SSH proxy](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/specs/2026-10-03-ssh-username-proxy-design.md))
   for Welland, which is behind an upstream
   router. The tcp 22 and 2222 rows end on the upstream gateway and do not
   reach the site gateway directly.

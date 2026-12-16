@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/pi/models.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/models.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Pi models and serial consoles

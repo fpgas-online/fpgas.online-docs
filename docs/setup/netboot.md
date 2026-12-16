@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/netboot.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/netboot.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Netboot and the NFS root
@@ -87,7 +87,7 @@ systemd.log_level=info systemd.log_target=kmsg log_buf_len=1M printk.devkmsg=on
 
 - **`nfsvers=3,tcp`**: a Debian 13 gateway serves NFS version 3 over TCP only, while the initramfs's mount tool
   defaults to UDP, so the command line asks for TCP ([the rebuild
-  record](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/rebuilds/2026-08-25-tweed-rebuild.md), entry C1-3c).
+  record](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/rebuilds/2026-08-25-tweed-rebuild.md), entry C1-3c).
 
 - **`netconsole=@/eth-uplink,@10.21.0.1/`**: the kernel log over UDP to the gateway, where the `netconsole` role's
   receiver stores it per Pi in `/var/log/netconsole/<Pi address>.log`

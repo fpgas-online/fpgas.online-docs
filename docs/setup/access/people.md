@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/access/people.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/access/people.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Adding or removing a person
@@ -6,13 +6,13 @@
 **You want to give someone access, or take it away, and converge the change.** Adding or removing a key on the Pis reboots the whole fleet ([why](pi-root.md#who-owns-authorized_keys-and-why-a-key-change-reboots-the-fleet)).
 
 All the lists are in
-[`inventory/group_vars/all/ssh_keys.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/ansible/inventory/group_vars/all/ssh_keys.yml).
+[`inventory/group_vars/all/ssh_keys.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/group_vars/all/ssh_keys.yml).
 
 | To | Edit | Effect after the converge |
 |---|---|---|
 | give someone an operator account (tweed login with sudo, `admin`, and the boards' `pi` and `root`) | add `{name: <unix name>, ssh_import_ids: [gh:<github user>]}` to `operators_accounts` | tweed account and sudoers file (`operators`); their keys on `admin` (`server_user`); their keys in the Pi root (`fixpi`), **which reboots the fleet** |
 | let someone use the jump account only | add `gh:<user>` to `ssh_imports`, or their key to `ssh_public_keys` | keys on tweed's `pi` |
-| remove an operator | take them out of `operators_accounts` | their keys leave `admin` and the Pi root (**fleet reboot**). Their tweed account stays: also add the name to `operators_retired_accounts` in [`roles/operators/defaults`](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/ansible/roles/operators/defaults/main.yml) to delete it, its home and its sudoers file |
+| remove an operator | take them out of `operators_accounts` | their keys leave `admin` and the Pi root (**fleet reboot**). Their tweed account stays: also add the name to `operators_retired_accounts` in [`roles/operators/defaults`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/operators/defaults/main.yml) to delete it, its home and its sudoers file |
 | remove someone from the jump account | take the id out of `ssh_imports` **and** add it to `ssh_imports_revoked`. For a static key, move it from `ssh_public_keys` to `ssh_public_keys_revoked` | the keys are deleted from `pi`. Revoked static keys are also deleted from every operator account |
 | revoke one key that has left someone's GitHub account | add it to `ssh_public_keys_revoked` | deleted from the jump and operator accounts. `admin` and the Pis already follow GitHub |
 
