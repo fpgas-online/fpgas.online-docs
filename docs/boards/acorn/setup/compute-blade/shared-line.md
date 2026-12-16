@@ -23,7 +23,7 @@ If the FPGA drives J2 against the Pi at 3.3 V, the resistor limits the current t
 
 ## A cable without the resistor
 
-On a cable without the J2 resistor, a design that drives J2 costs you JTAG ([test-designs issue #4](https://github.com/fpgas-online/fpgas.online-test-designs/issues/4) item 1). GPIO14 is TMS, and once the FPGA drives it `openFPGALoader` cannot. The pin-ID design drives every P2 ball, so it does this every time.
+On a cable without the J2 resistor, a design that drives J2 costs you JTAG: seen on pi20 at ps1, recorded on 3 April 2026 ([test-designs issue #4](https://github.com/fpgas-online/fpgas.online-test-designs/issues/4) item 1). GPIO14 is TMS, and once the FPGA drives it `openFPGALoader` cannot. The pin-ID design drives every P2 ball, so it does this every time.
 
 The way back is to unplug what feeds the blade, or to switch its PoE port off and on. That restores everything in about 60 s. The flash bitstream reloads, and `--detect`, the DNA read and the PCIe endpoint all come back. See [PoE power control](../../../../setup/network.md#poe-power-control) and, for the ps1 blades, [Power control](../../../../sites/ps1-gateway.md#power-control).
 
