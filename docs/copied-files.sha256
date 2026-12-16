@@ -121,7 +121,7 @@ c7ee86f3cc31bd9a4d02d7aea00daacf5c529ba0a9b13c9ef207cea6ca09a9b5  docs/boards/ac
 61cbdfeb459d08d488f6baaccc53f1378da0544dec233d36fde3ebb455d60a3f  docs/boards/acorn/views/pi5-hat.top.pins-19-26.png
 1d730be792e466fb30b30d19701be5e22fe0c25244b872c3cd9ca2cd2091f37d  docs/boards/acorn/views/pi5-hat.top.pins-5-10-dark.png
 5e3aad8ffc3c420ce470a6309fff3ab9c3bbb1ebf8121d6b1117070c4a8ae9f5  docs/boards/acorn/views/pi5-hat.top.pins-5-10.png
-480e49979fc5aacdcf2a56cfe570c4c5b8b7112003ac9df9e2d2d08e52db6467  docs/boards/generated/install-acorn.md
+d6bb9bdba169c8a7b4f50495783f905af0d9d1584143974d06bab12904f8e8e5  docs/boards/generated/install-acorn.md
 772947528734b8edd3662eacb0f279f025dc9fcf02012d6d47459d95c53dece3  docs/boards/generated/install-arty-a7.md
 b6028cda18f9f5d4fe0024efb0043babac232e9c4d81fef750a7cbc7ee9a0591  docs/boards/generated/install-fomu-evt.md
 8689428307693003eabe4fcf1671676479942e2d45b51e957d11d8e0e6b3cc59  docs/boards/generated/install-netv2.md
