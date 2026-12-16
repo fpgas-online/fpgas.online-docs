@@ -1,4 +1,4 @@
-c230d22bd3cd3aa63230585a274f62964dd0681d98cd33324c1cadc0d5299a6a  docs/boards/acorn/generated/acorn-blade-bom.md
+e69d70524270bde6c34380a41c76c9d387b9a60e67cace64fafcba7d568a36a7  docs/boards/acorn/generated/acorn-blade-bom.md
 b6cee5bf0a661846cb9c45be0c3e7f6218fa3d4ff44d30725570491f3bf2eb8d  docs/boards/acorn/generated/acorn-blade-ext.md
 a111cdab8a6e66a59b906a43c5529d3a2b9c3f63ee48b8fa4bf33daff03390eb  docs/boards/acorn/generated/acorn-blade-p1.md
 95ee53b9508769b498f99293c0d33739540b7cf7be04a8c67258670cf0166812  docs/boards/acorn/generated/acorn-blade-p2.md
@@ -71,8 +71,8 @@ f266cc1cf56ee83a4f33d4244b9f8b57b3197ee7267807bc0a1e5a49e458194a  docs/boards/ac
 15662e6bec5aa3b173d505877ee650a99a2d820f137821d7ef60dca5f5f30788  docs/boards/acorn/generated/acorn-cable-pi5-shell-check.png
 d9afaf7ead2d95dd1c4de8a6b887d442c34ef829fb62c8c8ff3b0bb3cacdea73  docs/boards/acorn/generated/acorn-cable-push-dark.png
 4b49b19f9e857addbbec708c1b324137e49c9ffe61e1b4a10a45bed4993a4c05  docs/boards/acorn/generated/acorn-cable-push.png
-5ba290efe49794755afe2ef404994b1058400efe2a7249aad3effdbb582d524b  docs/boards/acorn/generated/acorn-cables-blade.md
-14f22dbee233528d309c7d9611a4c6ab0fae29e5b0bf057c72475c5e0698288a  docs/boards/acorn/generated/acorn-cables-pi5.md
+84827c420269f21125c477312c4b47f5b4fb697cef1a6f6bcd7b6795028a1349  docs/boards/acorn/generated/acorn-cables-blade.md
+15e61adb362c0366982573b7d5cfa2628b3e2feb07b0017eebb617de58215ffc  docs/boards/acorn/generated/acorn-cables-pi5.md
 c1257672c7a46f7543e60898009c7526e35b30315bd1aa2bb3c728116c7a90dd  docs/boards/acorn/generated/acorn-card-underside-dark.png
 7e63f5f9ceb72a130eeec100f6dddb918946ba58cfebe36bcd0cb6d55c000843  docs/boards/acorn/generated/acorn-card-underside-dark.svg
 11b713dd07534a9e03641050f8e404929647376e90cd71254357d4bad683c15c  docs/boards/acorn/generated/acorn-card-underside.png
@@ -94,7 +94,7 @@ fc90d8413a4f65068b8d20a21b39930d537ce871ff2c93e4f7fb7ae774c73653  docs/boards/ac
 646786b4e0084ffdbb8137cf04cb897fbddac193b4218981cb8817b0340f949f  docs/boards/acorn/generated/acorn-connectors.md
 7090230a6938ec2b9ecc7537c931ba89014e11962e6d1303a8ca7b0373b9ff1d  docs/boards/acorn/generated/acorn-fit-blade.md
 c7345257960c736c5dc67214e63f42a023cacc6942917f13930eb6edca708dcb  docs/boards/acorn/generated/acorn-fit-pi5.md
-1e4c59d866b90734f2b76d544d827bac216aa135768e6ba7ae7633640d17a7db  docs/boards/acorn/generated/acorn-pi5-bom.md
+586dfd4e3ac7f65fc1d05626924a33e710cd8850b06550e709bd6e74e9fb1fed  docs/boards/acorn/generated/acorn-pi5-bom.md
 a9facf44a690d47f7d1783fccc4532f21a7b82b50ebb603fe999e6a2e5742853  docs/boards/acorn/generated/acorn-pi5-p1.md
 75fcffb75da90b931c17aa8be5e4fd10afb062fe77cb140e35f62a10d2872eb7  docs/boards/acorn/generated/acorn-pi5-p2.md
 00fd2b5a274c0b7465d5cb15be138a36031f7822e58d06f636ed78fda9d54fe9  docs/boards/acorn/generated/acorn-wiring-computeblade-dark.png
