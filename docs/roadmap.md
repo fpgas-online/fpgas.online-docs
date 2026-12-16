@@ -25,7 +25,7 @@ under [Sites](sites/index.md).
 
 ## The check of each board
 
-- A full test design for every board type, with every function checked at boot: [test-designs issue #87](https://github.com/fpgas-online/fpgas.online-test-designs/issues/87), with [#89](https://github.com/fpgas-online/fpgas.online-test-designs/issues/89) and [#90](https://github.com/fpgas-online/fpgas.online-test-designs/issues/90).
+- A full test design for every board type, with every function checked at boot: [test-designs issue #87](https://github.com/fpgas-online/fpgas.online-test-designs/issues/87), with [test-designs issue #89](https://github.com/fpgas-online/fpgas.online-test-designs/issues/89) for the Arty A7 and the NeTV2 and [test-designs issue #90](https://github.com/fpgas-online/fpgas.online-test-designs/issues/90) for the Fomu and the TT FPGA.
 - Every GPIO pin checked in both directions: [test-designs issue #271](https://github.com/fpgas-online/fpgas.online-test-designs/issues/271).
 - Transfer rates measured against expected figures, for DDR, PCIe and Ethernet: [test-designs issue #274](https://github.com/fpgas-online/fpgas.online-test-designs/issues/274).
 - On the Arty A7 and the NeTV2, the flash checked against the golden full test design: [test-designs issue #275](https://github.com/fpgas-online/fpgas.online-test-designs/issues/275). Flash a user changed is restored: [test-designs issue #68](https://github.com/fpgas-online/fpgas.online-test-designs/issues/68). A tool writes the golden design to the flash of an Arty A7, NeTV2 or Fomu: [test-designs issue #278](https://github.com/fpgas-online/fpgas.online-test-designs/issues/278).
