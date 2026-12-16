@@ -1,7 +1,8 @@
 Open the web site of the place the Pi is at (for the Welland fleet,
-<https://welland.fpgas.online>), and find the
-board that is on this Pi: each page shows the number that is printed on its
-board's label. Open that page. The web terminal on that page logs you in as user `pi`. (With
+<https://welland.fpgas.online>) and find the page of the FPGA board that is on
+this Pi: each page shows the name and the number printed on its board's label,
+and the label is on the FPGA board, not on the Pi. Open that page. The web
+terminal on that page logs you in as user `pi`. (With
 ssh instead: `ssh pi@` followed by the address on that page; the same page
 shows the password.) Run:
 
