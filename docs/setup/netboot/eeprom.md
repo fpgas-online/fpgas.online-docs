@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/netboot/eeprom.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/netboot/eeprom.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # The EEPROM lock: what Raspberry Pi says, and how to check it
@@ -37,4 +37,5 @@ bootloader EEPROM pages cover the Pi 5 and the Compute Module only.
 
 ## When a change takes effect
 
-A change to the setting takes effect when a board next netboots the rebuilt image. Confirm on one board before relying on it fleet-wide.
+A change to the setting takes effect when a board next netboots, once the gateway serves the changed `config.txt`.
+Confirm on one board before relying on it fleet-wide.

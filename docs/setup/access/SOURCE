@@ -1,5 +1,5 @@
 These files are copied from https://github.com/fpgas-online/fpgas.online-infra
 by tools/sync_repos.py. Do not edit them here: change them in infra.
 
-ref: main
-commit: 707154ab78b1a584c0f633f73e6c1ea491333f1d
+ref: docs-recheck
+commit: aadc21a0ed61e281785c3869345481f7fb908c56

@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/access/pi-root.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/docs/access/pi-root.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # The Pi NFS root
@@ -25,9 +25,9 @@ keys and host key.
   and the upload page log in to `pi@10.21.S.P` with it.
   `fixpi/files/etc/ssh/sshd_config.d/password.conf` keeps
   `PasswordAuthentication yes` on the Pis for that reason. This is
-  intentional; it is only tweed that is key-only.
+  intentional; only tweed is key-only.
 - **The ssh login banner.** The board pages say "password is in login
-  banner", so the boards' sshd shows one before the password prompt (#215):
+  banner", so the boards' sshd shows one before the password prompt:
   `fixpi/tasks/userconf.yml` writes `/etc/ssh/sshd_banner` in the root from
   `fixpi/templates/etc/ssh/sshd_banner.j2`, with the lines `user: pi` and
   `password: <pi_pw>`, and the drop-in `sshd_config.d/banner.conf` sets
@@ -35,12 +35,12 @@ keys and host key.
   only, never in the CI image. The console banner (`/etc/issue.d`) is a
   separate file in getty's own format and does not carry the password.
 - **The keys** (`fixpi_authorized_keys_files`, built by
-  [`fixpi/tasks/authorized_keys.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/fixpi/tasks/authorized_keys.yml)):
+  [`fixpi/tasks/authorized_keys.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/ansible/roles/fixpi/tasks/authorized_keys.yml)):
 
   | Source | What | Variable |
   |---|---|---|
   | server | tweed's `/home/admin/.ssh/id_rsa.pub` | `fixpi_server_user_pubkey` |
-  | controller | the `fpgas.online-ansible` public key | `ansible_ssh_private_key_file` + `.pub` ([`group_vars/all/controller.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/group_vars/all/controller.yml)) |
+  | controller | the `fpgas.online-ansible` public key | `ansible_ssh_private_key_file` + `.pub` ([`group_vars/all/controller.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/ansible/inventory/group_vars/all/controller.yml)) |
   | github | `https://github.com/<user>.keys` for the `gh:` ids in `operators_accounts` (mithro, CarlFK), each line tagged `gh:<user>` | `fixpi_github_key_users`, `fixpi_github_keys_base_url` |
   | jump | tweed's `/home/pi/.ssh/id_ed25519.pub`, `pi` only | `fixpi_jump_ssh_pubkey` |
   | static | full public key lines kept in the inventory (the label station's), `pi` only unless a file's `key_sources` lists `static` | `fixpi_static_public_keys` |
@@ -52,21 +52,21 @@ keys and host key.
 - **Host key.** Every board presents the same ED25519 host key,
   `SHA256:tL3Mm5hn0pSKtUhZxl9CuJTMh5fFpAYxPdFq5tGlRhI` (public key ending
   `…hN/k2`). It is the site's, not the image's. The img pull's rsync
-  excludes `/etc/ssh/ssh_host_*`, so a new image keeps it (#131).
+  excludes `/etc/ssh/ssh_host_*`, so a new image keeps it.
 
 ## Who owns `authorized_keys`, and why a key change reboots the fleet
 
 The image ships no `authorized_keys`. The img pull
-([`roles/img/tasks/pull.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/img/tasks/pull.yml)) excludes
+([`roles/img/tasks/pull.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/docs-recheck/ansible/roles/img/tasks/pull.yml)) excludes
 `/root/.ssh/authorized_keys` and `/home/*/.ssh/authorized_keys` from its
 `rsync --delete`. fixpi builds the complete list and writes each file once
-with `copy`, which leaves an identical file alone (#140). So a converge with
+with `copy`, which leaves an identical file alone. So a converge with
 no key change touches none of them.
 
 A real key change replaces the file, which gives it a new inode. The booted
 boards' overlay over NFS answers that with ESTALE. The change also counts as a
 root change for `nfsroot_generation`, which bumps the generation, and each
-board's nfsroot-watchdog then reboots it in its stagger slot (up to about 33
+board's nfsroot-watchdog then reboots it in its stagger slot (up to about 40
 minutes for a two-switch site, `onpi_nfsroot_watchdog_*`). **Adding or removing
 a Pi key therefore reboots the whole fleet.** Changing `pi_pw` does too: the
 rewritten `/etc/shadow` makes every booted board refuse SSH until it reboots.
