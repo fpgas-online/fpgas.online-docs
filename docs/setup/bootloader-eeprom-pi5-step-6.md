@@ -37,4 +37,4 @@ Your result. Take the first row that fits:
 | a date before 2026/09/25, whatever the rest says | Nothing was written. Go back to [step 2](bootloader-eeprom-pi5-step-2.md). Check that the bridge is on both pads, and that the card holds the four files |
 | 2026/09/25, and another `BOOT_ORDER` | The card's `boot.conf` was wrong. Make the card again ([step 1](bootloader-eeprom-pi5-step-1.md)) and check what it prints, then go on from step 2 |
 | 2026/09/25 and `0xf2`, but SR1 `0x0` | Not locked. Pull the network cable, plug it in again on the Pi's normal port, wait 2 minutes and read again. Still `0x0`: unplug the Pi and tell whoever runs the site |
-| no answer: the Pi is not back on the network after 5 minutes | Go back to step 2, with a card whose `pieeprom.bin` you have checked: step 1 prints `BOOT_ORDER=0xf2` |
+| no answer: the Pi is not back on the network after 5 minutes | Go back to step 2, with a card whose `pieeprom.bin` you have checked: step 1 prints `BOOT_ORDER=0xf2`. Still no answer 5 minutes after that second try: unplug the Pi and tell whoever runs the site |
