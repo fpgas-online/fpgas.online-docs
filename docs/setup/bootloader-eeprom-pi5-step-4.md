@@ -22,7 +22,7 @@ again now, while the Pi is off.
 :width: 100%
 :figclass: only-light
 
-Every picture on this page is from one photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
+The photos on this page all come from one photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
 ```
 
 ```{figure} bootloader-eeprom/pi5-underside-sd-slot-dark.jpg
@@ -30,7 +30,7 @@ Every picture on this page is from one photo: Suyash Dwivedi, [Wikimedia Commons
 :width: 100%
 :figclass: only-dark
 
-Every picture on this page is from one photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
+The photos on this page all come from one photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
 ```
 
 1. Push the card into the slot.
