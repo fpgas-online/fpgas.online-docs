@@ -22,7 +22,7 @@ again now, while the Pi is off.
 :width: 100%
 :figclass: only-light
 
-Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
+The photos on this page all come from one photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
 ```
 
 ```{figure} bootloader-eeprom/pi5-underside-sd-slot-dark.jpg
@@ -30,7 +30,7 @@ Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/Fi
 :width: 100%
 :figclass: only-dark
 
-Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
+The photos on this page all come from one photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
 ```
 
 1. Push the card into the slot.
@@ -41,23 +41,20 @@ Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/Fi
    - **A solder bridge on the pads:** plug the network cable in.
    - **Tweezers or a short wire instead:** do these in this order, and read all three before you start.
 
-     ```{figure} bootloader-eeprom/pi5-flash-wp-tweezers.jpg
-     :alt: The same close-up with the two tips of a pair of tweezers drawn, one on TP14 and one on TP1
-     :width: 100%
-     :figclass: only-light
-
-     Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
-     ```
-
-     ```{figure} bootloader-eeprom/pi5-flash-wp-tweezers-dark.jpg
-     :alt: The same close-up with the two tips of a pair of tweezers drawn, one on TP14 and one on TP1
-     :width: 100%
-     :figclass: only-dark
-
-     Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi5_8GB_Bottom_View_(1).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); annotated, same licence.
-     ```
-
      1. Put one tip of the tweezers (or one end of the wire) on each pad, first.
+
+        ```{figure} bootloader-eeprom/pi5-flash-wp-tweezers.jpg
+        :alt: The same close-up with the two tips of a pair of tweezers drawn, one on TP14 and one on TP1
+        :width: 100%
+        :figclass: only-light
+        ```
+
+        ```{figure} bootloader-eeprom/pi5-flash-wp-tweezers-dark.jpg
+        :alt: The same close-up with the two tips of a pair of tweezers drawn, one on TP14 and one on TP1
+        :width: 100%
+        :figclass: only-dark
+        ```
+
      2. Then plug the network cable in with your other hand.
      3. Keep the tips on both pads until you pull the network cable in step 5.
 
