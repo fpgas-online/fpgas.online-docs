@@ -23,7 +23,7 @@ The `--pins` numbers on the sheet are GPIO numbers, not printed pin numbers. Sel
 
 ## Pin numbering
 
-Each row of the table is a header of the blade and the pin numbers it prints. This page uses the printed numbers, not Raspberry Pi header numbers. The Extension Port's ten pins are electrically Raspberry Pi header pins 1-10, in the same arrangement. TX and RX on the UART header are named from the blade's side. Every pin of the two headers is listed under [the blade's connectors and their GPIOs](blade-settings.md#the-blades-connectors-and-their-gpios).
+Each row of the table is a header of the blade and the pin numbers it prints. The photo on the wiring sheet above shows both headers with their printed numbers; turn the blade to match the photo. This page uses the printed numbers, not Raspberry Pi header numbers. The Extension Port's ten pins are electrically Raspberry Pi header pins 1-10, in the same arrangement. TX and RX on the UART header are named from the blade's side. Every pin of the two headers is listed under [the blade's connectors and their GPIOs](blade-settings.md#the-blades-connectors-and-their-gpios).
 
 | Header | Printed pins |
 |--------|--------------|
