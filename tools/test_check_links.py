@@ -82,6 +82,7 @@ class Broken(unittest.TestCase):
             line("https://ps10.fpgas.online/x", info=refused),
             line("https://xps1.fpgas.online/x", info=refused),
             line("https://sub.ps1.fpgas.online/x", info=refused),
+            line("https://ps1.docs.fpgas.online/x", info=refused),
         ]
         ours, others, _ = c.broken(lines)
         self.assertEqual([w.split(" ")[1] for w in others],
@@ -89,7 +90,8 @@ class Broken(unittest.TestCase):
                           "HTTPS://PS1.FPGAS.ONLINE:8443/x"])
         self.assertEqual([w.split(" ")[1] for w in ours],
                          ["https://ps1.fpgas.online/gone", "https://welland.fpgas.online/fpgas/", "https://ps10.fpgas.online/x",
-                          "https://xps1.fpgas.online/x", "https://sub.ps1.fpgas.online/x"])
+                          "https://xps1.fpgas.online/x", "https://sub.ps1.fpgas.online/x",
+                          "https://ps1.docs.fpgas.online/x"])
 
     def test_a_check_that_judged_nothing_stops_the_run(self):
         for lines in ([], ["", "  "]):
