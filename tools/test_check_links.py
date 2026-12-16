@@ -69,6 +69,30 @@ class Broken(unittest.TestCase):
         self.assertEqual((len(ours), others), (1, []))
         self.assertEqual(c.broken([line("https://digilent.com/x", status="timeout", info="timed out")]), ([], [], []))
 
+    def test_the_site_at_ps1_only_warns_when_it_cannot_be_reached(self):
+        refused = ("HTTPSConnectionPool(host='ps1.fpgas.online', port=443): Max retries exceeded with url: /fpgas/ "
+                   "(Caused by NewConnectionError(\"HTTPSConnection(host='ps1.fpgas.online', port=443): Failed to "
+                   "establish a new connection: [Errno 111] Connection refused\"))")
+        lines = [
+            line("https://ps1.fpgas.online/fpgas/", info=refused),
+            line("https://ps1.fpgas.online/fleet/", status="timeout", info="timed out"),
+            line("HTTPS://PS1.FPGAS.ONLINE:8443/x", info=refused),
+            line("https://ps1.fpgas.online/gone", info="404 Client Error: Not Found"),
+            line("https://welland.fpgas.online/fpgas/", info=refused),
+            line("https://ps10.fpgas.online/x", info=refused),
+            line("https://xps1.fpgas.online/x", info=refused),
+            line("https://sub.ps1.fpgas.online/x", info=refused),
+            line("https://ps1.docs.fpgas.online/x", info=refused),
+        ]
+        ours, others, _ = c.broken(lines)
+        self.assertEqual([w.split(" ")[1] for w in others],
+                         ["https://ps1.fpgas.online/fpgas/", "https://ps1.fpgas.online/fleet/",
+                          "HTTPS://PS1.FPGAS.ONLINE:8443/x"])
+        self.assertEqual([w.split(" ")[1] for w in ours],
+                         ["https://ps1.fpgas.online/gone", "https://welland.fpgas.online/fpgas/", "https://ps10.fpgas.online/x",
+                          "https://xps1.fpgas.online/x", "https://sub.ps1.fpgas.online/x",
+                          "https://ps1.docs.fpgas.online/x"])
+
     def test_a_check_that_judged_nothing_stops_the_run(self):
         for lines in ([], ["", "  "]):
             with self.assertRaises(SystemExit):
