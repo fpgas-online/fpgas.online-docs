@@ -45,6 +45,6 @@ The check runs the `ddr` test alone as `sudo fpgas-acorn-verify --test ddr`, on 
 
 A CLE-215+ on a Raspberry Pi 5 measured 1327 MB/s for writing and 1350 MB/s for reading with the DRAM BIST, on 1 October 2026. That is above the 1100 MB/s minimum and below the 1600 MB/s peak.
 
-The LiteX BIOS runs its own memory test at start-up, which is a different test: it is software on the design's own processor, and it tests only the first 2 MiB with bit patterns, so its speed is the processor's and not the memory's. It reports DDR3 1 GiB at 800 MT/s and clean read leveling on both modules. It ends with `Memtest OK`, 35.1 MiB/s for writing and 46.8 MiB/s for reading.
+The LiteX BIOS runs its own memory test at start-up, which is a different test: it is software on the design's own processor, and by default it tests only the first 2 MiB, with pseudo-random data, so its speed is set mostly by the processor and not by the memory. It reports DDR3 1 GiB at 800 MT/s and clean read leveling on both modules. It ends with `Memtest OK`, 35.1 MiB/s for writing and 46.8 MiB/s for reading.
 
 More: the design's own document is in fpgas.online-test-designs: [`designs/acorn-pcie`](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/acorn-pcie) and [`docs/tests/ddr-memory.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/tests/ddr-memory.md).
