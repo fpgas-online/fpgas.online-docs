@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/orange-pi/add.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/orange-pi/add.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Adding or moving an Orange Pi, and deploying

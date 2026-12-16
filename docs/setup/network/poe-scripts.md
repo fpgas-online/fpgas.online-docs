@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/network/poe-scripts.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/network/poe-scripts.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # The PoE scripts in fpgas.online-poe

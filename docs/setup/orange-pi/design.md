@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/orange-pi/design.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/orange-pi/design.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Why the Orange Pis boot the way they do
@@ -6,7 +6,7 @@
 **You operate the welland fleet and want the reasons behind the Orange Pi boot: why they share the Pi root, how
 the FEL boot works, and where the U-Boot image comes from.** For how it works step by step see [Orange Pi H3
 hosts](../orange-pi.md#how-it-works). The decision and what it was weighed against are in the [design
-spec](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/specs/2026-08-28-orange-pi-netboot-design.md).
+spec](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/superpowers/specs/2026-08-28-orange-pi-netboot-design.md).
 
 ## A shared root plus a second kernel
 

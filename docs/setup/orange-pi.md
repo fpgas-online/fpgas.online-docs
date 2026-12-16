@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/orange-pi.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/orange-pi.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Orange Pi H3 hosts
@@ -113,8 +113,8 @@ kernel log from the USB serial console into `/var/log/fpgas-usb-console/<usb pat
 
 <a id="sources"></a>
 The measurements behind these pages are in the [hardware record of
-2026-08-28](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/hardware/2026-08-28-orange-pi-h3-boards.md), and the reasons in the [design
-spec](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/specs/2026-08-28-orange-pi-netboot-design.md).
+2026-08-28](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/hardware/2026-08-28-orange-pi-h3-boards.md), and the reasons in the [design
+spec](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/superpowers/specs/2026-08-28-orange-pi-netboot-design.md).
 
 ```{toctree}
 :hidden:

@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/access.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/access.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Accounts and logins at welland
@@ -19,7 +19,7 @@ it.
 No secrets are recorded here. The only private material involved is the
 `fpgas.online-ansible` automation key (vaulted as
 `vault_ansible_ssh_private_key` in
-[`host_vars/fpgas.online.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/inventory/host_vars/fpgas.online.yml))
+[`host_vars/fpgas.online.yml`](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/ansible/inventory/host_vars/fpgas.online.yml))
 and the vaulted `pi_pw`. The `pi` password is public by design: the board
 pages on fpgas.online publish it, and the boards are ephemeral and isolated
 per port.
@@ -28,7 +28,7 @@ per port.
 
 | Where | Login methods | Who |
 |---|---|---|
-| tweed | SSH public key only ([`roles/sshd`](https://github.com/fpgas-online/fpgas.online-infra/tree/main/ansible/roles/sshd)) | `ansible` (automation), `admin` (site services), `tim` and `carl` (operators), `pi` (restricted jump), `root` (key only) |
+| tweed | SSH public key only ([`roles/sshd`](https://github.com/fpgas-online/fpgas.online-infra/tree/new-site-upstream/ansible/roles/sshd)) | `ansible` (automation), `admin` (site services), `tim` and `carl` (operators), `pi` (restricted jump), `root` (key only) |
 | Pi NFS root, every board `pi-sw<S>-p<P>` = `10.21.<S>.<P>` | public key, plus a password for `pi` | `pi` (the web terminal and people), `root`, `ansible` (automation) |
 
 The Pis are not routable from outside tweed, so every login to a board goes
@@ -41,7 +41,7 @@ through tweed.
 (sshd)=
 - [The gateway, tweed](access/tweed.md): its accounts, keys, the jump account and sshd.
 
-(the-pis)=
+<a id="the-pis"></a>
 (the-pi-nfs-root)=
 (who-owns-authorized_keys-and-why-a-key-change-reboots-the-fleet)=
 - [The Pi NFS root](access/pi-root.md): the boards' accounts, the `pi` password, the keys and the host key, and

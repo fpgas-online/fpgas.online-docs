@@ -1,4 +1,4 @@
-% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/network.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/network.md
 % by tools/sync_repos.py. Do not edit it here: change it in infra.
 
 # Network and power
@@ -94,7 +94,7 @@ swapping a Pi swaps its identity.
 
 ## Why per-port
 
-The first goal of the [design spec](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/superpowers/specs/2026-08-14-vlan-per-port-network-design.md): *a device on one
+The first goal of the [design spec](https://github.com/fpgas-online/fpgas.online-infra/blob/new-site-upstream/docs/superpowers/specs/2026-08-14-vlan-per-port-network-design.md): *a device on one
 switch port can exchange traffic only with the gateway;
 devices on different ports cannot talk to each other directly through the switch*. A Pi-facing port is an
 untagged access port in its own VLAN only, removed from every other, so VLAN 1 means "unconfigured". Every per-port

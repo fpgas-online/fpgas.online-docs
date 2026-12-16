@@ -757,6 +757,7 @@ INFRA = Repo(
         "docs/upstream-gateway/ipv4.md": "docs/setup/upstream-gateway/ipv4.md",
         "docs/upstream-gateway/ipv6-dns.md": "docs/setup/upstream-gateway/ipv6-dns.md",
         "docs/upstream-gateway/outbound.md": "docs/setup/upstream-gateway/outbound.md",
+        "docs/upstream-gateway/check.md": "docs/setup/upstream-gateway/check.md",
     },
     # in each landing page's order of its pages
     TOCTREES={
@@ -797,7 +798,8 @@ INFRA = Repo(
         "docs/setup/upstream-gateway.md": [
             ("The uplink and inbound IPv4", "upstream-gateway/ipv4"),
             ("IPv6 and DNS", "upstream-gateway/ipv6-dns"),
-            ("Outbound, from the gateway", "upstream-gateway/outbound"),
+            ("Outbound, from the gateway and the Pis", "upstream-gateway/outbound"),
+            ("Checking the upstream network", "upstream-gateway/check"),
         ],
         "docs/setup/orange-pi.md": [
             ("Reading and recovering", "orange-pi/recover"),
