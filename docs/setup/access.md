@@ -41,7 +41,7 @@ through tweed.
 (sshd)=
 - [The gateway, tweed](access/tweed.md): its accounts, keys, the jump account and sshd.
 
-(the-pis)=
+<a id="the-pis"></a>
 (the-pi-nfs-root)=
 (who-owns-authorized_keys-and-why-a-key-change-reboots-the-fleet)=
 - [The Pi NFS root](access/pi-root.md): the boards' accounts, the `pi` password, the keys and the host key, and
