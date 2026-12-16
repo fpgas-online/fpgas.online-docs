@@ -61,9 +61,9 @@ Photo: Suyash Dwivedi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/Fi
 5. Plug the network cable in, on the same switch port: the port this Pi
    normally lives on. Do not use the site's setup port, where a Pi
    starts without the lock. At welland that is port 1 of either fleet switch.
-   At another site it is the port number `setup_port` in that site's settings
-   in fpgas.online-infra, the same number on every switch; a site whose
-   settings have no `setup_port` has no setup port
+   At another site it is the port number `setup_port` in that site's inventory
+   for fpgas.online-infra, the same number on every switch; no `setup_port`
+   means no setup port. Read it there, or ask whoever runs the site
    ([The setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/setup-port.md)).
 
 6. Wait two minutes and leave the cable in. The Pi starts from the network and
