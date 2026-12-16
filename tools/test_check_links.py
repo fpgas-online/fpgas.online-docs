@@ -76,15 +76,20 @@ class Broken(unittest.TestCase):
         lines = [
             line("https://ps1.fpgas.online/fpgas/", info=refused),
             line("https://ps1.fpgas.online/fleet/", status="timeout", info="timed out"),
+            line("HTTPS://PS1.FPGAS.ONLINE:8443/x", info=refused),
             line("https://ps1.fpgas.online/gone", info="404 Client Error: Not Found"),
             line("https://welland.fpgas.online/fpgas/", info=refused),
             line("https://ps10.fpgas.online/x", info=refused),
+            line("https://xps1.fpgas.online/x", info=refused),
+            line("https://sub.ps1.fpgas.online/x", info=refused),
         ]
         ours, others, _ = c.broken(lines)
         self.assertEqual([w.split(" ")[1] for w in others],
-                         ["https://ps1.fpgas.online/fpgas/", "https://ps1.fpgas.online/fleet/"])
+                         ["https://ps1.fpgas.online/fpgas/", "https://ps1.fpgas.online/fleet/",
+                          "HTTPS://PS1.FPGAS.ONLINE:8443/x"])
         self.assertEqual([w.split(" ")[1] for w in ours],
-                         ["https://ps1.fpgas.online/gone", "https://welland.fpgas.online/fpgas/", "https://ps10.fpgas.online/x"])
+                         ["https://ps1.fpgas.online/gone", "https://welland.fpgas.online/fpgas/", "https://ps10.fpgas.online/x",
+                          "https://xps1.fpgas.online/x", "https://sub.ps1.fpgas.online/x"])
 
     def test_a_check_that_judged_nothing_stops_the_run(self):
         for lines in ([], ["", "  "]):
