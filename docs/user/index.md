@@ -11,6 +11,7 @@ review: 2026-11-10
 - [Roadmap](../roadmap.md): what is planned across fpgas.online, each item with its issue.
 - [Using a board](boards/index.md): using a board from a website, its page, its camera and its reset.
 - [How to reach a board with your own ssh client](own-ssh-client.md): a shell on a board's host, and copying files to it.
+- [The shared terminal on a board's Pi](shared-terminal.md): the tmux session that every login joins, and how to leave it or avoid it.
 - [How to log in to a host at ps1](../setup/ps1-login.md): a shell on a Compute Blade from your own machine.
 
 ```{toctree}
@@ -20,5 +21,6 @@ review: 2026-11-10
 ../roadmap
 boards/index
 own-ssh-client
+shared-terminal
 ../setup/ps1-login
 ```
