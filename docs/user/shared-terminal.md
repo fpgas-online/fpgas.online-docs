@@ -23,11 +23,11 @@ Shared session: everybody on this board sees this window. Leave: Ctrl-b d. Help:
 A board page's web terminal just after it has joined, 17 Dec 2026.
 ```
 
-Then that line is the green status line, which lists the windows: `0:h- 1:bash 2:bash*`, for example. Window `h` is the help, and the window marked `*` is the one you are in. Every other `bash` window is somebody else's, often from a visitor who has gone.
+Then that line is the green status line, which lists the windows: `0:h- 1:bash 2:bash*`, for example. Window `h` is the help, and the window marked `*` is the one you are in. Every other window is somebody else's: a visitor still here, or a program somebody left running.
 
 ## Who sees what
 
-Everybody who is logged in to that board sees every window and can type in every one of them. A window stays after its owner has left, with whatever was on its screen.
+Everybody who is logged in to that board sees every window and can type in every one of them. A window whose owner left a program running in it stays, with whatever was on its screen.
 
 **Never type or show a password or a token in the terminal.** The next visitor can read it, and so can the person at the next window.
 
@@ -42,19 +42,19 @@ tmux takes commands after a prefix key: press Ctrl-b, release it, then press the
 | Ctrl-b, then c | a new window |
 | Ctrl-b, then 0 | window `h`, the help |
 
-Window `h` says `Pane is dead` under the help text. That is how it is meant to be: the program that printed the help has ended. Press Ctrl-b, then n, to leave it.
+Press Ctrl-b, then n, to leave window `h`.
 
 ## Leaving
 
-To leave, press Ctrl-b, then d, or close your terminal. In the web terminal, closing the board's page is the same. Either ends your login. Your window and the programs in it stay as they were.
+To leave, press Ctrl-b, then d, or close your terminal. In the web terminal, closing the board's page is the same. Either ends your login. If nothing runs in your window, it closes.
 
 `exit` does not end your login. It closes your window only, and you then see another window, which can be somebody else's.
 
 ## What stays after you leave
 
-Your window and the programs running in it stay until the Pi restarts, and the next visitor to that board finds them. To leave nothing behind, type `exit` in your window before you leave; then press Ctrl-b, then d.
+A window with nothing running in it closes when you leave. A program you leave running keeps its window, for everybody, until the Pi restarts. Once the program has ended, the window closes the next time somebody leaves or logs in.
 
-Window `h` stays too: it keeps the session there for the next login. A Reset on the board's page restarts the Pi, and everything in the session is gone.
+So does a window that somebody else is looking at when you leave. Window `h` stays too: it keeps the session there for the next login. A Reset on the board's page restarts the Pi, and everything in the session is gone.
 
 ## A shell of your own
 
