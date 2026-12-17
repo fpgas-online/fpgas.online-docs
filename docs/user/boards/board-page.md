@@ -5,7 +5,7 @@ reader: a visitor with a board's page open on welland.fpgas.online or ps1.fpgas.
 review: 2027-01-12
 ---
 
-% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/using-a-board-docs/docs/using/board-page.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/main/docs/using/board-page.md
 % by tools/sync_repos.py. Do not edit it here: change it in site.
 
 # The board page on welland and ps1

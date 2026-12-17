@@ -5,7 +5,7 @@ reader: someone using a board through a site who wants their own ssh client
 review: 2027-01-12
 ---
 
-% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/using-a-board-docs/docs/using/own-ssh-client.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/main/docs/using/own-ssh-client.md
 % by tools/sync_repos.py. Do not edit it here: change it in site.
 
 # How to reach a board with your own ssh client

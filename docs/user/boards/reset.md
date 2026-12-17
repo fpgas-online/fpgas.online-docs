@@ -5,7 +5,7 @@ reader: a visitor whose board or host no longer answers
 review: 2027-01-12
 ---
 
-% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/using-a-board-docs/docs/using/reset.md
+% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/main/docs/using/reset.md
 % by tools/sync_repos.py. Do not edit it here: change it in site.
 
 # How to reset a board
