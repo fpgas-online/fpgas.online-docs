@@ -18,7 +18,7 @@ Shared session: everybody on this board sees this window. Leave: Ctrl-b d. Help:
 ```
 
 ```{figure} screenshots/shared-terminal-join.png
-:alt: A board page's web terminal: the Pi's login text, a prompt, and the shared-session line at the bottom
+:alt: A board page's web terminal: a prompt, and the shared-session line at the bottom
 
 A board page's web terminal just after it has joined, 17 Dec 2026.
 ```
@@ -90,4 +90,4 @@ The Pi has no login on its serial port or on a screen: ssh and the web terminal 
 
 ## For whoever runs a site
 
-[What a login gets](https://github.com/fpgas-online/fpgas.online-infra/blob/794f3d3a60772b2ea138440432ea542bf6876b51/docs/pi.md#what-a-login-gets) in the infra repository's Pi page names the files that do this and how they reach a Pi. The files are in [fpgas.online-setup-pi](https://github.com/fpgas-online/fpgas.online-setup-pi/tree/main/onpi/tmux).
+[What a login gets](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi.md#what-a-login-gets) in the infra repository's Pi page says how a login reaches the session. The files that make it, `plain` and the help text among them, are in [fpgas.online-setup-pi](https://github.com/fpgas-online/fpgas.online-setup-pi/tree/main/onpi/tmux).
