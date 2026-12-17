@@ -1,9 +1,12 @@
 ---
 type: how-to
-owner: documentation maintainers
+owner: fpgas.online-site maintainers
 reader: a visitor whose board or host no longer answers
-review: 2026-11-10
+review: 2027-01-12
 ---
+
+% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/main/docs/using/reset.md
+% by tools/sync_repos.py. Do not edit it here: change it in site.
 
 # How to reset a board
 
@@ -14,30 +17,29 @@ cuts the host's power and restores it, so the host and the board start from scra
 
 - The board's page on welland.fpgas.online, ps1.fpgas.online or tinytapeout.fpgas.online.
 
-A reset ends the session of anyone else using the board. Everything written on the host is gone after it, uploads
-included.
+There is no login: anyone with the page open can reset the board. A reset ends the terminal of anyone else using the board.
+Everything written on the host is gone after it, uploads included. The page asks you to confirm before it cuts the power.
 
 ## Steps
 
-1. On welland or ps1, press **Reset**, next to "Turn it off and on again".
-2. On tinytapeout.fpgas.online, press **Power-cycle board** instead, and confirm.
-3. Wait about two minutes for the host to come back.
+1. On welland or ps1, press **Reset**, in the box "The board", and confirm. ps1 runs the version its operator has deployed, so its page may name the button or answer differently.
+2. On tinytapeout.fpgas.online, press **Power-cycle board** instead, and confirm. The button is there only on a board whose power the site can switch.
+3. Wait about two minutes for the host to come back. The board is then checked before it can be used.
 
 ## Check
 
-On welland, the status box shows the host's boot messages, and the terminal connects again by itself. On ps1, press
-**reconnect** and **reset ssh**: the terminal shows a prompt. On tinytapeout.fpgas.online, the status log shows
-`power-cycle: done`, and the status pill shows the board again. If you load the page too early, it says "This board is
-not ready". Wait a few minutes and load it again. Press the button a second time only if the page tells you to.
+On welland, the status log says that the power was cut and restored, and then shows the host's boot messages. The same words appear beside the button. The terminal and the camera connect
+again by themselves; if one does not, press its button under "Only this page". On tinytapeout.fpgas.online, the status log shows
+`power-cycle: done`, and the status pill shows the board again; the page loads itself again after about five minutes. While the board is being checked, its address says that it is starting or being checked, and loads itself again until the board is ready. Press the button a second time only if the page tells you to.
 
 ## If it fails
 
 | What you see | Likely cause | Fix |
 |---|---|---|
 | `reset failed (429)`, or `power-cycle refused (HTTP 429)` | the board was power-cycled a moment ago | wait, then press it again |
-| `power-cycle refused`, with another reason | the reason it gives | press it again later; if it repeats, the site cannot cycle this board |
-| On ps1, nothing at all after Reset, and no boot messages | ps1's page shows the answer only in the browser's console | wait two minutes, then press reconnect and reset ssh |
-| An upload says the host "did not answer, so nothing was uploaded" | the host is still starting | wait a little longer, then upload again |
+| `reset failed`, or `power-cycle refused`, with another reason | the reason it gives | press it again later; if it repeats, the site cannot cycle this board |
+| "The site gave no answer that can be read: the power may or may not have been cut." (welland, ps1), or "The site did not answer: the power may or may not have been cut." with `power-cycle: failed: ...` in the log (Tiny Tapeout) | the site did not answer | look at the status log for the host's boot messages; press the button again only if there are none |
+| An upload says that the host "did not answer, so nothing was uploaded" | the host is still starting | wait a little longer, then upload again |
 
 ## Next
 
