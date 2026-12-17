@@ -7,7 +7,7 @@ review: 2027-03-17
 
 # What a board can reach on the network
 
-**Your programs on a board's Pi can reach the web, ssh servers and package repositories, and almost everything else on the internet. A few places are refused on purpose**: mail servers, public IRC servers, the site's own switches, and private addresses beyond the site's gateway. This page says what each looks like when it fails, so that you can tell it from a fault of your own. It does not cover how to log in to a board ([your own ssh client](own-ssh-client.md)) or how a site's firewall is built (see [For whoever runs a site](#for-whoever-runs-a-site)).
+**Your programs on a board's Pi can reach the web, ssh servers and package repositories, and almost everything else on the internet. A few places are refused on purpose**: mail servers, public IRC servers, the site's own switches, and private addresses beyond the site's gateway. This page says what each looks like when it fails, so that you can tell it from a fault of your own. It does not cover how to log in to a board ([your own ssh client](own-ssh-client.md)). It does not cover how a site's firewall is built ([for whoever runs a site](#for-whoever-runs-a-site)).
 
 ## What works
 
@@ -22,12 +22,12 @@ IPv4 and IPv6 are treated alike. Every rule below holds for both.
 
 ## What is refused
 
-| What you try | Why it is refused |
-|---|---|
-| Mail: tcp 25, 465, 587 and 2525 | A visitor's program must not send mail from the site's address. |
-| Public IRC servers: tcp 194, 994, 6660 to 6669, 6697, 7000, 7070 and 9999 | A site's address must not appear on public chat networks. |
-| The site's switches, on any port | Whoever reached a switch could switch off every board. |
-| A private address beyond the gateway, such as `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x` or an IPv6 `fc00::/7` address | The visitor's program is on the internet side of the site. Machines on the site's own network are not for it. |
+- Mail: tcp 25, 465, 587 and 2525.
+- Public IRC servers: tcp 194, 994, 6660 to 6669, 6697, 7000, 7070 and 9999.
+- The site's switches, on any port.
+- A private address beyond the gateway, such as `10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x` or an IPv6 `fc00::/7` address.
+
+These are the site's rules for what a visitor's program may reach. The gateway treats everything beyond its uplink as the internet, and a private address has no place there. [What a visitor of your site can do](../setup/new-site-safety.md) says why a site keeps the switches out of reach.
 
 "A private address" means every address that is never seen on the public internet, as IANA's registries list them. The gateway itself is not a private address beyond it: a board still reaches the gateway.
 
@@ -37,7 +37,7 @@ The gateway answers at once, and the answer says that nobody is listening. The p
 
 ```console
 $ curl smtp.example.net:25
-curl: (7) Failed to connect to smtp.example.net port 25 after 3 ms: Couldn't connect to server
+curl: (7) Failed to connect to smtp.example.net port 25 after 3 ms: Could not connect to server
 
 $ ssh -p 25 user@smtp.example.net
 ssh: connect to host smtp.example.net port 25: Connection refused
