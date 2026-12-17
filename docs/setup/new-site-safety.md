@@ -29,13 +29,13 @@ Each row is a place that a program on a Pi might try to reach. The table holds f
 | Your own network above the gateway, if its addresses are private | no |
 | The switches' management, any port | no |
 
-The gateway's firewall refuses these at once, IPv4 and IPv6, with a reset instead of a hang. [The firewall role's README](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md) has the rules and the list of ports.
+The gateway's firewall refuses the last two rows at once, and mail and public IRC in the first, IPv4 and IPv6, with a reset instead of a hang. A connection to another board's Pi is dropped instead, so it waits and times out. [The firewall role's README](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md) has the rules and the list of ports.
 
 **Keep your own machines out of reach.** The gateway refuses every private address beyond its uplink, by default: the uplink counts as the internet ([why](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md#the-uplink-counts-as-the-internet)). Your machines with public addresses are reachable from a Pi like any host on the internet. Give the gateway [a separate network](new-site-network.md#what-to-ask-for), with no way from it to yours. Keep it even so: the firewall protects you if a mistake is made in the other.
 
-**Protect the switch's management.** The gateway refuses every Pi's traffic to the switches, on any port, and to the whole network they are on. Whoever guesses a switch's password or its SNMP community can still switch off every board and undo the VLANs that keep the Pis apart, if they reach it some other way. So [replace both](new-site-network.md#before-you-connect-the-switch) with long random ones.
+**Protect the switch's management.** The gateway refuses every Pi's traffic to the switches, on any port, and to the whole network they are on. Whoever guesses a switch's password or its SNMP community can switch off every board. They can also undo the VLANs that keep the Pis apart. So [replace both](new-site-network.md#before-you-connect-the-switch) with long random ones.
 
-**What a visitor sends comes from you.** On IPv4 it leaves with the gateway's own address. On IPv6 it leaves with the Pi's address, from your prefix. If somebody complains about it, they write to whoever the address belongs to. Tell that person about the site before it opens. The gateway refuses mail (tcp 25, 465, 587 and 2525) and public IRC ports, and nothing else by port: mail sent through a web service's https API passes. It sets no limit on how much a Pi sends. If your network has other rules, such as for scans, set them in front of the gateway.
+**What a visitor sends comes from you.** On IPv4 it leaves with the gateway's own address. On IPv6 it leaves with the Pi's address, from your prefix. If somebody complains about it, they write to whoever the address belongs to. Tell that person about the site before it opens. The gateway refuses mail (tcp 25, 465, 587 and 2525) and public IRC ports, and no other port. Mail sent through a web service's https API passes. It sets no limit on how much a Pi sends. If your network has other rules, such as for scans, set them in front of the gateway.
 
 ## What stays after a visitor
 
