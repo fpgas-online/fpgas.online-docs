@@ -1274,15 +1274,17 @@ def marker(repo, src, what, ref):
             f"% by tools/sync_repos.py. Do not edit it here: change it in {repo.name}.\n\n")
 
 
-def split_front_matter(text):
+def split_front_matter(text, src):
     """A page's leading front matter (the "---" lines and what is between them, with one blank line after)
     and the rest. MyST reads front matter only at the very start of a file, so a copied page keeps its own
     first and the marker comes after it. No front matter: ("", text)."""
+    if text.startswith("---\r\n"):
+        raise Stop(f"{src} starts with --- and a Windows line end: give it Unix line ends")
     if not text.startswith("---\n"):
         return "", text
     end = text.find("\n---\n", 3)
     if end < 0:
-        raise Stop("front matter that opens with --- and never closes")
+        raise Stop(f"{src} has front matter that opens with --- and never closes")
     front, rest = text[:end + 5], text[end + 5:]
     return front + "\n", rest.lstrip("\n")
 
@@ -1418,7 +1420,7 @@ def take(repo, ref, commit, titles_for, notes):
         if src in texts:
             body = rewrite_links(texts[src], src, dest, ref, repo=repo.name, titles=titles, notes=notes)
             body = anchors_to_targets(alerts_to_admonitions(body), shared)
-            front, body = split_front_matter(body)
+            front, body = split_front_matter(body, src)
             wanted[DOCS / dest] = (front + marker(repo, src, "This page", ref) + body
                                    + toctree(dest, repo)).encode("utf-8")
     stray = sorted(repo.BODIES - {page for _, page in repo.SECTIONS.values()})

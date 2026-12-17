@@ -497,16 +497,20 @@ class Labels(unittest.TestCase):
 
 class FrontMatter(unittest.TestCase):
     def test_a_page_keeps_its_front_matter_first(self):
-        front, rest = s.split_front_matter("---\ntype: explanation\nreview: 2027-01-17\n---\n\n# Title\n\nText.\n")
+        front, rest = s.split_front_matter("---\ntype: explanation\nreview: 2027-01-17\n---\n\n# Title\n\nText.\n", "a.md")
         self.assertEqual(front, "---\ntype: explanation\nreview: 2027-01-17\n---\n\n")
         self.assertEqual(rest, "# Title\n\nText.\n")
 
     def test_no_front_matter_leaves_the_page_alone(self):
-        self.assertEqual(s.split_front_matter("# Title\n\n---\n\nText.\n"), ("", "# Title\n\n---\n\nText.\n"))
+        self.assertEqual(s.split_front_matter("# Title\n\n---\n\nText.\n", "a.md"), ("", "# Title\n\n---\n\nText.\n"))
 
     def test_front_matter_that_never_closes_stops_the_sync(self):
-        with self.assertRaisesRegex(s.Stop, "never closes"):
-            s.split_front_matter("---\ntype: explanation\n# Title\n")
+        with self.assertRaisesRegex(s.Stop, "a.md has front matter .* never closes"):
+            s.split_front_matter("---\ntype: explanation\n# Title\n", "a.md")
+
+    def test_front_matter_with_windows_line_ends_stops_the_sync(self):
+        with self.assertRaisesRegex(s.Stop, "a.md starts with --- and a Windows line end"):
+            s.split_front_matter("---\r\ntype: explanation\r\n---\r\n# Title\r\n", "a.md")
 
 
 class Wrappers(unittest.TestCase):
