@@ -366,6 +366,53 @@ class SharedPages(unittest.TestCase):
         self.assertTrue((d / "page.md").read_text().endswith("# A\n"))
 
 
+class SharedFiles(unittest.TestCase):
+    """A Files row with own_dir=False claims its names and nothing else in its directory."""
+
+    def tables(self, *repos):
+        return {r.name: r for r in repos}
+
+    def test_a_shared_files_row_claims_its_names_only(self):
+        a = s.Repo("a", FILES={"docs/p": s.Files("src", ("x.png", "y.png"), own_dir=False), "docs/q": ("src2", ["z.png"])})
+        self.assertEqual(a.owned_dirs(), ["docs/q"])
+        self.assertEqual(a.dests(), ["docs/p/x.png", "docs/p/y.png", "docs/q/z.png"])
+        s.check_tables(self.tables(a))
+
+    def test_two_rows_may_not_claim_one_path(self):
+        a = s.Repo("a", FILES={"docs/p": s.Files("src", ("x.png",), own_dir=False)})
+        b = s.Repo("b", PAGES={"x.png": s.Page("docs/p/x.png", own_dir=False)})
+        with self.assertRaisesRegex(s.Stop, "docs/p/x.png is written by a and by b"):
+            s.check_tables(self.tables(a, b))
+
+    def test_a_shared_files_row_in_a_directory_another_repository_owns_is_an_error(self):
+        a = s.Repo("a", PAGES={"x.md": "docs/p/x.md"})
+        b = s.Repo("b", FILES={"docs/p": s.Files("src", ("y.png",), own_dir=False)})
+        with self.assertRaisesRegex(s.Stop, "which a owns"):
+            s.check_tables(self.tables(a, b))
+
+    def test_the_docs_own_file_beside_it_is_never_touched_and_the_picture_is_written(self):
+        d = s.DOCS / "docs/zz-shared-files"
+        d.mkdir()
+        self.addCleanup(shutil.rmtree, d)
+        own = d / "own.png"
+        own.write_bytes(b"the docs' own picture")
+        tables = {"zz-a": s.Repo("zz-a", FILES={"docs/zz-shared-files": s.Files("shots", ("new.png",), own_dir=False)})}
+        with unittest.mock.patch.dict(s.REPOS, tables), \
+                unittest.mock.patch.object(s, "resolve", return_value="c0ffee" * 6 + "c0ff"), \
+                unittest.mock.patch.object(s, "fetch", return_value=b"PNG"):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(s.main(["--repo", "zz-a"]), 0)
+            self.assertIn("add    docs/zz-shared-files/new.png", out.getvalue())
+            self.assertNotIn("own.png", out.getvalue())
+            self.assertNotIn("SOURCE", out.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(s.main(["--repo", "zz-a", "--check"]), 0)
+        self.assertEqual(sorted(p.name for p in d.iterdir()), ["new.png", "own.png"])
+        self.assertEqual(own.read_bytes(), b"the docs' own picture")
+        self.assertEqual((d / "new.png").read_bytes(), b"PNG")
+
+
 class StaleFiles(unittest.TestCase):
     def setUp(self):
         self.dir = s.DOCS / "docs" / "zz-stale-test"

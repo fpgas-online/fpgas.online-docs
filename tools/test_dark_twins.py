@@ -139,13 +139,14 @@ class Screenshots(unittest.TestCase):
 
 class SyncedDrawings(unittest.TestCase):
     def test_every_drawing_taken_from_test_designs_comes_with_its_dark_twin(self):
-        for dest, (_src, names) in (f for repo in sync.REPOS.values() for f in repo.FILES.items()):
+        for dest, names in ((d, f.names) for repo in sync.REPOS.values() if repo.name == "test-designs"
+                            for d, f in repo.files().items()):
             for name in names:
                 if name.endswith(DRAWING) and not name.removesuffix(name[-4:]).endswith("-dark"):
                     self.assertIn(dark(name), names, f"{dest}: {name}")
 
     def test_every_picture_a_taken_page_shows_is_taken_too(self):
-        for dest, (_src, names) in (f for repo in sync.REPOS.values() for f in repo.FILES.items()):
+        for dest, names in ((d, f.names) for repo in sync.REPOS.values() for d, f in repo.files().items()):
             for name in names:
                 if name.endswith(".md"):
                     text = (DOCS.parent / dest / name).read_text()

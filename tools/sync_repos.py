@@ -17,7 +17,9 @@ writes nothing and exits 1 if anything would change.
 Each entry has these tables:
 
 FILES      files copied per destination directory: pictures byte for byte, Markdown with its links
-           handled as below (the Acorn wiring sheets and pin tables).
+           handled as below (the Acorn wiring sheets and pin tables). A value is (source directory, names), or
+           Files(source directory, names, own_dir=False) for a directory that also holds files these docs keep
+           (the site's screenshots): it claims only the names it lists.
 PAGES      whole Markdown documents, published as pages here. A value is the destination, or
            Page(destination, own_dir=False) for a page among pages these docs (or another repository) keep
            in that directory: it claims only its own path.
@@ -33,10 +35,11 @@ WRAPPERS   pages here that are only a title, a lead and includes of synced files
            exists there, the text itself (Interim, listed on every run so it does not stay).
 
 Ownership: a destination directory belongs to exactly one repository (the directories of its FILES,
-PAGES, SECTIONS and WRAPPERS; a page or wrapper with own_dir=False claims only its own path), and no
+PAGES, SECTIONS and WRAPPERS; a page, wrapper or Files row with own_dir=False claims only its own paths), and no
 owned directory lies inside another. Everything in an owned directory is written by this tool or removed. Two
 repositories claiming one directory, two rows one destination path, or a path claimed in a directory
-another repository owns, is an error. A path claimed alone is written and nothing beside it is touched;
+another repository owns, is an error. A path claimed alone is written and nothing beside it is touched (no SOURCE is written there either; its
+checksum is in copied-files.sha256);
 the files of these docs next to it stay theirs. A file anywhere in
 docs/ that carries this tool's "copied"/"generated" comment, or a SOURCE of it, that no row accounts for
 stops the sync for its repository: remove it by hand, or give it its row back.
@@ -150,10 +153,20 @@ class Wrapper:
     reader: str = None  # who the page is for, for its front matter
 
 
+@dataclass(frozen=True)
+class Files:
+    """A FILES row given with its ownership (a plain (source directory, names) tuple is Files(src, names), owning
+    its destination directory)."""
+    src: str
+    names: tuple
+    own_dir: bool = True  # False: the directory also holds files of these docs; the row claims only its names
+
+
 @dataclass
 class Repo:
     name: str
-    FILES: dict = field(default_factory=dict)      # destination directory: (source directory, [file names])
+    # destination directory: (source directory, [file names]), or a Files
+    FILES: dict = field(default_factory=dict)
     PAGES: dict = field(default_factory=dict)      # source document: the page it becomes here (or a Page)
     # (source document, "## " heading): (fragment here, page including it)
     SECTIONS: dict = field(default_factory=dict)
@@ -177,15 +190,19 @@ class Repo:
         """{source document: Page} of PAGES."""
         return {src: v if isinstance(v, Page) else Page(v) for src, v in self.PAGES.items()}
 
+    def files(self):
+        """{destination directory: Files} of FILES."""
+        return {d: v if isinstance(v, Files) else Files(*v) for d, v in self.FILES.items()}
+
     def dests(self):
         """Every path this repository's rows write here."""
-        out = [f"{d}/{n}" for d, (_, names) in self.FILES.items() for n in names]
+        out = [f"{d}/{n}" for d, f in self.files().items() for n in f.names]
         out += [*(p.dest for p in self.pages().values()), *(d for d, _ in self.SECTIONS.values()),
                 *(w.dest for w in self.WRAPPERS), *self.TABLES]
         return out
 
     def owned_dirs(self):
-        return sorted({*self.FILES, *(posixpath.dirname(p.dest) for p in self.pages().values() if p.own_dir),
+        return sorted({*(d for d, f in self.files().items() if f.own_dir), *(posixpath.dirname(p.dest) for p in self.pages().values() if p.own_dir),
                        *(posixpath.dirname(d) for d, _ in self.SECTIONS.values()),
                        *(posixpath.dirname(w.dest) for w in self.WRAPPERS if w.own_dir),
                        *(posixpath.dirname(d) for d in self.TABLES)})
@@ -872,6 +889,11 @@ SITE = Repo(
         "docs/using/reset.md": Page("docs/user/boards/reset.md", **_SHARED),
         "docs/using/own-ssh-client.md": Page("docs/user/own-ssh-client.md", **_SHARED),
     },
+    # camera.md's two pictures, beside the pictures of the other pages here
+    FILES={
+        "docs/user/boards/screenshots": Files("docs/using/screenshots", ("camera-live.png", "camera-rewind.png"),
+                                              own_dir=False),
+    },
 )
 
 REPOS = {repo.name: repo for repo in (
@@ -1405,7 +1427,8 @@ def take(repo, ref, commit, titles_for, notes):
     page_titles = {dest: title_of(texts[src]) for src, dest in pages.items() if src in texts}
     page_titles.update({w.dest: w.title for w in repo.WRAPPERS})
     titles = titles_for(page_titles)
-    for dest, (src, names) in repo.FILES.items():
+    for dest, f in repo.files().items():
+        src, names = f.src, f.names
         for name in names:
             try:
                 data = fetch(repo.full, commit, f"{src}/{name}")
