@@ -7,7 +7,7 @@ review: 2027-03-17
 
 # The shared terminal on a board's Pi
 
-**When you log in to a board's Pi on a terminal, over ssh or in the board page's web terminal, you land in a tmux session that everyone on that board shares.** Each login gets a window of its own, and every other window is there too. This page says what you can see and do in it, how to leave, and how to get a plain shell instead. It does not cover how to log in ([your own ssh client](own-ssh-client.md)) or how the site sets it up (the [admin side](#for-whoever-runs-a-site)).
+**When you log in to a board's Pi on a terminal, over ssh or in the board page's web terminal, you land in a tmux session that everyone on that board shares.** Each login gets a window of its own, and every other window is there too. This is how infra's description of the Pi has it, and it has not yet been seen on a Pi. This page says what you can see and do in it, how to leave, and how to get a plain shell instead. It does not cover how to log in ([your own ssh client](own-ssh-client.md)) or how the site sets it up (the [admin side](#for-whoever-runs-a-site)).
 
 ## Who sees what
 
@@ -37,10 +37,10 @@ Windows and the programs running in them stay until the Pi restarts. The next vi
 
 ## A plain shell
 
-To get a shell that is not in the session, ask for bash and a terminal:
+To get a shell that is not in the session, ask for a login shell that runs a plain bash. The login shell gives the usual `PATH`:
 
 ```console
-$ ssh -t pi@<host> bash -l
+$ ssh -t pi@<host> bash -lc bash
 ```
 
 Take `<host>` and the port from the board's page, as in [your own ssh client](own-ssh-client.md).
@@ -62,7 +62,7 @@ $ TERM=xterm-256color ssh pi@<host>
 
 ## The serial console
 
-A login on the Pi's serial console has no ssh connection, and its terminal type is not one the session accepts. From the code it should give a plain bash, not the session. This has not been checked on a Pi.
+A login on the Pi's serial console has no ssh connection. Whether it joins the session depends on its terminal type. This has not been checked on a Pi.
 
 ## For whoever runs a site
 
