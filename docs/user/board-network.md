@@ -54,10 +54,10 @@ The wording of `curl` differs between versions; the number `(7)` and the quick f
 
 ```console
 $ ping -c 1 192.168.1.1
-From 10.21.0.1 icmp_seq=1 Destination Port Unreachable
+From 10.0.0.1 icmp_seq=1 Destination Port Unreachable
 ```
 
-The address after `From` is your board's gateway, and differs from site to site.
+The address after `From` is your board's gateway; yours will differ.
 
 A timeout is something else. A program that waits for tens of seconds and then gives up has not been refused by the gateway. The other end is down, its network drops your packets, or the name does not resolve. Try the same address from your own machine to tell which.
 
