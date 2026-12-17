@@ -11,13 +11,19 @@ review: 2027-03-17
 
 ## What you see when you join
 
-For 15 seconds the green status line at the bottom says:
+You get a new window with a prompt. For 15 seconds the line at the bottom says:
 
 ```text
 Shared session: everybody on this board sees this window. Leave: Ctrl-b d. Help: window h. Own shell: ssh -t ... plain
 ```
 
-Then it lists the windows. Window `h` is the help, and the window marked `*` is the one you are in.
+```{figure} screenshots/shared-terminal-join.png
+:alt: A board page's web terminal: the Pi's login text, a prompt, and the shared-session line at the bottom
+
+A board page's web terminal just after it has joined, 17 Dec 2026.
+```
+
+Then that line is the green status line, which lists the windows: `0:h- 1:bash 2:bash*`, for example. Window `h` is the help, and the window marked `*` is the one you are in. Every other `bash` window is somebody else's, often from a visitor who has gone.
 
 ## Who sees what
 
@@ -40,7 +46,7 @@ Window `h` says `Pane is dead` under the help text. That is how it is meant to b
 
 ## Leaving
 
-To leave, press Ctrl-b, then d, or close your terminal. Either ends your ssh login. Your window and the programs in it stay as they were.
+To leave, press Ctrl-b, then d, or close your terminal. In the web terminal, closing the board's page is the same. Either ends your login. Your window and the programs in it stay as they were.
 
 `exit` does not end your login. It closes your window only, and you then see another window, which can be somebody else's.
 
