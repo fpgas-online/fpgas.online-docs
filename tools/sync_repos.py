@@ -17,7 +17,9 @@ writes nothing and exits 1 if anything would change.
 Each entry has these tables:
 
 FILES      files copied per destination directory: pictures byte for byte, Markdown with its links
-           handled as below (the Acorn wiring sheets and pin tables).
+           handled as below (the Acorn wiring sheets and pin tables). A value is (source directory, names), or
+           Files(source directory, names, own_dir=False) for a directory that also holds files these docs keep
+           (the site's screenshots): it claims only the names it lists.
 PAGES      whole Markdown documents, published as pages here. A value is the destination, or
            Page(destination, own_dir=False) for a page among pages these docs (or another repository) keep
            in that directory: it claims only its own path.
@@ -33,10 +35,11 @@ WRAPPERS   pages here that are only a title, a lead and includes of synced files
            exists there, the text itself (Interim, listed on every run so it does not stay).
 
 Ownership: a destination directory belongs to exactly one repository (the directories of its FILES,
-PAGES, SECTIONS and WRAPPERS; a page or wrapper with own_dir=False claims only its own path), and no
+PAGES, SECTIONS and WRAPPERS; a page, wrapper or Files row with own_dir=False claims only its own paths), and no
 owned directory lies inside another. Everything in an owned directory is written by this tool or removed. Two
 repositories claiming one directory, two rows one destination path, or a path claimed in a directory
-another repository owns, is an error. A path claimed alone is written and nothing beside it is touched;
+another repository owns, is an error. A path claimed alone is written and nothing beside it is touched (no SOURCE is written there either; its
+checksum is in copied-files.sha256);
 the files of these docs next to it stay theirs. A file anywhere in
 docs/ that carries this tool's "copied"/"generated" comment, or a SOURCE of it, that no row accounts for
 stops the sync for its repository: remove it by hand, or give it its row back.
@@ -150,10 +153,20 @@ class Wrapper:
     reader: str = None  # who the page is for, for its front matter
 
 
+@dataclass(frozen=True)
+class Files:
+    """A FILES row given with its ownership (a plain (source directory, names) tuple is Files(src, names), owning
+    its destination directory)."""
+    src: str
+    names: tuple
+    own_dir: bool = True  # False: the directory also holds files of these docs; the row claims only its names
+
+
 @dataclass
 class Repo:
     name: str
-    FILES: dict = field(default_factory=dict)      # destination directory: (source directory, [file names])
+    # destination directory: (source directory, [file names]), or a Files
+    FILES: dict = field(default_factory=dict)
     PAGES: dict = field(default_factory=dict)      # source document: the page it becomes here (or a Page)
     # (source document, "## " heading): (fragment here, page including it)
     SECTIONS: dict = field(default_factory=dict)
@@ -177,15 +190,19 @@ class Repo:
         """{source document: Page} of PAGES."""
         return {src: v if isinstance(v, Page) else Page(v) for src, v in self.PAGES.items()}
 
+    def files(self):
+        """{destination directory: Files} of FILES."""
+        return {d: v if isinstance(v, Files) else Files(*v) for d, v in self.FILES.items()}
+
     def dests(self):
         """Every path this repository's rows write here."""
-        out = [f"{d}/{n}" for d, (_, names) in self.FILES.items() for n in names]
+        out = [f"{d}/{n}" for d, f in self.files().items() for n in f.names]
         out += [*(p.dest for p in self.pages().values()), *(d for d, _ in self.SECTIONS.values()),
                 *(w.dest for w in self.WRAPPERS), *self.TABLES]
         return out
 
     def owned_dirs(self):
-        return sorted({*self.FILES, *(posixpath.dirname(p.dest) for p in self.pages().values() if p.own_dir),
+        return sorted({*(d for d, f in self.files().items() if f.own_dir), *(posixpath.dirname(p.dest) for p in self.pages().values() if p.own_dir),
                        *(posixpath.dirname(d) for d, _ in self.SECTIONS.values()),
                        *(posixpath.dirname(w.dest) for w in self.WRAPPERS if w.own_dir),
                        *(posixpath.dirname(d) for d in self.TABLES)})
@@ -855,16 +872,41 @@ TT_DEMOS = Repo(
     },
 )
 
+# The browser test of the live sites, beside the developer pages here.
+E2E_TESTS = Repo(
+    "e2e-tests",
+    PAGES={"docs/browser-test.md": Page("docs/developer/browser-test.md", **_SHARED)},
+)
+
+# The pages a visitor reads about using a board, beside the pages these docs keep in the same directories. The
+# site's code links these addresses, so each page lands exactly where the hand-kept one was. (docs/using.md, the
+# site's own landing page, is not taken: these docs have their own landing pages.)
+SITE = Repo(
+    "site",
+    PAGES={
+        "docs/using/board-page.md": Page("docs/user/boards/board-page.md", **_SHARED),
+        "docs/using/camera.md": Page("docs/user/boards/camera.md", **_SHARED),
+        "docs/using/reset.md": Page("docs/user/boards/reset.md", **_SHARED),
+        "docs/using/own-ssh-client.md": Page("docs/user/own-ssh-client.md", **_SHARED),
+    },
+    # camera.md's two pictures, beside the pictures of the other pages here
+    FILES={
+        "docs/user/boards/screenshots": Files("docs/using/screenshots", ("camera-live.png", "camera-rewind.png"),
+                                              own_dir=False),
+    },
+)
+
 REPOS = {repo.name: repo for repo in (
     TEST_DESIGNS,
     INFRA,
-    Repo("site"),
+    SITE,
     Repo("tt"),
     Repo("setup-pi"),
     Repo("poe"),
     CAM,
     Repo("mechanical"),
     TT_DEMOS,
+    E2E_TESTS,
 )}
 
 
@@ -1267,6 +1309,21 @@ def marker(repo, src, what, ref):
             f"% by tools/sync_repos.py. Do not edit it here: change it in {repo.name}.\n\n")
 
 
+def split_front_matter(text, src):
+    """A page's leading front matter (the "---" lines and what is between them, with one blank line after)
+    and the rest. MyST reads front matter only at the very start of a file, so a copied page keeps its own
+    first and the marker comes after it. No front matter: ("", text)."""
+    if text.startswith("---\r\n"):
+        raise Stop(f"{src} starts with --- and a Windows line end: give it Unix line ends")
+    if not text.startswith("---\n"):
+        return "", text
+    end = text.find("\n---\n", 3)
+    if end < 0:
+        raise Stop(f"{src} has front matter that opens with --- and never closes")
+    front, rest = text[:end + 5], text[end + 5:]
+    return front + "\n", rest.lstrip("\n")
+
+
 def table_marker(repo, srcs):
     return (f"% This table is generated by tools/sync_repos.py from {', '.join(srcs)}\n"
             f"% of https://github.com/{repo.full}. Do not edit it here: change those files.\n\n")
@@ -1370,7 +1427,8 @@ def take(repo, ref, commit, titles_for, notes):
     page_titles = {dest: title_of(texts[src]) for src, dest in pages.items() if src in texts}
     page_titles.update({w.dest: w.title for w in repo.WRAPPERS})
     titles = titles_for(page_titles)
-    for dest, (src, names) in repo.FILES.items():
+    for dest, f in repo.files().items():
+        src, names = f.src, f.names
         for name in names:
             try:
                 data = fetch(repo.full, commit, f"{src}/{name}")
@@ -1398,7 +1456,9 @@ def take(repo, ref, commit, titles_for, notes):
         if src in texts:
             body = rewrite_links(texts[src], src, dest, ref, repo=repo.name, titles=titles, notes=notes)
             body = anchors_to_targets(alerts_to_admonitions(body), shared)
-            wanted[DOCS / dest] = (marker(repo, src, "This page", ref) + body + toctree(dest, repo)).encode("utf-8")
+            front, body = split_front_matter(body, src)
+            wanted[DOCS / dest] = (front + marker(repo, src, "This page", ref) + body
+                                   + toctree(dest, repo)).encode("utf-8")
     stray = sorted(repo.BODIES - {page for _, page in repo.SECTIONS.values()})
     if stray:
         raise Stop(f"{repo.name}: BODIES names pages that no SECTIONS row writes: {', '.join(stray)}")

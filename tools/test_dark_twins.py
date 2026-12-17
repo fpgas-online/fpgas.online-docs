@@ -138,14 +138,17 @@ class Screenshots(unittest.TestCase):
 
 
 class SyncedDrawings(unittest.TestCase):
-    def test_every_drawing_taken_from_test_designs_comes_with_its_dark_twin(self):
-        for dest, (_src, names) in (f for repo in sync.REPOS.values() for f in repo.FILES.items()):
+    def test_every_drawing_taken_into_a_folder_of_its_own_comes_with_its_dark_twin(self):
+        # A row that claims only single files (own_dir=False) puts screenshots beside these docs' own,
+        # which the Screenshots test covers; every row that owns its folder takes drawings.
+        for dest, names in ((d, f.names) for repo in sync.REPOS.values()
+                            for d, f in repo.files().items() if f.own_dir):
             for name in names:
                 if name.endswith(DRAWING) and not name.removesuffix(name[-4:]).endswith("-dark"):
                     self.assertIn(dark(name), names, f"{dest}: {name}")
 
     def test_every_picture_a_taken_page_shows_is_taken_too(self):
-        for dest, (_src, names) in (f for repo in sync.REPOS.values() for f in repo.FILES.items()):
+        for dest, names in ((d, f.names) for repo in sync.REPOS.values() for d, f in repo.files().items()):
             for name in names:
                 if name.endswith(".md"):
                     text = (DOCS.parent / dest / name).read_text()

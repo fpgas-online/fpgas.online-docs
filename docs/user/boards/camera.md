@@ -1,9 +1,12 @@
 ---
 type: explanation
-owner: documentation maintainers
+owner: fpgas.online-site maintainers
 reader: a visitor watching a board through its page
-review: 2026-11-10
+review: 2027-01-12
 ---
+
+% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/main/docs/using/camera.md
+% by tools/sync_repos.py. Do not edit it here: change it in site.
 
 # The camera on a board
 
@@ -14,7 +17,7 @@ at. It is for a visitor watching a design run. It does not cover how a host send
 
 Where the browser can take it, the page first shows a low-latency view, about 0.3 s behind the camera. A **rewind**
 button swaps it for a slower stream with a window you can scroll back through, about 5 s behind. A **live** button
-swaps back. If the low-latency view gives no picture, the slower stream stays. The page tries the fast view a few times, then stops; reload the page to try again.
+swaps back. If the low-latency view gives no picture, the slower stream stays. The page tries the fast view about ten times in a row, then stops; reload the page to try again.
 
 ```{figure} screenshots/camera-live.png
 :alt: The low-latency view of a Tiny Tapeout FPGA board: a clock is at the top left of the picture, and a rewind button at the top right
@@ -28,14 +31,16 @@ The low-latency view, with its **rewind** button. A Tiny Tapeout FPGA board, 11 
 The slower view after **rewind**, with its **live** button.
 ```
 
-Both views run at 6 frames a second.
+Both views run at 6 frames a second by default; an operator can change that ([the camera's documentation](../../setup/pi/camera.md)).
 
-When a host sends no picture, a box saying so stands in place of the player. The page asks again every 15 seconds,
-and the player comes back with the picture. The button reset video player asks at once, and reloads the slower stream.
+On ps1 there is only the slower stream, about 5 s behind the camera: ps1 does not run WebRTC ([the infra documentation](../../setup/upstream-gateway/ipv4.md)).
+
+When a host sends no picture, a box saying "No camera picture from this board right now" stands in place of the slower player. The page asks again every 15 seconds while it is open and visible,
+and the player comes back with the picture. The button **Restart the video**, under "Only this page", asks at once, and reloads the slower stream. The page also reloads the slower stream by itself when the host reports that its camera is streaming.
 
 ## Watching outside the page
 
-The board's page gives the stream's address under "Accessing directly", for a player on your own machine:
+The board's page gives the stream's command under "Accessing directly", with a copy button, for a player on your own machine:
 
 ```console
 $ vlc https://welland.fpgas.online/live/HOST.m3u8
