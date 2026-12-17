@@ -21,18 +21,21 @@ On that Pi a visitor may do everything, as root. Two visitors can use the same P
 
 Each row is a place that a program on a Pi might try to reach. The table holds for a site whose switch gives each port its own VLAN, which is the kind that these pages describe.
 
-| From a Pi to | Today | Decided, not live |
-|---|---|---|
-| The internet | yes | yes |
-| The gateway | every port over IPv4; ssh and the web and video ports over IPv6 | the same |
-| Another board's Pi, [each port in its own VLAN](network.md#why-per-port) | no | no |
-| Your own network above the gateway, with the switch's management | **yes** | no |
+| From a Pi to | Result |
+|---|---|
+| The internet | yes, except mail and public IRC |
+| The gateway | every port over IPv4; ssh and the web and video ports over IPv6 |
+| Another board's Pi, [each port in its own VLAN](network.md#why-per-port) | no |
+| Your own network above the gateway, if its addresses are private | no |
+| The switches' management, any port | no |
 
-**Keep your own machines out of reach.** Give the gateway [a separate network](new-site-network.md#what-to-ask-for), with no way from it to yours. The gateway's firewall does not do this for you: today it lets a Pi go everywhere on that side. A rule for it is decided, and [infra issue #371](https://github.com/fpgas-online/fpgas.online-infra/issues/371) says when a site has it. Keep the separate network even then: the rule protects you if a mistake is made in the other.
+The gateway's firewall refuses these at once, IPv4 and IPv6, with a reset instead of a hang. [The firewall role's README](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md) has the rules and the list of ports.
 
-**Protect the switch's management.** A program on a Pi can reach its address too, as long as the gateway can. Whoever guesses its password or its SNMP community can switch off every board and undo the VLANs that keep the Pis apart. So [replace both](new-site-network.md#before-you-connect-the-switch) with long random ones.
+**Keep your own machines out of reach.** The gateway refuses every private address beyond its uplink, by default: the uplink counts as the internet ([why](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md#the-uplink-counts-as-the-internet)). Your machines with public addresses are reachable from a Pi like any host on the internet. Give the gateway [a separate network](new-site-network.md#what-to-ask-for), with no way from it to yours. Keep it even so: the firewall protects you if a mistake is made in the other.
 
-**What a visitor sends comes from you.** On IPv4 it leaves with the gateway's own address. On IPv6 it leaves with the Pi's address, from your prefix. If somebody complains about it, they write to whoever the address belongs to. Tell that person about the site before it opens. The gateway filters nothing on the way to the internet, by port or by address, and it sets no limit on how much a Pi sends. If your network has rules about mail or scans, set them in front of the gateway.
+**Protect the switch's management.** The gateway refuses every Pi's traffic to the switches, on any port, and to the whole network they are on. Whoever guesses a switch's password or its SNMP community can still switch off every board and undo the VLANs that keep the Pis apart, if they reach it some other way. So [replace both](new-site-network.md#before-you-connect-the-switch) with long random ones.
+
+**What a visitor sends comes from you.** On IPv4 it leaves with the gateway's own address. On IPv6 it leaves with the Pi's address, from your prefix. If somebody complains about it, they write to whoever the address belongs to. Tell that person about the site before it opens. The gateway refuses mail (tcp 25, 465, 587 and 2525) and public IRC ports, and nothing else by port: mail sent through a web service's https API passes. It sets no limit on how much a Pi sends. If your network has other rules, such as for scans, set them in front of the gateway.
 
 ## What stays after a visitor
 
@@ -69,7 +72,7 @@ Label both cables, and tell the person who runs your network where they are.
 ## Before you open the site
 
 - The gateway and the switch's management are in a network that has no way to your own machines.
-- Nobody can reach the switch's management from the internet. Programs on the Pis can, so [its factory passwords are replaced](new-site-network.md#before-you-connect-the-switch).
+- Nobody can reach the switch's management from the internet. The gateway keeps programs on the Pis from it, and [its factory passwords are replaced anyway](new-site-network.md#before-you-connect-the-switch).
 - The open issues under [What is not ready](new-site.md#what-is-not-ready) are closed, or you know what each one means for you. The first one gives the project's own people a login on your gateway.
 - The person whose addresses the gateway uses knows what it is for and whom to call.
 - You have pulled both cables once, and a board's page stopped working.
