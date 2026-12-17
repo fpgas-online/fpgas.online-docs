@@ -299,11 +299,11 @@ class Ownership(unittest.TestCase):
     def test_the_tables_as_they_are_agree(self):
         s.check_tables()
         self.assertEqual(list(s.REPOS), ["test-designs", "infra", "site", "tt", "setup-pi", "poe", "cam", "mechanical",
-                                          "tinytapeout-fpga-demos"])
+                                          "tinytapeout-fpga-demos", "e2e-tests"])
         for name, repo in s.REPOS.items():
             want = f"fpgas-online/{name}" if repo.full_name else f"fpgas-online/fpgas.online-{name}"
             self.assertEqual(repo.full, want)
-            self.assertEqual(repo.empty(), name not in ("test-designs", "infra", "cam", "tinytapeout-fpga-demos"), name)
+            self.assertEqual(repo.empty(), name not in ("test-designs", "infra", "cam", "tinytapeout-fpga-demos", "e2e-tests"), name)
 
     def test_a_toctree_lists_only_what_some_row_writes(self):
         a = s.Repo("a", PAGES={"x.md": s.Page("docs/a.md", own_dir=False)}, TOCTREES={"docs/a.md": [("G", "a/gone")]})
@@ -493,6 +493,24 @@ class Labels(unittest.TestCase):
     def test_title_of_is_the_first_level_one_heading_outside_code(self):
         self.assertEqual(s.title_of("```\n# not\n```\n<!-- c -->\n# The title\n## b\n# second\n"), "The title")
         self.assertIsNone(s.title_of("## only lower\n"))
+
+
+class FrontMatter(unittest.TestCase):
+    def test_a_page_keeps_its_front_matter_first(self):
+        front, rest = s.split_front_matter("---\ntype: explanation\nreview: 2027-01-17\n---\n\n# Title\n\nText.\n", "a.md")
+        self.assertEqual(front, "---\ntype: explanation\nreview: 2027-01-17\n---\n\n")
+        self.assertEqual(rest, "# Title\n\nText.\n")
+
+    def test_no_front_matter_leaves_the_page_alone(self):
+        self.assertEqual(s.split_front_matter("# Title\n\n---\n\nText.\n", "a.md"), ("", "# Title\n\n---\n\nText.\n"))
+
+    def test_front_matter_that_never_closes_stops_the_sync(self):
+        with self.assertRaisesRegex(s.Stop, "a.md has front matter .* never closes"):
+            s.split_front_matter("---\ntype: explanation\n# Title\n", "a.md")
+
+    def test_front_matter_with_windows_line_ends_stops_the_sync(self):
+        with self.assertRaisesRegex(s.Stop, "a.md starts with --- and a Windows line end"):
+            s.split_front_matter("---\r\ntype: explanation\r\n---\r\n# Title\r\n", "a.md")
 
 
 class Wrappers(unittest.TestCase):

@@ -12,6 +12,7 @@ review: 2026-11-10
 - [Repositories](../repositories.md): what each repository is for, what it publishes and where it runs.
 - [How to print pages of these docs](print-pages.md): one PDF for the bench.
 - [Board identity](../verify/identity.md): the fields that describe a board, and where they appear.
+- [The browser test](browser-test.md): what is tested automatically on the live sites, how often, its alarm, and what nothing tests.
 
 ```{toctree}
 :hidden:
@@ -21,4 +22,5 @@ about-these-docs/index
 ../repositories
 print-pages
 ../verify/identity
+browser-test
 ```
