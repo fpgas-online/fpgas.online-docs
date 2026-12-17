@@ -29,7 +29,7 @@ Each row is a place that a program on a Pi might try to reach. The table holds f
 | Your own network above the gateway, if its addresses are private | no |
 | The switches' management, any port | no |
 
-The gateway's firewall refuses the last two rows at once. It also refuses mail and public IRC in the first row. Both IPv4 and IPv6 get a reset, not a hang. A connection to another board's Pi is dropped instead, so it waits and times out. [The firewall role's README](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md) has the rules and the list of ports.
+The gateway's firewall refuses the last two rows at once. It also refuses mail and public IRC in the first row. A TCP connection gets a reset and anything else an unreachable, over IPv4 and IPv6, not a hang. A connection to another board's Pi is dropped instead, so it waits and times out. [The firewall role's README](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md) has the rules and the list of ports.
 
 **Keep your own machines out of reach.** The gateway refuses every private address beyond its uplink, by default: the uplink counts as the internet ([why](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md#the-uplink-counts-as-the-internet)). Your machines with public addresses are reachable from a Pi like any host on the internet. Give the gateway [a separate network](new-site-network.md#what-to-ask-for), with no way from it to yours. Keep it even so: the firewall protects you if a mistake is made in the other.
 
