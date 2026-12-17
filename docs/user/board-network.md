@@ -50,6 +50,15 @@ ConnectionRefusedError: [Errno 111] Connection refused
 
 The wording of `curl` differs between versions; the number `(7)` and the quick failure are the same.
 
+`ping` to a refused address gets an answer from the gateway at once:
+
+```console
+$ ping -c 1 192.168.1.1
+From 10.21.0.1 icmp_seq=1 Destination Port Unreachable
+```
+
+The address after `From` is your board's gateway, and differs from site to site.
+
 A timeout is something else. A program that waits for tens of seconds and then gives up has not been refused by the gateway. The other end is down, its network drops your packets, or the name does not resolve. Try the same address from your own machine to tell which.
 
 ## The block list goes by port
@@ -62,7 +71,7 @@ Ask whoever runs the site. For welland and ps1, open an issue in [fpgas-online/f
 
 ## For whoever runs a site
 
-The gateway's firewall refuses these in its forward path, IPv4 and IPv6, before it accepts anything else. Each refusal is logged, rate limited, and counted.
+The gateway's firewall refuses these in its forward path, IPv4 and IPv6, before it accepts anything else. Each refusal is counted. Those to the switches, mail and IRC are also logged, at a limited rate.
 
 The [firewall role's README](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md) is the one description of the rules. Start with its sections [The uplink counts as the internet](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md#the-uplink-counts-as-the-internet) and [the block list](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md#tims-block-list), then its [Variables](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/firewall/README.md#variables) table. A site changes its rules in its inventory:
 
