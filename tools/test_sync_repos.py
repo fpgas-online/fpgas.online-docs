@@ -303,7 +303,7 @@ class Ownership(unittest.TestCase):
         for name, repo in s.REPOS.items():
             want = f"fpgas-online/{name}" if repo.full_name else f"fpgas-online/fpgas.online-{name}"
             self.assertEqual(repo.full, want)
-            self.assertEqual(repo.empty(), name not in ("test-designs", "infra", "cam", "tinytapeout-fpga-demos", "e2e-tests"), name)
+            self.assertEqual(repo.empty(), name not in ("test-designs", "infra", "site", "cam", "tinytapeout-fpga-demos", "e2e-tests"), name)
 
     def test_a_toctree_lists_only_what_some_row_writes(self):
         a = s.Repo("a", PAGES={"x.md": s.Page("docs/a.md", own_dir=False)}, TOCTREES={"docs/a.md": [("G", "a/gone")]})
@@ -613,7 +613,7 @@ class CommandLine(unittest.TestCase):
 
     def test_an_empty_repository_makes_no_network_call(self):
         with unittest.mock.patch.object(s, "resolve") as resolve, unittest.mock.patch.object(s, "fetch") as fetch:
-            self.assertEqual(self.run_main(["--repo", "site", "--repo", "mechanical", "--check"])[0], 0)
+            self.assertEqual(self.run_main(["--repo", "tt", "--repo", "mechanical", "--check"])[0], 0)
         resolve.assert_not_called()
         fetch.assert_not_called()
 

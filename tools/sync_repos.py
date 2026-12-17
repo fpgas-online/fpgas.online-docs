@@ -861,10 +861,23 @@ E2E_TESTS = Repo(
     PAGES={"docs/browser-test.md": Page("docs/developer/browser-test.md", **_SHARED)},
 )
 
+# The pages a visitor reads about using a board, beside the pages these docs keep in the same directories. The
+# site's code links these addresses, so each page lands exactly where the hand-kept one was. (docs/using.md, the
+# site's own landing page, is not taken: these docs have their own landing pages.)
+SITE = Repo(
+    "site",
+    PAGES={
+        "docs/using/board-page.md": Page("docs/user/boards/board-page.md", **_SHARED),
+        "docs/using/camera.md": Page("docs/user/boards/camera.md", **_SHARED),
+        "docs/using/reset.md": Page("docs/user/boards/reset.md", **_SHARED),
+        "docs/using/own-ssh-client.md": Page("docs/user/own-ssh-client.md", **_SHARED),
+    },
+)
+
 REPOS = {repo.name: repo for repo in (
     TEST_DESIGNS,
     INFRA,
-    Repo("site"),
+    SITE,
     Repo("tt"),
     Repo("setup-pi"),
     Repo("poe"),

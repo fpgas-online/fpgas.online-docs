@@ -1,14 +1,17 @@
 ---
 type: how-to
-owner: documentation maintainers
+owner: fpgas.online-site maintainers
 reader: someone using a board through a site who wants their own ssh client
-review: 2026-11-10
+review: 2027-01-12
 ---
+
+% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/using-a-board-docs/docs/using/own-ssh-client.md
+% by tools/sync_repos.py. Do not edit it here: change it in site.
 
 # How to reach a board with your own ssh client
 
 **You have a board's page open. You want a shell on its host from your own machine, or to copy files to it.** It
-works on welland.fpgas.online, ps1.fpgas.online and tinytapeout.fpgas.online.
+works on welland.fpgas.online and tinytapeout.fpgas.online. On ps1.fpgas.online, which runs the version its operator has deployed, the page may differ from what is described here.
 
 Each page also has a terminal of its own, which needs nothing of this. On tinytapeout.fpgas.online it is the
 **Linux shell** tab beside the Commander.
@@ -23,21 +26,19 @@ Whatever you write on a host is gone after its next reset.
 ## Steps
 
 1. On the board's page, find the section **Accessing directly**. It names the user, the host and the port of
-   this board. A Tiny Tapeout board's page has the `ssh` command only while it shows the Commander.
-2. Copy the `ssh` command under it and run it on your machine. On welland and on the Tiny Tapeout site it has this
-   form, with the host name and the port that the page shows:
+   this board. A Tiny Tapeout board's page has the `ssh` command only while it shows the Commander. Each command has a **copy** button where your browser allows it; the password is shown for you to select.
+2. Copy the `ssh` command under it and run it on your machine. It has this form, with the site's name and the port
+   that the page shows:
 
    ```console
    $ ssh -p PORT pi@welland.fpgas.online
    ```
 
-   On welland and the Tiny Tapeout site this works over IPv4 and over IPv6. ps1 has only IPv4.
 3. The first time you connect, `ssh` asks whether to continue connecting. Type `yes`.
-4. Give the password. On welland and on the Tiny Tapeout site the page shows it next to the command. On ps1, `ssh`
-   prints it in a banner before it asks for it.
+4. Give the password. The page shows it next to the command, under "Accessing directly".
 5. To copy files to the host, use `scp`. Put only those files in one folder on your machine. In that folder, run the
-   `scp` command. The pages on welland and ps1 show it. For a Tiny Tapeout board, take the port from the `ssh` command.
-   The `*` sends every file in the folder into `Uploads` in the host's home folder:
+   `scp` command. The pages on welland and ps1 show it; the Tiny Tapeout site's page does not, so take the port from its
+   `ssh` command. The `*` sends every file in the folder into `Uploads` in the host's home folder:
 
    ```console
    $ scp -P PORT * pi@welland.fpgas.online:Uploads
@@ -59,7 +60,7 @@ After step 5, `ls Uploads` on the host lists the files you copied.
 |---|---|---|
 | `Connection refused`, or no answer | the host is not up, for example after a reset | wait a few minutes, then connect again |
 | `ssh` waits a long time, then connects | your network has IPv6, but it does not work, and `ssh` tries it first | add `-4` after `ssh` or `scp`: it uses IPv4 only |
-| `Permission denied` | the password was mistyped | copy it again from the page or the banner |
+| `Permission denied` | the password was mistyped | copy it again from the page |
 
 ## Next
 

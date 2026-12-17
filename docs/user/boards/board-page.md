@@ -1,55 +1,53 @@
 ---
 type: reference
-owner: documentation maintainers
+owner: fpgas.online-site maintainers
 reader: a visitor with a board's page open on welland.fpgas.online or ps1.fpgas.online
-review: 2026-11-10
+review: 2027-01-12
 ---
+
+% This page is copied from https://github.com/fpgas-online/fpgas.online-site/blob/using-a-board-docs/docs/using/board-page.md
+% by tools/sync_repos.py. Do not edit it here: change it in site.
 
 # The board page on welland and ps1
 
 **Each part of a board's page on welland.fpgas.online and ps1.fpgas.online, and what it does.** The heading names the
-board, and the links are the board's own. The rest is the same for every board type. The Tiny Tapeout boards on
+board, and the links are the board's own. ps1 runs the version its own operator has deployed, so a button or an answer described here may be missing there. The Tiny Tapeout boards on
 tinytapeout.fpgas.online have their own page, with the Tiny Tapeout Commander in it.
 
-```{figure} screenshots/welland-board-page.png
-:alt: The page of the board acorn-holly: heading and boot check, upload, buttons, camera, terminal, status box, ssh commands, links
+There is no login and no booking: open a board's page and use it. Nothing stops another visitor having the same page open.
 
-acorn-holly's page on welland, 12 Dec 2026, with the password hidden.
-```
-
-## The parts of the page on welland
+## The parts of the page
 
 | Part | What it does | What to know |
 |---|---|---|
-| The list page | `/fpgas/` on the site has a card for each board: its name, its type, when its boot check passed, and a camera thumbnail. "Use this board" opens the board's page. | A board is listed while its host has checked in lately and its check passed in this boot. Is yours not there? It is off, or its check failed: choose another. The Fomu EVT's card says that no design can be loaded onto it yet. |
-| Heading | The board's name and type. Under it are the board's label number and the name of its host. | A board with no name of its own is called by its type, and by its serial number when its check read one. |
+| The list page | `/fpgas/` on the site has a card for each board: its name, its type, when its boot check passed, a note where one is needed, and a camera picture. "Use this board" opens the board's page. | A board is listed while its host has checked in lately and its check passed in this boot. Is yours not there? It is off, restarting or its check failed: choose another. A board's own address says which of these it is, and reloads itself while the board is starting. The Fomu EVT's card says that no design can be loaded onto it yet. |
+| Heading | The board's name and type. Under it are the number on the board's label and the name of its host. | A board with no name of its own is called by its type, followed by the number on its label when its check read one. A host whose check named no board is called by its host name. |
 | Boot check | When the board's check passed, and the tests it passed. Each test links to what it does, and "The full results" to the whole report. | The host tests the board each time it starts ([what the check is](../../verify/checks.md#boot-check)). You can use the board without knowing the tests' names: a board on the list passed. |
-| Terminal | A shell on the board's host, logged in as `pi`, with nothing to type to get in. | Each page has a shell of its own, on the same host. Another visitor may be using the same board at that moment. |
-| reset ssh | Connects the terminal again. | The terminal also connects again by itself when the host's ssh server comes up. |
-| Upload | A file chooser and an "upload" button. The file goes into `/home/pi/Uploads/` on the host, under its own name. | It does not load the file into the FPGA; a command in the terminal does that. A file of the same name is overwritten. A file can be up to 64 MB. |
+| Upload | A file chooser and an "upload" button. The file goes into the `Uploads` folder in the host's home folder, under its own name. | It does not load the file into the FPGA; a command in the terminal does that. A file can be up to 64 MB, and the answer appears beside the button. A host that does not answer says that nothing was uploaded. A board whose designs are loaded on the Tiny Tapeout site has no upload here, and links to that site instead. |
+| The board: Reset | Cuts the host's power and restores it. It asks you to confirm first. | [How to reset a board](reset.md). Everything written on the host is gone after it, and the board is checked again before it can be used. |
+| Its Raspberry Pi: Ping | Asks the host whether it answers, and writes the replies in the status log. | The answer also appears beside the button. |
+| Only this page | "Restart the video" reloads the slower camera stream, "Reconnect the terminal" opens the terminal again, and "Reconnect the status log" connects the log again. | They change nothing on the board. The terminal, the camera and the log also come back by themselves when the host's ssh server or camera comes up. |
+| How to load your own design | The links under the buttons open the steps for this type of board, on the documentation site. | On a Fomu EVT the link says that no design can be loaded yet. For a Tiny Tapeout FPGA board it goes to the Tiny Tapeout site. [Using a board](index.md) lists every board's steps. |
+| Demos | Four buttons that type commands into the terminal: Blink LEDs, Load MicroPython, Boot Linux and Check Wire. They run scripts from `~/Demos`; Check Wire runs from `~/ci/t1`. | Only on an Arty A7's page: the scripts are written for it. |
 | Camera | A live view of the board. | [The camera on a board](camera.md) says what it shows and how to watch it outside the page. |
-| How to load your own design | The link under the buttons opens the steps for this type of board. | On a Fomu EVT the link says that no design can be loaded yet. |
-| Reset | "Turn it off and on again: Reset" cuts the host's power and restores it. | [How to reset a board](reset.md). Everything written on the host is gone after it. |
-| Check PoE | Writes the host's power state in the status box, for example `status: PoE on`. | It also runs once when the page opens. |
-| Ping | Sends three pings to the host and writes each reply line in the status box. | |
-| Status box | Shows the power state, the host's boot messages, the ping replies and the page's connection to the site. Every clock on the page is UTC. | The text field and "Send" post a message to everyone on this board's page. It appears there after the word `visitor:`. |
-| reconnect, reset video player | Connect the status box again; reload the slower camera stream. | |
-| Accessing directly | The `ssh` and `scp` commands for your own machine, and the camera's address, each with a button that copies it. | [How to reach a board with your own ssh client](../own-ssh-client.md). |
-| Demos | Four buttons that type commands into the terminal. They run scripts from `~/Demos` and `~/ci/t1`. | Only on an Arty A7's page: the scripts are written for it. |
-| Useful links | Links at the bottom of the page. | They are for the board on the page. |
+| Terminal | A shell on the board's host, logged in as `pi`, with nothing to type to get in. | Each page has a shell of its own, on the same host. Another visitor may be using the same board at that moment. |
+| Status log | Shows the power state, the host's boot messages, the ping replies and the lines other visitors send. Every clock on the page is UTC. | The text field and "Send" post a message to everyone who has this board's page open. It appears there after the word `visitor:`. "Check PoE" writes the host's power state in the log, for example `status: PoE on`; it also runs once when the page opens. |
+| Accessing directly | The `vlc` command for the camera, and the user, port and password of the host with the `ssh` and `scp` commands for your own machine, each command with a copy button where your browser allows it. The password is shown for you to select. | [How to reach a board with your own ssh client](../own-ssh-client.md). |
+| Useful links | Links at the bottom of the page: the board's own pages, then this page, the camera, the reset and ssh pages. | They are for the board on the page. |
 
 Whatever you write on a host, uploads included, is gone after its next reset.
 
+## When there is no page
+
+A board's address always answers. While the board is not offered, it says which of these holds, in place of the page:
+
+- Restarting, starting or being checked: the page loads itself again and opens the board as soon as it is ready.
+- A check that failed, or one that has not ended in a few minutes, or a host that has not been heard from for longer than a restart takes: it says so, and asks you to use another board.
+- A Tiny Tapeout board: it links to the Tiny Tapeout site.
+- A host whose check passed but found no board this site has a page for: it says so.
+- A host connected at the place where the site sets up its Raspberry Pis: nothing there is offered to visitors.
+- An address no board has: "There is no board at this address"; the address may be mistyped.
+
 ## Where ps1's page differs
 
-ps1.fpgas.online runs an older version of the page.
-
-| Part | On ps1 |
-|---|---|
-| The list page | Lists hosts by name, with no board name, type or check. The button is "Use this FPGA". |
-| Heading | Names the host, not the board, and shows no boot check. |
-| Demos, Useful links | The same on every board's page, and written for the Arty A7. |
-| Camera | No low-latency view, only the slower stream, and no box saying when there is no picture. |
-| Check PoE, Reset | Their answer goes to the browser's console, not to the status box. |
-| Status box | Does not connect again by itself; use "reconnect". |
-| Accessing directly | The login banner prints the password, not the page, and there are no copy buttons. |
+ps1 runs the version its operator has deployed, which may be older than the one this page describes. Expect that some buttons and answers described here are missing there. ps1's hosts are named by one number (`pi9`) and not by a switch and a number (`pi-sw2-p46`).
