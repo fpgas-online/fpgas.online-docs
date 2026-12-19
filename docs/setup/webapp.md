@@ -50,7 +50,7 @@ Some of that happens without being asked. `dcws.js`, the WebSocket client that
 ships with `pistat` but drives this `pibfpgas` page, checks the PoE state as
 soon as it connects, reconnects the terminal when the Pi reports that its ssh
 server has started, and reloads the video player when the Pi reports its camera
-is up — so a board that has just been reset comes back on its own.
+is up — so a board that was reset comes back on its own.
 
 Below that is an "Accessing directly" block with the commands to bypass the page
 entirely: an ssh command with the board's own forwarded port, the matching `scp`
@@ -70,7 +70,7 @@ board's camera beside an embedded Commander app, a status pill polled from
 switch, because the PoE view drives that switch alone), a "Reset video" button,
 an "About this board" panel listing the PCB, the PMODs fitted and where the
 board lives, and a status log. On boards of kind `fpga` there is also a
-gallery of the designs currently on the board with a "Run" button each, and an
+gallery of the designs on the board with a "Run" button each, and an
 "Upload your own bitstream" form capped at 256 KiB.
 
 None of this is gated. There is no login, no account and no reservation: anyone

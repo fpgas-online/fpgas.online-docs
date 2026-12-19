@@ -20,7 +20,7 @@ Shared session: everybody on this board sees this window. Leave: Ctrl-b d. Help:
 ```{figure} screenshots/shared-terminal-join.png
 :alt: A board page's web terminal: a prompt, and the shared-session line at the bottom
 
-A board page's web terminal just after it has joined, 17 Dec 2026.
+A board page's web terminal a moment after it joined, 17 Dec 2026.
 ```
 
 Then that line is the green status line, which lists the windows: `0:h- 1:bash 2:bash*`, for example. Window `h` is the help, and the window marked `*` is the one you are in. Every other window is somebody else's: a visitor still here, or a program somebody left running.
