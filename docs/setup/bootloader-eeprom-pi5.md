@@ -14,8 +14,8 @@ page](bootloader-eeprom-compute-module.md); nothing here is for one.
 
 The bootloader and its settings are in a small flash chip on the board, the
 bootloader EEPROM. On a fleet Pi that chip is locked, so that nobody with root
-on the Pi can change how it boots; a new bootloader therefore cannot simply be
-installed. First check; upgrade only if the check says NOT DONE.
+on the Pi can change how it boots; a new bootloader therefore cannot be installed
+the usual way. First check; upgrade only if the check says NOT DONE.
 
 ## Check the Pi 5 (nothing is changed)
 

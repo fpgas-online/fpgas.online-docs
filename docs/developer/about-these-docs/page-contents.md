@@ -181,3 +181,4 @@ A reviewer checks every other rule on this page. Check says what fails the pull 
 | **10.28** A picture without alternative text, or with more than 150 characters of it | `tools/test_page_rules.py` |
 | **10.29** A placeholder such as `<serial>` outside code, which a browser does not show | `tools/test_swallowed_words.py` |
 | **10.30** A change made here to a page or a picture that the sync copies: the next sync would undo it | `tools/test_copied_files.py` |
+| **10.31** A banned word or a forbidden phrase (6.1, 6.3) on a page written here, outside code, link targets and quotations | `tools/test_words.py` |
