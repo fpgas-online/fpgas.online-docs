@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: a visitor choosing a bundled design for a Tiny Tapeout FPGA demo board
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # The bundled designs

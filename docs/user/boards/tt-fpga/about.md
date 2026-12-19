@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on tinytapeout.fpgas.online
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # A Tiny Tapeout FPGA demo board on fpgas.online
@@ -23,10 +23,12 @@ the serial number too, under **About this board**.
 
 ## The board's page
 
-The page has a status pill, the camera, the Tiny Tapeout Commander and a status log. **Power-cycle board** restarts
-the board and its Pi ([How to reset a board](../reset.md)). **Ping** asks whether the Pi answers, and the
+The page has a status pill, the camera, the Tiny Tapeout Commander and a status log. **Reset video** starts the
+camera's picture again. **Power-cycle board** restarts the board and its Pi ([How to reset a board](../reset.md)). **Ping** asks whether the Pi answers, and the
 status log shows the replies. **Designs on this board** lists the
-bundled designs and visitors' uploads, each with a **Run** button. An upload form takes your own bitstream.
+bundled designs and visitors' uploads, each with a **Run** button. **VGA library** has designs that draw a picture on
+a VGA screen, from projects people sent to Tiny Tapeout. An upload form takes your own bitstream and the clock to run
+it at.
 
 The tab **Linux shell**, beside **Commander**, is a terminal on the Pi that carries the board. Do not open the board's
 serial port in it. The Commander uses that port, for everyone on the page. **Restart the shell** ends the terminal and
