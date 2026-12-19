@@ -69,8 +69,8 @@ archive and the nfsroot-watchdog archive. Each has its own key in `/etc/apt/keyr
 | `python3-rpi-hwid` | `onpi`, `apt.yml` | The hardware identity probe the boot check uses (for example to tell a Tiny Tapeout ASIC host from an FPGA one). |
 
 `fpgas-online-setup-pi` also pulls in, through `depends:` in its `nfpm.yaml`, packages that no `onpi` task
-names: `sunxi-tools` (for `sunxi-fel`), `expect` (for the Arty detection script), `zsh` (for the shell skeleton
-it ships), `python3` and `python3-paho-mqtt` (for the fleet agent). Its other two `depends:` entries, `tmux` and
+names: `sunxi-tools` (for `sunxi-fel`), `expect` (for the Arty detection script), `zsh` (it starts the shared tmux
+session, below), `python3` and `python3-paho-mqtt` (for the fleet agent). Its other two `depends:` entries, `tmux` and
 `vim`, are also installed by `apt.yml`.
 
 All of these are rolling releases, and a root build takes the newest of each. Most are installed `state: latest`.
@@ -108,14 +108,40 @@ before the file was added has none. Every Pi sends it with its registration.
 | `nmap`, `tcpdump` | Network diagnosis. |
 | `rfkill`, `iw`, `wpasupplicant` | The radios' tools, for a Pi on [the setup port](https://github.com/fpgas-online/fpgas.online-infra/blob/main/docs/pi/setup-port.md), where the radios are left on. |
 | `networkd-dispatcher` | Runs the fleet's script at each change of the network's state (`onpi`, `networkd.yml`). |
-| `ssh-import-id`, `software-properties-common` | Nothing on the Pi uses them. The gateway writes the Pis' keys instead ([Accounts and logins](access.md)). |
+| `ssh-import-id` | Nothing on the Pi uses it. The gateway writes the Pis' keys instead ([Accounts and logins](access.md)). |
 | `python3-full`, `python3-venv`, `python3-pip`, `python3-dev`, `pipx`, `python3-serial`, `python3-rpi.gpio`, `python3-numpy`, `python3-tqdm` | Python and the libraries the test scripts use. |
 | `build-essential`, `dkms`, `libfreetype6-dev`, `libjpeg-dev` | So a `pip install` with a C extension builds on the Pi. |
 | `jq`, `lm-sensors`, `gstreamer1.0-tools`, the GStreamer plugin sets `base`, `good`, `bad`, `ugly` and `base-apps`, `gstreamer1.0-libcamera`, `rpicam-apps-lite` | The camera pipeline (`cam_pi`). `jq` is there because the publisher script, [`gst-libcam.sh`](https://github.com/fpgas-online/fpgas.online-cam/blob/main/gst-libcam.sh), reads the Pi's default route with `ip -json route`. |
 
 `vim-tiny` is removed first: `dpkg-divert` refuses to rename its help file over the full `vim`'s.
+`packagekit`, `packagekit-tools` and `software-properties-common` are purged after the install. PackageKit's apt
+hook starts its daemon after every `apt-get update`, and on a busy board it prints `Error: Timeout was reached`
+([issue 411](https://github.com/fpgas-online/fpgas.online-infra/issues/411)). `software-properties-common` depends on
+PackageKit, and nothing on the Pi uses either. The image build stops if the purge would take anything else with them.
 `mpremote` and `uv` are installed with `pipx` into `/opt/pipx`, with their commands in `/usr/local/bin`. The tasks
 pin `PIPX_HOME` and `PIPX_BIN_DIR`, because a bare `pipx install` puts the commands on no user's `PATH`.
+
+## What a login gets
+
+Everybody who logs in to a Pi on a terminal, over ssh or in the board page's web terminal, joins the same tmux
+session, `default`. Each login opens a window of its own.
+
+- **Everybody on the board can see and type in every window**, also after you have left. Never type or show a
+  password or a token there.
+- To go to the next window, press Ctrl-b, then n. Ctrl-b, then w, lists them all.
+- To leave, press Ctrl-b, then d, or close the terminal. Your window and what runs in it stay, until the Pi restarts.
+- `exit` closes your window only. You then see another window, which can be somebody else's. If it says
+  `Pane is dead`, press Ctrl-b, then c, for a new one.
+
+| How | What you get |
+| --- | --- |
+| `ssh pi@<board>`, the web terminal | A window in the shared session, with bash |
+| `ssh pi@<board>` from a terminal the Pi does not know, such as kitty | A message, and bash outside the session. `TERM=xterm-256color ssh pi@<board>` joins it. |
+| `ssh pi@<board> <command>`, `ssh pi@<board> < script`, `scp`, `sftp` | bash, outside the session |
+
+The files that do this are `.bash_profile`, `.zprofile`, `.zshrc` and `.tmux.conf`. `fpgas-online-setup-pi` puts them
+in `/etc/skel`, and `onpi` (`shell.yml`) copies them to `/home/pi`. Change them in
+[fpgas.online-setup-pi](https://github.com/fpgas-online/fpgas.online-setup-pi/tree/main/onpi/tmux), not on a Pi.
 
 ```{toctree}
 :hidden:
