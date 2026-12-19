@@ -80,7 +80,7 @@ rule by that number. Later rules take the next free number in their section, so 
 
 | Class | Words |
 |---|---|
-| **6.1** Banned | `just`, `simply`, `easy`, `easily`, `straightforward`, `please note`, `click here`, `currently`, `soon`, `e.g.`, `i.e.`, `etc.`, `in order to`, `as of this writing` |
+| **6.1** Banned | `just`, `simply`, `easy`, `easily`, `straightforward`, `please note`, `click here`, `currently`, `soon`, `e.g.`, `i.e.`, `etc.`, `in order to`, `as of this writing`; "as soon as" is allowed |
 | **6.2** Watched: allowed when not about time | `new`, `now`, `latest` |
 | **6.3** Forbidden phrases | `Future:`, `Sources:`, `unverified`, `TODO`, `not yet`, `as read on` |
 

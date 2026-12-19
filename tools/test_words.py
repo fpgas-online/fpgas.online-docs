@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_page_rules import DOCS, copied, files  # noqa: E402
+from test_page_rules import CODE, DOCS, FENCE, copied, files  # noqa: E402
 
 RULES = DOCS / "developer" / "about-these-docs" / "page-contents.md"
 # Phrases that contain a banned word and mean something else.
@@ -34,19 +34,46 @@ def listed(rule: str, text: str) -> list[str]:
     return re.findall(r"`([^`]+)`", row[1])
 
 
+def fences(text: str) -> str:
+    """The text with code blocks and the fence markers of directives blanked, followed line by line.
+
+    A directive's closing fence looks like the opening fence of a code block, so a fence closes only the block that is
+    open. A directive's title, after its `{name}`, is prose and stays."""
+    out = []
+    open_fences = []  # (fence, directive) of each block this line is in
+    for line in text.split("\n"):
+        fence = FENCE.match(line)
+        inside = open_fences[-1] if open_fences else ("", None)
+        closes = fence and not fence[2] and not fence[3].strip() and inside[0] and fence[1].startswith(inside[0])
+        if closes:
+            open_fences.pop()
+            out.append("")
+        elif inside[0] and (inside[1] is None or inside[1] in CODE):
+            out.append("")
+        elif fence and (fence[2] or fence[1][0] != ":"):
+            open_fences.append((fence[1], fence[2]))
+            out.append("" if fence[2] is None or fence[2] in CODE else " " * (len(line) - len(fence[3])) + fence[3])
+        elif fence:
+            out.append("")
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
 def prose(text: str) -> str:
     """The text with everything that is not our prose blanked out, line for line."""
     text = re.sub(r"\A\s*---\n.*?\n---\n", _blank, text, flags=re.S)
-    text = re.sub(r"(?ms)^[ >]*(`{3,}|~{3,})(?!\{).*?^[ >]*\1", _blank, text)  # code fences, not {directive}s
-    text = re.sub(r"(?ms)^[ >]*(`{3,}|~{3,})\{(?:code|code-block|code-cell|literalinclude|mermaid)\}.*?^[ >]*\1",
-                  _blank, text)
+    text = fences(text)
     text = re.sub(r"(?s)<!--.*?-->", _blank, text)
     text = re.sub(r"(?m)^% .*", _blank, text)
-    text = re.sub(r"(?m)^[ >]*(`{3,}|~{3,}|:{3,}).*$", _blank, text)  # the fence lines of a directive
+    text = re.sub(r"(?m)^\([^)\s]+\)=\s*$", _blank, text)  # a MyST label
     text = re.sub(r"(?s)(?<!`)(`+)(?!`)(?:(?!\n[ >]*\n).)+?(?<!`)\1(?!`)", _blank, text)  # within a paragraph
     text = re.sub(r"\]\([^)\n]*\)", _blank, text)  # link targets
     text = re.sub(r"(?m)^[ >]*:[\w-]+:.*$", _blank, text)  # directive options: :alt: is checked as alt text
-    text = re.sub(r"\"[^\"\n]*\"|“[^”\n]*”", _blank, text)  # quotations
+    # A quotation, within a paragraph: it opens after a space and closes before one or a mark, so that an inch mark
+    # (5" cable) does not open one.
+    text = re.sub(r'(?s)(?<![^\s(\[])"(?:(?!\n[ >]*\n)[^"])+"(?=[\s.,;:!?)\]]|\Z)', _blank, text)
+    text = re.sub(r"(?s)“(?:(?!\n[ >]*\n)[^”])+”", _blank, text)
     for phrase in ALLOWED:
         text = re.sub(r"\s+".join(map(re.escape, phrase.split())), _blank, text, flags=re.I)
     return text
@@ -90,6 +117,23 @@ class Words(unittest.TestCase):
 
     def test_a_directive_s_text_is_read(self):
         self.assertEqual(faults("```{note}\nJust this.\n```\n", self.WORDS), [(2, "just")])
+        self.assertEqual(faults("```{note}\nA.\n```\nJust prose.\n```{note}\nB.\n```\n", self.WORDS), [(4, "just")])
+        self.assertEqual(faults("```{admonition} Just a title\nA.\n```\n:::{admonition} Just a title\nA.\n:::\n",
+                                self.WORDS), [(1, "just"), (4, "just")])
+        self.assertEqual(faults("````{note}\n```text\njust\n```\nJust prose.\n````\n", self.WORDS), [(5, "just")])
+
+    def test_an_inch_mark_opens_no_quotation_and_a_quotation_may_break_a_line(self):
+        self.assertEqual(faults('a 5" cable, just do it, a 4" wire\n', self.WORDS), [(1, "just")])
+        self.assertEqual(faults('he said "it is\njust so", and (\"e.g. this\")\n', self.WORDS), [])
+        self.assertEqual(faults('"one"\n\njust "two"\n', self.WORDS), [(3, "just")])
+
+    def test_a_label_is_no_prose(self):
+        self.assertEqual(faults("(just)=\n# A heading\n", self.WORDS), [])
+
+    def test_each_allowed_phrase_is_named_on_the_page(self):
+        row = re.search(r"(?m)^\|\s*\*\*6\.1\*\*.*$", RULES.read_text(encoding="utf-8"))[0]
+        for phrase in ALLOWED:
+            self.assertIn(phrase, row)
 
     def test_a_phrase_that_means_something_else_is_left_alone(self):
         self.assertEqual(faults("as soon as it connects, as\nsoon as\n", ["soon"]), [])
