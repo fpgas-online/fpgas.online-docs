@@ -49,7 +49,7 @@ def report(found: list[tuple[datetime.date, str]], total: int) -> tuple[str, str
     for date, name in found:
         dates.setdefault(date, []).append(name)
     line = (f"{len(found)} of {total} pages written here are past their review date; the oldest is "
-            f"{found[0][0].isoformat()}. The job's summary lists them.")
+            f"{found[0][0].isoformat()}. `python tools/review_dates.py` lists them, as does the job's summary.")
     lines = ["## Pages past their review date", "", f"{len(found)} of {total} pages written here.", ""]
     for date, names in dates.items():
         lines += [f"### {date.isoformat()}, {len(names)} page{'' if len(names) == 1 else 's'}", ""]
