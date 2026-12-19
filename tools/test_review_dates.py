@@ -47,8 +47,8 @@ class ReviewDates(unittest.TestCase):
         line, summary = rd.report([(D(2026, 11, 10), "c.md"), (D(2026, 11, 10), "f.md"), (D(2026, 12, 19), "a.md")], 9)
         self.assertEqual(line, "3 of 9 pages written here are past their review date; the oldest is 2026-11-10. "
                                "The job's summary lists them.")
-        self.assertIn("- **2026-11-10**, 2 pages: `c.md`, `f.md`\n", summary)
-        self.assertIn("- **2026-12-19**, 1 page: `a.md`\n", summary)
+        self.assertIn("### 2026-11-10, 2 pages\n\n- `c.md`\n- `f.md`\n\n", summary)
+        self.assertIn("### 2026-12-19, 1 page\n\n- `a.md`\n", summary)
         self.assertEqual(rd.report([], 9), ("", ""))
 
 

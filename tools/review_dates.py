@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Rule 10.32 of docs/developer/about-these-docs/page-contents.md: list each page written here whose review date has
-passed. It fails nothing: a page past its review is still a page, and the run only says which ones are due.
+passed. A page past its date fails nothing: it is still a page, and the run only says which ones are due.
 
 In a GitHub Actions run it writes one warning on the run and the list into the job's summary; elsewhere it prints the
 list. A review date that is no date fails `tools/test_page_rules.py`, and stops this script.
@@ -52,8 +52,9 @@ def report(found: list[tuple[datetime.date, str]], total: int) -> tuple[str, str
             f"{found[0][0].isoformat()}. The job's summary lists them.")
     lines = ["## Pages past their review date", "", f"{len(found)} of {total} pages written here.", ""]
     for date, names in dates.items():
-        lines.append(f"- **{date.isoformat()}**, {len(names)} page{'' if len(names) == 1 else 's'}: " + ", ".join(f"`{n}`" for n in names))
-    return line, "\n".join(lines) + "\n"
+        lines += [f"### {date.isoformat()}, {len(names)} page{'' if len(names) == 1 else 's'}", ""]
+        lines += [f"- `{name}`" for name in names] + [""]
+    return line, "\n".join(lines)
 
 
 def main() -> int:
