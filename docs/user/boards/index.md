@@ -21,10 +21,10 @@ Several visitors can use one board at the same time, so it may change under you.
 
 - [Tiny Tapeout FPGA demo board](tt-fpga/index.md): an FPGA, which becomes the design that you load. Run a bundled design, or your own.
 - [Acorn](acorn/index.md): an Acorn on welland, and how to load a design onto it.
-- [Fomu EVT](fomu-evt/index.md): a Fomu EVT on welland, and why a visitor cannot load a design onto it today.
+- [Fomu EVT](fomu-evt/index.md): a Fomu EVT on welland, and why a visitor cannot load a design onto it.
 - [Tiny Tapeout chip demo boards](tt-asic/index.md): a chip that was made with many people's projects in it. Select one of them, and drive it.
 
-These are being made ready at welland ([the work that is left](../../sites/welland.md#what-the-site-plans-to-provide)). Look for one on the
+These are not on welland's list ([what the site still has to provide](../../sites/welland.md#what-the-site-plans-to-provide)). Look for one on a
 list before you build a design for it:
 
 - [NeTV2](netv2/index.md): how to load a design onto one.
