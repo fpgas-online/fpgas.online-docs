@@ -143,7 +143,7 @@ After fifteen minutes, look at its State in [the table of the Pis](https://wella
 | ! | the switch reports a fault on the port | [stop here](#when-you-have-to-stop) |
 | ⚡ (a flash), and the badge in Link reads `off` | the network is switched off | press that badge once to switch it on |
 | ⚡, and the badge reads `err` | the switch reports a fault on the link | [stop here](#when-you-have-to-stop) |
-| ⚡, and an empty badge | the Pi has power and does not start | power-cycle it once, as below |
+| ⚡, and an empty badge | the Pi has power and does not start | if it was up in the last day, the gateway's watchdog power-cycles it by itself, up to five times ([By the gateway's watchdog](../setup/network/power-cycle.md#at-welland)): look again in fifteen minutes. Still the same, or it was not up: power-cycle it once, as below |
 | ⚡, and a link | the Pi starts, and stops on the way | [When a Pi does not boot](../setup/netboot/not-booting.md) |
 
 **To power-cycle a port there,** press **⏻** to turn it off, wait for the countdown to end, and press it again to turn it on.
