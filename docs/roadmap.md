@@ -44,7 +44,6 @@ under [Sites](sites/index.md).
 
 - Debian 13 on the Raspberry Pi hosts: [todo issue #4](https://github.com/fpgas-online/todo/issues/4).
 - A bootloader locked after boot and upgraded only from a service port: [infra issue #279](https://github.com/fpgas-online/fpgas.online-infra/issues/279).
-- A watchdog that finds a dead host and power-cycles it: [poe pull request #8](https://github.com/fpgas-online/fpgas.online-poe/pull/8) and [infra pull request #88](https://github.com/fpgas-online/fpgas.online-infra/pull/88).
 - Pages that show the state of an installation, its switch ports and hosts: [site issue #66](https://github.com/fpgas-online/fpgas.online-site/issues/66).
 - Public reports of visitors and use: [site issue #69](https://github.com/fpgas-online/fpgas.online-site/issues/69).
 - Every Xilinx design also built with Vivado, on our own runners: [vivado-runners issue #6](https://github.com/fpgas-online/fpgas.online-vivado-runners/issues/6).
