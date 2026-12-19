@@ -36,6 +36,11 @@ jobs:
       - name: Test the sync tool
         run: python -m unittest discover -s tools -p 'test_*.py'
 
+      - name: List the pages past their review date
+        # A page past its date fails nothing: a warning on the run and a list in the job's summary.
+        # A review date that is no date does fail, as it does in the tests.
+        run: python tools/review_dates.py
+
       - name: Build (warnings are errors, as on Read the Docs)
         run: sphinx-build -b html -W --keep-going docs docs/_build/html
 
