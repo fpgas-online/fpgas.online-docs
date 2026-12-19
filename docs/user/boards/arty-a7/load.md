@@ -25,9 +25,9 @@ are for welland only: the ps1 list shows host names, not board types ([the board
 - A `.bit` file for the Arty A7-35T, whose FPGA is an XC7A35T, here `design.bit`. The list has no other Arty A7: the boot check
   passes only [that FPGA](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/boards/arty.py).
 
-**No design of your own?** The host has one that sends back each character it gets on its serial port:
+**No design of your own?** The host has one, a small LiteX system on chip whose BIOS console answers on its serial port:
 `/usr/share/fpgas-online/arty/bitstreams/uart-test-arty/digilent_arty.bit`. Leave out step 1, and write that path in place of
-`Uploads/design.bit` in step 2. The camera shows nothing of it: `done 1` is the proof that it runs.
+`Uploads/design.bit` in step 2. The camera shows nothing of it: `done 1` shows that the FPGA took it.
 
 ## Steps
 
@@ -50,7 +50,7 @@ are for welland only: the ps1 list shows host names, not board types ([the board
 |---|---|---|
 | no `/dev/ttyUSB*` device at all | the Arty's USB chip is not on the host's USB | run `lsusb` in the terminal. If it does not list `0403:6010`, the FT2232H, the host cannot reach the board, and a visitor cannot fix that: the cause is the USB cable between the board and its host |
 | your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
-| the page shows no picture | the host sends none | wait a minute, then press **reset video player**. You can load a design without the picture: the terminal shows the load's result |
+| the page shows no picture | the host sends none | wait a minute, then press **Restart the video**. You can load a design without the picture: the terminal shows the load's result |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for an Arty A7 |
 
 More causes are on [How to load a design onto an Arty A7](../../../boards/arty-a7/setup/load-design.md#if-it-fails).

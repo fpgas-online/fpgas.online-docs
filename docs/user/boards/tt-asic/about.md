@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on tinytapeout.fpgas.online
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # The Tiny Tapeout chip demo boards on fpgas.online
@@ -23,26 +23,29 @@ clock and reset. The controller is an RP2040 on a TT03p5 to TT08 board and an RP
 Only boards that are connected can be used. The index of [tinytapeout.fpgas.online](https://tinytapeout.fpgas.online/)
 shows which are connected; no page of this site lists them.
 
-Under **Tiny Tapeout ASIC boards** each board has its own card, named by its chip and its USB serial number: "Tiny
-Tapeout 7, board ...", or for a newer chip "Tiny Tapeout board ... (ttgf0p2)". Two boards with the same chip are two
-cards.
+Under **Tiny Tapeout ASIC boards** each board has its own card, named by its chip and its USB serial number, such as
+"Tiny Tapeout 7, board ..." or "Tiny Tapeout GF 0.3, board ...". Two boards with the same chip are two cards.
 
 The boards you can use come first, with **Use this board** and the time their boot check passed. Other cards say **Read
 about it**:
 
 - **"not ready"**: its Raspberry Pi is restarting or has stopped reporting, or its boot check is running.
 - **"not offered"**: the board is there, but you cannot use it now. Mostly a boot check did not pass.
-- **"not identified"**: the boot check found a board and could not read what it is.
+- **"held for maintenance until ... UTC"**: somebody at the site is working on it, until the time it gives.
 - **"not connected"**: no such board is plugged in at the moment. Its page only describes it.
+
+A board whose boot check found it and could not read what it is has a card under **Boards not identified**, with
+**See this board**.
 
 ## When a board cannot be used
 
 The page of such a board keeps the camera, unless the board is "not connected". It has no Commander, no Linux shell and no
 **Ping**. In their place it says why, and what helps. That is one of these:
 
-- **Wait.** Load the page again in a few minutes. If it says the same after half an hour, press **Power-cycle board**.
-- **Press Power-cycle board.** The board and its Raspberry Pi restart, and the boot check runs again. Load the page again
-  after a few minutes.
+- **Wait.** The page loads itself again while you wait. When the wait has gone on too long, the page says so and points
+  to **Power-cycle board**.
+- **Press Power-cycle board.** The board and its Raspberry Pi restart, and the boot check runs again. The page loads
+  itself again when that is done, about five minutes later.
 - **Choose another board.** Somebody at the site has to look at this one, and a power cycle is unlikely to help.
 
 **The list of boards** leads to the boards you can use. **What the boot check said** opens the check's own words, which
@@ -57,8 +60,9 @@ The page has the board's title, a tag for its kind, and a status pill such as "b
 have a link to their chip too, such as "tt07 chip page". The line "How to:" leads to this documentation.
 The page has three buttons:
 
-- **Power-cycle board**, which asks "Power-cycle this board? Anyone else using it will be interrupted."
-- **Reset video**, which loads the slower camera stream again.
+- **Power-cycle board**, which asks "Power-cycle this board? Everyone using it will be interrupted, and the files on its
+  Raspberry Pi, uploads included, will be lost."
+- **Reset video**, which starts the camera's picture again.
 - **Ping**, which asks whether the board's Raspberry Pi answers.
 
 The camera sits beside two tabs, **Commander** and **Linux shell**. The Commander is shown first. The shell is a
