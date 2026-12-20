@@ -17,9 +17,9 @@ The five GPIOs are JTAG's four plus the serial pair's second line, so none is le
 
 ## The 470 Ω resistor
 
-The TMS wire goes straight to its pin. The J2 wire reaches the same line through a 470 Ω resistor at its housing end, which the [UART wires page](uart-wires.md) fits. The resistor is there so that TMS still gets through, by design, whatever a loaded design does with J2. Its measurement is [test-designs issue #221](https://github.com/fpgas-online/fpgas.online-test-designs/issues/221).
+The TMS wire goes straight to its pin. The J2 wire reaches the same line through a 470 Ω resistor at its housing end, which the [UART wires page](uart-wires.md) fits. The resistor is meant to let TMS through whatever a loaded design does with J2. Whether it does has not been measured: [test-designs issue #221](https://github.com/fpgas-online/fpgas.online-test-designs/issues/221).
 
-If the FPGA drives J2 against the Pi at 3.3 V, the resistor limits the current to about 7 mA (3.3 V / 470 Ω). Without the resistor, the same fight is a short between two outputs, which crashes the host.
+If the FPGA drives J2 against the Pi at 3.3 V, the resistor limits the current to about 7 mA (3.3 V / 470 Ω). Without the resistor, the same fight is a short between two outputs.
 
 ## A cable without the resistor
 
@@ -29,7 +29,7 @@ The way back is to unplug what feeds the blade, or to switch its PoE port off an
 
 ## The serial port and JTAG in one boot
 
-The serial port and JTAG cannot both have GPIO14 in one boot of a host on kernel 6.18. With the header's serial port on (`enable_uart=1`), the kernel's serial driver holds GPIO14 and JTAG cannot run. With it off, there is no `/dev/ttyAMA0` for the serial pair (see [why a blade needs its serial port off for JTAG](../../checks/jtag-and-the-pcie-endpoint.md#why-a-blade-needs-its-serial-port-off-for-jtag)). Under kernel 6.12.75, JTAG ran and then the serial pair was used in the same boot.
+The serial port and JTAG cannot both have GPIO14 in one boot of a host on kernel 6.18. With the header's serial port on (`enable_uart=1`), the kernel's serial driver holds GPIO14 and JTAG cannot run. With it off, there is no `/dev/ttyAMA0` for the serial pair (see [why a blade needs its serial port off for JTAG](../../checks/jtag-and-the-pcie-endpoint.md#why-a-blade-needs-its-serial-port-off-for-jtag)). Under kernel 6.12 with the serial port on, JTAG was recorded as working on pi20 at ps1 on 20 September 2026 ([test-designs issue #241](https://github.com/fpgas-online/fpgas.online-test-designs/issues/241)); whether the serial pair was used in that boot is not recorded.
 
 ## What the host offers as a UART
 
