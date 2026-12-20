@@ -21,7 +21,7 @@ What a correct run prints is waiting for a run: [test-designs issue #248](https:
 
 - The Arty A7 joined to the Raspberry Pi by its USB cable ([How to connect an Arty A7 to its Raspberry Pi](connect.md)).
 - `openFPGALoader` on the Raspberry Pi ([How to install the Arty A7 packages](packages.md)).
-- A bitstream, a `.bit` file made for your Arty, called `design.bit` below. For a first try on an Arty A7-35T, the packages bring one that echoes on the serial port: `/usr/share/fpgas-online/arty/bitstreams/uart-test-arty/digilent_arty.bit`.
+- A bitstream, a `.bit` file made for your Arty, called `design.bit` below. For a first try on an Arty A7-35T, the packages bring one that echoes printable characters on the serial port: `/usr/share/fpgas-online/arty/bitstreams/uart-test-arty/digilent_arty.bit`.
 
 ## Steps
 
@@ -36,7 +36,7 @@ This needs no `sudo`. A udev rule that comes with the fpgas.online openFPGALoade
 ## Check
 
 - The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why.
-- The design for a first try sends back each character it gets on `/dev/ttyUSB1`. [The UART test](../checks/uart-by-hand.md) loads the same design and checks that.
+- The design for a first try sends back each printable character it gets on `/dev/ttyUSB1`; its LiteX BIOS acts on control characters instead. [The UART test](../checks/uart-by-hand.md) loads the same design and checks that.
 
 ## If it fails
 

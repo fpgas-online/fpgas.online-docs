@@ -64,18 +64,18 @@ Nothing in these tables has to be set: the `wiring` test of the [check](packages
 | 9       | GPIO20   | A18              | A18                | yes   |
 | 10      | GPIO18   | K16              | K16                | yes   |
 
-(\*) Pins 2-4 share GPIOs with JB pins 2-4. The scan reads Arty JB's pins (E16, D15, C15) because both cables drive the same GPIO lines. Arty JA pins 2-4 (B11, A11, D12) cannot be independently verified.
+(\*) Pins 2-4 share GPIOs with JB pins 2-4. Both cables drive the same GPIO lines, and whichever wins is read: the scan in this table read Arty JB's balls (E16, D15, C15). The check leaves pins 2-4 of both HAT JA and HAT JB untested.
 
 ### HAT JB to Arty JB
 
-All 8 pins are verified.
+Pins 1 and 7-10 are verified. Pins 2-4 share GPIOs with HAT JA pins 2-4 (\*), so the check leaves them untested.
 
 | HAT Pin | RPi GPIO | Scanned FPGA Pin | Expected (Arty JB) | Match |
 | ------- | -------- | ---------------- | ------------------ | ----- |
 | 1       | GPIO7    | E15              | E15                | yes   |
-| 2       | GPIO10   | E16              | E16                | yes   |
-| 3       | GPIO9    | D15              | D15                | yes   |
-| 4       | GPIO11   | C15              | C15                | yes   |
+| 2       | GPIO10   | E16              | E16 (but shared\*) | shared |
+| 3       | GPIO9    | D15              | D15 (but shared\*) | shared |
+| 4       | GPIO11   | C15              | C15 (but shared\*) | shared |
 | 7       | GPIO26   | J17              | J17                | yes   |
 | 8       | GPIO13   | J18              | J18                | yes   |
 | 9       | GPIO3    | K15              | K15                | yes   |
