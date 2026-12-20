@@ -13,12 +13,12 @@ review: 2026-11-10
 
 The Fomu connects to the Pi in two ways. How to fit it is on [How to put a Fomu EVT on its Raspberry Pi](put-on-pi.md).
 
-- **GPIO header**: the Fomu sits on the Pi's 40-pin header, which carries power, reset, CDONE, the SPI flash and the UART.
+- **GPIO header**: the Fomu sits on the Pi's 40-pin header, which carries power, reset, CDONE, the SPI flash, the UART and six debug signals.
 - **USB**: a cable goes from the Fomu's USB plug to a USB port of the same Pi, through an inline [USB analyser](../overview/usb-analysers.md) when one is fitted.
 
 ## The header, pin by pin
 
-Every pin of the Fomu's header is on the Pi's pin of the same number. Each row gives a pin of the Pi's header, the Pi's GPIO, the signal of the Fomu and the pin of the iCE40 it goes to. Pins 6, 9, 14, 20, 25, 30, 34 and 39 are ground. The other pins that are not in the table reach nothing on the Fomu.
+Every pin of the Fomu's header is on the Pi's pin of the same number. The pins are those of revision EVT2: on a board with EVT3 printed on it, **D4** is iCE40 pin 25 ([Debug signals](../overview/specifications.md#debug-signals)). Each row gives a pin of the Pi's header, the Pi's GPIO, the signal of the Fomu and the pin of the iCE40 it goes to. Pins 6, 9, 14, 20, 25, 30, 34 and 39 are ground. The other pins that are not in the table reach nothing on the Fomu.
 
 | Pi pin | GPIO | Signal on the Fomu | iCE40 |
 | ------ | ---- | ------------------ | ----- |
@@ -96,7 +96,7 @@ No output of the loopback reaches a pin of the Raspberry Pi's header, so the Pi 
 | GPIO27  | the iCE40's CRESET, a dedicated reset input |
 | GPIO9   | the flash's MISO |
 
-No net joins the two. The check's `pmod` and `pin-id` tests assume the PMOD HAT's wiring, which an EVT on the header does not have. What those tests become is [test-designs issue #202](https://github.com/fpgas-online/fpgas.online-test-designs/issues/202).
+No net joins the two. The `pmod` and `pmod-pin-id` tests, which only the debug tool `fpgas-fomu-debug` runs and the boot check does not, assume the PMOD HAT's wiring, which an EVT on the header does not have. What those tests become is [test-designs issue #202](https://github.com/fpgas-online/fpgas.online-test-designs/issues/202).
 
 The Pi lines that an iCE40 design can drive on this board are:
 
