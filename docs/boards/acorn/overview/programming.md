@@ -82,7 +82,7 @@ bitstreams to use, and which prebuilt ones not to, is under [Images](design.md#i
 ## The tools: openFPGALoader and spi_flash.py
 
 openFPGALoader bit-bangs JTAG through libgpiod at about 100 kB/s. On a CLE-215+ on a Raspberry Pi 5 at welland, 21 December 2026, the 2.3 MB fpgas.online SoC
-took 22.6 s and the 9.7 MB pin-ID design 1 min 31.7 s. These pages give no OpenOCD load: no recipe for one has been written or run. The loads on these pages go to SRAM only, which is what makes them safe to
+took 22.6 s and the 9.7 MB pin-ID design 1 min 31.7 s. These pages give no OpenOCD load. The loads on these pages go to SRAM only, which is what makes them safe to
 experiment with.
 
 `spi_flash.py` is standard-library Python over BAR0 and needs no kernel module. On the same card and day it read the
