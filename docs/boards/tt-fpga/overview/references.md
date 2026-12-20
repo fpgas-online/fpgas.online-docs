@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking for the documents behind the board pages
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Tiny Tapeout FPGA demo board references
@@ -14,7 +14,7 @@ The pages of this site that these documents feed are listed on [Tiny Tapeout FPG
 ## Tiny Tapeout documents
 
 - [Tiny Tapeout demo PCB design](https://github.com/TinyTapeout/tt-demo-pcb): the demo board's hardware repository.
-- [Tiny Tapeout PCB specifications](https://tinytapeout.com/specs/pcb/): the demo board's connectors and signals, for the TT04 to TT08 boards.
+- [Tiny Tapeout ETR demo board specification](https://tinytapeout.com/specs/pcb-etr/): the connectors and signals of the demo board this breakout sits on, the one for TT09 and later.
 - [Tiny Tapeout FPGA breakout guide](https://tinytapeout.com/guides/fpga-breakout/): the guide to the FPGA breakout.
 - [Tiny Tapeout FPGA demo repository](https://github.com/efabless/tt-fpga-demo): a template that builds an FPGA bitstream from a Wokwi design.
 - [Tiny Tapeout](https://tinytapeout.com): the project's own site.

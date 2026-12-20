@@ -13,7 +13,7 @@ The programming the controller does is on [Programming a Tiny Tapeout FPGA demo 
 
 The boards run the Tiny Tapeout MicroPython SDK, release 3.1.0. With that release the SDK's `tt` object comes up as `Shuttle FPGA`, and the Tiny Tapeout Commander connects. The `ttdbv3` build the boards shipped with stalled at boot.
 
-The stall is in the stock `main.py` of the RP2350, which calls `DemoBoard()`. That call probes I2C and can hang permanently, which makes the board unrecoverable without a physical reset. SDK 3.1.0 boots cleanly, and the board reports `board present`.
+The stall is in the stock `main.py` of the RP2350, which calls `DemoBoard()`. That call can hang, and the board then answers nothing until its Pi is power-cycled. SDK 3.1.0 boots cleanly, and the daemon's `/health` then reports the board present.
 
 The public site depends on that boot. The site and the `fpgas-tt` daemon's design list need the SDK to boot into `DemoBoard()`. A `main.py` that does nothing therefore takes the board off [the Tiny Tapeout site](https://tinytapeout.fpgas.online), so the board's `main.py` stays the SDK's own.
 
