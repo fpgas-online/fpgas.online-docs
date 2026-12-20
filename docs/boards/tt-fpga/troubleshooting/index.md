@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone whose Tiny Tapeout FPGA demo board does not do what these pages say it should
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Tiny Tapeout FPGA demo board troubleshooting
