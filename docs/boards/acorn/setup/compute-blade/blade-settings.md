@@ -59,7 +59,7 @@ Each row of the next table is a state of the header's serial port and what JTAG 
 |--------|--------------------|----------------|----------------|
 | 6.18 | on (`enable_uart=1`) | present | cannot run: the kernel's serial driver holds GPIO14 |
 | 6.18 | off | absent | ran on pi20 at ps1, the one blade it was tried on, on 7 October 2026 ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)) |
-| 6.12.75 | on | present | ran, and then the serial pair was used in the same boot |
+| 6.12 | on | present | recorded as working on pi20 at ps1 on 20 September 2026 ([test-designs issue #241](https://github.com/fpgas-online/fpgas.online-test-designs/issues/241)); the serial pair in that boot is not recorded |
 
 ```{include} ../../inc/gpio-contention.inc
 ```

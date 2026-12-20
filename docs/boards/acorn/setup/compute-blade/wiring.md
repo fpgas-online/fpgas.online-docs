@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking up which wire goes to which pin of a Compute Blade
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Acorn wiring on a Compute Blade

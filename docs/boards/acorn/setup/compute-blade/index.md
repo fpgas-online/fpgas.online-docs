@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone about to put an Acorn on a Compute Blade
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # An Acorn on a Compute Blade
