@@ -111,12 +111,12 @@ The Arty A7 has four 12-pin PMOD connectors (JA through JD). Each provides 8 sig
 
 ### PMOD pin numbering
 
-Pins 1-4 are the top row, pins 5-8 are the bottom row. LiteX numbers the eight signals 0-7, where 0-3 are the top row and 4-7 the bottom row. The physical connector numbers the bottom row 7-10, because pins 5 and 6 of each row are GND and VCC. The per-connector tables below use the physical numbering, as does the [PMOD interface specification](../../pmod/index.md).
+Pins 1-4 are the top row's signals and pins 7-10 the bottom row's; pins 5 and 11 are GND, and 6 and 12 are VCC. LiteX numbers the eight signals 0-7, where 0-3 are the top row and 4-7 the bottom row. The per-connector tables below use the physical numbering, as does the [PMOD interface specification](../../pmod/index.md).
 
 ```text
            ┌─────────────────────────────────────┐
-Top row:   │ Pin1  Pin2  Pin3  Pin4  GND   VCC   │
-Bottom row:│ Pin5  Pin6  Pin7  Pin8  GND   VCC   │
+Top row:   │ Pin1  Pin2  Pin3  Pin4  GND5  VCC6  │
+Bottom row:│ Pin7  Pin8  Pin9  Pin10 GND11 VCC12 │
            └─────────────────────────────────────┘
 ```
 
