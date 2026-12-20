@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone with a Kosagi NeTV2, or about to set one up
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Kosagi NeTV2

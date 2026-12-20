@@ -38,7 +38,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | A | FPGA | The Xilinx Artix-7 that runs the design. |
 | B | DDR3 memory | Two chips of 256 MB, one on each face. |
 | C | SPI flash | Stores the bitstream, and keeps it without power. |
-| D | PCIe card edge | Up to four lanes, to a Raspberry Pi 5 or a PC. |
+| D | PCIe card edge | Four lanes. A PC can use all four; a Raspberry Pi 5 links at one (Gen2 x1). |
 | E | Raspberry Pi socket | On the lower face. Goes on pins 1 to 20 of the Pi's header, the half at its SD card end. The view from below shows the Pi's numbers. The board's own printing differs: its 1 is the Pi's 2, its 2 the Pi's 1, its 19 the Pi's 20 and its 20 the Pi's 19. |
 | F | HDMI output 0, **TX0** | Type A socket. |
 | G | HDMI output 1, **TX1** | Micro (Type D) socket. |

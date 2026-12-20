@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone with a NeTV2 who wants to know that it works
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # NeTV2 checks

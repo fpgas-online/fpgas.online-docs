@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone about to put a NeTV2 on a Raspberry Pi
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Setting up a NeTV2

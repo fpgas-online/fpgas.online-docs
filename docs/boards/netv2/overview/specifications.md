@@ -233,5 +233,5 @@ Property names a LiteX setting of the board, and Value gives it.
 | Platform module | `litex_boards.platforms.kosagi_netv2`                  |
 | Target module   | `litex_boards.targets.kosagi_netv2`                    |
 | Default clock   | `clk50` (50 MHz, pin J19)                              |
-| Programmer      | openFPGALoader (`libgpiod`, pins 27:22:4:17)           |
+| Programmer      | `create_programmer()`: OpenOCD with `openocd_netv2_rpi.cfg` (the default), or openFPGALoader with `digilent_hs2`. fpgas.online loads it its own way: [Programming](programming.md) |
 | Toolchain       | Vivado (proprietary) or openXC7 (open source)          |
