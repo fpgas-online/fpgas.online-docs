@@ -72,9 +72,9 @@ card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/
 ## Check
 
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
-STAT register printed under it says why. Then watch the card's LEDs on the page's camera. The ready design is the one that
-a converted card already runs from its flash, so after that load the LEDs look as they did before:
-`done 1` and the `10ee:7021` of step 6 are the proof.
+STAT register printed under it says why. The page's camera cannot show the load: the ready design is the one that a
+converted card already runs from its flash, the lit LEDs in the picture look as they did before, and the picture does
+not show which card it is. `done 1` and the `10ee:7021` of step 6 are the proof.
 
 ## If it fails
 

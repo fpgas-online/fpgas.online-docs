@@ -79,10 +79,10 @@ A CLE-215+ on the SQRL factory firmware or the vendor XDMA image first needs the
 CLE-101 in a Raspberry Pi 5 that does not bring PCIe up ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)). Which
 bitstreams to use, and which prebuilt ones not to, is under [Images](design.md#images).
 
-## The tools: openFPGALoader, OpenOCD and spi_flash.py
+## The tools: openFPGALoader and spi_flash.py
 
 openFPGALoader bit-bangs JTAG through libgpiod at about 100 kB/s. On a CLE-215+ on a Raspberry Pi 5 at welland, 21 December 2026, the 2.3 MB fpgas.online SoC
-took 22.6 s and the 9.7 MB pin-ID design 1 min 31.7 s. OpenOCD loads the 2.3 MB SoC over the same wiring in about 24 s. The loads on these pages go to SRAM only, which is what makes them safe to
+took 22.6 s and the 9.7 MB pin-ID design 1 min 31.7 s. These pages give no OpenOCD load. The loads on these pages go to SRAM only, which is what makes them safe to
 experiment with.
 
 `spi_flash.py` is standard-library Python over BAR0 and needs no kernel module. On the same card and day it read the
@@ -95,6 +95,6 @@ be in place first.
 
 | Method                          | Speed                                            | Persistent | Requires                                                     |
 |---------------------------------|--------------------------------------------------|------------|--------------------------------------------------------------|
-| GPIO JTAG to SRAM               | 22.6 s (openFPGALoader, 2.3 MB); 24 s (OpenOCD, 2.3 MB) | No    | the P1 JTAG wiring, with the PCIe endpoint detached first    |
+| GPIO JTAG to SRAM               | 22.6 s (openFPGALoader, 2.3 MB)                  | No    | the P1 JTAG wiring, with the PCIe endpoint detached first    |
 | PCIe to SPI flash, `spi_flash.py` | 53 s to read 32 MiB; 17.9 s to write the 2.3 MB operational image | Yes      | the fpgas.online Acorn design running, from flash or loaded into SRAM over JTAG |
 | PCIe to SPI flash, `litepcie_util` | waits for its run: [test-designs issue #220](https://github.com/fpgas-online/fpgas.online-test-designs/issues/220) | Yes | a LiteX PCIe design and the `litepcie` kernel module |

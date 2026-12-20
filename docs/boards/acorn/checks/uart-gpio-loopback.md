@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with an Acorn on a Raspberry Pi 5 who wants to test its serial pair
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to run the Acorn UART and GPIO loopback on a Raspberry Pi 5
@@ -30,7 +30,15 @@ This procedure was run on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December
 
 ## Steps
 
-1. On the Pi, stop and mask the getty on the FPGA's serial port; the port is free for the test.
+1. On the Pi, check that no getty holds the FPGA's serial port. On the fpgas.online root it is off already: the two
+   lines print `disabled` and `inactive`.
+
+   ```console
+   $ systemctl is-enabled serial-getty@ttyAMA0
+   $ systemctl is-active serial-getty@ttyAMA0
+   ```
+
+   Only if the second line prints `active`, stop and mask it:
 
    ```console
    $ sudo systemctl stop serial-getty@ttyAMA0
@@ -67,12 +75,12 @@ This procedure was run on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December
    $ timeout 3 cat /dev/ttyAMA0 | od -An -tx1
    ```
 
-7. On a Pi that boots from its own card, run `sudo systemctl unmask serial-getty@ttyAMA0` first. Then take the card's power away.
+7. If you masked the getty in step 1 on a Pi that boots from its own card, run `sudo systemctl unmask serial-getty@ttyAMA0` first. Then take the card's power away.
 
    ```{include} ../inc/power-cycle.inc
    ```
 
-   The card loads its flash images again, and `lspci -nn -s 0001:01:00.0` lists it. A netbooted Pi's root is thrown away at every reboot ([Netboot and the NFS root](../../../setup/netboot.md)). On a netbooted Pi, step 1's mask, the `gpiochip0` link and the port settings go with it.
+   The card loads its flash images again, and `lspci -nn -s 0001:01:00.0` lists it. A netbooted Pi's root is thrown away at every reboot ([Netboot and the NFS root](../../../setup/netboot.md)). On a netbooted Pi, a mask from step 1, the `gpiochip0` link and the port settings go with it.
 
 ## Check
 
@@ -85,7 +93,7 @@ Two items below send you to the pin-ID design. Read its hazard first:
 ```{include} ../inc/gpio-contention.inc
 ```
 
-- **Step 5 and step 6 both print nothing:** K2 or GPIO15 is not connected, serial-getty holds the port, or the baud is wrong. Check that step 1 ran and step 5 set 115200. Then run pin ID and check that GPIO15 reads `K2`.
+- **Step 5 and step 6 both print nothing:** K2 or GPIO15 is not connected, serial-getty holds the port, or the baud is wrong. Check step 1 again, and that step 5 set 115200. Then run pin ID and check that GPIO15 reads `K2`.
 - **Step 6 prints no more bytes than step 5:** nothing reached J2. J2 or GPIO14 is not connected, or K2 and J2 are not crossed over. Run pin ID and check that GPIO14 reads `J2`, then give GPIO14 back with `pinctrl set 14 a4` and run again from step 4.
 - **After any failure:** step 7 puts the card and the Pi back.
 - **The Pi reboots when the design loads:** the kernel console is on the FPGA's serial port; fix it as in [How to set up a Raspberry Pi 5 for an Acorn](../setup/rpi-5/set-up-pi.md).
