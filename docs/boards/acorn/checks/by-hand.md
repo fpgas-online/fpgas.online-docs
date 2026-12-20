@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone who wants to run one test of an Acorn by hand
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Acorn tests by hand

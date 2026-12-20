@@ -58,7 +58,12 @@ On a CLE-101 do steps 2 and 3 only. The load of step 4 takes that card off the P
 The IDCODE from step 3 tells the chip: `0x3636093` for an XC7A200T (CLE-215+, CLE-215, NiteFury) and `0x3631093` for an XC7A100T (CLE-101, LiteFury).
 
 ```text
-idcode 0x3636093 (XC7A200T)
+index 0:
+	idcode 0x3636093
+	manufacturer xilinx
+	family artix a7 200t
+	model  xc7a200
+	irlength 6
 ```
 
 A load over JTAG lands in SRAM and works on every variant. An SRAM load is lost at power-off, and the FPGA then loads its flash again. A reboot of the Pi may not cut the card's power. Never pass `--write-flash` here: [How to install the fpgas.online images on an Acorn](../setup/install-images.md) writes the flash.
