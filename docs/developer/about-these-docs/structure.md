@@ -22,7 +22,7 @@ of contents.
 |---|---|---|
 | User documentation | a visitor to a site, with no hardware | using a board from the website |
 | Admin documentation | someone who runs a site, with a bench | how the system works, its upkeep, setting up sites and devices |
-| Developer documentation | someone with a checkout | the API; how each part is tested; where to make which kind of change; the packages used and how; changing these docs |
+| Developer documentation | someone with a checkout | how to contribute; the repositories; how a board is identified; the browser tests; changing these docs; printing pages |
 | Resources | anyone looking something up | pinouts, pin numbering, other reference |
 
 A page goes where its reader is. A guide that sets a device up goes under Admin documentation. A page that a
@@ -51,7 +51,7 @@ link each other.
 | Explanation | one thing understood | prose under a noun title, no numbered steps |
 
 One more kind of page holds the others together. A landing page is one line for each destination and nothing
-else. Its front matter says `landing`, and only an index page uses it.
+else. Its front matter says `landing`. Most landing pages are index pages; a page that only lists the pages under one heading, such as `admin/gateways.md`, is one too.
 
 ## The sidebar
 
