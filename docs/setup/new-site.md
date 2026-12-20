@@ -94,7 +94,7 @@ Each row is a Pi model. Boards names the boards that the project [runs on it](pi
 
 The network jack takes power only through a HAT, and a HAT is made for certain models:
 
-- **Pi 3B+ and Pi 4:** [Raspberry Pi's PoE+ HAT](https://www.raspberrypi.com/products/poe-plus-hat/) fits both. It is an 802.3at HAT. An Arty A7 takes [up to 5 W](../boards/arty-a7/setup/connect.md#power) through its Pi, so choose an 802.3at HAT for it, and an 802.3at port.
+- **Pi 3B+ and Pi 4:** [Raspberry Pi's PoE+ HAT](https://www.raspberrypi.com/products/poe-plus-hat/) fits both. It is an 802.3at HAT. An Arty A7 takes [up to 1 A](../boards/arty-a7/setup/connect.md#power) from its Pi's USB, so choose an 802.3at HAT for it, and an 802.3at port.
 - **Pi 5 with an Acorn:** the [Waveshare PoE M.2 HAT+ (B)](https://www.waveshare.com/poe-m.2-hat-plus-b.htm) has the PoE and the M.2 slot for the card. The [Acorn cable guide](../boards/acorn/setup/rpi-5/index.md) is written for it.
 
 **Some boards need the header too.** A NeTV2, a Fomu EVT and a [PMOD HAT](../boards/pmod/rpi-hat.md) sit on the same 40 pins as the PoE HAT. Choose one of two ways:
@@ -131,5 +131,4 @@ No guide takes you from these parts to a running site: [docs issue #128](https:/
 - [infra issue #361](https://github.com/fpgas-online/fpgas.online-infra/issues/361): if a certificate cannot be issued, the first run stops before any Pi can start.
 - [infra issue #362](https://github.com/fpgas-online/fpgas.online-infra/issues/362): the Pis' address range and the DNS server `8.8.8.8` look like settings, but are fixed.
 - [infra issue #363](https://github.com/fpgas-online/fpgas.online-infra/issues/363): no automatic test builds a site that is not the project's own.
-- [site issue #219](https://github.com/fpgas-online/fpgas.online-site/issues/219): some web pages say that the boards are at Welland and give the project's contact addresses.
 - [poe issue #36](https://github.com/fpgas-online/fpgas.online-poe/issues/36): the switch tool accepts a settings file that gives one port two jobs.

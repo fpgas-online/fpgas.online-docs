@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone looking up a pinout, a standard or an outside document
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Resources
