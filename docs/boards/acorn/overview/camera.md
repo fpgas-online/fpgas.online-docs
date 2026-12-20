@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone mounting a camera over an Acorn
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # The camera over an Acorn

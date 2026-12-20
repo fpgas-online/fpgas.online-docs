@@ -44,7 +44,7 @@ not on the site.
 
 On a [Raspberry Pi 5 with an M.2 HAT](../setup/rpi-5/wiring.md) the full 40-pin header is available:
 
-- P2 goes to header pins 5-10 and P1 to header pins 19-26.
+- P2 goes to header pins 5-10 and P1 to header pins 19-25.
 - JTAG has its own pins, `10:9:11:8` in the order TDI:TDO:TCK:TMS.
 - The serial pair is on GPIO14/15, and both spare balls (J5, H5) are wired.
 - libgpiod opens `gpiochip0`, so on a Pi 5 `/dev/gpiochip0` must be the header's chip, the RP1's. Its number varies from 11 to 15: `gpiochip15` under kernel 6.12.

@@ -29,9 +29,9 @@ Each list gives one link per document, with a description of what it holds.
 
 - A PCIe Gen2 x4 endpoint with DMA.
 - A DDR3 SDRAM controller (LiteDRAM).
-- SPI flash access (LiteSPI).
+- SPI flash access (`S7SPIFlash`).
 - ICAP for warm-boot and multiboot.
-- Optional Ethernet through a PCIe bridge.
+- Optional SATA, through a PCIe-to-SATA adapter (`with_sata`).
 
 ## The card and its documents
 
