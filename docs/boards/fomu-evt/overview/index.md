@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone who wants to know what a Fomu EVT is before using one
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Fomu EVT overview

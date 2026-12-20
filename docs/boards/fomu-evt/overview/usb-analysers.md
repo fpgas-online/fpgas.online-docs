@@ -15,7 +15,6 @@ An analyser sits inline between the Fomu and the Pi's USB port. The Fomu's nativ
 
 The [OpenVizsla](https://github.com/openvizsla/ov_ftdi) is an open-source USB protocol analyser. It captures USB traffic between the Fomu and the Raspberry Pi host. The captures serve debugging and test verification.
 
-(cythion-with-luna)=
 ## Cynthion with LUNA
 
 The [Cynthion](https://greatscottgadgets.com/cynthion/), from Great Scott Gadgets, is a USB multitool that runs the [LUNA](https://github.com/greatscottgadgets/luna) USB framework. It provides USB protocol analysis and traffic capture. It can also act as a USB host or device for testing. It is connected inline between the Fomu and the Raspberry Pi host.

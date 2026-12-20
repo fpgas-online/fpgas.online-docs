@@ -18,7 +18,7 @@ review: 2026-11-10
 ## LiteX and scripts
 
 - [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py): the names LiteX designs use for the board's pins. [Fomu EVT specifications](specifications.md) says where EVT2 differs.
-- [Hardware verification script](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify_hardware.py): `verify_hardware.py` in the test-designs repository, which drives programming.
+- [Hardware verification script](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify_hardware.py): `verify_hardware.py` in the test-designs repository, a developer's script. The check that runs on a site's Pi is `fpgas-online-verify` (its `boards/fomu.py`).
 
 ## On this site
 

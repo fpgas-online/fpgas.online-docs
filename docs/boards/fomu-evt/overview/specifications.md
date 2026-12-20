@@ -172,7 +172,7 @@ Each row gives a property of the LiteX support for the board and its value. The 
 | Property        | Value                                             |
 | --------------- | ------------------------------------------------- |
 | Platform module | `litex_boards.platforms.kosagi_fomu_evt`          |
-| Target module   | `litex_boards.targets.kosagi_fomu`                |
+| Target module   | none for the EVT: `litex_boards.targets.kosagi_fomu` builds for the PVT platform |
 | Default clock   | `clk48` (48 MHz, pin 44)                          |
 | Programmer      | IceStorm (`iceprog`)                              |
 | Toolchain       | Yosys + nextpnr-ice40 (open source, IceStorm flow) |
