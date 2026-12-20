@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with an Acorn on a Raspberry Pi 5 who wants to read its wires
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to run the pin ID test on an Acorn on a Raspberry Pi 5
@@ -11,7 +11,7 @@ review: 2026-11-10
 
 The boot check names a wrong wire on the fpgas.online design: [How to run the Acorn check on a Raspberry Pi 5](rpi-5.md). This page reads each ball's own name instead. It needs that design in the card's flash, because step 7 checks for `10ee:7021`. On a Compute Blade the load differs: [How to run the pin ID test on an Acorn on a Compute Blade](pin-id-compute-blade.md).
 
-This procedure is waiting for its run: [test-designs issue #229](https://github.com/fpgas-online/fpgas.online-test-designs/issues/229).
+This procedure was run on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December 2026, and passed ([test-designs issue #229](https://github.com/fpgas-online/fpgas.online-test-designs/issues/229)).
 
 ```{include} ../inc/gpio-contention.inc
 ```
@@ -33,7 +33,7 @@ This procedure is waiting for its run: [test-designs issue #229](https://github.
   ```
 
 - A checkout of [fpgas.online-test-designs](https://github.com/fpgas-online/fpgas.online-test-designs) on the Pi, for the pin-ID host scanner `designs/pmod-pin-id/host/identify_pmod_pins.py` and `designs/acorn-pcie/host/pcie_match_mps.py`. The steps run from the checkout's top directory.
-- `openFPGALoader` with the `libgpiod` cable. The scanner also needs `python3-libgpiod`, which no Acorn package brings: `sudo apt install python3-libgpiod`.
+- `openFPGALoader` with the `libgpiod` cable. The scanner also needs `python3-libgpiod`. `dpkg -l python3-libgpiod` shows whether it is installed; if not, `sudo apt install python3-libgpiod`.
 
 ## Steps
 
@@ -71,7 +71,7 @@ This procedure is waiting for its run: [test-designs issue #229](https://github.
    $ for p in 3 4 14; do sudo pinctrl set $p ip; done
    ```
 
-4. On the Pi, load the pin-ID design; each ball then transmits its own name at 1200 baud.
+4. On the Pi, load the pin-ID design; each ball then transmits its own name at 1200 baud. The load takes a minute and a half: the 9.7 MB design of a CLE-215+ took 1 min 31.7 s, on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December 2026.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 "$PINID"
@@ -82,6 +82,8 @@ This procedure is waiting for its run: [test-designs issue #229](https://github.
    ```console
    $ sudo python3 designs/pmod-pin-id/host/identify_pmod_pins.py --board acorn
    ```
+
+   The scanner first unloads the `spidev` and `spi_bcm2835` modules, and prints `Unloaded kernel modules: spidev, spi_bcm2835`. The scanner itself does not load them again.
 
    The scanner decodes every pin in software, from edge timestamps, so no pin needs a UART. Its options are on
    [Pin-id scanner options](../../pin-id/scanner-options.md).

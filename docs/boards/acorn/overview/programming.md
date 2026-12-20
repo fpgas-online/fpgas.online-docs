@@ -81,12 +81,12 @@ bitstreams to use, and which prebuilt ones not to, is under [Images](design.md#i
 
 ## The tools: openFPGALoader, OpenOCD and spi_flash.py
 
-openFPGALoader bit-bangs JTAG through libgpiod; a full XC7A200T bitstream of 1.6 MB takes about 16 s. OpenOCD loads the
-2.3 MB fpgas.online SoC over the same wiring in about 24 s. The loads on these pages go to SRAM only, which is what makes them safe to
+openFPGALoader bit-bangs JTAG through libgpiod at about 100 kB/s. On a CLE-215+ on a Raspberry Pi 5 at welland, 21 December 2026, the 2.3 MB fpgas.online SoC
+took 22.6 s and the 9.7 MB pin-ID design 1 min 31.7 s. OpenOCD loads the 2.3 MB SoC over the same wiring in about 24 s. The loads on these pages go to SRAM only, which is what makes them safe to
 experiment with.
 
-`spi_flash.py` is standard-library Python over BAR0 and needs no kernel module. It reads the 32 MiB flash in 58 s and
-erases, writes and verifies a 4 MiB slot in about 20 s.
+`spi_flash.py` is standard-library Python over BAR0 and needs no kernel module. On the same card and day it read the
+32 MiB flash in 53 s and in 54 s, and wrote and verified the 2.3 MB operational image in 17.9 s.
 
 ## The paths compared
 
@@ -95,6 +95,6 @@ be in place first.
 
 | Method                          | Speed                                            | Persistent | Requires                                                     |
 |---------------------------------|--------------------------------------------------|------------|--------------------------------------------------------------|
-| GPIO JTAG to SRAM               | 16 s (openFPGALoader, 1.6 MB); 24 s (OpenOCD, 2.3 MB) | No    | the P1 JTAG wiring, with the PCIe endpoint detached first    |
-| PCIe to SPI flash, `spi_flash.py` | 58 s to read 32 MiB; about 20 s for a 4 MiB slot | Yes      | the fpgas.online Acorn design running, from flash or loaded into SRAM over JTAG |
+| GPIO JTAG to SRAM               | 22.6 s (openFPGALoader, 2.3 MB); 24 s (OpenOCD, 2.3 MB) | No    | the P1 JTAG wiring, with the PCIe endpoint detached first    |
+| PCIe to SPI flash, `spi_flash.py` | 53 s to read 32 MiB; 17.9 s to write the 2.3 MB operational image | Yes      | the fpgas.online Acorn design running, from flash or loaded into SRAM over JTAG |
 | PCIe to SPI flash, `litepcie_util` | waits for its run: [test-designs issue #220](https://github.com/fpgas-online/fpgas.online-test-designs/issues/220) | Yes | a LiteX PCIe design and the `litepcie` kernel module |
