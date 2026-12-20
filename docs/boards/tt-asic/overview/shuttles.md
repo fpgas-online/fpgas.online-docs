@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # Tiny Tapeout shuttles and their demo boards
 
-This page lists the Tiny Tapeout shuttles. Each has its silicon process, the controller on its demo board, and the firmware that
+This page lists the Tiny Tapeout shuttles from TT02 to TTGF0p3, leaving out the Open Frame, CAD and IHP shuttles. Every shuttle, the 2026 ones included, is in Tiny Tapeout's [shuttle index](https://github.com/TinyTapeout/tinytapeout-index). Each row has its silicon process, the controller on its demo board, and the firmware that
 controller can run. It does not say which boards are connected: that is on
 [tinytapeout.fpgas.online](https://tinytapeout.fpgas.online).
 

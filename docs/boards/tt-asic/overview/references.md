@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone who wants the documents behind the Tiny Tapeout chip demo board pages
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Tiny Tapeout chip demo board references
@@ -14,6 +14,7 @@ It repeats none of their content.
 
 - [Tiny Tapeout pinout recommendations](https://tinytapeout.com/specs/pinouts/): how a design's pins are laid out.
 - [Tiny Tapeout PCB specifications](https://tinytapeout.com/specs/pcb/): the demo board's connectors and signals, for the TT04 to TT08 boards.
+- [Tiny Tapeout ETR demo board specification](https://tinytapeout.com/specs/pcb-etr/): the same for the v3 demo board, TT09 and later.
 - [Tiny Tapeout demo PCB design](https://github.com/TinyTapeout/tt-demo-pcb): the demo board's hardware repository.
 - [Tiny Tapeout MicroPython SDK](https://github.com/TinyTapeout/tt-micropython-firmware): the demo board firmware.
 - [`fpgas-tt`](https://github.com/fpgas-online/fpgas.online-tt): the Pi-side bridge daemon.
