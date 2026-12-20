@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2027-06-20
+review: 2026-11-10
 ---
 
 # A Fomu EVT on fpgas.online
