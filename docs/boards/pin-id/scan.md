@@ -14,6 +14,7 @@ review: 2026-11-10
 - An Arty A7 cabled to the Raspberry Pi's [PMOD HAT](../pmod/rpi-hat.md) with the three ribbon cables.
 - A checkout of the [test-designs repository](https://github.com/fpgas-online/fpgas.online-test-designs) with the `designs/pmod-pin-id` directory.
 - `uv` on both machines: the design's `make` targets run Python through `uv run`.
+- The `python3-libgpiod` package on the Raspberry Pi: the scanner needs its `gpiod` module.
 - A machine that builds the bitstream and has the Arty's USB cable, for steps 1 and 2. The scanner of step 3 runs on the Raspberry Pi, from the same directory of a checkout there.
 
 ## Steps
@@ -74,13 +75,11 @@ Each row is a line the scanner prints for one GPIO.
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| `GPIO7 (HAT JB pin 07) -> (garbled: '????a????a')` | Python timing jitter missed bit boundaries | Run the scan again |
-| `GPIO7 (HAT JB pin 07) -> (garbled: '????a????a')` | Two FPGA outputs drive one GPIO, as on the HAT's shared SPI pins JA2-4 and JB2-4 | None on this page: pins 2-4 of JA cannot be verified independently while JB is also connected |
-| `GPIO7 (HAT JB pin 07) -> (garbled: '????a????a')` | A kernel driver (SPI, I2C, UART) is driving the GPIO | Run without `--no-unload`, so the scanner unloads the SPI modules |
-| `GPIO0 (HAT JB pin 09) -> (no signal)` | The GPIO routes to no FPGA pin, as GPIO0 and GPIO1 (the HAT's I2C EEPROM) | None: they always show no signal |
-| `GPIO0 (HAT JB pin 09) -> (no signal)` | A pull-up overrides the FPGA's drive (not expected with LVCMOS33 at 3.3V) | None known |
-| `GPIO0 (HAT JB pin 09) -> (no signal)` | The PMOD cable for this port is not plugged in | Plug the cable into this port |
-| `GPIO0 (HAT JB pin 09) -> (no signal)` | A different GPIO chip on a Raspberry Pi 5 (`pinctrl-rp1`, not `pinctrl-bcm2711`) | None: the scanner detects the chip itself |
+| `GPIO10 (HAT JB pin 02) -> (garbled: '????a????a')` | Two FPGA outputs drive one GPIO, as on the HAT's shared SPI pins JA2-4 and JB2-4 | None on this page: pins 2-4 of JA cannot be verified independently while JB is also connected |
+| `GPIO10 (HAT JB pin 02) -> (garbled: '????a????a')` | A kernel driver (SPI, I2C, UART) is driving the GPIO | Run without `--no-unload`, so the scanner unloads the SPI modules |
+| `GPIO3 (HAT JB pin 09) -> (no signal)` | The GPIO routes to no FPGA pin. GPIO0 and GPIO1 (the HAT's I2C EEPROM) show this when `--gpios` names them; the default scan leaves them out | None: they always show no signal |
+| `GPIO3 (HAT JB pin 09) -> (no signal)` | The PMOD cable for this port is not plugged in | Plug the cable into this port |
+| `GPIO3 (HAT JB pin 09) -> (no signal)` | A different GPIO chip on a Raspberry Pi 5 (`pinctrl-rp1`, not `pinctrl-bcm2711`) | None: the scanner detects the chip itself |
 
 A garbled line means start bits arrived but the UART frames did not decode cleanly. A "no signal" line means the GPIO stayed high (idle).
 

@@ -34,7 +34,7 @@ FPGA Pin E15 ──── transmits "E15\r\n" at 1200 baud ────> RPi GPI
 
 Three properties of 1200 baud decide it.
 
-- **Reliable with software bit-banging**: at 1200 baud each bit is about 833 us, which Python on a Raspberry Pi samples without real-time scheduling.
+- **Slow enough to read from Linux**: at 1200 baud each bit is about 833 us, and the scanner takes the time of each edge from the kernel (`gpiod` edge events), so Python's scheduling does not matter.
 - **Trivial FPGA divider**: a 100 MHz clock divides to 1200 baud with 83,333 cycles per bit (0.0004% error). A 12 MHz iCE40 clock gives 10,000 cycles per bit.
 - **No hardware UART needed on the host**: the Raspberry Pi scanner reads GPIO values directly with `gpiod`. It needs no serial port, no kernel driver and no device tree overlay.
 
@@ -80,15 +80,15 @@ The pin names come directly from the platform definition, with no hardcoding and
 
 ### Host scanner
 
-The [pin-id host scanner](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/pmod-pin-id/host/identify_pmod_pins.py) is a Python script that runs on the Raspberry Pi. For each GPIO pin it sets the line as input using `gpiod` (v1.6+ or v2.x). It waits for the line to go HIGH (idle). It detects the HIGH-to-LOW transition, which is the UART start bit. It then samples 8 data bits at the centre of each bit period and repeats for multiple frames to build a label string.
+The [pin-id host scanner](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/pmod-pin-id/host/identify_pmod_pins.py) is a Python script that runs on the Raspberry Pi. For each GPIO pin it sets the line as input using `gpiod` (v1.6+ or v2.x). It records the line's edges, each with the kernel's timestamp, for 0.25 s, which is at least five repeats of the label, and decodes the UART frames from those edges.
 
-The scanner tries 10 frames per GPIO and uses majority voting. It validates the decoded label against the expected format and reports the mapping. A label is accepted only if it matches `^[A-Z][A-Za-z0-9]{1,3}$`, which FPGA pin names such as `G13` and `V14` do.
+The most common valid label among the repeats wins, and the scanner reports the mapping. A label is accepted only if it matches `^(?:[A-Z][A-Za-z0-9]{1,3}|[1-9][0-9]?)$`: an FPGA ball name such as `G13` or `V14`, or an iCE40 package pin number, which the Tiny Tapeout FPGA and Fomu designs send.
 
 ## Cross-validation
 
 Two independent scans give high confidence in a mapping.
 
-- **PMOD name scan**: the gateware transmits connector pin names (`JA01`) instead of FPGA ball names. This tests the firmware's index-to-physical-pin mapping.
+- **PMOD name scan**: a hand edit of the gateware, which has no option for it, makes it transmit connector pin names (`JA01`) instead of FPGA ball names. This tests the firmware's index-to-physical-pin mapping.
 - **FPGA pin name scan**: the default mode, which reads pin names directly from the LiteX platform connector table.
 
 If both scans agree, with each GPIO mapping to the expected FPGA pin for its connector position, the mapping is verified. Any disagreement points to a bug in the connector table, a cable swap or a documentation error. This is how the [Arty A7 mapping](arty-a7/setup/wiring.md#pmod-cables) was verified. Of 21 unique GPIOs, 17 decoded correctly in both scans, and the 4 that garbled in one scan were confirmed via the other.
