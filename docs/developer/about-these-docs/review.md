@@ -32,7 +32,7 @@ reader will see. Markup alone is not enough, because a wrong highlight cannot be
 
 The first pass uses the page. The reviewer follows it as the reader named in its front matter and returns one
 row for each step. Each row answers three questions. Could I do it from the picture and one line? What did I
-guess, and what did I look for and not find?
+guess? What did I look for and not find?
 
 The second pass audits the page. Before judging a figure, the reviewer says what it shows. The reviewer then
 marks each hardware statement as measured, as taken from the vendor's document, or as without a source.

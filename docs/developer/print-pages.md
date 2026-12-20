@@ -39,7 +39,7 @@ bench. The pages come from the live site, so to change the print you [change the
   commit and a page number.
 - The links in a chapter are numbered, with their addresses at its end.
 - A wide drawing is small in the text, and once at full size on a landscape sheet at the end of its chapter. The line
-  under the small one names that sheet. Wide is 1200 pixels, or 2400 for a PNG.
+  under the small one names that sheet. Wide is 1200 pixels for an SVG, or for a picture linked to an SVG that wide, and 2400 for any other picture.
 
 ## If it fails
 
