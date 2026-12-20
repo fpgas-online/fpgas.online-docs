@@ -83,7 +83,7 @@ This procedure was run on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December
    $ sudo python3 designs/pmod-pin-id/host/identify_pmod_pins.py --board acorn
    ```
 
-   The scanner first unloads the `spidev` and `spi_bcm2835` modules, and prints `Unloaded kernel modules: spidev, spi_bcm2835`. It does not load them again.
+   The scanner first unloads the `spidev` and `spi_bcm2835` modules, and prints `Unloaded kernel modules: spidev, spi_bcm2835`. The scanner itself does not load them again.
 
    The scanner decodes every pin in software, from edge timestamps, so no pin needs a UART. Its options are on
    [Pin-id scanner options](../../pin-id/scanner-options.md).
