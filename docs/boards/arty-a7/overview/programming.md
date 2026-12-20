@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone who wants to know how a design reaches an Arty A7 on fpgas.online
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Programming an Arty A7
