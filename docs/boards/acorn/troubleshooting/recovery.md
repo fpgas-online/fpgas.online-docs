@@ -21,7 +21,7 @@ This procedure is waiting for its run: [test-designs issue #228](https://github.
 
 ## What you need
 
-- JTAG wired and answering `--detect` on the Pi (step 1). A card whose JTAG does not answer cannot be rescued, and its golden slot must not be written. The cards known not to answer: [test-designs issue #209](https://github.com/fpgas-online/fpgas.online-test-designs/issues/209) and [test-designs issue #214](https://github.com/fpgas-online/fpgas.online-test-designs/issues/214).
+- JTAG wired and answering `--detect` on the Pi (step 1). A card whose JTAG does not answer cannot be rescued, and its golden slot must not be written. The cards known not to answer: [test-designs issue #214](https://github.com/fpgas-online/fpgas.online-test-designs/issues/214).
 - The JTAG wiring left connected on every deployed board. Without JTAG a bad golden image bricks the board until JTAG is reconnected.
 - `openFPGALoader` with the `libgpiod` cable, and the flash tool `fpgas-acorn-flash` from [How to install the Acorn packages](../setup/packages.md).
 - The package `fpgas-online-acorn-bitstreams`. It puts three files for a CLE-215+ in `/usr/share/fpgas-online/acorn-pcie/images/`: the operational design as a `.bit` for SRAM, and the golden and operational flash images.

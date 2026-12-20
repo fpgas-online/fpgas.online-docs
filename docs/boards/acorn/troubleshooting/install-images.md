@@ -30,7 +30,7 @@ Nothing has been written, so stopping is safe. A cut of the power, as in step 7,
 
 | What you see | Likely cause | What to do |
 |---|---|---|
-| `factory.bin: FAILED` | `SAVED` is not the checksum of the file on the Pi | Nothing was written. Compare the two checksums again |
+| `/home/pi/factory.bin: FAILED` (with your own home directory) | `SAVED` is not the checksum of the file on the Pi | Nothing was written. Compare the two checksums again |
 | `the flash's QUAD bit is clear` | The images load four bits at a time, and the tool cannot set that bit | Nothing was written. Stop, and say so in [an issue](https://github.com/fpgas-online/fpgas.online-test-designs/issues) |
 | The ssh connection ended | The write goes on inside `tmux` | Log in again and run `tmux attach -t acorn`. If you did not use `tmux`, the write may have stopped half way: run the whole of step 6 again |
 | A write or a `verify` ends in `RESULT: FAIL` | The slot does not hold the image | Run the whole of step 6 again. The design of step 3 is still running |
