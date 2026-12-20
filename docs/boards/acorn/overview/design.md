@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone asking what the fpgas.online Acorn design is
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # The fpgas.online Acorn design

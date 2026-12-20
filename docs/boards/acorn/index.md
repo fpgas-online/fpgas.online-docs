@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone with an Acorn-family card, or about to set one up
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # SQRL Acorn and LiteFury
