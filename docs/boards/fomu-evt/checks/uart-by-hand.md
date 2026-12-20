@@ -35,7 +35,7 @@ The test loads a design that sends back what it receives, and talks to it on `/d
    $ sudo fpgas-fomu-debug reset
    ```
 
-3. Within 3 minutes, run the test. The tool stops a login on the port by itself.
+3. Run the test straight after step 2. The tool stops a login on the port by itself.
 
    ```console
    $ sudo fpgas-fomu-debug test uart

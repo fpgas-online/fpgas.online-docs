@@ -60,7 +60,7 @@ These statements are read from the EVT2 board layout, which the drawing above is
 ## Check
 
 - With the Pi on, the Fomu's red LED **Pwr** is lit.
-- On the Pi, `lsusb` lists `1209:5bf0`, the Fomu's bootloader, for about 3 minutes after the power came on. After that the Fomu starts the design in its flash, which leaves the list if it has no USB.
+- On the Pi, `lsusb` lists `1209:5bf0`, the Fomu's bootloader, after the power came on. It stays listed until a load, unless the user image's header tells the bootloader to start that image ([why](../overview/programming.md#the-bootloaders-window)). A design with no USB then leaves the list.
 - On the Pi, `pinctrl get 17` shows `hi`. The pin is the FPGA's CDONE, high once it has loaded a design.
 
 ## If it fails
@@ -68,7 +68,7 @@ These statements are read from the EVT2 board layout, which the drawing above is
 | What you see | Likely cause | Fix |
 |---|---|---|
 | **Pwr** stays dark | The socket is not seated on the header | Switch the Pi off at once, and do steps 1 to 3 again |
-| `lsusb` does not list `1209:5bf0`, and **Pwr** is lit | More than 3 minutes have passed, or the USB contacts do not touch | Press **Reset** and run `lsusb` again. If it is still missing, switch the Pi off and do step 4 again |
+| `lsusb` does not list `1209:5bf0`, and **Pwr** is lit | The user image's header told the bootloader to start it, or the USB contacts do not touch | Press **Reset** and run `lsusb` again. If it is still missing, switch the Pi off and do step 4 again |
 | `pinctrl get 17` shows `lo` | The socket is not seated, or the FPGA found no design in its flash | Switch the Pi off and do steps 1 to 3 again. If it stays `lo`, the flash has no bootloader: a Fomu needs [foboot](https://github.com/im-tomu/foboot) in it |
 
 ## Next

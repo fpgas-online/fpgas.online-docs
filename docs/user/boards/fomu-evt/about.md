@@ -32,7 +32,7 @@ A Fomu's page is the page every board has: a terminal, an upload, the camera and
 
 A visitor cannot load a design into the Fomu today. The page's upload only puts a file on the host.
 
-The way in is the Fomu's DFU bootloader, which waits about 3 minutes after each reset of the Fomu. A check that
+The way in is the Fomu's DFU bootloader, which waits for a load after each reset of the Fomu, unless the user image's header sets a timeout. A check that
 passes starts it again as its last step. A visitor's load after that step has not been tried
 ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135),
 [docs issue #203](https://github.com/fpgas-online/fpgas.online-docs/issues/203)).
@@ -42,11 +42,10 @@ designs. The next load replaces it, and the bootloader itself is untouched.
 
 ## The design running now
 
-A check that passes ends by resetting the Fomu into its bootloader, which is on USB as `1209:5bf0`. About 3 minutes later
-the bootloader starts the design in the user image, which is the last test design that the check loaded. That design
-has no USB core, so the Fomu is off USB from then on. This is expected, not a fault. As it starts, the design prints the ID of its flash
-chip over two pins of the Pi's header, which the Pi opens as `/dev/serial0`. After that it is silent
-([Programming a Fomu EVT](../../../boards/fomu-evt/overview/programming.md)).
+A check that passes ends by resetting the Fomu into its bootloader, which is on USB as `1209:5bf0`. The user image is
+the last test design that the check loaded. The bootloader starts it only if its header asks for that
+([Programming a Fomu EVT](../../../boards/fomu-evt/overview/programming.md)). For the image the check leaves, it
+did not: after the boot check of 18 December 2026, the Fomu EVT at welland stayed in its bootloader, on USB as `1209:5bf0`, from 10:04 that day to at least 07:40 on 21 December ([docs issue #326](https://github.com/fpgas-online/fpgas.online-docs/issues/326)).
 
 ## Designs on the host
 
