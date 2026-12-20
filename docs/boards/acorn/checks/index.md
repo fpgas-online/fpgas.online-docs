@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone with an Acorn on its host who wants to know that it works
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Acorn checks
