@@ -45,4 +45,4 @@ On a Raspberry Pi 5, a `p2-uart` test needs the header's serial port on (`/dev/t
 
 The check runs these tests alone as `sudo fpgas-acorn-verify --test pcie-bar0 --test p2-uart --test scratch`, on either carrier: [on a Raspberry Pi 5](rpi-5.md), [on a Compute Blade](compute-blade.md). On a Compute Blade the P2 tests need a boot with the header's serial port on ([why](jtag-and-the-pcie-endpoint.md#why-a-blade-needs-its-serial-port-off-for-jtag)).
 
-More: the design's own document is in fpgas.online-test-designs: [`designs/acorn-pcie`](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/acorn-pcie).
+More: the design's source is [`designs/acorn-pcie`](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/acorn-pcie) in fpgas.online-test-designs, and its programming notes are [`docs/hardware/acorn-pcie-programming.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/hardware/acorn-pcie-programming.md).

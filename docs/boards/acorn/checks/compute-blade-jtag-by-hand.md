@@ -87,9 +87,15 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
 Step 4 prints the IDCODE of the chip. After step 5 the FPGA runs the design. The PCIe page confirms it by bringing the endpoint back.
 
 ```text
-idcode 0x3631093 (XC7A100T, an Acorn CLE-101 or LiteFury)
-idcode 0x3636093 (XC7A200T, a CLE-215+ or NiteFury)
+index 0:
+	idcode 0x3631093
+	manufacturer xilinx
+	family artix a7 100t
+	model  xc7a100
+	irlength 6
 ```
+
+That is an XC7A100T, an Acorn CLE-101 or LiteFury. On an XC7A200T, a CLE-215+ or NiteFury, the lines read `idcode 0x3636093`, `family artix a7 200t` and `model  xc7a200`.
 
 Never pass `--write-flash` here. An SRAM load is lost at power-off, and the FPGA then loads its flash again. A reboot of the blade may not cut the card's power.
 
