@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone who runs an fpgas.online site, or is about to
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Admin documentation

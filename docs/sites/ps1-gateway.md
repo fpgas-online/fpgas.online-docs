@@ -46,7 +46,7 @@ at once. The kernel command line mounts `nfsroot=10.21.0.1:/srv/nfs/rpi/trixie/r
 (`overlayroot=tmpfs`). Anything a host writes, `/home/pi` included, is gone after a reboot or a power cycle
 ([The NFS root is shared and read-only](../setup/netboot.md#the-nfs-root-is-shared-and-read-only)).
 
-pi16 and pi20 at ps1 ran a 32-bit Raspberry Pi OS userspace from it, on a `6.18.50+rpt` kernel
+pi16 at ps1 ran a 32-bit Raspberry Pi OS userspace from it, on a `6.18.50+rpt` kernel
 (read on 5 October 2026). What packages the root holds was not read. It did not come from
 fpgas.online-infra, whose playbook builds a bookworm root at `/srv/nfs/rpi/bookworm`
 (`dist: bookworm` in `inventory/group_vars/all/srv.yml`).

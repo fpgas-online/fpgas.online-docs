@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone putting a board on a Raspberry Pi, or a host on a site
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to set up sites and devices

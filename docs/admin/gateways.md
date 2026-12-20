@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone who runs a site and wants to know what its gateway is and serves
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # The gateways

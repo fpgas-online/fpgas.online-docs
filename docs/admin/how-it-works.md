@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone who runs a site and wants to know how its parts fit
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How the system works
