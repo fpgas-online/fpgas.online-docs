@@ -8,13 +8,13 @@ review: 2026-11-10
 # How to load a design onto a Fomu EVT from its board page
 
 **You have a Fomu EVT's page open on welland.fpgas.online and a `.bin` bitstream for it. You want the design to
-run**. The Fomu's bootloader waits for a load for about 3 minutes after the host starts. A reset or a reboot empties
-`/home/pi`, uploads included.
+run**. After the host starts, its boot check rewrites the Fomu's user image by DFU and leaves the bootloader waiting for a
+load. A reset or a reboot empties `/home/pi`, uploads included, and replaces a design you loaded.
 
 :::{admonition} Not possible today
 :class: warning
 
-The Fomu waits for a load only for a short time after a restart, and whether a visitor can use that time is open:
+Whether a visitor can load into the Fomu's bootloader after a restart is open:
 [A Fomu EVT on fpgas.online](about.md#loading-a-design-not-possible-today). These steps are for the day that it works.
 :::
 
@@ -32,7 +32,7 @@ The Fomu waits for a load only for a short time after a restart, and whether a v
    $ lsusb
    ```
 
-3. Load the design inside the 3 minutes. The bootloader writes it into the Fomu's user image in its flash and starts
+3. Load the design while `lsusb` lists `1209:5bf0`. The bootloader writes it into the Fomu's user image in its flash and starts
    it. The user image is the slot made for user designs: the next load replaces it, and the bootloader is untouched.
 
    ```console
@@ -49,7 +49,7 @@ The Fomu waits for a load only for a short time after a restart, and whether a v
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| `1209:5bf0` is not in `lsusb` before the load | the bootloader timed out of DFU after about 3 minutes, or a bitstream with no USB core is running | press Reset, as on [How to reset a board](../reset.md): the Reset is a PoE power cycle, which restarts the DFU bootloader. Wait about two minutes, upload `design.bin` again, because the reset emptied `Uploads`, and load inside the 3 minutes |
+| `1209:5bf0` is not in `lsusb` before the load | a bitstream with no USB core is running, or the user image's header told the bootloader to start it | press Reset, as on [How to reset a board](../reset.md): the Reset is a PoE power cycle of the host. After it, the host's boot check rewrites the Fomu's user image by DFU and leaves the bootloader running. Wait about two minutes, upload `design.bin` again, because the reset emptied `Uploads`, and load while `lsusb` lists `1209:5bf0` |
 
 More faults are on [Fomu EVT programming faults](../../../boards/fomu-evt/troubleshooting/programming-faults.md).
 
