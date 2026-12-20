@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You have a Fomu EVT and want to know what the board is.** Its pins are on [Fomu EVT specifications](specifications.md). How a design reaches it is on [Programming a Fomu EVT](programming.md). Its wires to the Pi are on [Fomu EVT wiring to a Raspberry Pi](../setup/wiring.md).
 
-The Fomu is a tiny FPGA board that fits inside a USB Type-A port, designed by the Fomu project. The EVT (Engineering Validation Test) revision is the one used in the fpgas.online test infrastructure. It is built around a Lattice iCE40UP5K with native USB. The FPGA has dedicated USB I/O pins, so there is no external PHY and no FTDI. The board therefore enumerates as a USB device by itself, and it is programmed over USB DFU rather than over JTAG.
+The Fomu is a tiny FPGA board that fits inside a USB Type-A port, designed by the Fomu project. The EVT (Engineering Validation Test) revision is the one used in the fpgas.online test infrastructure. It is built around a Lattice iCE40UP5K, which has no USB block: the USB device is a soft core in the FPGA's fabric (ValentyUSB, in the bootloader foboot), on ordinary I/O pins. So there is no external PHY and no FTDI. The board therefore enumerates as a USB device by itself, and it is programmed over USB DFU rather than over JTAG.
 
 The EVT itself is a larger board than the Fomu it was made to test, 90 mm by 50 mm. Its USB plug is a tongue cut into one corner.
 
@@ -49,4 +49,4 @@ The Fomu EVT connects to the Pi in two ways. The first is the GPIO header: the F
 
 The USB interface is live only when the DFU bootloader or a USB-enabled bitstream is loaded. The custom test bitstreams (UART echo, GPIO loopback) do not include USB, so the Fomu disappears from USB after programming. That is expected, not a fault. The board then has no USB serial device. It does have a serial port: two pins on the GPIO header, opened as `/dev/serial0` on the Pi.
 
-The board documentation treats the serial port as a debugging extra, on the grounds that USB (CDC-ACM or DFU) is the Fomu's primary channel. That is not how fpgas.online uses it. The reasons are on [Programming a Fomu EVT](programming.md).
+The Fomu project's documentation treats the serial port as a debugging extra, on the grounds that USB (CDC-ACM or DFU) is the Fomu's primary channel. That is not how fpgas.online uses it. The reasons are on [Programming a Fomu EVT](programming.md).

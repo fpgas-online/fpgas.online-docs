@@ -41,6 +41,6 @@ fpgas.online loads the board from its Raspberry Pi with `openFPGALoader -b fomu`
 
 ## The bootloader's window
 
-The bootloader waits only for a limited window. If no DFU activity occurs within it, the bootloader warm-boots the iCE40 to load the user bitstream from the SPI flash. The user bitstream typically has no USB, so the Fomu then disappears from USB. The window is about 3 minutes.
+foboot leaves DFU by itself only when the user image in the flash carries a boot timeout in its header: the magic `0x4a6de3ac` and 1 to 255 s ([foboot's `init_timeout()`](https://github.com/im-tomu/foboot/blob/master/sw/src/main.c)). It then warm-boots the iCE40 into the user bitstream, which typically has no USB, so the Fomu leaves USB. These pages give the window as about 3 minutes, but no measurement records it ([docs issue #326](https://github.com/fpgas-online/fpgas.online-docs/issues/326)).
 
 `sudo fpgas-fomu-debug reset`, from the `fpgas-online-fomu-debug` package, resets the Fomu through the header and waits for foboot (`1209:5bf0`) on USB. A PoE power cycle of the Pi, which the site operator does, also resets the Fomu and restarts the DFU bootloader. After either, the window starts over, and the user image stays in the flash until the next DFU load. A Fomu missing from USB is therefore usually not broken: the fixes are on [Fomu EVT programming faults](../troubleshooting/programming-faults.md).
