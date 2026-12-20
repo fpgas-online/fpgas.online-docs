@@ -21,7 +21,7 @@ Item names a property of the link; Value is what the Raspberry Pi sees.
 | USB name | "MicroPython Board in FS mode" |
 | VID:PID | `2e8a:0005` or `2e8a:000f` |
 | Device | `/dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_<serial>-if00` |
-| udev symlink | `/dev/ttboard` to `/dev/ttyACM0` |
+| udev symlink | `/dev/ttboard`, to the board's `/dev/ttyACM<n>` (the kernel picks the number) |
 | Owner of the port | the `fpgas-tt` daemon, which republishes it as a WebSocket on port 8765 |
 | Liveness | `https://tinytapeout.fpgas.online/board/<slug>/status.json`, the daemon's `/health` plus `reachable` |
 

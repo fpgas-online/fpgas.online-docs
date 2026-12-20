@@ -26,7 +26,7 @@ This page does not cover installing the daemon: [The Tiny Tapeout stack](../../.
 
 ## Check
 
-The daemon runs again: `systemctl is-active fpgas-tt` prints `active`, and `sudo fuser /dev/ttboard` shows its python3 process.
+The daemon runs again: `systemctl is-active fpgas-tt` prints `active`, and `sudo fuser -v /dev/ttboard` shows its python3 process.
 
 ```console
 $ systemctl is-active fpgas-tt

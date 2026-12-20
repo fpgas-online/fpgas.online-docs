@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone about to put a Tiny Tapeout chip demo board on a Raspberry Pi
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Setting up a Tiny Tapeout chip demo board
