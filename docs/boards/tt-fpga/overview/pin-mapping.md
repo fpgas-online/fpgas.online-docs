@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking up the pins of a Tiny Tapeout signal
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Tiny Tapeout FPGA demo board pin mapping
@@ -108,7 +108,7 @@ These are the iCE40's dedicated SPI pins on the FPGA breakout board, not shared 
 
 ## 7-segment display pins
 
-The 7-segment LED display is connected to `uo_out[0:6]`. Segment names the segment, TT Signal the output that drives it, and iCE40 Pin the ball behind that output.
+The 7-segment LED display, with its decimal point, is connected to `uo_out[0:7]`. Segment names the segment, TT Signal the output that drives it, and iCE40 Pin the ball behind that output.
 
 | Segment | TT Signal | iCE40 Pin |
 | ------- | --------- | --------- |
@@ -119,6 +119,7 @@ The 7-segment LED display is connected to `uo_out[0:6]`. Segment names the segme
 | e       | uo_out[4] | 45        |
 | f       | uo_out[5] | 46        |
 | g       | uo_out[6] | 47        |
+| dot     | uo_out[7] | 48        |
 
 ## Other signals
 

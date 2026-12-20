@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone who wants to know how a design reaches the FPGA
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Programming a Tiny Tapeout FPGA demo board

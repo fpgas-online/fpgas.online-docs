@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone with a Tiny Tapeout FPGA demo board who wants to know that it works
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Tiny Tapeout FPGA demo board checks
