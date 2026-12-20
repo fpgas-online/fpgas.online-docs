@@ -38,6 +38,6 @@ own bitstream. Each board has a camera feed.
 
 - Arty A7 boards a visitor can use again: [infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125).
 - NeTV2 boards that pass their memory test: [test-designs issue #86](https://github.com/fpgas-online/fpgas.online-test-designs/issues/86) and [test-designs issue #91](https://github.com/fpgas-online/fpgas.online-test-designs/issues/91).
-- The Tiny Tapeout boards whose hosts are down, back in service: [infra issue #274](https://github.com/fpgas-online/fpgas.online-infra/issues/274).
+- Every Tiny Tapeout chip board offered again, the ones on hosts that were down included: [infra issue #274](https://github.com/fpgas-online/fpgas.online-infra/issues/274).
 
 What is planned for running the site is on [The welland gateway](welland-gateway.md#what-is-planned-for-running-the-site).
