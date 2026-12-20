@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone who wants to know what fpgas.online plans, beyond one site
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Roadmap

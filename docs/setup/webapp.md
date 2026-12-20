@@ -26,9 +26,9 @@ fact, not a platform one: the public grids are [PS1's](https://ps1.fpgas.online/
 
 The board page (`fpga.html`) is one screen with everything on it:
 
-- **Pi controls** — "Reset" power-cycles the board's switch port, "reconnect"
-  reopens the status WebSocket, "reset video player" reloads the HLS player,
-  "reset ssh" reloads the terminal, and "ping" asks the server to ping the Pi
+- **Pi controls** — "Reset" power-cycles the board's switch port, "Reconnect the status log"
+  reopens the status WebSocket, "Restart the video" reloads the HLS player,
+  "Reconnect the terminal" reloads the terminal, and "Ping" asks the server to ping the Pi
   and stream the output back.
 - **Demos** — "Blink LEDs", "Load MicroPython", "Boot Linux" and "Check Wire".
   These are not server calls: `demos.js` pushes the demo into the browser

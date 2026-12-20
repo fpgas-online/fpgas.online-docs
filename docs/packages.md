@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone installing fpgas.online packages on a host
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Packages
@@ -43,13 +43,13 @@ and no source repository needs a token for the APT repository.
    packages, and an operator deploys it ([Updating the NFS root](setup/netboot/update-root.md)).
    [The root at ps1](sites/ps1-gateway.md) is not made this way.
 
-Versions come from `git describe`: `X.Y` exactly at a `vX.Y` tag, `X.Y.postN`
+Most versions come from `git describe`: `X.Y` exactly at a `vX.Y` tag, `X.Y.postN`
 N commits later. Every push therefore produces a higher version that apt upgrades to,
 with no manual bump.
 
 ## Related repositories elsewhere
 
-Several tools used on the Pi hosts are packaged outside this organisation, each
+Several tools used on the Pi hosts are packaged in repositories of their own, each
 publishing its own signed APT repository per Debian suite:
 
 `openfpgaloader-rp1pio`, `openocd-rp1pio`
@@ -68,7 +68,7 @@ publishing its own signed APT repository per Debian suite:
 Those repositories are laid out as one flat repository per suite:
 
 ```
-deb [signed-by=/etc/apt/keyrings/rp1-jtag.gpg] https://mith.ro/rp1-jtag/trixie/ ./
+deb [signed-by=/etc/apt/keyrings/python-netgear-switch-library.gpg] https://mith.ro/python-netgear-switch-library/trixie/ ./
 ```
 
 Each has its **own** signing key, published at the root of its repository, so

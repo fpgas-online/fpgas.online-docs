@@ -40,7 +40,7 @@ Each row is one thing to ask for. [What a site needs from its upstream network](
 | An IPv6 prefix, a /56 | Required: the Ansible playbook that sets up the gateway stops without one. It must not change, and it is [routed to the gateway](upstream-gateway/ipv6-dns.md#ipv6). The gateway uses one /64 of it, and each switch another. |
 | A public name | One DNS name for the site, and a second one if it has Tiny Tapeout pages. Each points to the public IPv4 address and to the gateway's IPv6 address. |
 | Ports from the internet to the gateway | TCP 80 and 443 for the web pages, over IPv4 and IPv6. |
-| More ports, if you want what they give | TCP and UDP 8189 for a [camera picture with less delay](upstream-gateway/ipv4.md#inbound-ipv4). Two TCP ports for each Pi, so that visitors can use their own `ssh`. |
+| More ports, if you want what they give | TCP and UDP 8189 for a [camera picture with less delay](upstream-gateway/ipv4.md#inbound-ipv4). One TCP port for each Pi, so that visitors can use their own `ssh`. |
 | The way out to the internet | Web, time, and DNS to `8.8.8.8`. The gateway downloads its packages and the Pis' system, which is several gigabytes. |
 | The addresses `10.21.0.0` to `10.21.255.255` | The site uses them for its Pis. Your network must not use them too. |
 | A management address for the switch | In the same separate network as the gateway, and never reachable from the internet. If the gateway's address is public, give the switch a private one that the gateway can reach. The gateway sets the VLANs and the power of the ports through it. |
