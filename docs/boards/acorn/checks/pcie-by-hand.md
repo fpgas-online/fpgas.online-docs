@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with an Acorn in a Raspberry Pi 5 who wants to check its PCIe link
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to check an Acorn's PCIe link by hand on a Raspberry Pi 5

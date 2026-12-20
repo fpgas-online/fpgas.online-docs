@@ -3,7 +3,7 @@ A reboot can leave the card powered. So can a shutdown alone: a halted Raspberry
 
 - Shut the Pi down with `sudo poweroff`, and wait until it no longer answers `ping`.
 - Unplug everything that can feed it, both the network cable and any USB-C supply, and wait ten seconds.
-- Plug in again what was there, and wait until the Pi answers. One that boots from the network takes more than 90
-  seconds.
+- Plug in again what was there, and wait until the Pi answers. A Pi 5 that boots from the network answered 55 to 56 s
+  after its PoE came back, twice on 21 December 2026.
 
 At a site, ask the site operator, who switches the port's PoE off and on instead.

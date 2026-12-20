@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with an Acorn on a Raspberry Pi 5 who wants to run JTAG by hand
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to run JTAG by hand on an Acorn on a Raspberry Pi 5
@@ -44,7 +44,7 @@ On a CLE-101 do steps 2 and 3 only. The load of step 4 takes that card off the P
 
    `openFPGALoader` leaves the JTAG pins driven; the second line makes them inputs again, here and in step 4.
 
-4. On the Pi, load the design into SRAM, which takes about 16 s for a 1.6 MB XC7A200T bitstream over `libgpiod`.
+4. On the Pi, load the design into SRAM. Over `libgpiod` the load runs at about 100 kB/s: the 2.3 MB design of a CLE-215+ took 22.6 s, on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December 2026.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 $SOC
@@ -70,7 +70,7 @@ A load over JTAG lands in SRAM and works on every variant. An SRAM load is lost 
 
 ## If it fails
 
-- **`JTAG init failed with: Unable to open gpio chip`:** the `gpiochip0` link of step 2 is missing; link the chip again. If the link is there, your user is not in the group `gpio`: run `sudo usermod -aG gpio $USER` and log in again.
+- **`JTAG init failed with: Unable to open gpio chip`:** the `gpiochip0` link of step 2 is missing; link the chip again. If the link is there, your user is not in the group `plugdev`, which the openFPGALoader package gives the GPIO chips to: run `sudo usermod -aG plugdev $USER` and log in again.
 - **No `idcode` line from `--detect`, but PCIe enumerates:** the P1 cable is unmated or miswired; check TCK for the Acorn's pull-up and reseat P1.
 - **`Open file … FAIL` in under 0.1 s:** the bitstream is gone. `/home/pi` is a memory overlay (`overlayroot=tmpfs`) that loses its files at reboot; copy it again.
 - **The Pi drops SSH and reboots during the load:** the endpoint was still enumerated; detach it (step 1) before every load.
