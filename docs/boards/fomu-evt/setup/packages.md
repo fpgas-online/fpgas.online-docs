@@ -2,7 +2,7 @@
 type: how-to
 owner: test-designs maintainers
 reader: someone who wants the Fomu packages on a Pi
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to install the Fomu packages

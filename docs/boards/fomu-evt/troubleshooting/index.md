@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone whose Fomu EVT is missing from USB or does not answer a test
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Fomu EVT troubleshooting
