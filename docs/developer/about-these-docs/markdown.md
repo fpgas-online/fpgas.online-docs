@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone writing a docs.fpgas.online page
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Markdown on this site
@@ -23,7 +23,7 @@ Reconfiguring the FPGA while its PCIe endpoint is enumerated crashes the host.
 
 ## Links to a section
 
-Headings get anchors down to four levels, so a link can go to a section of another page:
+Headings get anchors down to four levels (`myst_heading_anchors` in `docs/conf.py`), so a link can go to a section of another page. A fifth-level heading, which rule 5.8 allows, has no anchor:
 
 ```markdown
 See [the steps](../../contributing.md#steps).
@@ -70,7 +70,7 @@ The theme shows the one that fits its mode, and the printed booklet takes the li
 | one that links to its full-size file | the class goes on the link, so that the hidden one's link is hidden too: `[![What it shows](sheet.png)](sheet.svg){.only-light}` |
 | a `{figure}` | the class goes in `:figclass:`, so that its caption goes with it |
 | a photograph with labels or a caption band drawn on it | a drawing: it has a dark twin |
-| a plain photograph | the same in both themes |
+| a plain photograph | the same in both themes, as a `.jpg`: `tools/test_dark_twins.py` asks a dark twin of every `.svg`, and of every `.png` outside `screenshots/` |
 | a screenshot of one of our sites | one picture, in a directory named `screenshots/` |
 
 `tools/test_dark_twins.py` fails if a drawing on a page has no dark twin.

@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone writing or checking a docs.fpgas.online page
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # What a page contains
@@ -168,8 +168,8 @@ A reviewer checks every other rule on this page. Check says what fails the pull 
 
 | Check | By |
 |---|---|
-| **10.2** A title over 65 characters, on a page that the sync generates | `tools/test_sync_repos.py` |
-| **10.3** A title that is not unique, among the pages that the sync generates | `tools/test_sync_repos.py` |
+| **10.2** A title over 65 characters, on a wrapper page (a `WRAPPERS` row of `tools/sync_repos.py`) | `tools/test_sync_repos.py` |
+| **10.3** A title that is not unique, among the wrapper pages | `tools/test_sync_repos.py` |
 | **10.9** A drawing without its dark twin, or a pair that the theme does not switch | `tools/test_dark_twins.py` |
 | **10.16** A link to a page or a heading of these docs that does not exist | the build, which makes every warning an error |
 | **10.22** A broken link into our own repositories and sites. A broken link to another site is listed in the run and fails nothing | `tools/check_links.py` |
@@ -183,4 +183,4 @@ A reviewer checks every other rule on this page. Check says what fails the pull 
 | **10.30** A change made here to a page or a picture that the sync copies: the next sync would undo it | `tools/test_copied_files.py` |
 | **10.31** A banned word or a forbidden phrase (6.1, 6.3) on a page written here, outside code, link targets and quotations | `tools/test_words.py` |
 
-**10.32** A page written here whose review date has passed: nothing fails, but the run warns, and the summary of its job lists the pages. Review the page, then set a new date. The warning counts apart the copied pages past their date, which an edit here cannot renew: a wrapper's date is `WRAPPER_REVIEW` in `tools/sync_repos.py`, and another copy's is its owning repository's. (`tools/review_dates.py`)
+**10.32** A page written here whose review date has passed: nothing fails, but the run warns, and the summary of its job lists the pages. Review the page, then set a new date. The warning counts apart the copied pages past their date, which an edit here cannot renew. A wrapper's date is `WRAPPER_REVIEW` in `tools/sync_repos.py`; another copy's is its owning repository's. (`tools/review_dates.py`)

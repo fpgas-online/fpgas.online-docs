@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone adding a page to docs.fpgas.online
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to add a page
@@ -59,7 +59,7 @@ too, in the light and the dark theme.
 ## If it fails
 
 - `document isn't included in any toctree`: the `toctree` entry of step 4 is missing.
-- `toctree contains reference to nonexisting document`: the entry is not the file's path from the index page, or it ends in `.md`.
+- `toctree contains reference to nonexisting document`: the entry is not the file's path from the index page.
 
 ## Next
 
