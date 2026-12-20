@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: a visitor using an Acorn on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Acorn

@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: a visitor using a NeTV2 on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # NeTV2

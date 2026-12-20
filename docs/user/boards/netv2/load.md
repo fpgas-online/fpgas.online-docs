@@ -33,11 +33,16 @@ The Pi 5 steps are still waiting for their first run on a host: [test-designs is
 
 ### On a Pi 5
 
-1. List the board's PCIe endpoint. A line is an endpoint to detach. With no line, go to step 3.
+1. List the board's PCIe endpoint, and go by what it prints:
 
    ```console
-   $ lspci -D -s 0001:01:00.0
+   $ lspci -D -nn -s 0001:01:00.0
    ```
+
+   - No line: there is nothing to detach. Go to step 3.
+   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on.
+   - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older
+     than 6.12 can number it so. Choose another board.
 
 2. Detach it. The same `lspci` command then prints nothing. If it still prints the line, stop. The host's PCIe
    controller does not survive a load while the endpoint is enumerated.
@@ -116,8 +121,8 @@ $ sudo lspci -vv -s 0001:01:00.0 | grep LnkSta
 
 On a Pi 3B+, the detect step lists an XC7A35T board as `idcode 0x362d093` with `irlength 6`. An XC7A100T board prints `idcode 0x3631093`.
 
-What the design does shows only where the host has a USB HDMI grabber. The page's camera then shows the board's HDMI
-output, not the board. Which hosts have one is not settled ([docs issue #189](https://github.com/fpgas-online/fpgas.online-docs/issues/189)).
+What the design does shows in the page's video: the board's HDMI output, through a USB grabber on the host, not the
+board ([The camera on a board](../camera.md)).
 
 ## If it fails
 
