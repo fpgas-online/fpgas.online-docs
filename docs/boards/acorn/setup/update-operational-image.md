@@ -42,7 +42,7 @@ On a CLE-101 leave out the test: do not load the `.bit`, and start at step 3. Lo
 
 Step 7 passes, and `lspci -nn -s 0001:01:00.0` lists the design's ID `10ee:7021` without any JTAG load.
 
-On a Pi that keeps its files, the Acorn check compares the flash with what it recorded. It ends in `fail` with `changed:` until you record the new image with `sudo fpgas-acorn-verify --no-publish --update`.
+From then on the Acorn check's `flash` test fails with `flash does not hold release <tag>: 0x400000 differs at …`, because it compares both slots with the images of the release its package pins. `--update` does not clear that.
 
 ## If it fails
 

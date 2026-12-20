@@ -3,7 +3,7 @@ orphan: true
 type: landing
 owner: documentation maintainers
 reader: someone following an old link to the Acorn wiring page
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Acorn wiring

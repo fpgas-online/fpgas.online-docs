@@ -117,7 +117,7 @@ What the two images are is on [the fpgas.online Acorn design](../overview/design
 
 ## Check
 
-On the Pi, run the check and record the card as it now is. Without `--update`, a Pi that has checked the card before ends in `fail` with `changed:`, because the card is not the one it recorded.
+On the Pi, run the check and record the card as it now is. Without `--update`, a Pi that has checked the card before ends with `RESULT: CHANGED` and a `CHANGED` line for each difference, because the card is not the one it recorded.
 
 ```console
 $ sudo fpgas-acorn-verify --no-publish --update
