@@ -35,7 +35,7 @@ On a Raspberry Pi 5 the PCIe link matters for another reason. Reconfiguring the 
 
 openFPGALoader drives the JTAG signals, and its `--pins` order is `TDI:TDO:TCK:TMS`. On a Raspberry Pi 3B+ it uses the `libgpiod` cable, which drives the pins through the Linux GPIO subsystem. That is bit-banging.
 
-On a Raspberry Pi 5 the same `libgpiod` cable works but is slower, because each pin change crosses PCIe to the RP1 I/O controller. The `rp1pio` cable drives JTAG through the RP1's PIO block instead: rp1-jtag's benchmark loads a 3.8 MB Artix-7 bitstream in 6.5 s, against 39 s bit-banged. It is not in upstream openFPGALoader. It comes in the fpgas.online build of openFPGALoader (the `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git` package, [What runs on a Pi host](../../../setup/pi.md)).
+On a Raspberry Pi 5 the same `libgpiod` cable works but is slower, because each pin change crosses PCIe to the RP1 I/O controller. The `rp1pio` cable drives JTAG through the RP1's PIO block instead. Measured on 22 September 2026 on one Pi 5 under kernel 6.12.47, loading a 3.8 MB XC7A100T bitstream took about 75 s with `libgpiod` and about 39 s with `rp1pio` ([rp1-jtag's README](https://github.com/mithro/rp1-jtag#performance)). It is not in upstream openFPGALoader. It comes in the fpgas.online build of openFPGALoader (the `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git` package, [What runs on a Pi host](../../../setup/pi.md)).
 
 The check on the host uses a second tool on a Raspberry Pi 3 or 4. There it runs OpenOCD with the `bcm2835gpio` adapter, both to find the NeTV2 and to load a bitstream. On a Raspberry Pi 5 the check uses openFPGALoader with the `rp1pio` cable, and the NeTV2 tools package installs both tools.
 
