@@ -70,7 +70,7 @@ The theme shows the one that fits its mode, and the printed booklet takes the li
 | one that links to its full-size file | the class goes on the link, so that the hidden one's link is hidden too: `[![What it shows](sheet.png)](sheet.svg){.only-light}` |
 | a `{figure}` | the class goes in `:figclass:`, so that its caption goes with it |
 | a photograph with labels or a caption band drawn on it | a drawing: it has a dark twin |
-| a plain photograph | the same in both themes, as a `.jpg`: `tools/test_dark_twins.py` asks a dark twin of every `.png` or `.svg` outside `screenshots/` |
+| a plain photograph | the same in both themes, as a `.jpg`: `tools/test_dark_twins.py` asks a dark twin of every `.svg`, and of every `.png` outside `screenshots/` |
 | a screenshot of one of our sites | one picture, in a directory named `screenshots/` |
 
 `tools/test_dark_twins.py` fails if a drawing on a page has no dark twin.
