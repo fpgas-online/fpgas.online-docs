@@ -15,7 +15,7 @@ This page does not cover loading a design.
 ## The board
 
 A Tiny Tapeout chip demo board is a fabricated Tiny Tapeout shuttle chip on a Tiny Tapeout demo PCB.
-The chip is made in the sky130 process of SkyWater or, for the TTGF shuttles, the gf180mcu process of GlobalFoundries; the TTIHP shuttles are made in IHP's SG13G2 process.
+The chip is made in the sky130 process of SkyWater or, for the TTGF shuttles, the gf180mcu process of GlobalFoundries; the TTIHP shuttles are made in IHP's SG13G2 process, and TTIHP 0.4 in its SG13CMOS5L process.
 The PCB carries an RP2 microcontroller running the Tiny Tapeout MicroPython SDK.
 The SDK selects the project inside the chip, drives its clock and reset, and bridges the board to USB.
 
