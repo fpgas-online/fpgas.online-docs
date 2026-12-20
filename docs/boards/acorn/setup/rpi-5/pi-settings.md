@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking up a Raspberry Pi 5's settings for an Acorn
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # A Raspberry Pi 5's settings for an Acorn
@@ -19,9 +19,9 @@ Each row of the next table is a setting of the Pi's header serial port and its v
 | Setting | Value |
 |---------|-------|
 | Device | `/dev/ttyAMA0` |
-| Baud rate | 115200 |
+| Baud rate | depends on the design that the FPGA runs: the fpgas.online design's P2 UART comes out of reset at 1200 and the host moves it to 921600 (`uart_reset_baud` and `uart_fast_baud` in the package's `acorn-<variant>-csr.json`); the UART SoC runs at 115200 ([`build_helpers.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/_shared/build_helpers.py)); pin-ID sends at 1200; the loopback design returns the line inverted and sets no rate, and [its page](../../checks/uart-gpio-loopback.md) uses 115200 |
 | Overlay | `[pi5] dtoverlay=uart0-pi5` in `config.txt` |
-| Pre-test | `systemctl stop serial-getty@ttyAMA0` |
+| Pre-test | no getty on the port: `systemctl is-active serial-getty@ttyAMA0` prints `inactive`, as it does on the fpgas.online root |
 
 ```{include} ../../inc/gpio-contention.inc
 ```
@@ -45,7 +45,8 @@ Each row of the next table is an action of that openFPGALoader build and what it
 | Action | Effect |
 |--------|--------|
 | `--detect` | read-only; safe against a live PCIe endpoint |
-| `--read-dna`, `--read-xadc`, `--read-register` | read-only |
+| `--read-dna`, `--read-xadc` | read-only |
+| `--read-register STAT`, `--read-register BOOTSTS` | read-only; the flag needs a register's name. On a CLE-215+ on a Raspberry Pi 5 at welland, 21 December 2026, `STAT` read `0x501079fc` with `Done 0x1`, and `BOOTSTS` read `0x5`, `FALLBACK 0 Normal configuration` |
 | Loading a bitstream | not safe against a live PCIe endpoint: [why the endpoint is detached before a load](../../checks/jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load) |
 
 ## Kernel console on the FPGA UART

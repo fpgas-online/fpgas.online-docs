@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone who wants to know how the check tests an Acorn's memory
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # The Acorn DDR memory test
@@ -45,6 +45,6 @@ The check runs the `ddr` test alone as `sudo fpgas-acorn-verify --test ddr`, on 
 
 A CLE-215+ on a Raspberry Pi 5 measured 1327 MB/s for writing and 1350 MB/s for reading with the DRAM BIST, on 1 October 2026. That is above the 1100 MB/s minimum and below the 1600 MB/s peak.
 
-The LiteX BIOS runs its own memory test at start-up, which is a different test: it is software on the design's own processor, and by default it tests only the first 2 MiB, with pseudo-random data, so its speed is set mostly by the processor and not by the memory. On a CLE-215+ it reports DDR3 1 GiB at 800 MT/s and clean read leveling on both modules. It ends with `Memtest OK`, 35.1 MiB/s for writing and 46.8 MiB/s for reading.
+The LiteX BIOS runs its own memory test at start-up, which is a different test: it is software on the design's own processor, and by default it tests only the first 2 MiB, with pseudo-random data, so its speed is set mostly by the processor and not by the memory. A reader has no way to watch its output: the design drops the console's output after 10 ms without a reader ([`acorn_pcie_soc.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/acorn-pcie/gateware/acorn_pcie_soc.py), `add_auto_tx_flush`), and the host has no LiteX console tool. The check reads what is left of the console over BAR0 and keeps the test's result line, such as `Memtest OK`, as `bios_memtest` in its `ddr` result ([`suite.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/boards/acorn/suite.py)).
 
 More: the design's own document is in fpgas.online-test-designs: [`designs/acorn-pcie`](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/acorn-pcie) and [`docs/tests/ddr-memory.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/tests/ddr-memory.md).

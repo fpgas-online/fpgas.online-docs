@@ -49,7 +49,7 @@ Each row of the next table is a setting of the header's serial port and its valu
 | Setting | Value |
 |---------|-------|
 | Device | `/dev/ttyAMA0` |
-| Baud rate | 115200 |
+| Baud rate | depends on the design that the FPGA runs: the fpgas.online design's P2 UART comes out of reset at 1200 and the host moves it to 921600 (`uart_reset_baud` and `uart_fast_baud` in the package's `acorn-<variant>-csr.json`); the UART SoC runs at 115200 ([`build_helpers.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/_shared/build_helpers.py)); pin-ID sends at 1200; the loopback design returns the line inverted and sets no rate, and [its page](../../checks/uart-gpio-loopback.md) uses 115200 |
 | Overlay on a CM5 | none: `enable_uart=1` gives `/dev/ttyAMA0` |
 | Pre-test | `systemctl stop serial-getty@ttyAMA0` |
 
