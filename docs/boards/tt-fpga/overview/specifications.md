@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You want to look up a figure of the board: its FPGA, interface, clock, display, switches or programming interface.**
 
-The board as a whole is on [The Tiny Tapeout FPGA demo board](board.md). Its signal-by-signal pins are on [Tiny Tapeout FPGA demo board pin mapping](pin-mapping.md). The figures follow the Tiny Tapeout [PCB specifications](https://tinytapeout.com/specs/pcb/) and [FPGA breakout guide](https://tinytapeout.com/guides/fpga-breakout/).
+The board as a whole is on [The Tiny Tapeout FPGA demo board](board.md). Its signal-by-signal pins are on [Tiny Tapeout FPGA demo board pin mapping](pin-mapping.md). The figures follow the Tiny Tapeout [ETR demo board specification](https://tinytapeout.com/specs/pcb-etr/), for TT09 and later, and the [FPGA breakout guide](https://tinytapeout.com/guides/fpga-breakout/).
 
 ## Key specifications
 
@@ -23,12 +23,12 @@ Parameter names the figure, and Value gives it.
 | SPRAM | 128 KB (4 x 32 KB blocks) |
 | Block RAM (EBR) | 120 Kbit (30 blocks of 4 Kbit, 15 KB total, per the [iCE40 UltraPlus data sheet](https://www.latticesemi.com/view_document?document_id=51968)) |
 | Clock | 50 MHz from RP2350 PWM (GPIO16) |
-| Toolchain | icestorm / nextpnr-ice40 (open source); Yosys + nextpnr-ice40, IceStorm flow |
+| Toolchain | Yosys, nextpnr-ice40 and IceStorm (open source) |
 | Controller | RP2350B (on demo PCB) |
 | USB | USB-C (via the controller) |
 | Display | 7-segment LED display |
 | DIP switches | 8, on the `ui_in` pins |
-| PMOD headers | 3 (2x standard PMOD following the Digilent spec, and the bidirectional `uio` one) |
+| PMOD headers | Two sets, following the Digilent spec: three for `ui_in`, `uio` and `uo_out`, and a set in the SPI, I2C and UART layouts |
 | I/O voltage | 3.3V |
 
 ## Tiny Tapeout I/O interface
@@ -68,8 +68,8 @@ Item names the property and Value gives it.
 
 | Item | Value |
 |------|-------|
-| Count | 3, one per signal group |
-| Standard ones | 2, following the [Digilent specification](../../pmod/index.md); the third is the bidirectional (`uio`) one |
+| Count | Two sets: three along the bottom edge, one each for `ui_in`, `uio` and `uo_out`, and a second set that mixes the groups into the SPI, I2C and UART layouts |
+| Standard | All follow the [Digilent specification](../../pmod/index.md) |
 | Connector | 12-pin (8 signal + 2 GND + 2 VCC) |
 | Signal voltage | 3.3V |
 | Routing | through the Tiny Tapeout bidirectional I/O (`uio`) or directly to the FPGA breakout board |
@@ -117,11 +117,11 @@ Parameter names the interface item and Value gives it. How the steps run is on [
 | Parameter | Value |
 |-----------|-------|
 | Programmed through | the RP2350 over USB CDC, not directly from the Raspberry Pi |
-| Interface | RP2350 PIO SPI → iCE40 SPI configuration port |
+| Interface | RP2350 SPI0 → iCE40 SPI configuration port; SS is a plain GPIO |
 | USB device | `/dev/ttyACM0` (MicroPython REPL) |
-| USB VID:PID | `2e8a:0005` (MicroPython Board in FS mode) |
+| USB VID:PID | `2e8a:0005` or `2e8a:000f` |
 | Bitstream type | `.bin` (volatile SRAM load) |
-| SPI clock | 1 MHz |
+| SPI clock | 2 MHz (the iCE40 accepts 1 to 25 MHz) |
 
 ### RP2350 SPI programming pins
 

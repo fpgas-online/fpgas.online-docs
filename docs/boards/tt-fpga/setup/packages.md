@@ -2,7 +2,7 @@
 type: how-to
 owner: test-designs maintainers
 reader: someone with a Tiny Tapeout FPGA demo board installing the fpgas.online packages
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to install the Tiny Tapeout FPGA packages

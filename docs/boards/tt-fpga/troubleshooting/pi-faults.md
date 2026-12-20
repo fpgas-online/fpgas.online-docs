@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone whose PMOD test of a Tiny Tapeout FPGA demo board reads wrong values
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Tiny Tapeout FPGA demo board faults on the Raspberry Pi
