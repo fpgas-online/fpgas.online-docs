@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone about to put an Acorn on a Raspberry Pi 5
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # An Acorn on a Raspberry Pi 5
