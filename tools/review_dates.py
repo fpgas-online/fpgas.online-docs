@@ -17,8 +17,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_page_rules import DOCS, FRONT_MATTER, COMMENTS, copied, files  # noqa: E402
+import sync_repos  # noqa: E402
 
 REVIEW = re.compile(r"(?m)^review:(.*)$")
+WRAPPER = "from its row in WRAPPERS"  # in the comment tools/sync_repos.py puts on a wrapper page
 
 
 def review_date(text: str) -> datetime.date | None:
@@ -41,16 +43,38 @@ def overdue(pages: list[Path], today: datetime.date) -> list[tuple[datetime.date
     return sorted(found)
 
 
-def report(found: list[tuple[datetime.date, str]], total: int) -> tuple[str, str]:
-    """The one-line warning and the Markdown list for the summary."""
+def copied_overdue(pages: list[Path], today: datetime.date) -> tuple[int, int]:
+    """How many pages the sync wrote are past their review date: the wrappers, whose date is WRAPPER_REVIEW in
+    tools/sync_repos.py, and the other copies, whose date is their owning repository's. An edit here renews neither."""
+    wrappers = copies = 0
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        if not copied(text):
+            continue
+        date = review_date(text)
+        if date and date < today:
+            if WRAPPER in text.split("\n# ", 1)[0]:
+                wrappers += 1
+            else:
+                copies += 1
+    return wrappers, copies
+
+
+def report(found: list[tuple[datetime.date, str]], total: int, copies: tuple[int, int] = (0, 0)) -> tuple[str, str]:
+    """The one-line warning and the Markdown list for the summary; copies is what copied_overdue() counts."""
     if not found:
         return "", ""
+    besides = ""
+    if sum(copies):
+        besides = (f" Besides these, {sum(copies)} copied pages are past their date, which an edit here cannot renew: "
+                   f"{copies[0]} wrappers (WRAPPER_REVIEW in tools/sync_repos.py) and {copies[1]} copies (their "
+                   f"owning repository's file).")
     dates = {}
     for date, name in found:
         dates.setdefault(date, []).append(name)
     line = (f"{len(found)} of {total} pages written here are past their review date; the oldest is "
-            f"{found[0][0].isoformat()}. `python tools/review_dates.py` lists them, as does the job's summary.")
-    lines = ["## Pages past their review date", "", f"{len(found)} of {total} pages written here.", ""]
+            f"{found[0][0].isoformat()}. `python tools/review_dates.py` lists them, as does the job's summary.{besides}")
+    lines = ["## Pages past their review date", "", f"{len(found)} of {total} pages written here.{besides}", ""]
     for date, names in dates.items():
         lines += [f"### {date.isoformat()}, {len(names)} page{'' if len(names) == 1 else 's'}", ""]
         lines += [f"- `{name}`" for name in names] + [""]
@@ -60,7 +84,8 @@ def report(found: list[tuple[datetime.date, str]], total: int) -> tuple[str, str
 def main() -> int:
     pages = files("*.md")
     total = sum(not copied(p.read_text(encoding="utf-8")) for p in pages)
-    line, summary = report(overdue(pages, datetime.date.today()), total)
+    today = datetime.date.today()
+    line, summary = report(overdue(pages, today), total, copied_overdue(pages, today))
     if not line:
         print(f"No page of the {total} written here is past its review date.")
         return 0
