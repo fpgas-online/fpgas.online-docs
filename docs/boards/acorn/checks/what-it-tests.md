@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: someone who wants to know what the Acorn check tests and how
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # What the Acorn check tests
