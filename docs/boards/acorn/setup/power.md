@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone about to power a host that carries an Acorn
-review: 2027-06-20
+review: 2026-11-10
 ---
 
 # Power for an Acorn
