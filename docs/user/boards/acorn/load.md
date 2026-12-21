@@ -29,7 +29,7 @@ card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/
 
 ## Steps
 
-The page's terminal is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output.
+Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
 
 1. Upload the file with the page's **upload** button. It goes into `/home/pi/Uploads/` on the host.
 2. In the page's terminal, list the card. Two lines say which card it is: `1e24:021f` is a CLE-215+, and `1e24:0101` a
