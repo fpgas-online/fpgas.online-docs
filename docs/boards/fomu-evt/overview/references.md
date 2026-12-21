@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking for the documents behind the Fomu EVT pages
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Fomu EVT references
@@ -17,9 +17,9 @@ review: 2026-11-10
 
 ## LiteX and scripts
 
-- [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py): the names LiteX designs use for the board's pins. [Fomu EVT specifications](specifications.md) says where EVT2 differs.
-- [Hardware verification script](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify_hardware.py): `verify_hardware.py` in the test-designs repository, a developer's script. The check that runs on a site's Pi is `fpgas-online-verify` (its `boards/fomu.py`).
+- [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py): the names LiteX designs use for the board's pins; where EVT2 differs is on [Fomu EVT specifications](specifications.md).
+- [Hardware verification script](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify_hardware.py): `verify_hardware.py`, a developer's script in the test-designs repository; the check that runs on a site's Pi is `fpgas-online-verify` (its `boards/fomu.py`).
 
 ## On this site
 
-- [Raspberry Pi PMOD HAT](../../pmod/rpi-hat.md): background for the PMOD signalling only. The Fomu has no HAT and sits on the GPIO header directly.
+- [Raspberry Pi PMOD HAT](../../pmod/rpi-hat.md): background for the PMOD signalling only, since the Fomu has no HAT and sits on the GPIO header directly.

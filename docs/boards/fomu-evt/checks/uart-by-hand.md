@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with a Fomu EVT on its Raspberry Pi who wants to test its serial lines
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to run the Fomu EVT UART test by hand
@@ -29,19 +29,19 @@ The test loads a design that sends back what it receives, and talks to it on `/d
    $ sudo apt install fpgas-online-fomu-debug
    ```
 
-2. Start the Fomu's bootloader. The command resets the Fomu through the header and waits for `1209:5bf0` on USB.
+2. On the Pi, start the Fomu's bootloader: the command resets the Fomu through the header and waits for `1209:5bf0` on USB.
 
    ```console
    $ sudo fpgas-fomu-debug reset
    ```
 
-3. Run the test straight after step 2. The tool stops a login on the port by itself.
+3. On the Pi, run the test straight after step 2; the tool stops a login on the port by itself.
 
    ```console
    $ sudo fpgas-fomu-debug test uart
    ```
 
-4. Start the bootloader again for the next load: the test design has no USB, so the Fomu is off USB now.
+4. On the Pi, start the bootloader again for the next load, because the test design has no USB and the Fomu is off USB.
 
    ```console
    $ sudo fpgas-fomu-debug reset
