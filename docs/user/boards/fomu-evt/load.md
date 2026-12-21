@@ -15,7 +15,7 @@ waiting for a load. A reset or a reboot empties `/home/pi`, uploads included, an
 :class: warning
 
 A visitor cannot load a design onto the Fomu yet: [A Fomu EVT on fpgas.online](about.md#loading-a-design).
-As the `pi` user, step 3 stops with `Open device 1209:5bf0 Not found`, because no udev rule lets that user open the
+As the `pi` user, step 3 stops with `Open device 1209:5bf0 Not found`. No udev rule lets that user open the
 bootloader ([fpgas.online-fpga-tools issue 33](https://github.com/fpgas-online/fpgas.online-fpga-tools/issues/33)). These steps are for the day that it works.
 :::
 
