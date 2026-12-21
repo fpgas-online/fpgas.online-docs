@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with a Fomu EVT and a Raspberry Pi 3B+
-review: 2027-06-20
+review: 2026-11-10
 ---
 
 # How to set up a Raspberry Pi's serial port for a Fomu EVT
