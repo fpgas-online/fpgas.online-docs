@@ -44,10 +44,14 @@ A Fomu's page is the page every board has: a terminal, an upload, the camera and
 
 ## Loading a design
 
-No visitor has loaded a design into the Fomu. The page's upload only puts a file on the host.
+A visitor cannot load a design onto the Fomu yet. The page's upload works, but it only puts the file in
+`/home/pi/Uploads/` on the host. The terminal runs as the `pi` user, and no udev rule lets that user open the Fomu's
+bootloader on USB, `1209:5bf0` ([fpgas.online-fpga-tools issue 33](https://github.com/fpgas-online/fpgas.online-fpga-tools/issues/33)). So `openFPGALoader -b fomu` stops there
+with `Open device 1209:5bf0 Not found`.
 
-The way in is the Fomu's DFU bootloader, which waits for a load after each reset unless the user image's header sets a timeout. A check that
-passes starts it again as its last step. A visitor's load after that step has not been tried
+What a visitor can do today is watch the board. The Fomu waits in its DFU bootloader, which `lsusb` lists as
+`1209:5bf0`. Each time the host starts, its boot check, which runs as root, loads test designs into the Fomu by DFU and
+tests them. Whether a visitor's load could follow the check's has not been tried
 ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135),
 [docs issue #203](https://github.com/fpgas-online/fpgas.online-docs/issues/203)).
 
