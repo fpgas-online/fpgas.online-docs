@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with a Fomu EVT on its Raspberry Pi who wants to load a design into it
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to load a design onto a Fomu EVT with openFPGALoader
@@ -17,19 +17,19 @@ The load writes your design into the Fomu's flash, in place of the last one, and
 
 ## What you need
 
-- A Raspberry Pi 3B+ with the Fomu EVT on its GPIO header and on its USB ([How to put a Fomu EVT on its Raspberry Pi](put-on-pi.md)).
+- A Raspberry Pi 3B+ with the Fomu EVT on its header and USB ([How to put a Fomu EVT on its Raspberry Pi](put-on-pi.md)).
 - The Fomu packages, which bring `openFPGALoader` ([How to install the Fomu packages](packages.md)), and the debug tool: `sudo apt install fpgas-online-fomu-debug`.
 - A bitstream, a `.bin` file for the Fomu EVT, called `design.bin` below. For a first try, the packages bring one that echoes on the serial port: `/usr/share/fpgas-online/fomu/bitstreams/uart-test-fomu/kosagi_fomu_evt.bin`.
 
 ## Steps
 
-1. Start the Fomu's bootloader. The command resets the Fomu through the header and waits up to 10 s for it on USB.
+1. On the Pi, start the Fomu's bootloader: the command resets the Fomu through the header and waits up to 10 s for it on USB.
 
    ```console
    $ sudo fpgas-fomu-debug reset
    ```
 
-2. Load the design straight after step 1. The bootloader waits for it, unless the user image's header sets a timeout ([why](../overview/programming.md#the-bootloaders-window)):
+2. On the Pi, load the design straight after step 1, before any timeout that the user image's header sets ([why](../overview/programming.md#the-protocol-usb-dfu)):
 
    ```console
    $ sudo openFPGALoader -b fomu design.bin

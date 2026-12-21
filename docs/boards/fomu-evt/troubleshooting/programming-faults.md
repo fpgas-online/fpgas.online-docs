@@ -9,7 +9,7 @@ review: 2027-06-20
 
 **Your Fomu EVT has left `lsusb`, or its design is gone.**
 
-Loading is on [How to load a design onto a Fomu EVT with openFPGALoader](../setup/load-design.md); the reasons are on [Programming a Fomu EVT](../overview/programming.md#the-bootloaders-window).
+Loading is on [How to load a design onto a Fomu EVT with openFPGALoader](../setup/load-design.md); the reasons are on [Programming a Fomu EVT](../overview/programming.md#the-protocol-usb-dfu).
 
 Each row gives what you see, the likely cause and the fix.
 

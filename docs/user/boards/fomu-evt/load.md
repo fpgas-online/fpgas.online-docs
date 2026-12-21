@@ -15,7 +15,7 @@ waiting for a load. A reset or a reboot empties `/home/pi`, uploads included, an
 :class: warning
 
 Whether a visitor can load into the Fomu's bootloader after a restart is open:
-[A Fomu EVT on fpgas.online](about.md#loading-a-design-not-possible-today). These steps are for the day that it works.
+[A Fomu EVT on fpgas.online](about.md#loading-a-design). These steps are for the day that it works.
 :::
 
 ## What you need
