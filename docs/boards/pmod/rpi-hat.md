@@ -107,10 +107,10 @@ The Parameter column names an electrical property and the Value column gives it.
 
 | Parameter                 | Value                                   |
 | ------------------------- | --------------------------------------- |
-| Logic voltage             | 3.3V (supplied by RPi's 3.3V rail)      |
+| Logic voltage             | 3.3V, the level of a Raspberry Pi GPIO  |
 | Max current per GPIO pin  | 16 mA ([Raspberry Pi's limit](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc)) |
 | Total GPIO current budget | 50 mA across all pins (the same source) |
-| VCC on PMOD connectors    | 3.3V (the HAT's 3.3V rail)              |
+| VCC on PMOD connectors    | 3.3V, from the HAT's own regulator (IC2, an LMR10515) fed from 5 V |
 
 The PMOD HAT has no level shifters or buffers. Each PMOD signal reaches its Raspberry Pi GPIO through a 200 Ω resistor in series ([schematic](https://digilent.com/reference/_media/learn/documentation/schematics/pmod_hat_adapter_sch.pdf)). The 3.3V logic level and the current limits of the Raspberry Pi GPIO therefore apply.
 
