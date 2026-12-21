@@ -27,7 +27,9 @@ The Fomu boots from its SPI flash into a DFU bootloader (DFU Bootloader v2.0.4).
 
 The Fomu is programmed over USB DFU rather than over JTAG. The same USB interface can act as a CDC-ACM serial port or a custom USB device, depending on the loaded design.
 
-foboot leaves DFU by itself only when the user image in the flash carries a boot timeout in its header: the magic `0x4a6de3ac` and 1 to 255 s ([foboot's `init_timeout()`](https://github.com/im-tomu/foboot/blob/master/sw/src/main.c)). It then warm-boots the iCE40 into the user bitstream, which typically has no USB, so the Fomu leaves USB. With the images the fpgas.online check writes it stays in DFU: after the boot check of 18 December 2026 rewrote its user image, the Fomu EVT at welland stayed on USB as `1209:5bf0` from 10:04 that day to at least 07:40 on 21 December ([docs issue #326](https://github.com/fpgas-online/fpgas.online-docs/issues/326)). That record is for that image only; its header was not read.
+foboot leaves DFU by itself only when the user image's header holds the magic `0x4a6de3ac` and a timeout of 1 to 255 s ([foboot's `init_timeout()`](https://github.com/im-tomu/foboot/blob/master/sw/src/main.c)). It then warm-boots the iCE40 into the user bitstream, which typically has no USB, so the Fomu leaves USB. With the images the fpgas.online check writes, it stays in DFU.
+
+After the boot check of 18 December 2026 rewrote its user image, the Fomu EVT at welland stayed on USB as `1209:5bf0`. That lasted from 10:04 that day to at least 07:40 on 21 December ([docs issue #326](https://github.com/fpgas-online/fpgas.online-docs/issues/326)). That record is for that image only; its header was not read.
 
 ## The connection: USB, then two header pins
 

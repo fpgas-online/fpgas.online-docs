@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone wiring or checking a Fomu EVT on a Raspberry Pi
-review: 2027-06-20
+review: 2026-11-10
 ---
 
 # Fomu EVT wiring to a Raspberry Pi

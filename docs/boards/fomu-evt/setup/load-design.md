@@ -17,7 +17,7 @@ The load writes your design into the Fomu's flash, in place of the last one, and
 
 ## What you need
 
-- A Raspberry Pi 3B+ with the Fomu EVT on its GPIO header and on its USB ([How to put a Fomu EVT on its Raspberry Pi](put-on-pi.md)).
+- A Raspberry Pi 3B+ with the Fomu EVT on its header and USB ([How to put a Fomu EVT on its Raspberry Pi](put-on-pi.md)).
 - The Fomu packages, which bring `openFPGALoader` ([How to install the Fomu packages](packages.md)), and the debug tool: `sudo apt install fpgas-online-fomu-debug`.
 - A bitstream, a `.bin` file for the Fomu EVT, called `design.bin` below. For a first try, the packages bring one that echoes on the serial port: `/usr/share/fpgas-online/fomu/bitstreams/uart-test-fomu/kosagi_fomu_evt.bin`.
 

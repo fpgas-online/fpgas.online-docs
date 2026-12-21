@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2027-06-20
+review: 2026-11-10
 ---
 
 # A Fomu EVT on fpgas.online
@@ -46,7 +46,7 @@ A Fomu's page is the page every board has: a terminal, an upload, the camera and
 
 No visitor has loaded a design into the Fomu. The page's upload only puts a file on the host.
 
-The way in is the Fomu's DFU bootloader, which waits for a load after each reset of the Fomu, unless the user image's header sets a timeout. A check that
+The way in is the Fomu's DFU bootloader, which waits for a load after each reset unless the user image's header sets a timeout. A check that
 passes starts it again as its last step. A visitor's load after that step has not been tried
 ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135),
 [docs issue #203](https://github.com/fpgas-online/fpgas.online-docs/issues/203)).
@@ -56,7 +56,8 @@ passes starts it again as its last step. A visitor's load after that step has no
 A check that passes ends by resetting the Fomu into its bootloader, which is on USB as `1209:5bf0`. The user image is
 the last test design that the check loaded. The bootloader starts it only if its header asks for that
 ([Programming a Fomu EVT](../../../boards/fomu-evt/overview/programming.md)). For the image the check leaves, it
-did not: after the boot check of 18 December 2026, the Fomu EVT at welland stayed in its bootloader, on USB as `1209:5bf0`, from 10:04 that day to at least 07:40 on 21 December ([docs issue #326](https://github.com/fpgas-online/fpgas.online-docs/issues/326)).
+did not: after the check of 18 December 2026, the Fomu EVT at welland stayed in its bootloader. It was on USB as
+`1209:5bf0` from 10:04 that day to at least 07:40 on 21 December ([docs issue #326](https://github.com/fpgas-online/fpgas.online-docs/issues/326)).
 
 ## Designs on the host
 

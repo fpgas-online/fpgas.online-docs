@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with a Fomu EVT and a Raspberry Pi
-review: 2027-06-20
+review: 2026-11-10
 ---
 
 # How to put a Fomu EVT on its Raspberry Pi
@@ -51,7 +51,7 @@ These statements are read from the EVT2 board layout, which the drawing above is
 1. Shut the Pi down and unplug its power, and its network cable too if that powers it.
 2. Lay the Pi face up on a flat surface, with its 40-pin header towards you.
 3. Hold the Fomu over the Pi face up, with its buttons and touch pads on top.
-4. Turn the Fomu so that the edge printed **Raspberry Pi** is towards you; its USB plug then points away from the Pi at the SD card end.
+4. Turn the Fomu so that the edge printed **Raspberry Pi** faces you and its USB plug points away from the Pi at the SD card end.
 5. Lower the Fomu so that the socket under that edge goes onto the header, and press until the socket is seated.
 6. Plug the extension cable's socket onto the Fomu's USB plug, with the plug's gold contacts, on its upper face only, towards the socket's plastic tongue.
 7. Plug the other end of the cable into a USB port of **the same Pi**.
