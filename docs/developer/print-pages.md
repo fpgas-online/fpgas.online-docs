@@ -28,7 +28,7 @@ bench. The pages come from the live site, so to change the print you [change the
    ```
 
 Other options of the tool are listed by `uv run tools/print_pages.py --help`. An added PDF keeps its own page numbers,
-and must already be on the paper you chose. Each row is an option and what it does.
+and must already be on the paper you chose. The table gives each option and what it does.
 
 | Option | What it does |
 |---|---|
