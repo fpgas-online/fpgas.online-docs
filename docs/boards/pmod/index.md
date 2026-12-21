@@ -69,7 +69,7 @@ The Parameter column names a property of the connector and the Value column give
 
 | Parameter           | Value                       |
 | ------------------- | --------------------------- |
-| VCC voltage         | 3.3 V on most hosts; the full interface lets the host switch it between 3.3 V and 5.0 V |
+| VCC voltage         | 3.3 V on a host of the reduced subset; the full interface lets the host switch it between 3.3 V and 5.0 V |
 | Max current per VCC | not specified; a module should not assume more than about 100 mA |
 | I/O standard        | not specified; generally LVCMOS 3.3 V or LVTTL 3.3 V |
 | Pin pitch           | 100 mil (2.54 mm)           |
@@ -281,6 +281,8 @@ This 8-pin I2C connector is not one of the specification's types; their I²C typ
   └───┴───┴───┴───┴───┴───┴───┴───┘
   SCL SCL SDA SDA GND GND VCC VCC
 ```
+
+Each row gives two pins of the connector and the signal on each.
 
 | Pin | Signal | Pin | Signal |
 | --- | ------ | --- | ------ |
