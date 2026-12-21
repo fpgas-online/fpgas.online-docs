@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone wiring or checking a Fomu EVT on a Raspberry Pi
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Fomu EVT wiring to a Raspberry Pi
@@ -22,7 +22,7 @@ Every pin of the Fomu's header is on the Pi's pin of the same number. The pins a
 
 | Pi pin | GPIO | Signal on the Fomu | iCE40 |
 | ------ | ---- | ------------------ | ----- |
-| 2, 4   |    | 5 V ([Power](put-on-pi.md#power-the-pi-gives-it-and-nothing-else-does)) | |
+| 2, 4   |    | 5 V ([Power](put-on-pi.md#what-you-need)) | |
 | 3      | 2  | debug signal **D1** | 20 |
 | 5      | 3  | debug signal **D2** | 12 |
 | 7      | 4  | debug signal **D3** | 11 |
@@ -63,7 +63,7 @@ Each row gives a parameter of the Pi's side and its value.
 | Baud rate  | 115200                                           |
 | Test args  | `--port /dev/serial0 --board fomu --skip-banner` |
 
-The model-agnostic form to use is `--port /dev/serial0`. The device `/dev/serial0` is the symlink the Pi points at whichever UART is on GPIO14/GPIO15. It is right on every host, whichever kernel device that turns out to be. Which one a Fomu's Raspberry Pi has is [test-designs issue #252](https://github.com/fpgas-online/fpgas.online-test-designs/issues/252).
+The model-agnostic form to use is `--port /dev/serial0`. The device `/dev/serial0` is the symlink the Pi points at whichever UART is on GPIO 14 and GPIO 15. It is right on every host, whichever kernel device that turns out to be. Which one a Fomu's Raspberry Pi has is [test-designs issue #252](https://github.com/fpgas-online/fpgas.online-test-designs/issues/252).
 
 ### Which UART the header uses
 
@@ -89,12 +89,12 @@ No output of the loopback reaches a pin of the Raspberry Pi's header, so the Pi 
 
 ### Not a loopback on the EVT
 
-"Drive GPIO27, read GPIO9" is not a loopback pair on an EVT that sits on the Raspberry Pi's header. Each row gives a Pi GPIO and the net of the EVT it is on.
+"Drive GPIO 27, read GPIO 9" is not a loopback pair on an EVT that sits on the Raspberry Pi's header. Each row gives a Pi GPIO and the net of the EVT it is on.
 
 | Pi GPIO | Net on the EVT |
 | ------- | -------------- |
-| GPIO27  | the iCE40's CRESET, a dedicated reset input |
-| GPIO9   | the flash's MISO |
+| GPIO 27 | the iCE40's CRESET, a dedicated reset input |
+| GPIO 9  | the flash's MISO |
 
 No net joins the two. The `pmod` and `pmod-pin-id` tests, which only the debug tool `fpgas-fomu-debug` runs and the boot check does not, assume the PMOD HAT's wiring, which an EVT on the header does not have. What those tests become is [test-designs issue #202](https://github.com/fpgas-online/fpgas.online-test-designs/issues/202).
 

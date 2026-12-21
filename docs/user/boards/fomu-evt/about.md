@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # A Fomu EVT on fpgas.online
@@ -19,6 +19,20 @@ USB device by itself, and it is programmed over USB DFU, not over JTAG
 
 ## The host
 
+```{figure} ../../../boards/fomu-evt/setup/on-pi-figure/fomu-evt-on-pi.svg
+:figclass: only-light
+:alt: The Fomu EVT face up on a Raspberry Pi 3B+, with a cable from its USB plug at the SD card end to a USB port at the other end
+
+Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb) © 2018 Sean Cross, [BSD 3-Clause](https://github.com/im-tomu/fomu-hardware/blob/evt2/LICENSE). Both boards are to one scale.
+```
+
+```{figure} ../../../boards/fomu-evt/setup/on-pi-figure/fomu-evt-on-pi-dark.svg
+:figclass: only-dark
+:alt: The Fomu EVT face up on a Raspberry Pi 3B+, with a cable from its USB plug at the SD card end to a USB port at the other end
+
+Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb) © 2018 Sean Cross, [BSD 3-Clause](https://github.com/im-tomu/fomu-hardware/blob/evt2/LICENSE). Both boards are to one scale.
+```
+
 At welland the Fomu EVT is on a Raspberry Pi, with a USB analyser between the board and its host
 ([welland](../../../sites/welland.md)). It sits on the Pi's 40-pin header, and a cable joins it to the Pi's USB.
 
@@ -28,19 +42,16 @@ A Fomu's page is the page every board has: a terminal, an upload, the camera and
 ([the board page](../board-page.md)). The camera shows the Fomu's upper face, with its RGB LED
 ([The camera on a board](../camera.md)).
 
-## Loading a design: not possible today
+## Loading a design
 
-A visitor cannot load a design into the Fomu today. The page's upload only puts a file on the host.
+No visitor has loaded a design into the Fomu. The page's upload only puts a file on the host.
 
 The way in is the Fomu's DFU bootloader, which waits for a load after each reset of the Fomu, unless the user image's header sets a timeout. A check that
 passes starts it again as its last step. A visitor's load after that step has not been tried
 ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135),
 [docs issue #203](https://github.com/fpgas-online/fpgas.online-docs/issues/203)).
 
-Once a visitor can load, a load writes the design into the Fomu's user image in its flash: the slot made for user
-designs. The next load replaces it, and the bootloader itself is untouched.
-
-## The design running now
+## What the Fomu runs after a check
 
 A check that passes ends by resetting the Fomu into its bootloader, which is on USB as `1209:5bf0`. The user image is
 the last test design that the check loaded. The bootloader starts it only if its header asks for that
