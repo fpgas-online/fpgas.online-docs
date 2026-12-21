@@ -16,7 +16,7 @@ This procedure is waiting for its run: [test-designs issue #226](https://github.
 - Vivado, with the design open as `current_design`.
 - Vivado for the golden image: openXC7 does not support `NEXT_CONFIG_ADDR`.
 - LiteX's Acorn bitstream settings in the design: `SPI_BUSWIDTH 4`, `CONFIGRATE 16`, `COMPRESS TRUE`, `CFGBVS VCCO`, `CONFIG_VOLTAGE 3.3` ([`sqrl_acorn.py:185-191`](https://github.com/litex-hub/litex-boards/blob/51a4f958a7c8e8504650624b6c0426128de584a8/litex_boards/platforms/sqrl_acorn.py#L185-L191)).
-- An image that loads in x4 mode, from `SPI_BUSWIDTH 4`: `fpgas-acorn-flash` writes only to a flash set for x4 ([`spi_flash.py:541`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783c2c222bbba09252c6addbb1fa0a82f640/verify/src/fpgas_online_verify/boards/acorn/spi_flash.py#L541)).
+- An image built for x4 mode, as `SPI_BUSWIDTH 4` above sets it: `fpgas-acorn-flash` writes only to a flash whose QUAD bit is set ([`spi_flash.py:541`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783c2c222bbba09252c6addbb1fa0a82f640/verify/src/fpgas_online_verify/boards/acorn/spi_flash.py#L541)).
 
 ## Steps
 
