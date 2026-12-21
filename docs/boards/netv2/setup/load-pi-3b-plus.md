@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with a NeTV2 on a Raspberry Pi 3B+ loading a design
-review: 2026-11-10
+review: 2027-06-22
 ---
 
 # How to load a design into a NeTV2 on a Raspberry Pi 3B+
@@ -24,7 +24,7 @@ On these hosts the FPGA's serial TX pin is the Pi's kernel console UART. A bitst
 
 ## Steps
 
-1. On the Pi, run `sysctl kernel.sysrq` and `cat /proc/cmdline`. If `kernel.sysrq` does not read 0, run `sudo sysctl -w kernel.sysrq=0`, which holds until the next reboot. If the command line has `console=serial0`, do not load: the host is safe only without it. Step 3 of [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md) removes it.
+1. On the Pi, run `/usr/sbin/sysctl kernel.sysrq` and `cat /proc/cmdline`. If `kernel.sysrq` does not read 0, run `sudo sysctl -w kernel.sysrq=0`, which holds until the next reboot. If the command line has `console=serial0`, do not load: the host is safe only without it. Step 3 of [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md) removes it.
 2. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --detect` to see the FPGA answer on JTAG.
 3. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 design.bit` to load the bitstream. The `libgpiod` cable bit-bangs the pins, so a load is slow.
 
