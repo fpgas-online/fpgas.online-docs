@@ -72,7 +72,7 @@ made the page wrong. It appears here once the next copy is merged. A line at the
 [How to change these docs](../../contributing.md#steps) says which file to change.
 
 A moved or renamed page needs a redirect. Readers arrive from search and from old links, so an address that once worked
-has to keep working. Read the Docs builds docs.fpgas.online (`.readthedocs.yaml`), and a redirect is a
-[user-defined redirect](https://docs.readthedocs.io/en/stable/user-defined-redirects.html) of the type Page Redirect in
-the Read the Docs project, not a file in this repository. No check looks for a missing redirect, so name the old and the
-new address in your pull request, and a maintainer of the project adds the redirect.
+has to keep working. Read the Docs builds docs.fpgas.online (`.readthedocs.yaml`).
+A redirect there is a [user-defined redirect](https://docs.readthedocs.io/en/stable/user-defined-redirects.html) of the
+type Page Redirect, set in the Read the Docs project and not in this repository. No check looks for a missing redirect:
+name the old and the new address in your pull request, and a maintainer of the project adds it.

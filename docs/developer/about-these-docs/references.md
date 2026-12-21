@@ -8,7 +8,7 @@ review: 2027-06-20
 # References on writing documentation
 
 This page lists the published work the docs.fpgas.online rules are built on, for someone who wants to read a rule's
-source before following or changing the rule. It does not restate the rules. Each row gives a source, what the rules
+source. It does not restate the rules. Each row gives a source, what the rules
 take from it, and one line in the source's own words.
 
 ## Page types and structure

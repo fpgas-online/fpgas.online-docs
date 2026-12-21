@@ -72,7 +72,7 @@ wrong carries the page's fix in the same pull request. Unrelated pages never sha
 
 A copied page follows its repository: a workflow compares every copy with its source each day, and opens a pull request when
 one changed. A page written here has no such check, so the pull request that makes it wrong has to correct it. Each
-page written here also carries a review date: once the date has passed, the build warns and lists the page, and a review
+page written here also carries a review date. Once the date has passed, the build warns and lists the page, and a review
 of the page sets a new date ([rule 10.32](page-contents.md#10-what-the-build-checks)).
 
 What is no longer true is removed, not marked. Deprecated content is deleted. A procedure that nobody has
