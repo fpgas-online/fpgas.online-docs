@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone whose docs.fpgas.online page is about to be reviewed, or who reviews one
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Review and verification of a page
@@ -14,9 +14,8 @@ on [What a page contains](page-contents.md).
 ## A small fix
 
 A wrong word, number, command or link needs a pull request that says what was wrong and how you know. The checks must be
-green, and a maintainer reviews it. [How to change these docs](../../contributing.md) has the steps.
-
-The rest of this page is for a new page, or a page whose steps change.
+green, and a maintainer reviews it. [How to change these docs](../../contributing.md) has the steps. The rest of this
+page is for a new page, or a page whose steps change.
 
 ## What the reviewer is given
 
@@ -72,7 +71,9 @@ wrong carries the page's fix in the same pull request. Unrelated pages never sha
 ## Staying true after the merge
 
 A copied page follows its repository: a workflow compares every copy with its source each day, and opens a pull request when
-one changed. A page written here has no such check, so the pull request that makes it wrong has to correct it.
+one changed. A page written here has no such check, so the pull request that makes it wrong has to correct it. Each
+page written here also carries a review date: once the date has passed, the build warns and lists the page, and a review
+of the page sets a new date ([rule 10.32](page-contents.md#10-what-the-build-checks)).
 
 What is no longer true is removed, not marked. Deprecated content is deleted. A procedure that nobody has
 executed is removed. Content that appears twice becomes one source and a link to it.

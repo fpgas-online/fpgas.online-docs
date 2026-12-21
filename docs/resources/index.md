@@ -1,7 +1,7 @@
 ---
 type: landing
 owner: documentation maintainers
-reader: someone looking up a pinout, a standard or an outside document
+reader: someone looking up a pinout or a pin's number
 review: 2027-06-20
 ---
 

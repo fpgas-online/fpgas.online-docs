@@ -2,12 +2,12 @@
 type: reference
 owner: documentation maintainers
 reader: someone who asks where one of the limits on a page comes from
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Where each limit comes from
 
-**The source of each limit in the rules for a page.** The rule numbers are those of [What a page contains](page-contents.md), section 5. The guides behind the other rules are on [References on writing documentation](references.md).
+**This page is for someone who asks where a limit in the rules for a page comes from: it gives the guide behind each limit of section 5 of [What a page contains](page-contents.md).** It leaves out the guides behind the other rules, which are on [References on writing documentation](references.md).
 
 Rule is the rule's number, Limit what it allows, and Source the guide that gives the figure.
 

@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone about to add or move a docs.fpgas.online page
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # The structure of the documentation
@@ -23,7 +23,7 @@ of contents.
 | User documentation | a visitor to a site, with no hardware | using a board from the website |
 | Admin documentation | someone who runs a site, with a bench | how the system works, its upkeep, setting up sites and devices |
 | Developer documentation | someone with a checkout | how to contribute; the repositories; how a board is identified; the browser tests; changing these docs; printing pages |
-| Resources | anyone looking something up | pinouts, pin numbering, other reference |
+| Resources | anyone looking something up | pinouts and pin numbering |
 
 A page goes where its reader is. A guide that sets a device up goes under Admin documentation. A page that a
 reader looks something up in, such as a pinout, goes under Resources.
@@ -72,4 +72,7 @@ made the page wrong. It appears here once the next copy is merged. A line at the
 [How to change these docs](../../contributing.md#steps) says which file to change.
 
 A moved or renamed page needs a redirect. Readers arrive from search and from old links, so an address that once worked
-has to keep working. No check looks for a missing redirect, so name the old address in your pull request.
+has to keep working. Read the Docs builds docs.fpgas.online (`.readthedocs.yaml`), and a redirect is a
+[user-defined redirect](https://docs.readthedocs.io/en/stable/user-defined-redirects.html) of the type Page Redirect in
+the Read the Docs project, not a file in this repository. No check looks for a missing redirect, so name the old and the
+new address in your pull request, and a maintainer of the project adds the redirect.
