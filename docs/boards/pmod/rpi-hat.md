@@ -32,7 +32,7 @@ In the table, Top Row gives the type and peripheral. Bottom Row gives the periph
 | ---- | ------------------------- | ----------------- | ----------------- |
 | JA   | **Type 2 (SPI)** — CE0    | PCM/I2S (custom)  | No                |
 | JB   | **Type 2 (SPI)** — CE1    | Mixed + I2C       | No                |
-| JC   | **Type 4 (UART)** — UART0 | Mixed + PWM       | No                |
+| JC   | **Type 3 (UART)** — UART0 | Mixed + PWM       | No                |
 
 ### Port JA — Top Row: Type 2 (SPI) Exact Match
 
@@ -68,11 +68,11 @@ Port JB uses the same SPI bus as JA with a different chip select, CE1. The botto
 
 (\*) JA pins 2-4 and JB pins 2-4 are the **same physical GPIO lines** (GPIO10, GPIO9, GPIO11 = SPI0 MOSI/MISO/SCLK). They share a single SPI bus with different chip selects (JA1=CE0, JB1=CE1). When using these ports for GPIO (not SPI), pins 2-4 of both ports will read/drive the same signal.
 
-### Port JC — Top Row: Type 4 (UART) Exact Match
+### Port JC — Top Row: Type 3 (UART) Exact Match
 
-The top row (pins 1-4) exactly matches the [Type 4 (UART)](index.md#type-4--uart-6-pin) pinout (CTS, TXD, RXD, RTS) when the Raspberry Pi's UART0 hardware controller is enabled. This is Type 4, **not** Type 3, which has a different pin order (CTS, RTS, RXD, TXD). The bottom row carries mixed signals, which are not a standard PMOD type.
+The top row (pins 1-4) exactly matches the [Type 3 (UART)](index.md#type-3--uart-6-pin) pinout (CTS, TXD, RXD, RTS) when the Raspberry Pi's UART0 hardware controller is enabled. Version 1.3.1 of the specification numbers this layout Type 3; it has no other UART layout. The bottom row carries mixed signals, which are not a standard PMOD type.
 
-| PMOD Pin | Signal | RPi GPIO | RPi Header Pin | BCM Function | Type 4 Standard |
+| PMOD Pin | Signal | RPi GPIO | RPi Header Pin | BCM Function | Type 3 Standard |
 | -------- | ------ | -------- | -------------- | ------------ | --------------- |
 | JC1      | CTS    | GPIO16   | Pin 36         | CTS0         | CTS (In)        |
 | JC2      | TXD    | GPIO14   | Pin 8          | TXD0         | TXD (Out)       |

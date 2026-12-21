@@ -98,7 +98,7 @@ Quad SPI on both rows with multiple chip selects. Compatible with the [QSPI PMOD
 | 11       | —         | GND         |
 | 12       | —         | VCC (3.3V)  |
 
-### UART ([Type 4](index.md#type-4--uart-6-pin)): bidirectional PMOD
+### UART ([Type 3](index.md#type-3--uart-6-pin)): bidirectional PMOD
 
 Either row can be used: the top row (uio[0:3]) or the bottom row (uio[4:7]), and the top row is preferred.
 
