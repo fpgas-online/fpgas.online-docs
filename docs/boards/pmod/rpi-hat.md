@@ -11,15 +11,15 @@ review: 2026-11-10
 
 ## Key Specifications
 
-The Parameter column names a property of the HAT, as in the [Digilent PMOD HAT Reference Manual](https://digilent.com/reference/add-ons/pmod-hat/reference-manual), and the Value column gives it.
+The Parameter column names a property of the HAT, and the Value column gives it, from the HAT's [schematic](https://digilent.com/reference/_media/learn/documentation/schematics/pmod_hat_adapter_sch.pdf) and Raspberry Pi's [GPIO documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc).
 
 | Parameter           | Value                                                     |
 | ------------------- | --------------------------------------------------------- |
 | PMOD ports          | 3x 12-pin (JA, JB, JC)                                    |
 | Total signal pins   | 24 (8 per port)                                           |
 | Logic level         | 3.3V (matches RPi GPIO)                                   |
-| Max current per pin | 16 mA                                                     |
-| RPi header          | 40-pin GPIO (Pi 2/3/4/5 compatible)                       |
+| Max current per pin | 16 mA, and 50 mA for all pins together (Raspberry Pi's limit) |
+| RPi header          | 40-pin GPIO                                               |
 | Unused GPIO         | 5 pins available (GPIO22, GPIO23, GPIO24, GPIO25, GPIO27) |
 
 ## RPi GPIO to PMOD Pin Mapping
@@ -107,14 +107,12 @@ The Parameter column names an electrical property and the Value column gives it.
 
 | Parameter                 | Value                                   |
 | ------------------------- | --------------------------------------- |
-| Logic voltage             | 3.3V (supplied by RPi's 3.3V rail)      |
-| Max current per GPIO pin  | 16 mA (RPi BCM2835/BCM2711 limit)       |
-| Total GPIO current budget | ~50 mA across all pins (RPi limitation) |
-| VCC on PMOD connectors    | 3.3V (the HAT's 3.3V rail)              |
-| Input threshold (low)     | ~0.8V                                   |
-| Input threshold (high)    | ~1.3V                                   |
+| Logic voltage             | 3.3V, the level of a Raspberry Pi GPIO  |
+| Max current per GPIO pin  | 16 mA ([Raspberry Pi's limit](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc)) |
+| Total GPIO current budget | 50 mA across all pins (the same source) |
+| VCC on PMOD connectors    | 3.3V, from the HAT's own regulator (IC2, an LMR10515) fed from 5 V |
 
-The PMOD HAT has no level shifters or buffers, so signals pass directly from the Raspberry Pi GPIO to the PMOD connectors. The 3.3V logic level and the current limits of the Raspberry Pi GPIO therefore apply directly.
+The PMOD HAT has no level shifters or buffers. Each PMOD signal reaches its Raspberry Pi GPIO through a 200 Ω resistor in series ([schematic](https://digilent.com/reference/_media/learn/documentation/schematics/pmod_hat_adapter_sch.pdf)). The 3.3V logic level and the current limits of the Raspberry Pi GPIO therefore apply.
 
 :::{warning}
 **Never connect a supply to the HAT's power jack and one to the Raspberry Pi at the same time.** The Digilent manual says so, and it asks you to disconnect the first supply fully before you connect the other.
