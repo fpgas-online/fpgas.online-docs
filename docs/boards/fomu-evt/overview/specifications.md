@@ -13,7 +13,7 @@ The pins are those of revision EVT2, from its [board layout](https://github.com/
 
 ## Key specifications
 
-Each row gives a parameter of the board and its value.
+Each row gives a parameter of the board and its value. The oscillator, the RGB LED and the power LED are the parts in the EVT2 [schematic](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.sch).
 
 | Parameter            | Value                                     |
 | -------------------- | ----------------------------------------- |
@@ -23,14 +23,14 @@ Each row gives a parameter of the board and its value.
 | SPRAM                | 128 KB (4 x 32 KB blocks)                 |
 | DPRAM (EBR)          | 120 Kbit (30 blocks of 4 Kbit, per the [iCE40 UltraPlus data sheet](https://www.latticesemi.com/view_document?document_id=51968)) |
 | DSP blocks           | 8 (16x16 multiply-accumulate)             |
-| System clock         | 48 MHz (pin 44, LVCMOS33)                 |
+| System clock         | 48 MHz from U7, an ECS-2520MV oscillator (pin 44, LVCMOS33) |
 | Internal oscillators | 48 MHz HFOSC, 10 kHz LFOSC                |
 | USB                  | Native USB 1.1 Full Speed (ValentyUSB core) |
 | SPI Flash            | Quad SPI for bitstream storage            |
-| RGB LED              | 1 (active-low, pins R=39, G=41, B=40)     |
+| RGB LED              | 1, a Cree UHD1110-FKA of [1.0 x 1.0 mm](https://www.cree.com/led-components/media/documents/ds-UHD1110-FKA.pdf) (active-low, pins R=39, G=41, B=40) |
 | Touch pads           | 4 (pins 48, 47, 46, 45)                   |
 | Buttons              | 2 push buttons and a reset button         |
-| Power LED            | 1, red, lit from the 2.5 V supply         |
+| Power LED            | 1, red (D1), lit from the 2.5 V supply    |
 | PMOD                 | 1 half-PMOD (4 signals), holes with no connector fitted |
 | Supply pads          | 3.3 V on the upper face, ground on the lower face |
 | External SDRAM       | None (SPRAM only)                         |
