@@ -32,7 +32,7 @@ The Fomu's serial lines are the Pi's GPIO 14 and GPIO 15. A design that drives t
 
 - `readlink -f /dev/serial0` prints `/dev/ttyAMA0`. Which set-up gives another name is on [Fomu EVT wiring](wiring.md#which-uart-the-header-uses).
 - `cat /proc/cmdline` has no item `console=serial0`, `console=ttyAMA0` or `console=ttyS0`.
-- `sysctl kernel.sysrq` prints `kernel.sysrq = 0`.
+- `/usr/sbin/sysctl kernel.sysrq` prints `kernel.sysrq = 0`. The full path is needed: `/usr/sbin` is not on the `pi` user's `PATH`.
 - `systemctl list-units 'serial-getty@*'` lists no login on `ttyAMA0` or `ttyS0`.
 
 ## If it fails
