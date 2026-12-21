@@ -2,17 +2,17 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with a Fomu EVT and a Raspberry Pi 3B+
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to set up a Raspberry Pi's serial port for a Fomu EVT
 
 **You want the Pi's header serial port free for a Fomu EVT.** Do this before the board is on the Pi, because a Fomu with power starts the design in its flash.
 
-The page covers a Raspberry Pi 3B+ that starts from an SD card. On a Raspberry Pi 5 step 1 does not give the header its serial port. A Pi that starts from a site's network has these settings already.
+The page covers a Raspberry Pi 3B+ that starts from an SD card. On a Raspberry Pi 5, step 1 does not give the header its serial port. A Pi that starts from a site's network has these settings already.
 
 :::{warning}
-The Fomu's serial lines are the Pi's GPIO14 and GPIO15. A design that drives them while the kernel console is on that port sends it garbage. Some of that is SysRq commands that reboot the Pi ([the kernel console on the FPGA UART](../../acorn/setup/rpi-5/pi-settings.md#kernel-console-on-the-fpga-uart)).
+The Fomu's serial lines are the Pi's GPIO 14 and GPIO 15. A design that drives them while the kernel console is on that port sends it garbage. Some of that is SysRq commands that reboot the Pi ([the kernel console on the FPGA UART](../../acorn/setup/rpi-5/pi-settings.md#kernel-console-on-the-fpga-uart)).
 :::
 
 ## What you need
@@ -22,10 +22,11 @@ The Fomu's serial lines are the Pi's GPIO14 and GPIO15. A design that drives the
 
 ## Steps
 
-1. Add the line `dtoverlay=disable-bt` to `config.txt`. It takes the Pi's full UART away from Bluetooth, so the header's port is `/dev/ttyAMA0` ([Pi models and serial consoles](../../../setup/pi/models.md)).
-2. In `cmdline.txt`, which is one line, replace every item that starts with `console=serial0`, `console=ttyAMA0` or `console=ttyS0` by `console=tty1`. One `console=tty1` is enough. The login on the port follows the console, so it goes too.
-3. Switch SysRq off for every boot: run `echo 'kernel.sysrq=0' | sudo tee /etc/sysctl.d/99-fomu.conf`.
-4. Reboot the Pi.
+1. On the Pi, add `dtoverlay=disable-bt` to `config.txt`, which gives the header's GPIO 14 and 15 the full UART, `/dev/ttyAMA0` ([the overlay's README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)).
+2. In `cmdline.txt`, which is one line, delete every item that starts with `console=serial0`, `console=ttyAMA0` or `console=ttyS0`.
+3. In the same line, make sure that one `console=tty1` is left; the login on the port follows the console, so it stops too.
+4. Switch SysRq off for every boot: run `echo 'kernel.sysrq=0' | sudo tee /etc/sysctl.d/99-fomu.conf`.
+5. Reboot the Pi.
 
 ## Check
 
@@ -39,10 +40,10 @@ The Fomu's serial lines are the Pi's GPIO14 and GPIO15. A design that drives the
 | What you see | Likely cause | Fix |
 |---|---|---|
 | `readlink` prints `/dev/ttyS0` | Bluetooth still holds the full UART | Do step 1, then reboot |
-| A `serial-getty@` unit is still listed | The console is still on the port, or the login was enabled by hand | Do step 2. Then run `sudo systemctl disable --now` with the name of the unit |
-| The Pi reboots when a serial design loads | The kernel console is on the Fomu's serial port, with SysRq on | Do steps 2 and 3, then reboot |
+| A `serial-getty@` unit is still listed | The console is still on the port, or the login was enabled by hand | Do steps 2 and 3. Then run `sudo systemctl disable --now` with the name of the unit |
+| The Pi reboots when a serial design loads | The kernel console is on the Fomu's serial port, with SysRq on | Do steps 2 to 4, then reboot |
 
-To have the login back later, put `console=serial0,115200` into `cmdline.txt` again and reboot. A login that somebody masked needs `sudo systemctl unmask` with its unit name first, such as `serial-getty@ttyAMA0.service`.
+To have the login back later, put `console=serial0,115200` into `cmdline.txt` again, as [Raspberry Pi's documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/configuration/boot-behaviour.adoc) give it, and reboot. A login that somebody masked needs `sudo systemctl unmask` with its unit name first, such as `serial-getty@ttyAMA0.service`.
 
 ## Next
 
