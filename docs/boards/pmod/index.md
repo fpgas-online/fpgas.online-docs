@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # PMOD interface
 
-**The PMOD (Peripheral Module) interface is Digilent's standard for connecting peripheral modules to FPGA and microcontroller host boards**. This page is the reference for the standard PMOD connector types, their pins and the extended I2C interface. It follows the [Digilent PMOD Interface Specification 1.3.1](https://digilent.com/reference/pmod/pmod-interface-specification) and does not cover the pins of any one board.
+**The PMOD (Peripheral Module) interface is Digilent's standard for connecting peripheral modules to FPGA and microcontroller host boards**. This page is the reference for the standard PMOD connector types, their pins and the extended I2C interface. It follows the [Digilent PMOD Interface Specification 1.3.1](https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf) and does not cover the pins of any one board.
 
 ## Physical Connectors
 
@@ -65,140 +65,215 @@ Host side (looking at board edge):
 
 ### Electrical Characteristics
 
-The Parameter column names a property of the connector and the Value column gives it.
+The Parameter column names a property of the connector and the Value column gives it, from sections 2 to 4 of the [specification](https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf).
 
 | Parameter           | Value                       |
 | ------------------- | --------------------------- |
-| VCC voltage         | 3.3V (standard)             |
-| Max current per VCC | 100 mA                      |
-| I/O standard        | LVCMOS33 (matched to VCC)   |
+| VCC voltage         | 3.3 V on most hosts; the full interface lets the host switch it between 3.3 V and 5.0 V |
+| Max current per VCC | not specified; a module should not assume more than about 100 mA |
+| I/O standard        | not specified; generally LVCMOS 3.3 V or LVTTL 3.3 V |
 | Pin pitch           | 100 mil (2.54 mm)           |
 | Connector type      | Standard 100 mil pin header |
 
 ## Standard PMOD Interface Types
 
-Digilent defines 9 interface types that assign protocols to the signal pins. All types share pins 5 and 6 (and 11 and 12 for double width) as GND and VCC. In each table Signal is the pin's name and Direction is the pin's direction as the type below defines it.
+Digilent's [PMOD interface specification 1.3.1](https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf) defines the 12 interface types below. Direction is from the host's side: Out means from the host to the peripheral, and In from the peripheral to the host. In each table, Alternate signal is a use the specification allows for that pin, with its direction.
 
 ### Type 1 — GPIO (6-pin)
 
-General-purpose I/O: all 4 signal pins are bidirectional.
+General-purpose logic: the host must let every signal be an input or an output. A PWM signal, if any, goes on pin 2.
 
-| Pin | Signal | Direction |
-| --- | ------ | --------- |
-| 1   | IO1    | In/Out    |
-| 2   | IO2    | In/Out    |
-| 3   | IO3    | In/Out    |
-| 4   | IO4    | In/Out    |
-| 5   | GND    | —         |
-| 6   | VCC    | —         |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | IO1 | In/Out | — |
+| 2 | IO2 | In/Out | PWM (Out) |
+| 3 | IO3 | In/Out | — |
+| 4 | IO4 | In/Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
 
 ### Type 1A — Expanded GPIO (12-pin)
 
-Double-width GPIO: 8 bidirectional I/O pins in two banks, A and B.
+Type 1 on both rows. PWM signals, if any, go on pins 2 and 8.
 
-| Pin | Signal | Direction | Pin | Signal | Direction |
-| --- | ------ | --------- | --- | ------ | --------- |
-| 1   | IOA1   | In/Out    | 7   | IOB1   | In/Out    |
-| 2   | IOA2   | In/Out    | 8   | IOB2   | In/Out    |
-| 3   | IOA3   | In/Out    | 9   | IOB3   | In/Out    |
-| 4   | IOA4   | In/Out    | 10  | IOB4   | In/Out    |
-| 5   | GND    | —         | 11  | GND    | —         |
-| 6   | VCC    | —         | 12  | VCC    | —         |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | IO1 | In/Out | — |
+| 2 | IO2 | In/Out | PWM (Out) |
+| 3 | IO3 | In/Out | — |
+| 4 | IO4 | In/Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
+| 7 | IO5 | In/Out | — |
+| 8 | IO6 | In/Out | PWM (Out) |
+| 9 | IO7 | In/Out | — |
+| 10 | IO8 | In/Out | — |
+| 11 | GND | — | — |
+| 12 | VCC | — | — |
 
 ### Type 2 — SPI (6-pin)
 
-SPI bus interface. Direction is from the host's perspective, and the host is the SPI master. Description gives the signal's role.
+An SPI port, with the host as the master. CS is active low. On a 12-pin host port it uses the top row.
 
-| Pin | Signal | Direction | Description                           |
-| --- | ------ | --------- | ------------------------------------- |
-| 1   | SS     | Out       | Slave Select (active low)             |
-| 2   | MOSI   | Out       | Master Out Slave In (data to slave)   |
-| 3   | MISO   | In        | Master In Slave Out (data from slave) |
-| 4   | SCK    | Out       | Serial Clock (from master)            |
-| 5   | GND    | —         |                                       |
-| 6   | VCC    | —         |                                       |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | CS | Out | — |
+| 2 | MOSI | Out | — |
+| 3 | MISO | In | — |
+| 4 | SCK | Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
 
 ### Type 2A — Expanded SPI (12-pin)
 
-SPI with additional control signals on the bottom row. Direction and Description follow Type 2, with N/S for not specified.
+Type 2 with control signals on the bottom row. An interrupt goes on pin 7, a reset on pin 8, and more chip selects on pins 9 and 10.
 
-| Pin | Signal | Direction | Pin | Signal | Direction | Description                    |
-| --- | ------ | --------- | --- | ------ | --------- | ------------------------------ |
-| 1   | SS     | Out       | 7   | INT    | In        | Interrupt (peripheral → host)  |
-| 2   | MOSI   | Out       | 8   | RESET  | Out       | Reset (host → peripheral)      |
-| 3   | MISO   | In        | 9   | N/S    | N/S       | Module-specific or unconnected |
-| 4   | SCK    | Out       | 10  | N/S    | N/S       | Module-specific or unconnected |
-| 5   | GND    | —         | 11  | GND    | —         |                                |
-| 6   | VCC    | —         | 12  | VCC    | —         |                                |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | CS | Out | — |
+| 2 | MOSI | Out | — |
+| 3 | MISO | In | — |
+| 4 | SCK | Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
+| 7 | GPIO | In/Out | INT (In) |
+| 8 | GPIO | In/Out | RESET (Out) |
+| 9 | GPIO | In/Out | CS2 (Out) |
+| 10 | GPIO | In/Out | CS3 (Out) |
+| 11 | GND | — | — |
+| 12 | VCC | — | — |
 
 ### Type 3 — UART (6-pin)
 
-UART with hardware flow control. Direction is from the **peripheral's** perspective: the peripheral sends CTS and RXD, and receives RTS and TXD. Out therefore means the host drives the signal, which differs from Type 4.
+A UART with optional hardware flow control, named from the host's side. TXD carries data from the host to the peripheral and RXD from the peripheral to the host. A module without flow control leaves pins 1 and 4 unused or uses them as GPIO.
 
-| Pin | Signal | Direction | Description                               |
-| --- | ------ | --------- | ----------------------------------------- |
-| 1   | CTS    | Out       | Permission for peripheral to send to host |
-| 2   | RTS    | In        | Request from peripheral to send to host   |
-| 3   | RXD    | In        | Data from peripheral to host              |
-| 4   | TXD    | Out       | Data from host to peripheral              |
-| 5   | GND    | —         |                                           |
-| 6   | VCC    | —         |                                           |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | CTS | In | GPIO (In/Out) |
+| 2 | TXD | Out | — |
+| 3 | RXD | In | — |
+| 4 | RTS | Out | GPIO (In/Out) |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
 
-### Type 4 — UART (6-pin)
+### Type 3A — Expanded UART (12-pin)
 
-UART with hardware flow control. Direction is from the **device's** perspective: the device asserts CTS when ready to receive and RTS when ready to send.
+Type 3 with control signals on the bottom row: an interrupt on pin 7 and a reset on pin 8. The specification gives pin 4's alternate GPIO as In here.
 
-| Pin | Signal | Direction | Description                       |
-| --- | ------ | --------- | --------------------------------- |
-| 1   | CTS    | In        | Device transmits only when active |
-| 2   | TXD    | Out       | Data from peripheral to host      |
-| 3   | RXD    | In        | Data from host to peripheral      |
-| 4   | RTS    | Out       | Device is ready to receive data   |
-| 5   | GND    | —         |                                   |
-| 6   | VCC    | —         |                                   |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | CTS | In | GPIO (In/Out) |
+| 2 | TXD | Out | — |
+| 3 | RXD | In | — |
+| 4 | RTS | Out | GPIO (In) |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
+| 7 | GPIO | In/Out | INT (In) |
+| 8 | GPIO | In/Out | RESET (Out) |
+| 9 | GPIO | In/Out | — |
+| 10 | GPIO | In/Out | — |
+| 11 | GND | — | — |
+| 12 | VCC | — | — |
 
-### Type 4A — Expanded UART (12-pin)
+### Type 4 — H-Bridge (6-pin)
 
-UART (Type 4 pinout) with additional control signals on the bottom row. Direction and Description follow Type 4, with N/S for not specified.
+One H-bridge with speed feedback. EN is active high and is pulse-width modulated, and SA and SB are quadrature encoder signals. Pins 3 and 4 may be left unconnected.
 
-| Pin | Signal | Direction | Pin | Signal | Direction | Description                    |
-| --- | ------ | --------- | --- | ------ | --------- | ------------------------------ |
-| 1   | CTS    | In        | 7   | INT    | In        | Interrupt (peripheral → host)  |
-| 2   | TXD    | Out       | 8   | RESET  | Out       | Reset (host → peripheral)      |
-| 3   | RXD    | In        | 9   | N/S    | N/S       | Module-specific or unconnected |
-| 4   | RTS    | Out       | 10  | N/S    | N/S       | Module-specific or unconnected |
-| 5   | GND    | —         | 11  | GND    | —         |                                |
-| 6   | VCC    | —         | 12  | VCC    | —         |                                |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | DIR | Out | — |
+| 2 | EN | Out | — |
+| 3 | SA | In | — |
+| 4 | SB | In | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
 
-### Type 5 — H-Bridge (6-pin)
+### Type 5 — Dual H-Bridge (6-pin)
 
-Single H-bridge motor driver interface. Description gives the signal's role.
+Two H-bridges without feedback, for two brushed motors or the two phases of a bipolar stepper. Each EN is active high.
 
-| Pin | Signal | Direction | Description                |
-| --- | ------ | --------- | -------------------------- |
-| 1   | DIR    | Out       | Motor direction            |
-| 2   | EN     | Out       | Motor enable (active high) |
-| 3   | SA     | In        | Feedback sense A           |
-| 4   | SB     | In        | Feedback sense B           |
-| 5   | GND    | —         |                            |
-| 6   | VCC    | —         |                            |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | DIR1 | Out | — |
+| 2 | EN1 | Out | — |
+| 3 | DIR2 | Out | — |
+| 4 | EN2 | Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
 
-### Type 6 — Dual H-Bridge (6-pin)
+### Type 5A — Expanded Dual H-Bridge (12-pin)
 
-Two H-bridge motor or phase drivers on a single 6-pin connector, with no feedback. Description gives the signal's role.
+Two H-bridges, each with speed feedback: motor 1 on the top row and motor 2 on the bottom row.
 
-| Pin | Signal | Direction | Description                           |
-| --- | ------ | --------- | ------------------------------------- |
-| 1   | DIR1   | Out       | Motor/Phase 1 direction (active high) |
-| 2   | EN1    | Out       | Motor/Phase 1 enable                  |
-| 3   | DIR2   | Out       | Motor/Phase 2 direction (active high) |
-| 4   | EN2    | Out       | Motor/Phase 2 enable                  |
-| 5   | GND    | —         |                                       |
-| 6   | VCC    | —         |                                       |
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | DIR1 | Out | — |
+| 2 | EN1 | Out | — |
+| 3 | S1A | In | — |
+| 4 | S1B | In | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
+| 7 | DIR2 | Out | — |
+| 8 | EN2 | Out | — |
+| 9 | S2A | In | — |
+| 10 | S2B | In | — |
+| 11 | GND | — | — |
+| 12 | VCC | — | — |
+
+### Type 6 — I²C (6-pin)
+
+An I²C bus, with an optional interrupt and reset; NC is not connected. The pull-ups for SCL and SDA are on the module, behind jumpers.
+
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | NC | — | INT |
+| 2 | NC | — | RESET |
+| 3 | SCL | In/Out | — |
+| 4 | SDA | In/Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
+
+### Type 6A — Expanded I²C (12-pin)
+
+Type 6 with four GPIO on the bottom row. A module may also have a female connector on its far side, for a daisy chain.
+
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | NC | — | INT |
+| 2 | NC | — | RESET |
+| 3 | SCL | In/Out | — |
+| 4 | SDA | In/Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
+| 7 | GPIO | In/Out | — |
+| 8 | GPIO | In/Out | — |
+| 9 | GPIO | In/Out | — |
+| 10 | GPIO | In/Out | — |
+| 11 | GND | — | — |
+| 12 | VCC | — | — |
+
+### Type 7 — I²S CODEC (12-pin)
+
+An I²S codec. Pin 9 may carry MCLK, a master clock that some I²S devices use.
+
+| Pin | Signal | Direction | Alternate signal |
+| --- | ------ | --------- | ---------------- |
+| 1 | LRCLK | Out | — |
+| 2 | DAC Data | Out | — |
+| 3 | ADC Data | In | — |
+| 4 | BCLK | Out | — |
+| 5 | GND | — | — |
+| 6 | VCC | — | — |
+| 7 | GPIO | — | — |
+| 8 | GPIO | — | — |
+| 9 | GPIO | — | MCLK (Out) |
+| 10 | GPIO | — | — |
+| 11 | GND | — | — |
+| 12 | VCC | — | — |
 
 ## Extended Interface: I2C (8-pin)
 
-The I2C PMOD interface is an extension that the standard Digilent PMOD specification does not define, listed in the [High Speed PMOD Spreadsheet](https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0). It uses an 8-pin connector with each signal on two pins. The pairing lowers impedance, which suits 400 kHz Fast Mode and 1 MHz Fast Mode Plus.
+This 8-pin I2C connector is not one of the specification's types; their I²C type is [Type 6](#type-6--i²c-6-pin). The connector is listed in the [High Speed PMOD Spreadsheet](https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0). It uses an 8-pin connector with each signal on two pins. The pairing lowers impedance, which suits 400 kHz Fast Mode and 1 MHz Fast Mode Plus.
 
 ```text
   ┌───┬───┬───┬───┬───┬───┬───┬───┐
@@ -216,24 +291,27 @@ The I2C PMOD interface is an extension that the standard Digilent PMOD specifica
 
 ## Summary Table
 
-Width is single (6-pin) or double (12-pin), Pins is the pin count and Protocol is what the signal pins carry.
+Width is single (6-pin) or double (12-pin), and Protocol is what the signal pins carry.
 
-| Type | Name           | Width  | Pins | Protocol          |
-| ---- | -------------- | ------ | ---- | ----------------- |
-| 1    | GPIO           | Single | 6    | General I/O       |
-| 1A   | Expanded GPIO  | Double | 12   | General I/O (×8)  |
-| 2    | SPI            | Single | 6    | SPI bus           |
-| 2A   | Expanded SPI   | Double | 12   | SPI + INT/RESET   |
-| 3    | UART           | Single | 6    | UART + flow ctrl  |
-| 4    | UART           | Single | 6    | UART + flow ctrl  |
-| 4A   | Expanded UART  | Double | 12   | UART + INT/RESET  |
-| 5    | H-Bridge       | Single | 6    | Motor driver      |
-| 6    | Dual H-Bridge  | Single | 6    | Dual motor driver |
-| —    | I2C (extended) | Custom | 8    | I2C bus           |
+| Type | Name | Width | Protocol |
+| ---- | ---- | ----- | -------- |
+| 1 | GPIO | Single | General I/O |
+| 1A | Expanded GPIO | Double | General I/O (×8) |
+| 2 | SPI | Single | SPI bus |
+| 2A | Expanded SPI | Double | SPI + INT, RESET, CS2, CS3 |
+| 3 | UART | Single | UART + flow control |
+| 3A | Expanded UART | Double | UART + INT, RESET |
+| 4 | H-Bridge | Single | Motor driver with feedback |
+| 5 | Dual H-Bridge | Single | Two motor drivers |
+| 5A | Expanded Dual H-Bridge | Double | Two motor drivers with feedback |
+| 6 | I²C | Single | I²C bus |
+| 6A | Expanded I²C | Double | I²C bus + GPIO |
+| 7 | I²S CODEC | Double | I²S |
+| — | I2C (extended) | Custom (8-pin) | I2C bus |
 
 ## References
 
-- Digilent PMOD Interface Specification 1.3.1: <https://digilent.com/reference/pmod/pmod-interface-specification>
+- Digilent PMOD Interface Specification 1.3.1 (revised 28 October 2020): <https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf>
 - Digilent PMOD product listing: <https://digilent.com/reference/pmod/start>
 - High Speed PMOD Spreadsheet: <https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0>
 - Digilent PMOD HAT Adapter (for RPi): [Raspberry Pi PMOD HAT](rpi-hat.md)
