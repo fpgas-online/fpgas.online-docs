@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone about to power a host that carries an Acorn
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # Power for an Acorn
@@ -22,7 +22,7 @@ A Raspberry Pi 5 with the Waveshare PoE M.2 HAT+ (B) can be fed in one of two wa
 | Supply | What it must be |
 |---|---|
 | PoE, through the network cable and the HAT | a switch port or an injector to IEEE 802.3af or 802.3at ([Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B))) |
-| USB-C, into the Pi | [Raspberry Pi's 27 W supply](https://www.raspberrypi.com/products/27w-power-supply/), the one its maker recommends for a Pi 5 |
+| USB-C, into the Pi | [Raspberry Pi's 27 W USB-C supply](https://www.raspberrypi.com/products/27w-power-supply/), which [Raspberry Pi recommends](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc) for a Pi 5 |
 
 On PoE the HAT also puts 12 V on a 2-pin header of its own. Nothing on these pages goes there, and 12 V on a housing or a wire can destroy the card and the Pi.
 
@@ -36,4 +36,4 @@ A Compute Blade is fed over PoE. Only its DEV model also has a USB-C port. That 
 
 ## Before the card goes in or comes out
 
-Unplug the host first. Raspberry Pi [says so](https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html) for every M.2 device. A shutdown is not enough, because a halted Raspberry Pi 5 [keeps its power rails on](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf). The same holds when the FPGA has to start again from its flash: a reboot can leave the card powered.
+Unplug the host first. Raspberry Pi [says so](https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html) for every M.2 device. A shutdown is not enough: by default a halted Raspberry Pi 5 keeps all its power rails on ([Raspberry Pi's PCIe connector standard](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf), WARM-STANDBY). The EEPROM setting `POWER_OFF_ON_HALT=1` switches them off at a halt, but the 5 V rail stays powered even then ([bootloader settings](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/eeprom-bootloader.adoc)). The same holds when the FPGA has to start again from its flash: a reboot can leave the card powered.
