@@ -29,6 +29,8 @@ card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/
 
 ## Steps
 
+Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
+
 1. Upload the file with the page's **upload** button. It goes into `/home/pi/Uploads/` on the host.
 2. In the page's terminal, list the card. Two lines say which card it is: `1e24:021f` is a CLE-215+, and `1e24:0101` a
    CLE-101.
@@ -52,7 +54,7 @@ card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/
 5. Load the design into SRAM. Put your file's name in place of `design.bit`:
 
    ```console
-   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 Uploads/design.bit
+   $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /home/pi/Uploads/design.bit
    ```
 
    Or load the ready one, here for a CLE-215+. On a CLE-101 it runs, but the card is gone from `lspci` until a Reset:
