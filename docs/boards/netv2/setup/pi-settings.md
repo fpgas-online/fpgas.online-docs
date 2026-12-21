@@ -32,7 +32,7 @@ The NeTV2's serial lines are the Pi's GPIO14 and GPIO15. A design that drives th
 
 - `ls -l /dev/ttyAMA0` lists the device. It is the port the NeTV2's tests use ([Serial device by Raspberry Pi model](../overview/specifications.md#serial-device-by-raspberry-pi-model)).
 - `cat /proc/cmdline` has no item `console=serial0` or `console=ttyAMA0`.
-- `sysctl kernel.sysrq` prints `kernel.sysrq = 0`.
+- `/usr/sbin/sysctl kernel.sysrq` prints `kernel.sysrq = 0`. The full path is needed: `/usr/sbin` is not on the `pi` user's `PATH`.
 
 ## If it fails
 

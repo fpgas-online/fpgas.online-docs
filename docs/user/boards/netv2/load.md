@@ -11,7 +11,8 @@ review: 2026-11-10
 goes into the FPGA's SRAM and is lost at power-off. A reset or a reboot also empties `/home/pi`, uploads included. A
 visitor never writes the board's flash.
 
-The Pi 5 steps are still waiting for their first run on a host: [test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246).
+No NeTV2 is on welland's list today, so no NeTV2 has a page to load from ([A NeTV2 on fpgas.online](about.md#on-welland-today)).
+These steps are for the day one is. The Pi 5 steps are still waiting for their first run on a host: [test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246).
 
 ## What you need
 
@@ -82,7 +83,7 @@ The Pi 5 steps are still waiting for their first run on a host: [test-designs is
 1. Read the two settings that make a load safe. The kernel console UART shares the FPGA's serial TX pin.
 
    ```console
-   $ sysctl kernel.sysrq
+   $ /usr/sbin/sysctl kernel.sysrq
    $ cat /proc/cmdline
    ```
 

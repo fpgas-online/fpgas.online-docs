@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone about to run a test over a NeTV2's GPIO UART
-review: 2026-11-10
+review: 2027-06-22
 ---
 
 # How to free a NeTV2's serial port before a test
@@ -28,7 +28,15 @@ A login console on that port eats or corrupts the design's output. The device fo
 
 ## Check
 
-The test reads the design's output and ends without an error. What a correct run prints is waiting for a run: [test-designs issue #249](https://github.com/fpgas-online/fpgas.online-test-designs/issues/249).
+The test reads the design's output and ends without an error. A correct run on a Raspberry Pi 3B+ ends with these lines:
+
+```text
+Opening /dev/ttyAMA0 at 115200 baud...
+Skipping banner check (--skip-banner)
+PASS: Echo test -- all 95 printable bytes echoed correctly
+
+RESULT: PASS — UART test completed successfully
+```
 
 ## If it fails
 

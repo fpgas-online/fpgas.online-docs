@@ -52,7 +52,7 @@ Raspberry Pi is the model and its configuration. GPIO UART device is the kernel 
 
 ## UART test parameters
 
-Parameter is an option or setting of the UART test, and Value is what the NeTV2 uses. `/dev/ttyAMA0` is the Raspberry Pi 5 device. Change `--port` to match the host, for example `/dev/ttyS0` on a Raspberry Pi 3 with Bluetooth enabled.
+Parameter is an option or setting of the UART test, and Value is what the NeTV2 uses. `/dev/ttyAMA0` is the device on a Raspberry Pi 5, and on a Raspberry Pi 3B+ with Bluetooth off. Change `--port` to match the host, for example `/dev/ttyS0` on a Raspberry Pi 3 with Bluetooth enabled.
 
 | Parameter        | Value                                                                                |
 | ---------------- | ------------------------------------------------------------------------------------ |
