@@ -13,10 +13,10 @@ controller can run. It does not say which boards are connected: that is on
 
 ## Shuttles and controllers
 
-The shuttle fixes the demo PCB version. Version 1 (RP2040) carries TT03p5 to TT05, version 2 (RP2040) TT06 to TT08, and version 3 (RP2350) TT09 onwards.
+The shuttle fixes the demo PCB version. Version 1 (RP2040) carries TT04 and TT05, version 2 (RP2040) TT06 to TT08, and version 3 (RP2350) TT09 onwards.
 For TT04 to TT08, Tiny Tapeout's [list of earlier demo boards](https://github.com/TinyTapeout/tt-demo-pcb/blob/bbf3dd1f771d5aed249b07ddf130b3ddc8261d60/doc/historic/README.md) gives the revision that each shuttle shipped with.
 For TT03p5, the [README of its breakout boards](https://github.com/TinyTapeout/breakout-pcb/blob/91a2bf189b53b0523ef83e2edc4d76c770e7d5b4/README.md) says that the shuttle used the breakout of TT04 and TT05.
-From TT06 on the breakout is wider, so that an earlier one fits only a v1 board.
+From TT06 on the breakout is wider, which keeps an earlier breakout off the later demo PCBs.
 
 TT02 and TT03 have an earlier demo PCB, whose [board layout](https://github.com/TinyTapeout/tt123-demo-pcb) has no microcontroller: its USB-C connector supplies power only.
 Each row gives a shuttle, its silicon process, and the microcontroller on its demo PCB with the PCB's version.
@@ -26,7 +26,7 @@ A shuttle's own page on tinytapeout.com is its name in lower case after `tinytap
 | ------- | --------------- | ---------- |
 | TT02 | SKY130 | none; a place for a Raspberry Pi Pico underneath |
 | TT03 | SKY130 | none; a place for a Raspberry Pi Pico underneath |
-| TT03p5 | SKY130 | RP2040 (v1) |
+| TT03p5 | SKY130 | RP2040 |
 | TT04 | SKY130 | RP2040 (v1) |
 | TT05 | SKY130 | RP2040 (v1) |
 | TT06 | SKY130 | RP2040 (v2) |
@@ -62,4 +62,4 @@ The table is the test's own, `SDK_SUPPORTED` in fpgas.online-test-designs `verif
 The TT03p5 chip has no ROM that says which shuttle it is.
 Where no ROM answers, SDK 1.2.2 takes the chip for a TT03p5, and SDK 2.0.4 calls it `unknown` (`src/ttboard/boot/rom.py` of each [release](https://github.com/TinyTapeout/tt-micropython-firmware/tags)).
 SDK 1.2.2 then loads the shuttle's projects from `/shuttles/tt03p5.json` on the board's file system.
-The web Commander's current release does not drive demo-board firmware 1.2.x. While such a board passes its boot check, its page shows the [legacy Commander](https://github.com/fpgas-online/tt-commander-app/releases/tag/legacy-embed-v0.1.0) instead.
+The site gives a board that reports SDK 0.x or 1.x the [legacy Commander](https://github.com/fpgas-online/tt-commander-app/releases/tag/legacy-embed-v0.1.0), made for firmware older than 2.x.
