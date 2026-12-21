@@ -9,11 +9,16 @@ review: 2026-11-10
 
 **You have an FPGA board with a LiteX platform and want the pin-id design to build for it**. This page adds the board's build script, scanner GPIO list and Makefile targets. The scan itself is on [How to scan an Arty A7's wiring with the pin-id design](scan.md).
 
+The build targets work only for a Xilinx 7-series board today. Each target passes `--toolchain openxc7` or `vivado`
+([`mk/three-flows.mk`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783c2c222bbba09252c6addbb1fa0a82f640/mk/three-flows.mk#L61-L63)), so an iCE40 board stops at step 6 with `ValueError: Unknown toolchain openxc7`
+([test-designs issue #435](https://github.com/fpgas-online/fpgas.online-test-designs/issues/435)). A board of another family needs its own flow first.
+
 This procedure is waiting for its run: [test-designs issue #262](https://github.com/fpgas-online/fpgas.online-test-designs/issues/262).
 
 ## What you need
 
-- A checkout of the [test-designs repository](https://github.com/fpgas-online/fpgas.online-test-designs) with the `designs/pmod-pin-id` directory.
+- A board with a Xilinx 7-series FPGA.
+- A checkout of the [test-designs repository](https://github.com/fpgas-online/fpgas.online-test-designs) with the `designs/pmod-pin-id` directory, and LiteX in it: run `uv sync --extra build` in the checkout.
 - The board's LiteX platform, importable as `litex_boards.platforms.your_board`.
 - The board's PMOD connector names, clock frequency and I/O standard.
 

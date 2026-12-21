@@ -18,21 +18,30 @@ bench. The pages come from the live site, so to change the print you [change the
 
 ## Steps
 
-1. Name the pages by their paths on the site. To print only some sections of a page, add `#` and the anchors of those
-   sections, with commas between them.
+1. Name the pages by their paths on the site, adding `#` and the anchors of sections, with commas, to print only those.
 
-2. Run the tool:
+2. From the root of your clone, run the tool:
 
    ```console
    $ uv run tools/print_pages.py --paper A4 --title "Wiring an Acorn to a Raspberry Pi 5" \
        --output acorn-pi5.pdf boards/acorn/setup/rpi-5/parts "boards/acorn/setup/rpi-5/wiring#p2-serial-pair-and-spare-gpios,p1-jtag"
    ```
 
-3. For notes on the cover, a last sheet, or other PDFs added at the end, see the options in
-   `uv run tools/print_pages.py --help`. An added PDF keeps its own page numbers, and must already be on the paper you
-   chose.
+Other options of the tool are listed by `uv run tools/print_pages.py --help`. An added PDF keeps its own page numbers,
+and must already be on the paper you chose. Each row is an option and what it does.
+
+| Option | What it does |
+|---|---|
+| `--cover-notes FILE` | adds a box to the cover: the file's first line is its heading, and each later line an item |
+| `--last-sheet FILE` | adds a sheet after the pages, with a box in the same form |
+| `--append PDF` | puts a PDF after the printed pages, unchanged; it may be given more than once |
+| `--no-link-lists` | leaves the links unnumbered, with no list of addresses at each chapter's end |
+| `--keep-html` | keeps the joined page beside the PDF: `x.pdf.html` for `x.pdf` |
 
 ## Check
+
+The run ends with `wrote` and the full path of the `--output` file, such as `wrote /home/you/fpgas.online-docs/acorn-pi5.pdf`. Chrome may print lines that start
+`ERROR:dbus` before it, and the PDF is still written. Then look for these in the PDF:
 
 - The cover lists the sheet that each chapter starts on.
 - Each chapter carries its page's address and the commit the site was built from. The foot of every sheet carries the
