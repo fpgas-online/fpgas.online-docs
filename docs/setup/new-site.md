@@ -66,7 +66,7 @@ Two models are known to work, and both have 48 PoE ports. The power is the total
 
 | Model | 802.3at ports (PoE+) | Power |
 |---|---|---|
-| [Netgear GSM7252PS](https://www.manualslib.com/manual/399656/Netgear-Prosafe-Gsm7228ps.html) | the first 8; the others are 802.3af | 384 W |
+| Netgear GSM7252PS | the first 8; the others are 802.3af | [384 W](https://github.com/fpgas-online/fpgas.online-poe/blob/main/tests/fixtures/welland-switch1.walk#L1848) |
 | [Netgear S3300-52X-PoE+](https://www.downloads.netgear.com/files/GDC/datasheet/en/S3300_GS728TX_GS728TXP_GS752TX_GS752TXP.pdf) | all 48 | 390 W |
 
 On a GSM7252PS, put each Pi 5, and each Pi with an Arty A7, on one of ports 1 to 8. The software speaks to Netgear switches only, and the small Netgear "Plus" models have no SNMP.
@@ -77,7 +77,7 @@ On a GSM7252PS, put each Pi 5, and each Pi with an Arty A7, on one of ports 1 to
 
 ## The Raspberry Pis
 
-Each row is a Pi model. Boards names the boards that the project [runs on it](pi/models.md). PoE is [what its network jack takes](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html).
+Each row is a Pi model. Boards names the boards that the project [runs on it](pi/models.md). PoE is [what its network jack takes](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc), as Raspberry Pi's documentation gives it.
 
 | Model | Boards | PoE |
 |---|---|---|
@@ -88,7 +88,7 @@ Each row is a Pi model. Boards names the boards that the project [runs on it](pi
 **Start from the network.** The Pis have no SD card, so each must look for its system on the network:
 
 - **Pi 3B+:** its chip can do it. [Switch it on once](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#network-booting) if the Pi does not try.
-- **Pi 4 and Pi 5:** the [boot order](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#BOOT_ORDER) in the bootloader must include the network. The factory setting does not, so set it once, with the microSD card.
+- **Pi 4 and Pi 5:** the [boot order](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#BOOT_ORDER) in the bootloader must include the network. Its [default](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/eeprom-bootloader.adoc), `0xf41`, tries only the SD card and USB, so set it once, with the microSD card.
 
 ### Power for each Pi
 
