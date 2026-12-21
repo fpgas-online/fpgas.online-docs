@@ -75,4 +75,4 @@ A moved or renamed page needs a redirect. Readers arrive from search and from ol
 has to keep working. Read the Docs builds docs.fpgas.online (`.readthedocs.yaml`).
 A redirect there is a [user-defined redirect](https://docs.readthedocs.io/en/stable/user-defined-redirects.html) of the
 type Page Redirect, set in the Read the Docs project and not in this repository. No check looks for a missing redirect:
-name the old and the new address in your pull request, and a maintainer of the project adds it.
+name the old and the new address in your pull request, and a maintainer adds it.
