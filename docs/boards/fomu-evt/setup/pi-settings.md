@@ -24,7 +24,7 @@ The Fomu's serial lines are the Pi's GPIO 14 and GPIO 15. A design that drives t
 
 1. On the Pi, add `dtoverlay=disable-bt` to `config.txt`, which gives the header's GPIO 14 and 15 the full UART, `/dev/ttyAMA0` ([the overlay's README](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)).
 2. In `cmdline.txt`, which is one line, delete every item that starts with `console=serial0`, `console=ttyAMA0` or `console=ttyS0`.
-3. In the same line, make sure that one `console=tty1` is left; the login on the port follows the console, so it stops too.
+3. In the same line, keep exactly one `console=tty1`, which also takes the login off the port, because the login follows the console.
 4. Switch SysRq off for every boot: run `echo 'kernel.sysrq=0' | sudo tee /etc/sysctl.d/99-fomu.conf`.
 5. Reboot the Pi.
 
@@ -43,7 +43,7 @@ The Fomu's serial lines are the Pi's GPIO 14 and GPIO 15. A design that drives t
 | A `serial-getty@` unit is still listed | The console is still on the port, or the login was enabled by hand | Do steps 2 and 3. Then run `sudo systemctl disable --now` with the name of the unit |
 | The Pi reboots when a serial design loads | The kernel console is on the Fomu's serial port, with SysRq on | Do steps 2 to 4, then reboot |
 
-To have the login back later, put `console=serial0,115200` into `cmdline.txt` again, as [Raspberry Pi's documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/configuration/boot-behaviour.adoc) give it, and reboot. A login that somebody masked needs `sudo systemctl unmask` with its unit name first, such as `serial-getty@ttyAMA0.service`.
+To have the login back later, put `console=serial0,115200` into `cmdline.txt` again, as [Raspberry Pi's documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/configuration/boot-behaviour.adoc) give it, and reboot. A login that somebody masked needs `sudo systemctl unmask` with its unit name first, such as `serial-getty@ttyAMA0.service`. SysRq stays off until you delete step 4's file, `/etc/sysctl.d/99-fomu.conf`.
 
 ## Next
 
