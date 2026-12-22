@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking up a figure or a pin of the Acorn card
-review: 2027-06-22
+review: 2026-11-10
 ---
 
 # Acorn specifications
@@ -18,7 +18,7 @@ Each part in its own crop of the whole-card picture: the LEDs, the flash chip, t
 
 ## Key specifications
 
-Parameter names a property and Value is its figure for the CLE-215+. The FPGA's name, the memory and the flash come from the
+Parameter names a property and Value is its figure for the CLE-215+. The FPGA's name comes from the
 [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sqrl_acorn.py). The
 FPGA's own figures come from AMD's [7 Series overview, DS180](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview) v2.6.1, tables 4 and 5. The transceiver rate
 comes from the [Artix-7 data sheet, DS181](https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet) v1.27.1, table 52, for speed grade -3 in an FB package.
