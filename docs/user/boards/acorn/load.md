@@ -20,12 +20,13 @@ also empties `/home/pi`, uploads included.
 The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out step 1. Its name is
 `acorn-cle-215p-sqrl_acorn.bit`.
 
-**To make one,** start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ with
-openXC7, an open-source toolchain. It is a SoC design, so it also needs `gcc-riscv64-unknown-elf` and meson
+**To make one,** start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ once you
+have installed openXC7, an open-source toolchain, `gcc-riscv64-unknown-elf` and meson
 ([`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types)). In a copy of that repository on your own computer,
 run `uv sync --extra build`, then `uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build`.
 The `.bit` is written under `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`. It changes nothing that the
-camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host.
+camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host. The card's clock, LEDs and other pins are
+on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
 
 ## Steps
 
@@ -38,7 +39,7 @@ Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md
    $ lspci -vnn -s 0001:01:00.0 | head -2
    ```
 
-3. Detach the card from the PCIe bus, because a load while it is on the bus makes the host reboot:
+3. Detach the card from the PCIe bus, so that `lspci` no longer lists it: a load while it is on the bus reboots the host.
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
@@ -49,13 +50,11 @@ Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md
    ```{include} ../../../boards/acorn/inc/gpiochip0.inc
    ```
 
-5. Load the design into SRAM, with your file's name in place of `design.bit`:
+5. Load the design into SRAM: your file with the first command, its name in place of `design.bit`, or the ready one with the second.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /home/pi/Uploads/design.bit
    ```
-
-   Or load the ready one:
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
