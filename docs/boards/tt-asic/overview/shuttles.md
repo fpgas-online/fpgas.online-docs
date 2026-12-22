@@ -18,7 +18,7 @@ For TT04 to TT08, Tiny Tapeout's [list of earlier demo boards](https://github.co
 For TT03p5, the [README of its breakout boards](https://github.com/TinyTapeout/breakout-pcb/blob/91a2bf189b53b0523ef83e2edc4d76c770e7d5b4/README.md) says that the shuttle used the breakout of TT04 and TT05.
 From TT06 on the breakout is wider, which keeps an earlier breakout off the later demo PCBs.
 
-TT02 and TT03 have an earlier demo PCB, whose [board layout](https://github.com/TinyTapeout/tt123-demo-pcb/blob/3d721a6b23f42c0d14f2ca83d343fb73494438dd/mpw-mb1.kicad_pcb) has a Raspberry Pi Pico, U4, on its back. Its USB-C connector supplies power only, which is not sourced.
+TT02 and TT03 have an earlier demo PCB, whose [board layout](https://github.com/TinyTapeout/tt123-demo-pcb/blob/3d721a6b23f42c0d14f2ca83d343fb73494438dd/mpw-mb1.kicad_pcb) has a Raspberry Pi Pico, U4, on its back. Its USB-C connector, J6, supplies power only: it has no data pads.
 Shuttle is the shuttle, Silicon process its process, Controller the microcontroller on its demo PCB with the PCB's version, and Source where that comes from.
 A shuttle's own page on tinytapeout.com is its name in lower case after `tinytapeout.com/chips/`, such as [tt06](https://tinytapeout.com/chips/tt06/); TT03p5 has none.
 
