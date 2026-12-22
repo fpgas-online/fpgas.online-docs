@@ -14,33 +14,32 @@ also empties `/home/pi`, uploads included.
 ## What you need
 
 - An Acorn's page, from [the welland list](https://welland.fpgas.online/fpgas/): a board whose label says Acorn.
-- A `.bit` file built for the FPGA of the card on that page: `xc7a200t-fbg484-3` on a CLE-215+, `xc7a100t-fgg484-2` on a
-  CLE-101.
+- A `.bit` file built for the FPGA of a CLE-215+, `xc7a200t-fbg484-3`. The card's own name is on its page.
 
 **No design of your own?** Load the ready one, which is [the fpgas.online Acorn design](../../../boards/acorn/overview/design.md).
 The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out step 1. Its name is
-`acorn-cle-215p-sqrl_acorn.bit` for a CLE-215+, and `acorn-cle-101-sqrl_acorn.bit` for a CLE-101.
+`acorn-cle-215p-sqrl_acorn.bit`.
 
-**To make one,** start from a design that works. [The UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart)
-builds for every Acorn with openXC7, which is open source. In a copy of that repository on your own computer, run
-`uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build`, with `--variant cle-101` for that
-card. It changes nothing that the camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host. The
-card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
+**To make one,** start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ once you
+have installed openXC7, an open-source toolchain, `gcc-riscv64-unknown-elf` and meson
+([`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types)). In a copy of that repository on your own computer,
+run `uv sync --extra build`, then `uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build`.
+The `.bit` is written under `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`. It changes nothing that the
+camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host. The card's clock, LEDs and other pins are
+on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
 
 ## Steps
 
 Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
 
-1. Upload the file with the page's **upload** button. It goes into `/home/pi/Uploads/` on the host.
-2. In the page's terminal, list the card. Two lines say which card it is: `1e24:021f` is a CLE-215+, and `1e24:0101` a
-   CLE-101.
+1. Upload the file with the page's **upload** button, which puts it in `/home/pi/Uploads/` on the host.
+2. In the page's terminal, list the card, whose second line has `1e24:021f`, a CLE-215+:
 
    ```console
    $ lspci -vnn -s 0001:01:00.0 | head -2
    ```
 
-3. Detach the card from the PCIe bus. The card no longer shows in `lspci`. The host's PCIe controller does not survive a
-   load while the card is on the bus: the host drops your terminal and reboots.
+3. Detach the card from the PCIe bus, so that `lspci` no longer lists it: a load while it is on the bus reboots the host.
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/devices/0001:01:00.0/remove
@@ -51,20 +50,17 @@ Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md
    ```{include} ../../../boards/acorn/inc/gpiochip0.inc
    ```
 
-5. Load the design into SRAM. Put your file's name in place of `design.bit`:
+5. Load the design into SRAM: your file with the first command, its name in place of `design.bit`, or the ready one with the second.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /home/pi/Uploads/design.bit
    ```
 
-   Or load the ready one, here for a CLE-215+. On a CLE-101 it runs, but the card is gone from `lspci` until a Reset:
-
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
    ```
 
-6. Rescan the bus and list the card again. The ready design on a CLE-215+ shows one line, with `10ee:7021`. A design
-   without PCIe shows none, and the card stays off the bus until a Reset loads its flash image again.
+6. Rescan the bus and list the card again:
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/rescan
@@ -76,7 +72,8 @@ Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
 STAT register printed under it says why. The page's camera cannot show the load: the ready design is the one that a
 converted card already runs from its flash, the lit LEDs in the picture look as they did before, and the picture does
-not show which card it is. `done 1` and the `10ee:7021` of step 6 are the proof.
+not show which card it is. `done 1` and a line with `10ee:7021` in step 6 are the proof. A design without PCIe shows no
+line there, and the card stays off the bus until a Reset loads its flash image again.
 
 ## If it fails
 
