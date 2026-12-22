@@ -66,10 +66,10 @@ Two models are known to work, and both have 48 PoE ports. The power is the total
 
 | Model | 802.3at ports (PoE+) | Power |
 |---|---|---|
-| Netgear GSM7252PS | the first 8; the others are 802.3af | [384 W](https://github.com/fpgas-online/fpgas.online-poe/blob/main/tests/fixtures/welland-switch1.walk#L1848) |
-| [Netgear S3300-52X-PoE+](https://www.downloads.netgear.com/files/GDC/datasheet/en/S3300_GS728TX_GS728TXP_GS752TX_GS752TXP.pdf) | all 48 | 390 W |
+| Netgear GSM7252PS | the first 8; the others are 802.3af. Not sourced: Netgear's data sheet could not be reached | [384 W](https://github.com/fpgas-online/fpgas.online-poe/blob/main/tests/fixtures/welland-switch1.walk#L1848) |
+| [Netgear S3300-52X-PoE+](https://www.downloads.netgear.com/files/GDC/datasheet/en/S3300_GS728TX_GS728TXP_GS752TX_GS752TXP.pdf) | all 48, "48 PoE+-capable Gigabit copper ports" (data sheet page 3) | 390 W (data sheet page 3) |
 
-On a GSM7252PS, put each Pi 5, and each Pi with an Arty A7, on one of ports 1 to 8. The software speaks to Netgear switches only, and the small Netgear "Plus" models have no SNMP.
+On a GSM7252PS, put each Pi 5, and each Pi with an Arty A7, on one of ports 1 to 8. The software speaks to Netgear switches only, and the small Netgear "Plus" models have no SNMP (not sourced).
 
 **Ports.** Count one for each Pi, one for the gateway, and one for the switch's own management. One more switch takes one more port on the switch before it.
 
