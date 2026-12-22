@@ -53,7 +53,8 @@ $ ssh -J pi@tweed.welland.mithis.com pi@10.21.2.46   # through the jump account
 ```
 
 The `pi` jump account can only run `ssh` and `ssh-keyscan`. A jump needs your key trusted by the jump account
-and by the Pi, and the Pis trust only the operators' GitHub keys. Anyone else logs in to the jump account and
+and by the Pi. A Pi's `pi` account trusts the operators' GitHub keys and the inventory's static keys. It also trusts
+the server user, the Ansible controller and the jump account. Anyone else logs in to the jump account and
 runs `ssh pi@10.21.2.46` from there, which uses the jump account's own key.
 
 Visitors reach a Pi on a forwarded port instead. On its uplink, tweed forwards port `<s><pp>22` to the Pi on
