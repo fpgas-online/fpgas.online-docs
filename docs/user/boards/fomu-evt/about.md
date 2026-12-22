@@ -55,7 +55,7 @@ the camera the bootloader's cyan light went dark while a red light stayed lit. W
 into the Fomu's flash has not been measured ([test-designs issue 260](https://github.com/fpgas-online/fpgas.online-test-designs/issues/260)).
 
 Each time the host starts, its boot check, which runs as root, loads test designs into the Fomu by DFU and tests
-them. The bootloader is on USB about 60 s after a Reset, but the check takes it off USB and back until it passes,
+them. The bootloader is on USB about 60 s after a Reset. The check then takes it off USB and back until it passes,
 about 100 s after the press. So a visitor waits for `piview: fpga-verified` in the status log before loading
 ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)). A design you
 loaded kept running until the page's Reset, which brought the bootloader back.
