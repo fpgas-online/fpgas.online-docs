@@ -33,7 +33,7 @@ Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt
 Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb) © 2018 Sean Cross, [BSD 3-Clause](https://github.com/im-tomu/fomu-hardware/blob/evt2/LICENSE). Both boards are to one scale.
 ```
 
-At welland the Fomu EVT is on a Raspberry Pi ([welland](../../../sites/welland.md)). It sits on the Pi's 40-pin header,
+At welland the Fomu EVT is on a Raspberry Pi. It sits on the Pi's 40-pin header,
 and a cable joins it to the Pi's USB. The host's USB also lists an OpenVizsla USB analyser, `1d50:607c`
 ([bench run of 22 December 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7925128469)).
 

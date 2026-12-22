@@ -87,10 +87,10 @@ The loopback gateware uses `pmoda_n` as input and `pmodb_n` as output, the names
 
 ### Not a loopback on the EVT
 
-The `pmod` test of the debug tool `fpgas-fomu-debug` drives GPIO 27 and reads GPIO 9
-([`test_pmod_loopback.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783c2c222bbba09252c6addbb1fa0a82f640/designs/pmod-loopback/host/test_pmod_loopback.py#L50-L55)). That is not a loopback pair on an EVT on the Pi's header: no net joins
-the two. What the test becomes is [test-designs issue #202](https://github.com/fpgas-online/fpgas.online-test-designs/issues/202).
-Each row gives a Pi GPIO and the net of the EVT it is on.
+The `pmod` test drives GPIO 27 and reads GPIO 9 (`designs/pmod-loopback/host/test_pmod_loopback.py` in test-designs).
+Only the debug tool `fpgas-fomu-debug` runs it, and the boot check does not. That pair is not a loopback on an EVT on the
+Pi's header: no net joins the two. The `pmod` and `pmod-pin-id` tests assume a PMOD HAT's wiring, and what they become
+is [test-designs issue #202](https://github.com/fpgas-online/fpgas.online-test-designs/issues/202). Each row gives a Pi GPIO and the net of the EVT it is on.
 
 | Pi GPIO | Net on the EVT |
 | ------- | -------------- |
@@ -101,5 +101,4 @@ The Pi lines that an iCE40 design can drive on this board are:
 
 - the six [debug signals](../overview/specifications.md#debug-signals), on GPIO 2, 3, 4, 18, 22 and 7;
 - the UART, on GPIO 14 and 15;
-- the SPI pins it shares with its flash, on GPIO 8-11, 24 and 25, once the design has loaded: never while the Pi holds
-  the iCE40 in reset to read the flash.
+- the SPI pins it shares with its flash, on GPIO 8-11, 24 and 25, once the design has loaded.
