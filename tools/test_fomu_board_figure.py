@@ -93,7 +93,7 @@ class FomuBoardFigure(unittest.TestCase):
             self.assertEqual(nearest(words[number], places), number)
             self.assertTrue(first < places[number][0] < last)
             pin = self.fpga_pin(self.circuit["SW2"][number])
-            self.assertRegex(self.specifications, rf"\n\| \*\*{number}\*\* +\| {pin} +\|\n")
+            self.assertRegex(self.specifications, rf"\n\| \*\*{number}\*\* +\| {pin} +\| `touch_pins:{int(number) - 1}`")
 
     def test_the_leds_are_on_the_signals_that_the_pages_give_them(self):
         self.assertEqual(nearest(self.figure.CALLOUTS["above"]["D"][2], self.places), "U10")
