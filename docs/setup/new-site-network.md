@@ -49,5 +49,5 @@ The gateway gets its certificates from Let's Encrypt by itself, through port 80.
 
 ## Before you connect the switch
 
-- **Keep its management out of VLAN 1.** The gateway answers DHCP in VLAN 1 of the switch. Give the management, and the port with its cable, another VLAN. Otherwise the gateway gives addresses to machines in the network around it.
+- **Keep its management out of VLAN 1 and out of the gateway's VLAN.** The gateway answers DHCP on the untagged frames of its port ([`ports.conf.j2`, lines 39-40](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/pxe/templates/ports.conf.j2#L39-L40)). At welland that port is an untagged member of the boards' own network, not of VLAN 1, which carries nothing there. That was read from the welland switches on 22 Dec 2026 ([docs issue 254](https://github.com/fpgas-online/fpgas.online-docs/issues/254)). Give the management, and the port with its cable, a VLAN of their own, or the gateway gives addresses to the network around it.
 - **Replace its factory passwords and SNMP communities.** Anybody who knows them and reaches that address controls every port.
