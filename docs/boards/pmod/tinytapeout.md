@@ -70,7 +70,7 @@ Either row can be used: the top row (uio[0:3]) or the bottom row (uio[4:7]), and
 
 ### SPI alternate: across PMODs (frees bidir for other use)
 
-When the bidir PMOD is needed for something else, SPI can span the input and output PMODs, with the ASIC as SPI master. TT Signal is the signal and Direction is its direction at the chip.
+When the bidir PMOD is needed for something else, SPI can span the input and output PMODs, with the ASIC as SPI master. This layout is not in Tiny Tapeout's pinout specification, and is not sourced. TT Signal is the signal and Direction is its direction at the chip.
 
 | Function | TT Signal | Direction |
 | -------- | --------- | --------- |
@@ -81,7 +81,7 @@ When the bidir PMOD is needed for something else, SPI can span the input and out
 
 ### QSPI flash and PSRAM: bidirectional PMOD (full)
 
-Quad SPI on both rows with multiple chip selects. Compatible with the [QSPI PMOD](https://github.com/mole99/qspi-pmod) (16 MB Flash + 16 MB RAM) and [Digilent PmodSF3](https://digilent.com/reference/pmod/pmodsf3/start).
+Quad SPI on both rows with multiple chip selects, for the [QSPI PMOD](https://github.com/mole99/qspi-pmod): one SPI flash and two PSRAMs.
 
 | PMOD Pin | TT Signal | Function    |
 | -------- | --------- | ----------- |
@@ -98,6 +98,22 @@ Quad SPI on both rows with multiple chip selects. Compatible with the [QSPI PMOD
 | 11       | —         | GND         |
 | 12       | —         | VCC (3.3V)  |
 
+### SPI dual and quad I/O: bidirectional PMOD (full)
+
+The layout of the [Digilent PmodSF3](https://digilent.com/reference/pmod/pmodsf3/start), which differs from the QSPI PMOD's on the bottom row.
+PMOD Pin is the connector pin, TT Signal the signal on it and Function its role.
+
+| PMOD Pin | TT Signal | Function |
+| -------- | --------- | -------- |
+| 1 (IO1)  | uio[0]    | CS       |
+| 2 (IO2)  | uio[1]    | MOSI     |
+| 3 (IO3)  | uio[2]    | MISO     |
+| 4 (IO4)  | uio[3]    | SCK      |
+| 7 (IO5)  | uio[4]    | not connected |
+| 8 (IO6)  | uio[5]    | RST      |
+| 9 (IO7)  | uio[6]    | WP       |
+| 10 (IO8) | uio[7]    | HLD      |
+
 ### UART ([Type 3](index.md#type-3--uart-6-pin)): bidirectional PMOD
 
 Either row can be used: the top row (uio[0:3]) or the bottom row (uio[4:7]), and the top row is preferred.
@@ -113,12 +129,12 @@ Either row can be used: the top row (uio[0:3]) or the bottom row (uio[4:7]), and
 
 ### UART via RP2040/RP2350 (built-in USB bridge, no PMOD needed)
 
-Two options for UART-to-USB through the on-board microcontroller. RX is the signal into the chip and TX is the signal out of it.
+Two choices for UART-to-USB through the on-board microcontroller. The specification names the RP2040; the RP2350 is not sourced. RX is the signal into the chip and TX is the signal out of it.
 
-| Variant | RX (to chip) | TX (from chip) |
+| Choice  | RX (to chip) | TX (from chip) |
 | ------- | ------------ | --------------- |
-| UART0   | ui_in[3]     | uo_out[4]        |
-| UART1   | ui_in[1]     | uo_out[0]        |
+| First   | ui_in[3]     | uo_out[4]        |
+| Second  | ui_in[1]     | uo_out[0]        |
 
 ### I2C: bidirectional PMOD
 
@@ -166,7 +182,7 @@ Mode is mono or stereo, TT Signal is the pin choice for it and Function is its r
 | Stereo | uo_out[6] or uio[6]  | Left channel  |
 |        | uo_out[7] or uio[7]  | Right channel |
 
-Board: [TT Audio Pmod](https://github.com/MichaelBell/tt-audio-pmod) — compatible with QSPI PMOD (uses different pins).
+Board: [TT Audio Pmod](https://github.com/MichaelBell/tt-audio-pmod). It passes the other pins through to a second PMOD, and pulls that PMOD's IO 7 high, so a QSPI PMOD works there.
 
 ### Game controller: input PMOD
 
@@ -178,7 +194,7 @@ TT Signal is the input and Function is the game controller line it carries.
 | ui_in[5]  | CLOCK    |
 | ui_in[6]  | DATA     |
 
-These tables are derived from the Tiny Tapeout specification. The mapping of these signals to HAT ports and Raspberry Pi GPIOs is on the [Tiny Tapeout FPGA demo board pin mapping](../tt-fpga/overview/pin-mapping.md) page.
+These tables are derived from the Tiny Tapeout specification, except where marked not sourced. The mapping of these signals to HAT ports and Raspberry Pi GPIOs is on the [Tiny Tapeout FPGA demo board pin mapping](../tt-fpga/overview/pin-mapping.md) page.
 
 ## RP2350 GPIO mapping (demo board v3, TT09+)
 
@@ -273,7 +289,7 @@ Board is the PMOD board with its repository, Description is what it provides and
 | Board                                                                                         | Description                      | PMOD Port       |
 | --------------------------------------------------------------------------------------------- | --------------------------------- | ---------------- |
 | [Tiny VGA](https://github.com/mole99/tiny-vga)                                                | VGA output, 2-bit/channel         | Output           |
-| [QSPI PMOD](https://github.com/mole99/qspi-pmod)                                              | 16 MB Flash + 16 MB RAM           | Bidir            |
+| [QSPI PMOD](https://github.com/mole99/qspi-pmod)                                              | One SPI flash and two PSRAMs      | Bidir            |
 | [TT Audio](https://github.com/MichaelBell/tt-audio-pmod)                                      | Mono PWM audio, line out + piezo  | Bidir or Output  |
 | [VGA Clock](https://github.com/TinyTapeout/tt-vga-clock-pmod)                                 | VGA + 3 buttons                   | Input + Output   |
 | [Simon Says](https://github.com/urish/tt-simon-pmod)                                          | 4 LEDs, 4 buttons, piezo, 7-seg   | Custom           |
