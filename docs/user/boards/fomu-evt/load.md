@@ -58,7 +58,7 @@ is not either ([test-designs issue 260](https://github.com/fpgas-online/fpgas.on
 | What you see | Likely cause | Fix |
 |---|---|---|
 | `1209:5bf0` is not in `lsusb` before the load | a design is running, your own or an earlier one | press Reset, as on [How to reset a board](../reset.md). The bootloader is on USB again after about 60 s, but wait for `piview: fpga-verified` in the status log, about 100 s after the press. Then reload the page for a working terminal, and upload the file again, because the reset emptied `Uploads` |
-| `1209:5bf0` comes and goes in `lsusb` | the boot check is running: it takes the Fomu off USB and back between its tests | wait for `piview: fpga-verified`. A load during the check runs into it ([test-designs issue 135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)) |
+| `1209:5bf0` comes and goes in `lsusb` | the boot check is running: it takes the Fomu off USB and back between its tests | wait for `piview: fpga-verified`. Whether a load during the check works has not been measured ([test-designs issue 135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)) |
 
 More faults are on [Fomu EVT programming faults](../../../boards/fomu-evt/troubleshooting/programming-faults.md).
 
