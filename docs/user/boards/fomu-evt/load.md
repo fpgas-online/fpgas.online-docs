@@ -2,21 +2,15 @@
 type: how-to
 owner: documentation maintainers
 reader: a visitor with a Fomu EVT's page open on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-23
 ---
 
 # How to load a design onto a Fomu EVT from its board page
 
 **You have a Fomu EVT's page open on welland.fpgas.online and a `.bin` bitstream for it. You want the design to
-run**. After the host starts, its boot check, when it passes, rewrites the Fomu's user image by DFU and leaves the bootloader
-waiting for a load. A reset or a reboot empties `/home/pi`, uploads included, and replaces a design you loaded.
-
-:::{admonition} DRAFT: gaps for the measured facts
-:class: placeholder
-
-This draft waits for the load proven on the Fomu as `pi`, after the root that carries
-[the udev rule for `1209:5bf0`](https://github.com/fpgas-online/fpgas.online-fpga-tools/blob/main/packaging/debian/openfpgaloader/99-openfpgaloader-fpgasonline.rules). Each **GAP** below is filled from that run's output, then this box goes.
-:::
+run**. After the host starts, its boot check loads its own test designs into the Fomu by DFU. When it passes, it
+leaves the Fomu's bootloader waiting for a load. A reset or a reboot empties `/home/pi`, uploads included, and
+ends a design you loaded.
 
 ## What you need
 
@@ -25,38 +19,46 @@ This draft waits for the load proven on the Fomu as `pi`, after the root that ca
 
 ## Steps
 
-1. Upload the file with the page's **upload** button. It goes into `/home/pi/Uploads/` on the host.
-2. In the page's terminal, find `1209:5bf0` in the list. The Fomu is then in its DFU bootloader.
+1. Upload the file with the page's **upload** button, and it goes into `/home/pi/Uploads/` on the host.
+2. If the board was reset or restarted in the last few minutes, wait until the status log shows `piview: fpga-verified`.
+3. In the page's terminal, find the Fomu's bootloader in the list, `1209:5bf0`.
 
    ```console
    $ lsusb
+   Bus 001 Device 009: ID 1209:5bf0 Generic Fomu EVT running DFU Bootloader v2.0.4
    ```
 
-   **GAP: the `lsusb` line for the Fomu before the load, from the run as `pi`.**
-
-3. Load the design while `lsusb` lists `1209:5bf0`. The bootloader writes it into the Fomu's user image in its flash and starts
-   it. The user image is the slot made for user designs: the next load replaces it, and the bootloader is untouched.
+4. Load the design, and the bootloader starts it.
 
    ```console
    $ openFPGALoader -b fomu Uploads/design.bin
    ```
 
-   **GAP: the last lines `openFPGALoader` prints, from the run as `pi`.**
-
 ## Check
 
-`openFPGALoader` ends without an error message. A design with no USB core, such as the UART echo, leaves USB, so
-`lsusb` no longer lists `1209:5bf0`. That is expected. Such a design talks over the Pi's header pins, opened as
-`/dev/serial0`.
+`openFPGALoader` ends with these lines, about 6 s after it starts, and with no error message:
 
-**GAP: what `lsusb` shows after the load, and what the visitor sees on the camera, from the run as `pi`.**
+```text
+Loading: [==================================================] 100.00%
+Done
+send zero sized download request: DONE
+```
+
+A design with no USB core, such as the release's UART echo, takes the Fomu off USB within about a second. `lsusb`
+then no longer lists `1209:5bf0`, and the Fomu stays off USB while the design runs. On the camera, the bootloader's
+cyan light goes dark and a red light stays lit. This was measured on welland's Fomu on 23 December 2026
+([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)).
+
+Two things have not been measured. How to see the UART echo's output on the Pi's header is not, so this page gives no
+steps for it. Whether the bootloader also writes the design into the Fomu's flash, or only configures the FPGA,
+is not either ([test-designs issue 260](https://github.com/fpgas-online/fpgas.online-test-designs/issues/260)).
 
 ## If it fails
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| `Open device 1209:5bf0 Not found` | the host's root is older than the udev rule for `1209:5bf0` | **GAP: what to do, once the rule is on every Pi.** |
-| `1209:5bf0` is not in `lsusb` before the load | a bitstream with no USB core is running, or the user image's header told the bootloader to start it | press Reset, as on [How to reset a board](../reset.md): the Reset is a PoE power cycle of the host. After it, the host's boot check, when it passes, rewrites the Fomu's user image by DFU and leaves the bootloader running. Wait about two minutes, upload `design.bin` again, because the reset emptied `Uploads`, and load while `lsusb` lists `1209:5bf0`. **GAP: how to get back to the bootloader, as measured: the Reset, the wait, and `lsusb` after it.** |
+| `1209:5bf0` is not in `lsusb` before the load | a design is running, your own or an earlier one | press Reset, as on [How to reset a board](../reset.md). The bootloader is on USB again after about 60 s, but wait for `piview: fpga-verified` in the status log, about 100 s after the press. Then reload the page for a working terminal, and upload the file again, because the reset emptied `Uploads` |
+| `1209:5bf0` comes and goes in `lsusb` | the boot check is running: it takes the Fomu off USB and back between its tests | wait for `piview: fpga-verified`. A load during the check runs into it ([test-designs issue 135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)) |
 
 More faults are on [Fomu EVT programming faults](../../../boards/fomu-evt/troubleshooting/programming-faults.md).
 

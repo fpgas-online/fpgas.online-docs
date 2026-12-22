@@ -48,16 +48,18 @@ A Fomu's page is the page every board has: a terminal, an upload, the camera and
 A visitor loads a design onto the Fomu from its page: [How to load a design onto a Fomu EVT from its board
 page](load.md). The page's upload puts the file in `/home/pi/Uploads/` on the host. The terminal runs as the `pi`
 user, and a udev rule lets that user open the Fomu's bootloader on USB, `1209:5bf0`
-([fpgas.online-fpga-tools issue 33](https://github.com/fpgas-online/fpgas.online-fpga-tools/issues/33)). `openFPGALoader -b fomu` then writes the design into the Fomu's user image.
+([fpgas.online-fpga-tools issue 33](https://github.com/fpgas-online/fpgas.online-fpga-tools/issues/33)). `openFPGALoader -b fomu` then hands the design to the bootloader, which starts it.
 
-**GAP: what the visitor sees, as measured in the run as `pi`: `lsusb` before and after the load, and the camera.**
+On welland's Fomu on 23 December 2026 the load took about 6 s ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)). The Fomu then left USB, and on
+the camera the bootloader's cyan light went dark while a red light stayed lit. Whether the design is also written
+into the Fomu's flash has not been measured ([test-designs issue 260](https://github.com/fpgas-online/fpgas.online-test-designs/issues/260)).
 
-The Fomu waits in its DFU bootloader, which `lsusb` lists as `1209:5bf0`. Each time the host starts, its boot check,
-which runs as root, loads test designs into the Fomu by DFU and tests them.
-**GAP: that a visitor's load follows the check's, as measured ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135),
-[docs issue #203](https://github.com/fpgas-online/fpgas.online-docs/issues/203)).**
+Each time the host starts, its boot check, which runs as root, loads test designs into the Fomu by DFU and tests
+them. The bootloader is on USB about 60 s after a Reset, but the check takes it off USB and back until it passes,
+about 100 s after the press. So a visitor waits for `piview: fpga-verified` in the status log before loading
+([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)).
 
-**GAP: how to get back to the bootloader, as measured.**
+A design you loaded runs until the next Reset. The Reset is the only way back to the bootloader from the page.
 
 ## What the Fomu runs after a check
 
