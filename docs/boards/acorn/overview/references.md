@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking for the documents behind the Acorn pages
-review: 2026-11-10
+review: 2027-06-22
 ---
 
 # Acorn references
