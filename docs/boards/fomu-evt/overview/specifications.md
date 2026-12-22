@@ -7,13 +7,15 @@ review: 2026-11-10
 
 # Fomu EVT specifications
 
-**You want the Fomu EVT's key specifications and the iCE40 pin of each peripheral.**
-
-The pins are those of revision EVT2, from its [board layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb). A board with EVT3 printed on it differs under [PMOD](#pmod) and [Debug signals](#debug-signals). The signal names and I/O standards come from the [LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py). LiteX numbers the PMOD and debug pins as on EVT3, and this page says where EVT2 differs. The parts are pictured on [The Fomu EVT board](board.md). The wires to the Raspberry Pi are on [Fomu EVT wiring to a Raspberry Pi](../setup/wiring.md).
+This page lists the Fomu EVT's figures and the iCE40 pin of each part, for revision EVT2. The pins come from its
+[board layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb), and the signal names and I/O standards from the
+[LiteX platform file for the Fomu EVT](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/kosagi_fomu_evt.py). A board printed EVT3 differs under
+[PMOD](#pmod) and [Debug signals](#debug-signals), and LiteX numbers those pins as on EVT3. The parts are pictured on
+[The Fomu EVT board](board.md), and the wires to the Raspberry Pi are on [Fomu EVT wiring to a Raspberry Pi](../setup/wiring.md).
 
 ## Key specifications
 
-Each row gives a parameter of the board and its value. The oscillator, the RGB LED and the power LED are the parts in the EVT2 [schematic](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.sch).
+Parameter names a property of the board and Value its figure; a part named is the one in the EVT2 [schematic](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.sch).
 
 | Parameter            | Value                                     |
 | -------------------- | ----------------------------------------- |
@@ -25,11 +27,11 @@ Each row gives a parameter of the board and its value. The oscillator, the RGB L
 | DSP blocks           | 8 (16x16 multiply-accumulate)             |
 | System clock         | 48 MHz from U7, an ECS-2520MV oscillator (pin 44, LVCMOS33) |
 | Internal oscillators | 48 MHz HFOSC, 10 kHz LFOSC                |
-| USB                  | Native USB 1.1 Full Speed (ValentyUSB core) |
-| SPI Flash            | Quad SPI for bitstream storage            |
-| RGB LED              | 1, a Cree UHD1110-FKA of [1.0 x 1.0 mm](https://www.cree.com/led-components/media/documents/ds-UHD1110-FKA.pdf) (active-low, pins R=39, G=41, B=40) |
-| Touch pads           | 4 (pins 48, 47, 46, 45)                   |
-| Buttons              | 2 push buttons and a reset button         |
+| USB                  | Native USB 1.1 Full Speed, from the ValentyUSB soft core in the FPGA, with no external USB PHY |
+| SPI Flash            | Quad SPI, on the iCE40's own SPI pins, for bitstream storage (LiteX `spiflash4x`) |
+| RGB LED              | 1, a Cree UHD1110-FKA of [1.0 x 1.0 mm](https://www.cree.com/led-components/media/documents/ds-UHD1110-FKA.pdf) (active-low, pins R=39, G=41, B=40), driven through the iCE40's `SB_RGBA_DRV` |
+| Touch pads           | 4 user inputs, capacitive, on FPGA I/O pins 48, 47, 46 and 45, sensed in the FPGA fabric |
+| Buttons              | 2 push buttons for a design and a reset button, all active-low |
 | Power LED            | 1, red (D1), lit from the 2.5 V supply    |
 | PMOD                 | 1 half-PMOD (4 signals), holes with no connector fitted |
 | Supply pads          | 3.3 V on the upper face, ground on the lower face |
@@ -38,7 +40,7 @@ Each row gives a parameter of the board and its value. The oscillator, the RGB L
 
 ## USB interface
 
-The board implements a full USB 1.1 Full Speed device with the ValentyUSB soft core on the iCE40UP5K, and needs no external USB PHY. Each row gives a USB signal, the iCE40 pin it is on, its I/O standard and its use. All USB pins use the LVCMOS33 I/O standard.
+Signal is the USB line, iCE40 Pin its pin, I/O Standard its standard and Description its use.
 
 | Signal    | iCE40 Pin | I/O Standard | Description                             |
 | --------- | --------- | ------------ | --------------------------------------- |
@@ -49,7 +51,7 @@ The board implements a full USB 1.1 Full Speed device with the ValentyUSB soft c
 
 ## Serial (UART)
 
-Each row gives a serial signal of the board, its FPGA pin, its I/O standard and a note.
+Signal is the serial line, FPGA Pin its pin, I/O Standard its standard and Notes anything more.
 
 | Signal | FPGA Pin | I/O Standard | Notes       |
 | ------ | -------- | ------------ | ----------- |
@@ -58,7 +60,7 @@ Each row gives a serial signal of the board, its FPGA pin, its I/O standard and 
 
 ## SPI flash
 
-The board stores its bitstream in an external SPI flash on dedicated iCE40 SPI pins. Each row gives a flash signal, its iCE40 pin and its I/O standard. Quad SPI (4x) mode is supported, via the `spiflash4x` resource in the LiteX platform file.
+Signal is the flash line, with its quad SPI name, iCE40 Pin its pin and I/O Standard its standard.
 
 | Signal     | iCE40 Pin | I/O Standard |
 | ---------- | --------- | ------------ |
@@ -71,28 +73,29 @@ The board stores its bitstream in an external SPI flash on dedicated iCE40 SPI p
 
 ## RGB LED
 
-The board has a single RGB LED, driven by the iCE40UP5K's internal LED driver IP through the `SB_RGBA_DRV` primitive. Each row gives a colour as the board layout names it, its FPGA pin and the level that lights it. LiteX's `rgb_led` names the colours otherwise (R=40, G=39, B=41), so a LiteX design lights another colour than it names. Its `user_led_n` signal (active-low) is on pin 41 (green).
+Color is the colour as the board layout names it, FPGA Pin its pin, Active the level that lights it, and LiteX name the
+platform file's signal on that pin. LiteX names the colours otherwise, so a LiteX design lights another colour than it names.
 
-| Color | FPGA Pin | Active |
-| ----- | -------- | ------ |
-| Red   | 39       | Low    |
-| Green | 41       | Low    |
-| Blue  | 40       | Low    |
+| Color | FPGA Pin | Active | LiteX name |
+| ----- | -------- | ------ | ---------- |
+| Red   | 39       | Low    | `rgb_led.g` |
+| Green | 41       | Low    | `rgb_led.b`, and `user_led_n` |
+| Blue  | 40       | Low    | `rgb_led.r` |
 
 ## Touch pads
 
-The board has 4 capacitive touch pads that can be used as user inputs, directly connected to FPGA I/O pins. Each row gives a pad, named as printed on the board, and its FPGA pin. LiteX numbers them from 0. Capacitive touch sensing is implemented in the FPGA fabric.
+Pad is the pad as printed on the board, FPGA Pin its pin, and LiteX name the platform file's name for that pin.
 
-| Pad     | FPGA Pin |
-| ------- | -------- |
-| **1**   | 48       |
-| **2**   | 47       |
-| **3**   | 46       |
-| **4**   | 45       |
+| Pad     | FPGA Pin | LiteX name |
+| ------- | -------- | ---------- |
+| **1**   | 48       | `touch_pins:0`, and `pmodb_n:0`, a hole on EVT3 only |
+| **2**   | 47       | `touch_pins:1`, and `pmodb_n:1`, a hole on EVT3 only |
+| **3**   | 46       | `touch_pins:2`, and `pmodb_n:2`, a hole on EVT3 only |
+| **4**   | 45       | `touch_pins:3`, and `pmodb_n:3`, a hole on EVT3 only |
 
 ## Buttons
 
-The board has two push buttons for the design and one that resets the FPGA. All three are active-low. Each row gives a button, the printing beside it, its FPGA pin and its I/O standard.
+Button is the button, Printed the printing beside it, FPGA Pin its pin and I/O Standard its standard.
 
 | Button | Printed   | FPGA Pin   | I/O Standard         |
 | ------ | --------- | ---------- | -------------------- |
@@ -102,7 +105,7 @@ The board has two push buttons for the design and one that resets the FPGA. All 
 
 ## PMOD
 
-The board has the holes of one half-PMOD: 4 signals plus GND and VCC, with no connector fitted. The holes are the connector that LiteX calls `pmoda_n`, which LiteX numbers as on EVT3. Each row gives a hole as printed on the board, its FPGA pin and the LiteX name of that pin.
+Printed is the hole as printed on the board, FPGA Pin its pin, and LiteX name the platform file's name for that pin.
 
 | Printed | FPGA Pin | LiteX name  |
 | ------- | -------- | ----------- |
@@ -112,12 +115,11 @@ The board has the holes of one half-PMOD: 4 signals plus GND and VCC, with no co
 | **4**   | 28       | `pmoda_n:0` |
 | **G**   | GND      |             |
 | **3V**  | 3.3 V    |             |
-
-LiteX's `pmoda_n:3` is pin 23, which on EVT2 goes to the Raspberry Pi header as **D4**. LiteX's `pmodb_n` is the four touch pads' pins: only EVT3 has the holes for it.
+| no hole: **D4** of the Pi header | 23 | `pmoda_n:3` |
 
 ## Debug signals
 
-Six FPGA pins go to the Raspberry Pi header, for a design to talk to the Pi on. There is no separate debug connector. Each row gives a signal as printed beside the header, its FPGA pin, the Pi GPIO it reaches and the LiteX name of the pin.
+Printed is one of the six signals for a design to talk to the Pi on, as printed beside the Pi header. FPGA Pin is its pin, Pi GPIO the GPIO it reaches, and LiteX name the platform file's name for that pin.
 
 | Printed | FPGA Pin | Pi GPIO | LiteX name  |
 | ------- | -------- | ------- | ----------- |
@@ -127,21 +129,20 @@ Six FPGA pins go to the Raspberry Pi header, for a design to talk to the Pi on. 
 | **D4**  | 23       | GPIO 18 | `pmoda_n:3` |
 | **D5**  | 10       | GPIO 22 | `dbg:4`     |
 | **D6**  | 9        | GPIO 7  | `dbg:5`     |
-
-LiteX's `dbg:3` is pin 25, which is **D4** on EVT3 and hole **1** of the PMOD on EVT2.
+| hole **1** of the PMOD, not the header (**D4** on EVT3) | 25 | — | `dbg:3` |
 
 ## I2C
 
-LiteX's I2C signals are two of the debug signals, on the Pi's own I2C pins. Each row gives a signal, its iCE40 pin, the Pi GPIO it reaches and the I/O standard LiteX sets. LiteX sets LVCMOS18 (1.8 V), but the board supplies these pins' bank with 3.3 V.
+Signal is LiteX's I2C signal, on two of the debug pins, and iCE40 Pin its pin. Pi GPIO is the GPIO it reaches, and I/O Standard what LiteX sets.
 
 | Signal | iCE40 Pin | Pi GPIO | I/O Standard |
 | ------ | --------- | ------- | ------------ |
-| SCL    | 12        | GPIO 3  | LVCMOS18     |
-| SDA    | 20        | GPIO 2  | LVCMOS18     |
+| SCL    | 12        | GPIO 3  | LVCMOS18 (1.8 V), though the board's bank for the pin is at 3.3 V |
+| SDA    | 20        | GPIO 2  | LVCMOS18 (1.8 V), though the board's bank for the pin is at 3.3 V |
 
 ## Clock, LED and button signals
 
-Each row gives a signal name of the platform file, its iCE40 pin, its I/O standard and its function.
+Signal is the platform file's name, iCE40 Pin its pin, IO Standard its standard and Function what it does on the board.
 
 | Signal          | iCE40 Pin | IO Standard | Function                 |
 | --------------- | --------- | ----------- | ------------------------ |
@@ -155,7 +156,7 @@ Each row gives a signal name of the platform file, its iCE40 pin, its I/O standa
 
 ## DFU bootloader
 
-Each row gives a parameter of the DFU interface that loads a design and its value.
+Parameter names a property of the DFU interface that loads a design, and Value is its value.
 
 | Parameter      | Value                                |
 | -------------- | ------------------------------------ |
@@ -167,12 +168,12 @@ Each row gives a parameter of the DFU interface that loads a design and its valu
 
 ## LiteX integration
 
-Each row gives a property of the LiteX support for the board and its value. The `Programmer` row is the LiteX platform's default; fpgas.online loads the board over USB DFU with `openFPGALoader`.
+Property names a part of LiteX's support for the board, and Value is what it is.
 
 | Property        | Value                                             |
 | --------------- | ------------------------------------------------- |
 | Platform module | `litex_boards.platforms.kosagi_fomu_evt`          |
 | Target module   | none for the EVT: `litex_boards.targets.kosagi_fomu` builds for the PVT platform |
 | Default clock   | `clk48` (48 MHz, pin 44)                          |
-| Programmer      | IceStorm (`iceprog`)                              |
+| Programmer      | IceStorm (`iceprog`), the platform's default; fpgas.online loads the board over USB DFU with `openFPGALoader` |
 | Toolchain       | Yosys + nextpnr-ice40 (open source, IceStorm flow) |
