@@ -29,7 +29,7 @@ Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt
 - A Raspberry Pi 3B+, with its serial port already [set up for a Fomu EVT](pi-settings.md), and the Pi's own power supply.
 - A USB extension cable, from a Type-A plug to a Type-A socket. The Fomu's USB plug is at the Pi's SD card end. It points away from the Pi's USB ports, so it reaches none of them by itself.
 
-**Power comes from the Pi, and from nothing else.** The Fomu joins header pins 2 and 4 and its USB plug's 5 V contact in one wire, with no switch, fuse or diode between them. Whatever is on the USB plug is therefore joined to the 5 V of the Pi. The board makes its 3.3 V, 2.5 V and 1.2 V from that wire. The Pi's 3.3 V, pins 1 and 17, reach nothing on the Fomu.
+**Power comes from the Pi, and from nothing else.** The Fomu joins header pins 2 and 4 to its USB plug's 5 V contact, with no switch, fuse or diode between them. Whatever is on the USB plug is therefore joined to the 5 V of the Pi. The board makes its 3.3 V, 2.5 V and 1.2 V from that wire. The Pi's 3.3 V, pins 1 and 17, reach nothing on the Fomu.
 
 | The Fomu is | Its USB plug may go to |
 | ----------- | ---------------------- |
