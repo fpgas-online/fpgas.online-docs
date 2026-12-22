@@ -194,7 +194,7 @@ TT Signal is the input and Function is the game controller line it carries.
 | ui_in[5]  | CLOCK    |
 | ui_in[6]  | DATA     |
 
-These tables are derived from the Tiny Tapeout specification. The mapping of these signals to HAT ports and Raspberry Pi GPIOs is on the [Tiny Tapeout FPGA demo board pin mapping](../tt-fpga/overview/pin-mapping.md) page.
+These tables are derived from the Tiny Tapeout specification, except where marked not sourced. The mapping of these signals to HAT ports and Raspberry Pi GPIOs is on the [Tiny Tapeout FPGA demo board pin mapping](../tt-fpga/overview/pin-mapping.md) page.
 
 ## RP2350 GPIO mapping (demo board v3, TT09+)
 
