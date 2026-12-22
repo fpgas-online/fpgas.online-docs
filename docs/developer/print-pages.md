@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone who needs pages of docs.fpgas.online on paper
-review: 2026-11-10
+review: 2027-06-22
 ---
 
 # How to print pages of these docs
@@ -52,8 +52,9 @@ The run ends with `wrote` and the full path of the `--output` file, such as `wro
 
 ## If it fails
 
-- The run stops at a section: the page has no such anchor. Open the page and copy the anchor from the heading's link.
-- The run stops at an added PDF: it is not on the paper you chose.
+- The run stops with `… no section #<anchor>`: the page has no such anchor. Open the page and copy the anchor from the
+  heading's link.
+- The run stops with `--append …: page 1 is … not A4`: the added PDF is not on the paper you chose.
 
 ## Next
 
