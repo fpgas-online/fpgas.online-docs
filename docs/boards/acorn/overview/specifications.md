@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking up a figure or a pin of the Acorn card
-review: 2026-11-10
+review: 2027-06-22
 ---
 
 # Acorn specifications
@@ -18,7 +18,10 @@ Each part in its own crop of the whole-card picture: the LEDs, the flash chip, t
 
 ## Key specifications
 
-Parameter names a property and Value is its figure for the CLE-215+. The figures come from the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sqrl_acorn.py).
+Parameter names a property and Value is its figure for the CLE-215+. The FPGA's name, the memory and the flash come from the
+[LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sqrl_acorn.py). The
+FPGA's own figures come from AMD's [7 Series overview, DS180](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview) v2.6.1, tables 4 and 5. The transceiver rate
+comes from the [Artix-7 data sheet, DS181](https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet) v1.27.1, table 52, for speed grade -3 in an FB package.
 The other cards are in [Acorn variants](../which-one.md#compatible-boards).
 
 | Parameter        | Value                                                              |
@@ -26,9 +29,9 @@ The other cards are in [Acorn variants](../which-one.md#compatible-boards).
 | FPGA             | Xilinx Artix-7 XC7A200T-FBG484-3                                   |
 | Package          | FBG484 (484-ball BGA)                                              |
 | Logic cells      | 215,360                                                            |
-| CLB flip-flops   | 269,200                                                            |
+| CLB flip-flops   | 269,200 (33,650 slices of eight)                                   |
 | DSP slices       | 740                                                                |
-| Block RAM        | 13,140 Kib                                                         |
+| Block RAM        | 13,140 Kb                                                          |
 | GTP transceivers | 4 (up to 6.6 Gb/s each)                                            |
 | DDR3 SDRAM       | 1 GiB (one MT41K512M16, 16-bit)                                    |
 | SPI Flash        | Spansion S25FL256S (256 Mbit, quad SPI, multiboot with fallback and operational regions) |
@@ -107,7 +110,8 @@ Parameter names a property of the memory and Value is its figure.
 | PHY                                | 7-series DDR PHY (A7DDRPHY)   |
 | Rate in the fpgas.online Acorn design | 800 MT/s                   |
 
-Signal is the DDR3 line and FPGA pins are the balls behind it, from the lowest bit to the highest, as in the LiteX platform file `sqrl_acorn.py`.
+Signal is the DDR3 line and FPGA pins are the balls behind it. They run from the lowest bit to the highest, as in the LiteX
+platform file `sqrl_acorn.py`.
 
 | Signal       | FPGA pins |
 | ------------ | --------- |
