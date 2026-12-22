@@ -22,7 +22,7 @@ Parameter names a property, Value is its figure for the CLE-215+, and Source is 
 DS180 is AMD's [7 Series overview](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview) v2.6.1, and DS181 the
 [Artix-7 data sheet](https://docs.amd.com/v/u/en-US/ds181_Artix_7_Data_Sheet) v1.27.1. The platform file is LiteX's
 [`sqrl_acorn.py`](https://github.com/litex-hub/litex-boards/blob/51a4f958a7c8e8504650624b6c0426128de584a8/litex_boards/platforms/sqrl_acorn.py), the SoC is our [`acorn_pcie_soc.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783/designs/acorn-pcie/gateware/acorn_pcie_soc.py), and the README is
-[RHS Research's](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury/blob/6d1b8512f74c2faecec00a25a1cbf362eee2bf72/README.md), for the NiteFury, the same card. The other cards are in [Acorn variants](../which-one.md#compatible-boards).
+[RHS Research's](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury/blob/6d1b8512f74c2faecec00a25a1cbf362eee2bf72/README.md), for the NiteFury, which the platform file (lines 11-12) calls the CLE-215's equivalent. The other cards are in [Acorn variants](../which-one.md#compatible-boards).
 
 | Parameter        | Value | Source |
 | ---------------- | ----- | ------ |
@@ -53,7 +53,7 @@ Parameter names a property, Value is what the card or the host shows for it, and
 | Reset | LVCMOS33 (FPGA pin J1, internal pull-up) | SoC line 106 |
 | Vendor:Device, CLE-215+ factory (mining) firmware | `1e24:021f` (Squirrels Research Labs "Acorn CLE-215+") | seen at welland, SoC lines 93-99; the name from `pci.ids` |
 | Vendor:Device, CLE-101 factory firmware | `1e24:0101` | seen on a CLE-101, SoC lines 93-99; `pci.ids` names it "Acorn CLE-101" |
-| Vendor:Device, vendor (RHS Research) XDMA sample image | `10ee:7011` (Xilinx) | RHS Research's sample `Top.bd`, lines 1812-1837 |
+| Vendor:Device, vendor (RHS Research) XDMA sample image | `10ee:7011` (Xilinx) | RHS Research's LiteFury sample `Top.bd`, lines 1812-1837 |
 | Vendor:Device, LiteX x1 PCIe design | `10ee:7021` | SoC line 93; `lspci` on a welland Pi 5 |
 | PCIe bus address on a Raspberry Pi 5 | `0001:01:00.0` | `lspci` on a welland Pi 5 |
 | PCIe bus address of the RP1 south bridge on a Raspberry Pi 5 | `0002:01:00.0` | `lspci` on a welland Pi 5; the Pi 5 device tree puts RP1 on `pcie2`, domain 2 |
