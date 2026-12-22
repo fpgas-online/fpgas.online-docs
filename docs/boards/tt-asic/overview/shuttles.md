@@ -18,25 +18,25 @@ For TT04 to TT08, Tiny Tapeout's [list of earlier demo boards](https://github.co
 For TT03p5, the [README of its breakout boards](https://github.com/TinyTapeout/breakout-pcb/blob/91a2bf189b53b0523ef83e2edc4d76c770e7d5b4/README.md) says that the shuttle used the breakout of TT04 and TT05.
 From TT06 on the breakout is wider, which keeps an earlier breakout off the later demo PCBs.
 
-TT02 and TT03 have an earlier demo PCB, whose [board layout](https://github.com/TinyTapeout/tt123-demo-pcb) has no microcontroller: its USB-C connector supplies power only.
-Each row gives a shuttle, its silicon process, and the microcontroller on its demo PCB with the PCB's version.
+TT02 and TT03 have an earlier demo PCB, whose [board layout](https://github.com/TinyTapeout/tt123-demo-pcb/blob/3d721a6b23f42c0d14f2ca83d343fb73494438dd/mpw-mb1.kicad_pcb) has a Raspberry Pi Pico, U4, on its back. Its USB-C connector supplies power only, which is not sourced.
+Shuttle is the shuttle, Silicon process its process, Controller the microcontroller on its demo PCB with the PCB's version, and Source where that comes from.
 A shuttle's own page on tinytapeout.com is its name in lower case after `tinytapeout.com/chips/`, such as [tt06](https://tinytapeout.com/chips/tt06/); TT03p5 has none.
 
-| Shuttle | Silicon process | Controller |
-| ------- | --------------- | ---------- |
-| TT02 | SKY130 | none; a place for a Raspberry Pi Pico underneath |
-| TT03 | SKY130 | none; a place for a Raspberry Pi Pico underneath |
-| TT03p5 | SKY130 | RP2040 |
-| TT04 | SKY130 | RP2040 (v1) |
-| TT05 | SKY130 | RP2040 (v1) |
-| TT06 | SKY130 | RP2040 (v2) |
-| TT07 | SKY130 | RP2040 (v2) |
-| TT08 | SKY130 | RP2040 (v2) |
-| TT09 | SKY130 | RP2350 (v3) |
-| TTSKY25a | SKY130 | RP2350 (v3) |
-| TTSKY25b | SKY130 | RP2350 (v3) |
-| TTGF0p2 | GF180MCU | RP2350 (v3) |
-| TTGF0p3 | GF180MCU | RP2350 (v3) |
+| Shuttle | Silicon process | Controller | Source |
+| ------- | --------------- | ---------- | ------ |
+| TT02 | SKY130 | a Raspberry Pi Pico underneath | the board layout, U4 |
+| TT03 | SKY130 | a Raspberry Pi Pico underneath | the board layout, U4 |
+| TT03p5 | SKY130 | RP2040 | the breakout boards' README |
+| TT04 | SKY130 | RP2040 (v1) | the list of earlier demo boards |
+| TT05 | SKY130 | RP2040 (v1) | the list of earlier demo boards |
+| TT06 | SKY130 | RP2040 (v2) | the list of earlier demo boards |
+| TT07 | SKY130 | RP2040 (v2) | the list of earlier demo boards |
+| TT08 | SKY130 | RP2040 (v2) | the list of earlier demo boards |
+| TT09 | SKY130 | RP2350 (v3) | the board at welland, read by fpgas-verify |
+| TTSKY25a | SKY130 | RP2350 (v3) | not sourced |
+| TTSKY25b | SKY130 | RP2350 (v3) | the board at welland, read by fpgas-verify |
+| TTGF0p2 | GF180MCU | RP2350 (v3) | the boards at welland, read by fpgas-verify |
+| TTGF0p3 | GF180MCU | RP2350 (v3) | the boards at welland, read by fpgas-verify |
 
 Tiny Tapeout's [index](https://github.com/TinyTapeout/tinytapeout-index/blob/main/index/index.json) lists the later shuttles, those of 2026 among them, but names only a breakout family for each: `breakout-sky`, `breakout-gf` or `breakout-ihp`.
 A breakout does not fix the controller: the GF180 [DIP breakout](https://github.com/TinyTapeout/breakout-pcb/blob/main/breakout-dip-gf/README.md) carries a CH32X035 microcontroller of its own.
