@@ -8,10 +8,12 @@ review: 2027-06-20
 # Fomu EVT
 
 - [A Fomu EVT on fpgas.online](about.md): what the board is, and what its board page offers.
+- [How to load a design onto a Fomu EVT from its board page](load.md): your own bitstream on the Fomu.
 - [Fomu EVT](../../../boards/fomu-evt/index.md), under Admin documentation: setting one up.
 
 ```{toctree}
 :hidden:
 
 about
+load
 ```

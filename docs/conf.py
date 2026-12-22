@@ -60,10 +60,6 @@ exclude_patterns = [
     "boards/generated/*.md",
     # The table generated from tinytapeout-fpga-demos, included by the bundled designs page.
     "user/boards/tt-fpga/generated/*.md",
-    # A visitor cannot load a Fomu: the pi user may not open its bootloader (fpgas.online-fpga-tools #33), and a load
-    # after the boot check's DFU window is untried (test-designs #135). Held out of the build until both land
-    # (docs issue #203).
-    "user/boards/fomu-evt/load.md",
 ]
 
 # MyST already warns (myst.xref_missing) on a Markdown link to a page or
