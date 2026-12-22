@@ -198,7 +198,7 @@ These tables are derived from the Tiny Tapeout specification, except where marke
 
 ## RP2350 GPIO mapping (demo board v3, TT09+)
 
-Demo board v3 uses an RP2350B. Each table maps a TT signal to an RP2350 GPIO and lists some of the I2C, SPI and UART peripheral functions of that GPIO, not all. The control signals are reset on GPIO14 and clock on GPIO16. The GPIO numbers are the SDK's own, `GPIOMapTTDBv3` in [`gpio_map_dbv3.py`](https://github.com/TinyTapeout/tt-micropython-firmware/blob/v3.1.3/src/ttboard/pins/gpio_map_dbv3.py) of release 3.1.3.
+Demo board v3 uses an RP2350B. Each table maps a TT signal to an RP2350 GPIO and lists some of the I2C, SPI and UART peripheral functions of that GPIO, not all. The control signals are reset on GPIO14 and clock on GPIO16. The GPIO numbers are the SDK's own, `GPIOMapTTDBv3` in [`gpio_map_dbv3.py`](https://github.com/TinyTapeout/tt-micropython-firmware/blob/v3.1.3/src/ttboard/pins/gpio_map_dbv3.py) of release 3.1.3. The functions are the pico-sdk's `io_bank0.h` for the RP2350.
 
 ### Input PMOD (ui_in)
 
@@ -219,7 +219,7 @@ Demo board v3 uses an RP2350B. Each table maps a TT signal to an RP2350 GPIO and
 | --------- | -------- | ----------- | -------- | -------- | --------- |
 | uio[0]    | 1        | GPIO25      | I2C0.scl | SPI1.cs  | UART1.rx  |
 | uio[1]    | 2        | GPIO26      | I2C1.sda | SPI1.sck | UART1.cts |
-| uio[2]    | 3        | GPIO27      | I2C1.scl | SPI1.tx  | UART0.rts |
+| uio[2]    | 3        | GPIO27      | I2C1.scl | SPI1.tx  | UART1.rts |
 | uio[3]    | 4        | GPIO28      | I2C0.sda | SPI1.rx  | UART0.tx  |
 | uio[4]    | 7        | GPIO29      | I2C0.scl | SPI1.cs  | UART0.rx  |
 | uio[5]    | 8        | GPIO30      | I2C1.sda | SPI1.sck | UART0.cts |
@@ -237,11 +237,11 @@ Demo board v3 uses an RP2350B. Each table maps a TT signal to an RP2350 GPIO and
 | uo_out[4] | 7        | GPIO37      |     |         | UART1.rx  |
 | uo_out[5] | 8        | GPIO38      |     |         | UART1.cts |
 | uo_out[6] | 9        | GPIO39      |     |         |           |
-| uo_out[7] | 10       | GPIO40      |     | SPI0.rx |           |
+| uo_out[7] | 10       | GPIO40      |     | SPI1.rx |           |
 
 ## RP2040 GPIO mapping (demo board v2, TT06-TT08)
 
-Each table maps a TT signal to an RP2040 GPIO and lists some of the I2C, SPI and UART peripheral functions of that GPIO, not all. The control signals are clock on GPIO0 and reset on GPIO1. TT04 and TT05 had a discrete MUX that shared uo_out[0:3] with the control signals, and TT06 and later boards removed it. The GPIO numbers are `GPIOMapTT06` in [`gpio_map.py`](https://github.com/TinyTapeout/tt-micropython-firmware/blob/v2.0.4/src/ttboard/pins/gpio_map.py) of SDK release 2.0.4.
+Each table maps a TT signal to an RP2040 GPIO and lists some of the I2C, SPI and UART peripheral functions of that GPIO, not all. The control signals are clock on GPIO0 and reset on GPIO1. TT04 and TT05 had a discrete MUX that shared uo_out[0:3] with the control signals, and TT06 and later boards removed it. The GPIO numbers are `GPIOMapTT06` in [`gpio_map.py`](https://github.com/TinyTapeout/tt-micropython-firmware/blob/v2.0.4/src/ttboard/pins/gpio_map.py) of SDK release 2.0.4. The functions are the pico-sdk's `io_bank0.h` for the RP2040.
 
 ### Input PMOD (ui_in)
 
