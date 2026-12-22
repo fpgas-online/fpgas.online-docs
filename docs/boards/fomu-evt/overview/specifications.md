@@ -30,7 +30,7 @@ Parameter names a property of the board and Value its figure; a part named is th
 | USB                  | Native USB 1.1 Full Speed, from the ValentyUSB soft core in the FPGA, with no external USB PHY |
 | SPI Flash            | Quad SPI, on the iCE40's own SPI pins, for bitstream storage (LiteX `spiflash4x`) |
 | RGB LED              | 1, a Cree UHD1110-FKA of [1.0 x 1.0 mm](https://www.cree.com/led-components/media/documents/ds-UHD1110-FKA.pdf) (active-low, pins R=39, G=41, B=40), driven through the iCE40's `SB_RGBA_DRV` |
-| Touch pads           | 4, capacitive, sensed in the FPGA fabric (pins 48, 47, 46, 45) |
+| Touch pads           | 4 user inputs, capacitive, on FPGA I/O pins 48, 47, 46 and 45, sensed in the FPGA fabric |
 | Buttons              | 2 push buttons for a design and a reset button, all active-low |
 | Power LED            | 1, red (D1), lit from the 2.5 V supply    |
 | PMOD                 | 1 half-PMOD (4 signals), holes with no connector fitted |
@@ -119,7 +119,7 @@ Printed is the hole as printed on the board, FPGA Pin its pin, and LiteX name th
 
 ## Debug signals
 
-Printed is the signal as printed beside the Raspberry Pi header, and FPGA Pin its pin. Pi GPIO is the GPIO it reaches, and LiteX name the platform file's name for that pin.
+Printed is one of the six signals for a design to talk to the Pi on, as printed beside the Pi header. FPGA Pin is its pin, Pi GPIO the GPIO it reaches, and LiteX name the platform file's name for that pin.
 
 | Printed | FPGA Pin | Pi GPIO | LiteX name  |
 | ------- | -------- | ------- | ----------- |

@@ -69,7 +69,7 @@ class FomuOnPi(unittest.TestCase):
         # capacitors, the diode to ground that takes up surges, and the regulators: no switch, fuse or series diode
         self.assertEqual({part.rstrip("0123456789") for part in self.layout["on +5V"]}, {"C", "D", "J", "U"})
         self.assertEqual([part for part in self.layout["on +5V"] if part[0] in "DJ"], ["D6", "J1"])
-        self.assertIn("the header's pins 2 and 4 and the USB plug's 5 V contact are one wire", self.page)
+        self.assertIn("joins header pins 2 and 4 and its USB plug's 5 V contact in one wire", self.page)
 
     def test_the_grounds_are_those_of_a_pi_and_its_3_3_v_goes_nowhere(self):
         self.assertEqual({pin for pin, net in self.header.items() if net == "GND"}, GROUNDS_OF_A_PI)
