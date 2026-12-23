@@ -25,6 +25,9 @@ flash:
   * When the log no longer has that line, or cannot be read, it binds nothing and the report says so, even if the Pi
     has another board and no Acorn. Restart the Pi: the check at boot always has the line.
   * The report says what was done: as a warning on the board, or in the reason when no board was found.
+  * It also quotes the link line from the kernel's probe after the bind. "link down" means the card was not
+    presenting PCIe then: the FPGA was not configured, or its design was not running. "link up" with the card still
+    not found means the card trained a link but did not answer the kernel.
   * `--test` does it too. `--identify` and `--label` never do.
 * It runs every test it can, in the order below; a fault in one does not stop the others.
 * Nothing is sent to the BARs of a board whose PCI IDs are not ours.
@@ -38,7 +41,7 @@ flash:
 |---|---|---|
 | `10ee:7021`, subsystem `1e24:021f` (CLE-215+) or `1e24:0101` (CLE-101) | the fpgas.online Acorn SoC | tested |
 | `1e24:021f` or `1e24:0101` as vendor:device | an Acorn on SQRL's factory image | `fail`, `unconverted: …`; only `pcie-link`, `rp1-pio` and `jtag` run |
-| `10ee:7011` | the vendor XDMA sample (an Acorn or a NeTV2) | `fail`, `unconverted: …`; on a host set up for an Acorn (`fpga-board = acorn`, or `fpgas-acorn-verify`) `pcie-link`, `rp1-pio` and `jtag` run, and `jtag` takes either Acorn FPGA and names the variant from its IDCODE where only one variant has that part (an XC7A100T is a `cle-101`); with `auto` nothing runs, since it may be a NeTV2 |
+| `10ee:7011` | the vendor XDMA sample (an Acorn or a NeTV2), or this repository's pcie-enumeration design built on the open-source pcie_7x core (its two Yosys flows; see [the test's page](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/tests/pcie-enumeration.md#expected-vendordevice-id)), which `verify` cannot tell apart from the sample | `fail`, `unconverted: …`; on a host set up for an Acorn (`fpga-board = acorn`, or `fpgas-acorn-verify`) `pcie-link`, `rp1-pio` and `jtag` run, and `jtag` takes either Acorn FPGA and names the variant from its IDCODE where only one variant has that part (an XC7A100T is a `cle-101`); with `auto` nothing runs, since it may be a NeTV2 |
 | `10ee:0666` | a PCIe Screamer running PCILeech | `fail`: no test design for this board (fpgas.online-test-designs issue 238) |
 | `10ee:7021`, subsystem `10ee:0007`, class `070001`, with a BAR2 | a stock Xilinx XDMA design (most likely a PicoEVB) | `fail`: no test design for this board (fpgas.online-test-designs issue 238) |
 | any other Xilinx or SQRL ID | not a design we built | `fail` |
