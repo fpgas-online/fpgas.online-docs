@@ -59,7 +59,7 @@ The pin order is `TDI:TDO:TCK:TMS`. The FPGA enumerates only while it runs a des
 
 ## Check
 
-The load's last line in step 4 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why. After step 6, `lspci -D -nn -s 0001:01:00.0` lists the NeTV2, if the design has a PCIe endpoint. The installed test bitstreams have none. test-designs' PCIe test bitstream would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]`. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` would show `Speed 5GT/s, Width x1`, a Gen2 x1 link. No NeTV2 has been read on a Pi 5 yet, so both lines wait for this page's run.
+The load's last line in step 4 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why. After step 6, `lspci -D -nn -s 0001:01:00.0` lists the NeTV2 only for a design with a PCIe endpoint, which the installed test bitstreams lack. test-designs' PCIe test bitstream would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]`. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` would show the Gen2 x1 link, `Speed 5GT/s, Width x1`; no NeTV2 has been read on a Pi 5, so both lines wait for this page's run.
 
 ## If it fails
 
