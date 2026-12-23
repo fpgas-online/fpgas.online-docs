@@ -16,50 +16,90 @@ disturbing visitors are in the [README](https://github.com/fpgas-online/fpgas.on
 
 ## What is tested
 
-The suite is `tests/shared`. It runs once per site, against `welland` and `ps1`, the two sites in `e2e/site.py`. At each
-site it opens the index page, picks one board at random, and drives its page in Google Chrome as a visitor would.
-A board with a camera is picked before one without.
+The suite is `tests/shared`. It runs once per site, against `welland` and `ps1`, the two sites in `e2e/sites.py`. At
+each site it opens the index page, picks one board at random, and drives its page in Google Chrome as a visitor would. A
+board with a camera is picked before one without.
 
 On the picked board the scheduled run does four things:
 
 - It opens the board's page and waits for the camera: a live picture, shown by the burned-in clock advancing. If the
   player is stuck, it presses the page's "Restart the video" button first.
 - It measures the camera and the web terminal: each must be at least 300 px high in a 1280 by 900 window.
-- It types `hostname` and `uptime -p` into the web terminal. The first answer must name the board the page says it is.
+- It types `hostname` and `uptime -p` into the web terminal. The first answer must name the board the page says it is,
+  on a line of its own. Each answer is read three ways: the bytes the terminal's WebSocket carried, a copy through the
+  clipboard, and OCR of the screen. The first two must show it, and the screen must show it or read like the first.
 - It logs in with the ssh command the page prints, using the password from the login banner, and runs `hostname`.
   The answer must name the same board.
 
+The test types only into a tmux window its own login made, which it knows from setup-pi's join hint on tmux's status
+row, or into a login where tmux never started, whose shell is its own. A login that joined a window someone else made
+types nothing and fails ([issue 74](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/74)). So does a
+terminal that is on the page but whose connection was never seen
+([issue 70](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/70)). What tmux paints on its own row, its
+bar or that hint, is never read as part of a command's echo or answer
+([issue 59](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/59)).
+
 A site passes when every one of these holds. A test never passes on what the page says about itself alone: it must also
 record something observed outside the web application, such as the camera picture or the Pi's own answer.
-A visitor typing in the shared terminal makes the test skip, which counts as a pass for the job; the skip reason
-quotes the screen it saw.
+A visitor typing in the shared terminal is not a fault: nothing is typed, and the test moves to the next idle board of
+the same kind. It skips only when no such board is idle and none was found dead, naming each busy board and quoting
+the screen it saw. A run that then has not one live test passed does not count as a pass: the job fails at its step
+"Nothing observed", which the site's status page can tell apart from a board fault
+([issue 56](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/56)).
 
 ## How often it runs
 
 The schedule asks for a run every two hours. A scheduled run tests only if the last scheduled run that tested
-started five or more hours earlier. GitHub starts far fewer scheduled runs than that asks for.
+started five or more hours earlier. A run that does not test still ends as success in the run list; its job
+"When not due: nothing tested" runs and its summary says why, and a scheduled run's name says that it tests only
+when due ([issue 55](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/55)). GitHub starts far fewer
+scheduled runs than that asks for.
+
+A site where a deploy is in progress is not tested: the plan job reads the site's `/fleet/deploy-hold.json` and drops
+a held site, and its job `When a deploy holds a site: not tested (<site>)` says why, where `<site>` is the site's
+name. A hold that cannot be read is never "not held": that site is not tested, and its own job
+`When a site's deploy hold cannot be read: not tested (<site>)` fails, while the other site is tested. The alarm
+counts it at that site only, and its issue says the hold could not be read
+([issue 68](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/68)). A site without the hold (404, ps1
+today) is tested. A test that fails after a deploy has begun is a skip with the hold's text; when every test ends so,
+the job fails at "Nothing observed", which the alarm marks as not a board fault
+([issue 66](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/66)).
 
 Measured on 17 Dec 2026 from the Actions API, over the scheduled runs from 5 Nov to 16 Dec 2026: the median gap
 between runs was 8.9 hours, and GitHub started about 2.4 of the 12 daily slots. The gaps over 24 hours were 25.3 and 34.8
 hours. The table and the method are in
 [fpgas.online-e2e-tests issue 38: GitHub starts the two-hourly schedule about 2.4 times a day, so the browser test runs about every 9 hours, not 6](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/38).
-The same issue records that on 16 Dec 2026 none of the first three hourly slots of the alarm workflow started.
+
+Measured again on 24 Dec 2026, from the scheduled runs the Actions API lists, first to last run (UTC):
+
+| Workflow | Schedule | Scheduled runs | Slots in that time | Median gap | Longest gap |
+|---|---|---|---|---|---|
+| `e2e` | every 2 hours | 60, 28 Nov 12:51 to 23 Dec 08:19 | about 298 | 8.0 hours | 34.8 hours |
+| `alarm` | hourly, at minute 41 | 29, 17 Dec 01:01 to 23 Dec 14:18 | about 157 | 5.4 hours | 9.9 hours |
+
+So GitHub starts about one slot in five of each, and the alarm's own schedule drops as often as the one it watches.
+GitHub says a scheduled run "can be delayed during periods of high loads" and that "some queued jobs may be dropped";
+the repository is active, so GitHub's 60-day inactivity rule does not apply. The measurement, and a proposal for a check
+that does not use GitHub's scheduler, are in [fpgas.online-e2e-tests issue 87: GitHub drops most schedule slots, and the
+alarm runs on the same scheduler](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/87).
 
 ## What opens and closes an alarm
 
-A second workflow, `alarm.yml`, runs on its own hourly cron and keeps three issues true. It reads the runs of
+A second workflow, `alarm.yml`, runs on its own hourly cron and keeps these issues true. It reads the runs of
 `e2e.yml` on `main`; runs of other branches never count.
 
 | Issue title | Opens when | Closes when |
 |---|---|---|
 | `welland: the browser test failed` | the newest finished run that tested welland failed there | a run passes at welland |
 | `ps1: the browser test failed` | the newest finished run that tested ps1 failed there | a run passes at ps1 |
+| `welland: not tested for 24 hours` | no run in 24 hours tested welland, and a deploy hold kept it from being tested in at least one | a run tests welland |
+| `ps1: not tested for 24 hours` | the same for ps1 | a run tests ps1 |
 | `no scheduled browser test has started for 24 hours` | the newest scheduled run is more than 24 hours old, or there is none | a scheduled run starts |
 
 Each site is judged by its own job in the newest run that tested it, so one site failing neither hides nor keeps open
 the other's issue. A run that broke before testing, with failed unit tests or a failed plan job, counts as a failure
 at every site. A run that tested a site and passed closes that site's issue, whether it was scheduled or started by
-hand.
+hand. A site the plan found held by a deploy gives no result: its issue is neither opened nor closed.
 
 An open site issue gets at most one comment a day for the same reason; the stale-schedule issue gets one when the newest scheduled run changes. An alarm that fires again reopens its old issue
 and adds a comment. The `ps1` issue says that site has its own operator and that the issue only records what the test
@@ -70,6 +110,18 @@ that has died, not one that is late. Why it was built:
 An example of an open alarm is
 [fpgas.online-e2e-tests issue 40: the browser test failed at ps1 in the run of 16 Dec 2026](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/40).
 
+## What a run writes and keeps
+
+- **Boards by label.** The run's messages name a board by its label first, then the hostname where it is now, as
+  `<label> at <hostname>`; a board with no label in the registry is named by its hostname alone.
+- **No addresses.** Text from a board or a page that a message quotes, a screen or an error, has every IPv4, IPv6 and
+  MAC address replaced by `<address>` before it is cut or written. A unit test fails if any tracked file of the
+  repository carries an address outside the documentation ranges
+  ([issue 79](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/79)).
+- **Pictures only of failures.** Screenshots, videos and traces are kept only for a test that failed, and are uploaded
+  only when the job failed or was cancelled. They are kept 7 days, and everything an audit uploads 14
+  ([issue 83](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/83)). A run that passes uploads nothing.
+
 ## Who is told
 
 The alarm opens an issue and sets nothing else: no assignee, no label, no mention. Whoever watches the repository
@@ -78,8 +130,15 @@ site's `/management/` page also shows "Browser test: stopped" when the newest re
 
 ## Running it by hand
 
-- In GitHub, open the Actions tab, pick the `e2e` workflow and use "Run workflow". A dispatched run always tests.
-  Its inputs choose the site, the board (`boards`), the seed, and an audit of every board.
+- In GitHub, open the Actions tab, pick the `e2e` workflow and use "Run workflow". A dispatched run always tests,
+  unless a deploy holds every site it asks for, or no site's hold can be read.
+  Its inputs choose the site, the boards (`boards`: their labels, a board's or its Pi's, as on the hardware), the
+  seed, and an audit of every board. `ignore_deploy_hold` tests
+  a site even while a deploy is in progress there, and keeps its failures: for a canary run during a deploy.
+  `simulate_hold_at` treats one site as held without reading its hold, so the run shows the held job for it and
+  tests nothing there; the job's step says "SIMULATED", and the alarm does not count it as a real hold.
+  `simulate_unreadable_hold_at` likewise treats one site's hold as unreadable without reading it: that site's job
+  fails, marked "SIMULATED", the other site is tested, and the alarm counts the simulated site as no result.
 - On a machine with Chrome and a display: `xvfb-run -a uv run pytest tests/shared --site welland`. The README has
   the packages to install.
 - To see what the alarm would do without changing any issue, with `gh` logged in:
@@ -92,10 +151,12 @@ Run the suite only by hand against a site you may test: it uses the live boards 
 - **Upload and load of a design.** `test_bitstream_upload.py` exists but carries the `disruptive` marker, so it is
   skipped unless `--disruptive` is given with named boards. The scheduled workflow never passes it.
 - **The Reset button.** `test_power_cycle.py` is also marked `disruptive` and is skipped the same way.
-- **The Tiny Tapeout Commander page.** `tinytapeout.fpgas.online` is not among the sites in `e2e/site.py`, and
+- **The Tiny Tapeout Commander page.** `tinytapeout.fpgas.online` is not among the sites in `e2e/sites.py`, and
   `tests/tinytapeout` holds only a README that says it is not implemented.
 - **Page contents beyond the camera, terminal and ssh.** The board page's heading, "Check PoE" and the other
   buttons are checked only in the audit, which runs by hand, or not at all.
 - **ssh over IPv6.** The test is skipped on GitHub's hosted runners, which have no IPv6 route, and is skipped at ps1.
 - **All the boards.** One board per site is tested per run; the audit covers every board but runs by hand only.
-- **A schedule GitHub stops altogether.** The alarm is itself scheduled, so it stops with it.
+- **A schedule GitHub stops altogether.** The alarm is itself scheduled, so it stops with it, and GitHub drops its
+  slots as often as the browser test's
+  ([issue 87](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/87)).
