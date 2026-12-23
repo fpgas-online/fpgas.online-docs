@@ -19,8 +19,8 @@ fca8836a5fb85d25b8ed44a87805a6e0a247c1d13f8c78158c5ca4e750b0abaf  docs/boards/ac
 3c49485ff21986f2150480f19000e50dce1cd43cadba6cee5746083f8f62e3f3  docs/boards/acorn/generated/acorn-build-pi5-uart-2.md
 7f92472b720801349738762271cf2e96f4c4cece81c20a60a70ec121f2dafccd  docs/boards/acorn/generated/acorn-cable-blade-fit-1-dark.png
 19d1ff39b4382be6daa4e82d58cb14a2cfcf96fe406cddfa1e6665abd54647dd  docs/boards/acorn/generated/acorn-cable-blade-fit-1.png
-aec55c7f4e6299a126cc06e9300c07c59ba7fd99839d5ba692f339781cdd11ca  docs/boards/acorn/generated/acorn-cable-blade-fit-2-dark.png
-0a7b8311c1fb6ada943d3acb26d57dec83fe0962b7e8e8ab61566f2dad67759c  docs/boards/acorn/generated/acorn-cable-blade-fit-2.png
+efb371acb8593e5020f3d11a0fe0fe37022d5c45e8d39e7ab5cb5ace12d9f2b2  docs/boards/acorn/generated/acorn-cable-blade-fit-2-dark.png
+ea393a88a59a053378985c7e7bd526fd17bc7608b18a3b3bf6dc3a68d553df1b  docs/boards/acorn/generated/acorn-cable-blade-fit-2.png
 172874c262fc5b3034f9d3717360e635a78e83ac7095a05203e082a2d890d600  docs/boards/acorn/generated/acorn-cable-blade-p1-dark.png
 da901c7b8f4a5c2aafe4de3cf379bc80a351f425b2ec5692fa16cbd6276f9aa2  docs/boards/acorn/generated/acorn-cable-blade-p1-prepare-dark.png
 e21d35cd5934b181ecccd8e5cb6f1d9c6ca1bacbbd5cd6ddc6bdaa64b2702373  docs/boards/acorn/generated/acorn-cable-blade-p1-prepare.png
@@ -31,8 +31,8 @@ e55c3d5dd82d095cb3e6e7b672cada0a3dccb3f1542044d177ef350fa860ceb7  docs/boards/ac
 f0952875ee68f01917f3cae105288173c11827b7312bb7f452b3d5abe617f0a9  docs/boards/acorn/generated/acorn-cable-blade-p2-resistor-dark.png
 459df53b3e1b3aa5b96a5006f5721772c45c5ef33f3d78ffab651cf9f3764c33  docs/boards/acorn/generated/acorn-cable-blade-p2-resistor.png
 e18df1e1f827ed6ce4fde3cd6cfbeb2f123192287e4431f4648ab702e905670b  docs/boards/acorn/generated/acorn-cable-blade-p2.png
-b9d22367127546c34fa1ab552c7925be28ec36a455f297c57e29a0dbba5d5eaf  docs/boards/acorn/generated/acorn-cable-blade-reach-dark.png
-ff3d9299164edd31bc480da6b4fc75e4067fcaaaa651ac2d93202f3a11731922  docs/boards/acorn/generated/acorn-cable-blade-reach.png
+32174280e1b32636388355b2a8eadb5b5edaa0e2e61dc1a782c4657075e22e68  docs/boards/acorn/generated/acorn-cable-blade-reach-dark.png
+dd8a19dea950c1d800af0e8dfd56a3c6c8b42047599e3ba7065d62149affeda9  docs/boards/acorn/generated/acorn-cable-blade-reach.png
 cedbdc14e7c293beb9986dcc8235e7037d977b0fa0f416319266d61db939b525  docs/boards/acorn/generated/acorn-cable-blade-shell-check-dark.png
 af4f5b120811d083342dc69d9f9ee54a232e8f47b8c282e3597cff496ef9e042  docs/boards/acorn/generated/acorn-cable-blade-shell-check.png
 284687f9bd1b34bc6c2f5f114f0447ac6170412f5ba2d293ae7bd7650b4b67f5  docs/boards/acorn/generated/acorn-cable-blade-shell-control-dark.png
@@ -55,8 +55,8 @@ e0a02ca2c1dcb0177d4558cd2cbf4472657ac34577b602414ed67887042d670c  docs/boards/ac
 efc37b23ecf7c769b7388c9a7b34a191f2c3b86ee0132313ef50978ca17515bb  docs/boards/acorn/generated/acorn-cable-p2-ground-check.png
 a38df1378c489e515490f3bb17a78d4c4191471b968ea982580368a0234131ff  docs/boards/acorn/generated/acorn-cable-pi5-fit-1-dark.png
 1602387fdeff93be6ba0451f24af4615b36e8fbce47d17965d2c208e9e1295dc  docs/boards/acorn/generated/acorn-cable-pi5-fit-1.png
-a2370e66a5b211bf99075acacedce60d3ab075965d50f230d0393eda5260a6d5  docs/boards/acorn/generated/acorn-cable-pi5-fit-2-dark.png
-901aba67b34981fa75c8715c7bc2a2dea27566ef6661c53d3b5c0504ec23df84  docs/boards/acorn/generated/acorn-cable-pi5-fit-2.png
+363f54af53e16a2791b298a8dd767e7789c283e3fc1a64db9ffd3372012d9fd6  docs/boards/acorn/generated/acorn-cable-pi5-fit-2-dark.png
+26ecee42d716e36ec946222b373fe00d3ff44926d3f2768414162583fdb4718d  docs/boards/acorn/generated/acorn-cable-pi5-fit-2.png
 498ae09f64e9563b2ccc9b845e095b43dbd31e623465114807c238ece68b3d9f  docs/boards/acorn/generated/acorn-cable-pi5-p1-dark.png
 29ad6a29a8a5b35fc508c210be1fb16dad6a37e33a75040943365bc8897b402f  docs/boards/acorn/generated/acorn-cable-pi5-p1-prepare-dark.png
 2028110ffda8155e94a5da196bc6e0219591e465be45381b6183a77902e2f386  docs/boards/acorn/generated/acorn-cable-pi5-p1-prepare.png
@@ -175,7 +175,7 @@ d91b39ba7560beb27e98ed64d429d09fc8b1f174b07facf1909e76fa4dbb7f2b  docs/user/boar
 59969c17c1ff9f25e0c1e573e6a2ac34ccafa6bb09ff02e412159d2d4f1f4d10  docs/user/own-ssh-client.md
 8a9afd5b64864f3fd7be513dd5411a0ef705c3bbf9bf02eb45cdd07a595aeb91  docs/verify/acorn-power-cycle.md
 3015ad06277edcd577e9f01e0a861efe0bd536696f314a7dea12813a30468c1e  docs/verify/acorn-wiring.md
-b55ceae610c0b054a1c32b911b5071d25aea54011d0ad194e593d81db0790a91  docs/verify/acorn.md
+5782cc8f9fb1cd5f8c5583243613e8159948623393d7331b651ba1339fd691c8  docs/verify/acorn.md
 6a63655754710a58a2f043fac986693eb4726e3bcde445ce8ddbe5e6d9b48da5  docs/verify/checks.md
 eeffe8521d32af648547c72c23e3b9cfda4584b0f61de0e367209e6a18f42210  docs/verify/common-failures.md
 597fb7dada56ffb5ebff7599f05aa7c9684279a5b5a22f71fb459c8fcb678b1d  docs/verify/fpgas-verify.md
