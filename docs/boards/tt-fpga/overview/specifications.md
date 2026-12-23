@@ -24,7 +24,7 @@ Parameter names the figure, Value gives it, and Source is where it comes from. T
 | Block RAM (EBR) | 120 Kbit (30 blocks of 4 Kbit, 15 KB total) | data sheet, Table 2.1 |
 | Clock | 50 MHz from RP2350 PWM (GPIO16), after the check's load; see Clock, below | `ttMicropython.cpp:722-735` |
 | Toolchain | Yosys, nextpnr-ice40 and IceStorm (open source) | `tt_fpga_platform.py:68`, LiteX's `icestorm` toolchain |
-| Controller | RP2350B (on demo PCB) | `tinytapeout-demo.kicad_pcb` U3, RP2350 in the 80-pin QFN, which is the B |
+| Controller | RP2350B (on demo PCB) | `tinytapeout-demo.kicad_pcb` U3, an RP2350 in the 80-pin QFN; `ttMicropython.cpp:701` names it the RP2350B |
 | USB | USB-C (via the controller) | `tinytapeout-demo.kicad_pcb` J1, a USB-C receptacle |
 | Display | 7-segment LED display | the ETR specification |
 | DIP switches | 8, on the `ui_in` pins | `tt-fpga-sources.md:29`, from Tiny Tapeout's KiCad files |
@@ -33,7 +33,7 @@ Parameter names the figure, Value gives it, and Source is where it comes from. T
 
 ## Tiny Tapeout I/O interface
 
-Signal Group names the signals, Width their count, Direction the direction seen from the FPGA, and Description what they carry.
+Signal Group names the signals, Width their count, Direction the direction seen from the FPGA, and Description what they carry. The descriptions are not sourced.
 
 | Signal Group | Width | Direction | Description |
 |-------------|-------|-----------|-------------|
@@ -72,7 +72,7 @@ Item names the property and Value gives it.
 | Standard | All follow the [Digilent specification](../../pmod/index.md) |
 | Connector | 12-pin (8 signal + 2 GND + 2 VCC) |
 | Signal voltage | 3.3V |
-| Routing | each signal is one net, from its socket pin to the breakout's connector (J5) and to the RP2350 (U3) |
+| Routing | each signal is one net, from its socket pin to the demo board's socket for the breakout (J5) and to the RP2350 (U3) |
 | Recommended layouts | [Tiny Tapeout PMOD layouts](../../pmod/tinytapeout.md) |
 | Source | `tinytapeout-demo.kicad_pcb`, footprints J11 to J13, J5 and U3; the Digilent standard row is not sourced |
 
@@ -89,7 +89,7 @@ Item names the clock property, Value gives it, and From is the file that sets it
 
 ## 7-segment display
 
-The display is connected to the `uo_out` pins. Segment names the display segment, and TT Output Pin the output that drives it. The table follows `tt-fpga-pins-other.md:40-49`, from Tiny Tapeout's specification, not checked segment by segment. The iCE40 ball behind each segment is on [Tiny Tapeout FPGA demo board pin mapping](pin-mapping.md#7-segment-display-pins).
+The display is connected to the `uo_out` pins. Segment names the display segment, and TT Output Pin the output that drives it. The table follows `tt-fpga-pins-other.md:40-49`, and agrees with the layout: `uo_out0` to `uo_out7` reach the display, U2, through JP1 to JP8. The iCE40 ball behind each segment is on [Tiny Tapeout FPGA demo board pin mapping](pin-mapping.md#7-segment-display-pins).
 
 | Segment | TT Output Pin |
 |---------|--------------|
@@ -110,7 +110,7 @@ Item names the property and Value gives it.
 |------|-------|
 | Connected to | the `ui_in` pins, switch 1 to `ui_in[0]` through switch 8 to `ui_in[7]` (`tt-fpga-sources.md:29`) |
 | Use | manual input to the FPGA design during development and testing |
-| On | lever down, towards the board, as the arrow at **ON** on the switch shows; it pulls the input up to 3.3 V through 1 kΩ (`tt-fpga-sources.md:29`) |
+| On | lever down, towards the board, as the arrow at **ON** on the switch shows; it pulls the input up to 3.3 V through 1 kΩ (`tt-fpga-sources.md:29`); the lever direction is not sourced |
 
 ## Programming interface
 
@@ -124,7 +124,7 @@ Parameter names the interface item, Value gives it, and Source is where it comes
 | USB device | `/dev/ttyACM0` (MicroPython REPL) | the check's port, `tt_fpga.py:386`; its raw REPL, `ttMicropython.cpp:662-665` |
 | USB VID:PID | `2e8a:0005`, MicroPython's id, read on an FPGA board | `tt_fpga.py:308-312`; MicroPython `ports/rp2/mpconfigport.h:286` |
 | Also matched | `2e8a:000f`, which Raspberry Pi lists as "RP2350 boot", not MicroPython | fpgas.online-tt `60-fpgas-tt.rules:4`; Raspberry Pi's USB PID list |
-| Bitstream type | `.bin` (volatile SRAM load) | the FPGA breakout guide |
+| Bitstream type | `.bin` (volatile SRAM load) | the FPGA breakout guide for `.bin`; the data sheet's 3.2.2 for a load into the configuration RAM over SPI; "volatile" is not sourced |
 | SPI clock | 2 MHz for the check, 1 MHz for a visitor's load; the iCE40 accepts 1 to 25 MHz | `ttMicropython.cpp:496`; SDK `fabricfoxv2.py:77`, called without a rate at `fpga_mux.py:149`; data sheet, Table 4.24 |
 
 ### RP2350 SPI programming pins

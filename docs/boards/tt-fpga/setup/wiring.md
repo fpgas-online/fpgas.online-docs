@@ -17,7 +17,7 @@ Connection names the link, Value gives it, and Source is where it comes from.
 
 | Connection | Value | Source |
 |------------|-------|--------|
-| Cable | USB-C from the demo PCB to the Raspberry Pi | the demo board's socket is J1, a USB-C receptacle, in Tiny Tapeout's `tinytapeout-demo.kicad_pcb` at tt-demo-pcb 0277545 |
+| Cable | USB-C from the demo PCB to the Raspberry Pi | the demo board's end is J1, a USB-C receptacle, in Tiny Tapeout's `tinytapeout-demo.kicad_pcb` at tt-demo-pcb 0277545; the cable and the Pi's end are not sourced |
 | Device | `/dev/ttyACM0`, VID:PID `2e8a:0005`, the product "Board in FS mode" | MicroPython's rp2 port and `shared/tinyusb/tusb_config.h`; our check's `tt_fpga.py:308-312`, which has read `0005` on an FPGA board |
 | Symlink | `/dev/ttboard`, which the Pi daemon opens | fpgas.online-tt `debian/60-fpgas-tt.rules:3-4` |
 | `2e8a:000f` | the rule also matches it, but Raspberry Pi's [USB PID list](https://github.com/raspberrypi/usb-pid) names it "RP2350 boot", the boot loader, not MicroPython | fpgas.online-tt `debian/60-fpgas-tt.rules:4` |
