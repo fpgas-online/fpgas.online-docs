@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You have an Arty A7 on a Raspberry Pi and want to know what connects them.** One USB cable carries JTAG and the console. On a host fitted with a PMOD HAT, three ribbon cables also run from the HAT to the Arty. How to plug them, and what gives the board its power, is on [How to connect an Arty A7 to its Raspberry Pi](connect.md). The FPGA pins of each connector are on [Arty A7 specifications](../overview/specifications.md).
 
-**Before rewiring:** look into an Arty socket with its board below: pin 1 is at the right of the top row, VCC at the left. Each ribbon joins pin 1 to pin 1: HAT JA to Arty JA, JB to JB and JC to JC. On Arty JC the maker's documents put U12 on pin 1, but the wiring test expects V12, as every scan read. The cause is not known. If HAT JC pins 1 and 2 read U12 and V12, do not plug again, but report it on [test-designs issue 247](https://github.com/fpgas-online/fpgas.online-test-designs/issues/247).
+**Before rewiring:** look into an Arty socket with its board below: pin 1 is at the right of the top row, VCC at the left. Each ribbon joins pin 1 to pin 1: HAT JA to Arty JA, JB to JB and JC to JC. On Arty JC the maker's documents put U12 on pin 1, but the wiring test expects V12, as every scan read. The cause is not known. If only HAT JC pins 1 and 2 fail, reading U12 and V12, report it on [test-designs issue 247](https://github.com/fpgas-online/fpgas.online-test-designs/issues/247) instead of plugging again.
 
 ## The USB cable
 
@@ -98,7 +98,7 @@ On pins 1 and 2 the check expects, and every scan read, the reverse of Digilent'
 | 9 | GPIO5 | T13 | T13 | T13 |
 | 10 | GPIO6 | U13 | U13 | U13 |
 
-The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, wherever that connector was cabled. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The check expects V12 and then U12 on these two pins. The Scanned column is from test-designs' `docs/hardware/arty-a7-pin-mapping.md`, and on every other pin it agrees with Digilent's order.
+The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, wherever that connector was cabled. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The check expects V12 and then U12 on these two pins. The Scanned column is from test-designs' `docs/hardware/arty-a7-pin-mapping.md`, and on every other JC pin it agrees with Digilent's order.
 
 ## What the wiring test says when a ribbon is wrong
 

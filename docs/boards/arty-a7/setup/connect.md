@@ -11,7 +11,7 @@ review: 2026-11-10
 
 Without those parts, do steps 1 and 5 to 7, and install the packages without running the check. The packages also run it at every start of the Pi. It then fails, and it replaces the design in the FPGA: load your design again after each start.
 
-**Before rewiring:** look into an Arty socket with its board below: pin 1 is at the right of the top row, VCC at the left. Each ribbon joins pin 1 to pin 1: HAT JA to Arty JA, JB to JB and JC to JC. On Arty JC the maker's documents put U12 on pin 1, but the wiring test expects V12, as every scan read. The cause is not known. If HAT JC pins 1 and 2 read U12 and V12, do not plug again, but report it on test-designs issue 247.
+**Before rewiring:** look into an Arty socket with its board below: pin 1 is at the right of the top row, VCC at the left. Each ribbon joins pin 1 to pin 1: HAT JA to Arty JA, JB to JB and JC to JC. On Arty JC the maker's documents put U12 on pin 1, but the wiring test expects V12, as every scan read. The cause is not known. If only HAT JC pins 1 and 2 fail, reading U12 and V12, report it on test-designs issue 247 instead of plugging again.
 
 ```{image} cabling-figure/arty-a7-cabling.svg
 :alt: Three ribbons from the Arty A7 to the PMOD HAT on a Raspberry Pi, JA to JA, JB to JB, JC to JC, and the USB and Ethernet connectors
@@ -95,7 +95,7 @@ The facts about the Arty are from sections 3, 8 and 10 of Digilent's [Arty A7 re
 - On the Pi, `ls /dev/ttyUSB*` lists two devices: the JTAG channel, then the serial port.
 - On the Pi, `ip -brief link` lists one Ethernet interface more than without the adapter.
 
-The ribbons are tested by the `wiring` test of the [check](packages.md), which names a ribbon that is missing or in the wrong port. [What the wiring test says](wiring.md#what-the-wiring-test-says-when-a-ribbon-is-wrong) lists what each of its readings means, and what to change. A plug turned or one column off can short a supply, so switch both boards off before you plug again.
+The ribbons are tested by the `wiring` test of the [check](packages.md), which names a ribbon that is missing or in the wrong port. [What the wiring test says](wiring.md#what-the-wiring-test-says-when-a-ribbon-is-wrong) lists what each of its readings means, and what to change. A turned plug shorts signal pins to ground, and a plug one column off can short a supply, so switch both boards off before you plug again.
 
 ## If it fails
 
