@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You have a Digilent Arty A7 and want to know what is on it and how it reaches its Pi.**
 
-[Arty A7 specifications](specifications.md) has its figures and pins. [How to connect an Arty A7 to its Raspberry Pi](../setup/connect.md) has the cables and the power, and [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md) has the wires.
+[Arty A7 specifications](specifications.md) has its figures and pins. [How to connect an Arty A7 to its Raspberry Pi](../setup/connect.md) has the cables and the power. [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md) has the wires.
 
 :::{admonition} Figure to come
 :class: placeholder
@@ -17,11 +17,11 @@ review: 2026-11-10
 The whole Arty A7 from above, with the USB connector, the four PMOD connectors, the RJ45 jack and the FPGA numbered. Tracked in [docs issue #137](https://github.com/fpgas-online/fpgas.online-docs/issues/137).
 :::
 
-The Digilent Arty A7 is a Xilinx Artix-7 development board. It carries 256 MB of DDR3 SDRAM, a TI DP83848J Ethernet PHY and a quad SPI flash. It also has four PMOD connectors (JA, JB, JC and JD), and LEDs, switches and buttons. A single FTDI FT2232HQ chip gives it a USB connection for both programming and a serial console.
+The Digilent Arty A7 is a Xilinx Artix-7 development board. It carries 256 MB of DDR3 SDRAM, a TI DP83848J Ethernet PHY (not sourced) and a quad SPI flash. It also has four PMOD connectors (JA, JB, JC and JD), and LEDs, switches and buttons. A single FTDI FT2232H chip gives it a USB connection for both programming and a serial console.
 
 ## How it sits on its Raspberry Pi
 
-Each Arty reaches its Raspberry Pi host in two independent ways. One USB cable carries both JTAG and the console, because the on-board FTDI FT2232HQ gives the host one channel for each. A board whose FTDI is disconnected can be neither programmed nor reached on its console.
+Each Arty reaches its Raspberry Pi host in two independent ways. One USB cable carries both JTAG and the console, because the on-board FTDI FT2232H gives the host one channel for each. A board whose FTDI is disconnected can be neither programmed nor reached on its console.
 
 On hosts fitted with a [PMOD HAT](../../pmod/rpi-hat.md), three PMOD ribbon cables also carry FPGA signals straight to the Raspberry Pi's GPIO header. They run from the HAT's ports JA, JB and JC to the Arty's own JA, JB and JC. The HAT has only three ports, so the Arty's JD is not connected.
 
