@@ -96,4 +96,4 @@ Pins 1 and 2 read in the reverse of Digilent's documented order. That follows th
 | 9       | GPIO5    | T13              | T13                | yes   |
 | 10      | GPIO6    | U13              | U13                | yes   |
 
-The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, on 2026-03-17 and 2026-09-29, wherever that connector was cabled. It is not a cable fault, and the check expects V12 and then U12 on these two pins. All other pins match 1:1.
+The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, one at PS1 and the four at Welland (2026-03-17 and 2026-09-29), wherever that connector was cabled. It is not a cable fault, and the check expects V12 and then U12 on these two pins. All other pins match 1:1.

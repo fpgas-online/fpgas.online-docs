@@ -23,8 +23,8 @@ Parameter names a feature of the board, Value gives it, and Source says where th
 | System clock | 100 MHz (pin E3, LVCMOS33) | XDC, `CLK100MHZ`, period 10 ns |
 | DDR3 SDRAM | 256 MB DDR3L, 16-bit bus, 1.35 V | Board file; `mig.prj`, `DataWidth` and `MemoryVoltage` |
 | DDR3 part | MT41K128M16 | LiteX target's module; `mig.prj` selects MT41K128M16XX-15E; the fitted part's full number, MT41K128M16JT-125, is not sourced |
-| Ethernet PHY | MII interface, 10/100 Mbps | Board file, `eth_mii`; the part, TI DP83848J, is not sourced |
-| USB-UART/JTAG | FTDI FT2232H (dual-channel, USB ID 0403:6010) | openFPGALoader's `digilent` cable; test-designs `boards/arty.py`; the HQ package is not sourced |
+| Ethernet PHY | MII interface, 10/100 Mbps | Board file, `eth_mii`; the part, TI DP83848J, is not sourced, and the XDC heads its section "SMSC Ethernet PHY" |
+| USB-UART/JTAG | FTDI FT2232H (dual-channel, USB ID 0403:6010) | test-designs `boards/arty.py` names the FT2232H; openFPGALoader's `digilent` cable gives the ID and channel A; the HQ package is not sourced |
 | SPI Flash | Quad SPI (pins L13, L16, K17, K18, L14, M14) | LiteX `spiflash4x`; XDC `qspi_*` for all but the clock, L16 |
 | User LEDs | 4 green (H5, J5, T9, T10) + 4 RGB | XDC `led[0]` to `led[3]`; board file, "4 RGB LEDs"; the colour is not sourced |
 | User switches | 4 (A8, C11, C10, A10) | XDC `sw[0]` to `sw[3]` |
@@ -33,11 +33,11 @@ Parameter names a feature of the board, Value gives it, and Source says where th
 | I/O standard | LVCMOS33 (3.3V) for most I/O | XDC |
 | Power | USB or external 7-15V | Not sourced: the reference manual |
 
-The bold **I** in the A7-35 device string is the temperature grade. The boards in the fleet are the industrial-grade, low-power part (not sourced), which is the `a7-35` variant below.
+The bold **I** in the A7-35 device string is the temperature grade (not sourced). The boards in the fleet are the industrial-grade, low-power part (not sourced), which is the `a7-35` variant below.
 
 ## FPGA device variants
 
-Variant is the LiteX name, Device String is the part it selects, and Notes says how the two differ. The [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py) defines both.
+Variant is the LiteX name, Device String is the part it selects, and Notes says how the two differ (the grades are not sourced). The [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py) defines both.
 
 | Variant | Device String | Notes |
 |---------|--------------|-------|
@@ -168,7 +168,7 @@ The columns are as for PMODA.
 
 ### PMODC
 
-The columns are as for PMODA. The table is the documented order. On every Arty scanned (2026-03-17 and 2026-09-29), a pin-id scan reads V12 on HAT JC pin 1 and U12 on HAT JC pin 2. The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
+The columns are as for PMODA. The table is the documented order. On every Arty scanned, a pin-id scan reads V12 on HAT JC pin 1 and U12 on HAT JC pin 2. The scans were of one Arty at PS1 and the four at Welland (2026-03-17 and 2026-09-29). The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
 
 | PMOD Pin | Signal Index | FPGA Pin | IO Standard |
 | -------- | ------------ | -------- | ----------- |
@@ -221,13 +221,13 @@ Digilent has fitted three 128 Mbit parts over the board's life, and they differ 
 | Spansion/Infineon | `S25FL128SAG[M\|N]FI00` | after C and up to E with no sticker, or E or later with a sticker | `FL128SAIF00` |
 | Spansion/Infineon | `S25FL127SABMFx00` | E or later with a sticker | `FL127SxF00` |
 
-The S25FL128S and the S25FL127S both answer JEDEC ID `0x012018`. A JEDEC read therefore tells the Micron part from the Spansion parts and no more. The two Spansion parts are told apart by the package marking or the sticker, read by eye. How to read the ID from the board is in the [test-designs Arty A7 page](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/hardware/arty-a7.md#which-flash-part-a-board-has).
+The S25FL128S answers JEDEC ID `0x012018`, and the S25FL127S is said to answer the same (not sourced). If so, a JEDEC read tells the Micron part from the Spansion parts and no more. The two Spansion parts are told apart by the package marking or the sticker, read by eye. How to read the ID from the board is in the [test-designs Arty A7 page](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/hardware/arty-a7.md#which-flash-part-a-board-has).
 
-openFPGALoader's flash list gives `0x012018` for the S25FL128S and `0x20ba18` for the N25Q128. LiteSPI's module list gives the same two IDs. The S25FL127S's ID is not sourced.
+openFPGALoader's flash list gives `0x012018` for the S25FL128S and `0x20ba18` for the N25Q128. LiteSPI's module list gives the same two IDs. Neither list has the S25FL127S.
 
 ### Secondary SPI
 
-There is also a secondary SPI resource, on the shield's SPI header, J6 in Digilent's board file. Digilent's XDC gives the same balls, as `ck_sck`, `ck_ss`, `ck_mosi` and `ck_miso`. The columns are Signal, FPGA Pin and IO Standard.
+There is also a secondary SPI resource, on Digilent's "SPI connector J6" (board file), "ChipKit SPI" in the XDC. Digilent's XDC gives the same balls, as `ck_sck`, `ck_ss`, `ck_mosi` and `ck_miso`. The columns are Signal, FPGA Pin and IO Standard.
 
 | Signal | FPGA Pin | IO Standard |
 | ------ | -------- | ----------- |
