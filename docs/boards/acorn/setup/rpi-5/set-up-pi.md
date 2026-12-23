@@ -7,9 +7,9 @@ review: 2027-06-24
 
 # How to set up a Raspberry Pi 5 for an Acorn
 
-**You want a Raspberry Pi 5 ready for an Acorn, with its serial port free and its PCIe port on.** Do this before the card's cables are on the Pi's header.
+**You want a Raspberry Pi 5 ready for an Acorn, with its serial port free and its PCIe port on.**
 
-The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A Pi that starts from fpgas.online's network has its own settings: [A Raspberry Pi 5's settings for an Acorn](pi-settings.md) lists them.
+Do this before the card's cables are on the Pi's header. The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A Pi that starts from fpgas.online's network has its own settings: [A Raspberry Pi 5's settings for an Acorn](pi-settings.md) lists them.
 
 :::{warning}
 **The card's serial wires go to the Pi's GPIO14 and GPIO15.** A design that sends there while the kernel console is on that port gives the kernel garbage. Some of it is SysRq commands that restart or crash the Pi ([why](serial-and-console.md#the-kernel-console)).

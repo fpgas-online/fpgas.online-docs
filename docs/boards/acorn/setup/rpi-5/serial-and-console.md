@@ -13,7 +13,7 @@ This page explains why a Raspberry Pi 5 that carries an Acorn is set up as [the 
 
 The serial pair is a null-modem crossover. The FPGA's transmitter (K2) lands on the Pi's receiver (GPIO15 / RXD0), and the FPGA's receiver (J2) lands on the Pi's transmitter (GPIO14 / TXD0). This is the Raspberry Pi header convention that `/dev/ttyAMA0` uses, and the one the NeTV2 boards use ([NeTV2 primary UART](/boards/netv2/setup/wiring.md#primary-uart)).
 
-The RP1 chip of a Pi 5 offers its hardware UART0 only as GPIO14 = `TXD0` and GPIO15 = `RXD0`. Raspberry Pi's device tree for the RP1 ([`rp1.dtsi`](https://github.com/raspberrypi/linux/blob/73f9ff1d14b6/arch/arm64/boot/dts/broadcom/rp1.dtsi)) has no UART0 pin group where they swap. The RP1's PIO block (`/dev/pio0`, the `rp1_pio` module) could run a UART on any pin, but the test scripts have no driver for that (not sourced). So the fleet uses the crossover everywhere, and one cable design works on every host.
+The RP1 chip of a Pi 5 offers its hardware UART0 only as GPIO14 = `TXD0` and GPIO15 = `RXD0`. Raspberry Pi's device tree for the RP1 ([`rp1.dtsi`](https://github.com/raspberrypi/linux/blob/73f9ff1d14b6/arch/arm64/boot/dts/broadcom/rp1.dtsi)) has no UART0 pin group where they swap. The RP1's PIO block (`/dev/pio0`, the `rp1_pio` module) could run a UART on any pin. The test scripts have no driver for that (not sourced). So the fleet uses the crossover everywhere, and one cable design works on every host.
 
 ## The overlay
 
@@ -21,7 +21,7 @@ A Pi 5 needs an explicit overlay for this UART. Its device tree ships the RP1 he
 
 ## The kernel console
 
-Enabling the overlay also makes `console=serial0` resolve to `ttyAMA0`, which would put the kernel console on the FPGA's serial pins. `bcm2712-rpi.dtsi` names `uart0` as `serial0`, and `uart10` as `serial10`, its `stdout-path`. So the Pi 5s use `console=ttyAMA10`, the dedicated debug connector, through `[pi5] cmdline=cmdline-pi5.txt`. The getty that systemd derives from the console lands there too, as the fleet's playbook notes.
+Enabling the overlay also makes `console=serial0` resolve to `ttyAMA0`, which would put the kernel console on the FPGA's serial pins. Raspberry Pi's `bcm2712-rpi.dtsi` names `uart0` as `serial0`, and `uart10` as `serial10`, its `stdout-path`. So the Pi 5s use `console=ttyAMA10`, the dedicated debug connector, through `[pi5] cmdline=cmdline-pi5.txt`. The getty that systemd derives from the console lands there too, as the fleet's playbook notes.
 
 The FPGA drives K2 at its design's own baud rate: 1200 for pin-ID, and 115200 for the UART test designs ([test-designs](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd/designs/pmod-pin-id/gateware/pmod_pin_id_acorn.py), `build_helpers.py`). A console on that UART reads the bytes as garbage, and some of them are SysRq commands such as `reboot(b)` and `crash(c)`. That is why SysRq is switched off with `kernel.sysrq=0` as well.
 

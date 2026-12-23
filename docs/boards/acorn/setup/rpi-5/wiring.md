@@ -7,14 +7,14 @@ review: 2027-06-24
 
 # Acorn wiring on a Raspberry Pi 5
 
-This page is for someone with an Acorn on a Raspberry Pi 5 with an M.2 HAT. It lists which wire of the card's two connectors goes to which pin of the Pi's 40-pin header. The settings the Pi needs for those wires are on [the Pi's settings](pi-settings.md). An Acorn in a Compute Blade is wired differently and has [its own page](../compute-blade/wiring.md). To build and fit the cables, follow [The two cables on a Raspberry Pi 5](cables.md). The tables and the sheet are made from test-designs' [`wiring.toml`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd/docs/wiring/acorn/wiring.toml), which names the source of each fact.
+This page is for someone with an Acorn on a Raspberry Pi 5 with an M.2 HAT. It lists which wire of the card's two connectors goes to which pin of the Pi's 40-pin header. The settings the Pi needs for those wires are on [the Pi's settings](pi-settings.md). An Acorn in a Compute Blade is wired differently and has [its own page](../compute-blade/wiring.md). To build and fit the cables, follow [The two cables on a Raspberry Pi 5](cables.md).
 
 ## The wiring sheet
 
 [![Acorn to Raspberry Pi 5 wiring sheet](../../generated/acorn-wiring-pi5.png)](../../generated/acorn-wiring-pi5.svg){.only-light}
 [![Acorn to Raspberry Pi 5 wiring sheet](../../generated/acorn-wiring-pi5-dark.png)](../../generated/acorn-wiring-pi5-dark.svg){.only-dark}
 
-The `--pins` numbers at the top right of the sheet are GPIO numbers, not header pin numbers. A dashed outline is one Dupont housing, and a red cross is a pin or a wire that nothing goes on. Select the sheet for the full-size drawing.
+The `--pins` numbers at the top right of the sheet are GPIO numbers, not header pin numbers. A dashed outline is one Dupont housing, and a red cross is a pin or a wire that nothing goes on. Select the sheet for the full-size drawing. The tables and the sheet are made from test-designs' [`wiring.toml`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd/docs/wiring/acorn/wiring.toml), which names the source of each fact.
 
 ```{include} ../../inc/board-connectors.inc
 ```
