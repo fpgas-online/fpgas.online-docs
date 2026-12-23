@@ -9,13 +9,11 @@ review: 2026-11-10
 
 **You want a bitstream written to a NeTV2's SPI flash, so that it survives a power cycle.**
 
-The write replaces the bitstream in the NeTV2's own SPI flash. Step 4 copies that bitstream region into `backup.bin` on the Pi, and you copy it to your own machine. This page is for someone setting up or looking after a NeTV2; a visitor to a site's board page never writes the flash. Loading into SRAM only is on [the Raspberry Pi 3B+ page](load-pi-3b-plus.md) and [the Raspberry Pi 5 page](load-pi-5.md).
+The write replaces the bitstream in the NeTV2's own SPI flash. Step 5 copies that bitstream region into `backup.bin` on the Pi, and you copy it to your own machine. This page is for someone setting up or looking after a NeTV2; a visitor to a site's board page never writes the flash. Loading into SRAM only is on [the Raspberry Pi 3B+ page](load-pi-3b-plus.md) and [the Raspberry Pi 5 page](load-pi-5.md). This procedure is waiting for its run: [test-designs issue #249](https://github.com/fpgas-online/fpgas.online-test-designs/issues/249).
 
 :::{warning}
-On a Raspberry Pi 5, writing the flash while the PCIe endpoint is enumerated is a surprise removal. It crashes the BCM2712 root complex. That is recorded with the Acorn; for the NeTV2 it is not sourced. Steps 1, 2 and 6 detach it.
+On a Raspberry Pi 5, loading openFPGALoader's SPI bridge, as steps 5 and 7 do, while the PCIe endpoint is enumerated is a surprise removal. It crashes the BCM2712 root complex. That is recorded with the Acorn; for the NeTV2 it is not sourced. Steps 1, 2 and 6 detach it.
 :::
-
-This procedure is waiting for its run: [test-designs issue #249](https://github.com/fpgas-online/fpgas.online-test-designs/issues/249).
 
 ## What you need
 

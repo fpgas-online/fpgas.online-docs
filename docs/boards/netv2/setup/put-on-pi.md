@@ -47,7 +47,7 @@ The NeTV2 and the Pi share one 5 V wire, the Pi's pins 2 and 4, so one supply ru
 | Raspberry Pi 5 | The Pi's own supply, 5 V and 5 A ([Raspberry Pi's power supply table](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#typical-power-requirements)) | The NeTV2's power socket (M) |
 
 - **The 12 V supply is the one that the maker's drawings name.** Sheet 1 of the maker's schematic, `netv2mvp-pvt1.pdf`, says "12W, 12V power supply with 2.1mm x 5.5mm plug". The 12 W are for both boards, so connect no USB device to the Pi that needs much power.
-- **Check the plug first.** The board prints "6-18V @ 12W, center +" at the socket. Sheet 1 wires the socket straight to P12V, with only a TVS diode (D10P) across it. Nothing guards against a plug with plus on the outside, which can destroy the board (not sourced).
+- **Check the plug first.** The board prints "6-18V @ 12W, center +" at the socket. Sheet 1 wires the socket straight to P12V, with only a TVS diode (D10P) across it, noted "Actual device is polarized". Nothing guards against a plug with plus on the outside, which can destroy the board (not sourced).
 - **Why a Pi 5 uses its own supply:** the NeTV2's 5 V converter is designed for 3 A, for both boards. It is U16P on sheet 1, noted "For 5V @ 3A", a TPS54327 ([its data sheet](https://www.ti.com/lit/ds/symlink/tps54327.pdf): "3-A Output").
 - **A PCIe slot or adapter that gives 12 V is a supply too.** Its 12 V and the power socket are the same wire, P12V on sheets 1 and 5.
 - **How a site powers the pair** is on the page for setting up a new site (`setup/new-site.md`), under "The boards and the cameras". This page does not repeat it.
