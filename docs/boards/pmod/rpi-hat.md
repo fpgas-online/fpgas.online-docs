@@ -132,7 +132,7 @@ Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same
 
 The ribbons leave pins 6 and 12 free, so that they do not join the 3.3 V supplies of the two boards. Pin 1 to pin 1 is the design, not a guarantee for any individual cable. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
-The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. On Arty JC, Digilent's manual and constraints put U12 on pin 1, but every scan reads V12 there. The cause is not known; it is not the cable.
+The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. On Arty JC, Digilent's manual and constraints put U12 on pin 1, but every scan reads V12 there. The cause is not known. It is not one faulty cable: five Artys at two sites read the same.
 
 The full Raspberry Pi GPIO to PMOD pin to FPGA pin mappings for each board are on these pages:
 

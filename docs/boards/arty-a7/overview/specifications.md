@@ -28,7 +28,7 @@ Values from it are what the 2018 manual says, and a later board revision may dif
 | Ethernet PHY | TI DP83848J, MII interface, 10/100 Mbps | 2018 manual, section 6; board file, `eth_mii`; the XDC heads its section "SMSC Ethernet PHY" |
 | USB-UART/JTAG | FTDI FT2232H (dual-channel, USB ID 0403:6010) | test-designs `boards/arty.py` names the FT2232H; openFPGALoader's `digilent` cable gives the ID and channel A; the 2018 manual, section 8, names the part FT2232HQ |
 | SPI Flash | Quad SPI (pins L13, L16, K17, K18, L14, M14) | LiteX `spiflash4x`; XDC `qspi_*` for all but the clock, L16 |
-| User LEDs | 4 green (H5, J5, T9, T10) + 4 RGB | XDC `led[0]` to `led[3]`; board file, "4 RGB LEDs"; the colour is not sourced |
+| User LEDs | 4 (H5, J5, T9, T10) + 4 RGB | XDC `led[0]` to `led[3]`; 2018 manual, section 9; board file, "4 RGB LEDs"; the colour of the four is not sourced |
 | User switches | 4 (A8, C11, C10, A10) | XDC `sw[0]` to `sw[3]` |
 | User buttons | 4 (D9, C9, B9, B8) | XDC `btn[0]` to `btn[3]` |
 | PMOD connectors | 4x 12-pin (JA, JB, JC, JD) | XDC `ja` to `jd`, 8 signals each; board file, connectors JA to JD |
@@ -171,18 +171,20 @@ The columns are as for PMODA.
 
 ### PMODC
 
-The columns are as for PMODA. The table is the documented order. On every Arty scanned, a pin-id scan reads V12 on HAT JC pin 1 and U12 on HAT JC pin 2. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
+The columns are as for PMODA, with one more. The FPGA Pin column is the documented order. The 2018 manual's Table 4, the XDC and LiteX all put U12 on pin 1. The column "The wiring test expects" gives the ball the `wiring` test expects there, from `identify_pmod_pins.py`. It differs on pins 1 and 2, as every pin-id scan read.
 
-| PMOD Pin | Signal Index | FPGA Pin | IO Standard |
-| -------- | ------------ | -------- | ----------- |
-| 1        | pmodc:0      | U12      | LVCMOS33    |
-| 2        | pmodc:1      | V12      | LVCMOS33    |
-| 3        | pmodc:2      | V10      | LVCMOS33    |
-| 4        | pmodc:3      | V11      | LVCMOS33    |
-| 7        | pmodc:4      | U14      | LVCMOS33    |
-| 8        | pmodc:5      | V14      | LVCMOS33    |
-| 9        | pmodc:6      | T13      | LVCMOS33    |
-| 10       | pmodc:7      | U13      | LVCMOS33    |
+The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The cause is not known, and [test-designs issue 247](https://github.com/fpgas-online/fpgas.online-test-designs/issues/247) holds what would settle it. A board is cabled pin 1 to pin 1 whichever source is right. The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
+
+| PMOD Pin | Signal Index | FPGA Pin | IO Standard | The wiring test expects |
+| --- | --- | --- | --- | --- |
+| 1 | pmodc:0 | U12 | LVCMOS33 | **V12** |
+| 2 | pmodc:1 | V12 | LVCMOS33 | **U12** |
+| 3 | pmodc:2 | V10 | LVCMOS33 | V10 |
+| 4 | pmodc:3 | V11 | LVCMOS33 | V11 |
+| 7 | pmodc:4 | U14 | LVCMOS33 | U14 |
+| 8 | pmodc:5 | V14 | LVCMOS33 | V14 |
+| 9 | pmodc:6 | T13 | LVCMOS33 | T13 |
+| 10 | pmodc:7 | U13 | LVCMOS33 | U13 |
 
 ### PMODD
 
