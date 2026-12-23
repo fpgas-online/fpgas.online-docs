@@ -12,9 +12,9 @@ review: 2026-11-10
 ## The board
 
 - Schematic of the production board, from the maker: [netv2mvp-pvt1.pdf](https://github.com/AlphamaxMedia/netv2-mainboard/blob/master/netv2mvp-pvt1.pdf), 30 October 2018.
-- Board layout, for Altium Designer, with the schematic's source files: [AlphamaxMedia/netv2-mainboard](https://github.com/AlphamaxMedia/netv2-mainboard). The pin tables on [NeTV2 specifications](specifications.md) agree with the nets of its `netv2mvp-pvt1b.PCBDOC`.
-- The designer's announcement of the NeTV2, from 2016, before the production board: [NeTV2 Tech Details Live](https://www.bunniestudios.com/blog/2016/netv2-details-live/).
-- The board's campaign page: [Crowd Supply NeTV2](https://www.crowdsupply.com/alphamax/netv2).
+- Board layout, for Altium Designer, with the schematic's source files: [AlphamaxMedia/netv2-mainboard](https://github.com/AlphamaxMedia/netv2-mainboard). The pin tables on [NeTV2 specifications](specifications.md) agree with the nets of its `netv2mvp-pvt1b.PCBDOC`, as compared for docs PR 244.
+- The designer's announcement of the NeTV2, from 2016, before the production board: [NeTV2 Tech Details Live](https://www.bunniestudios.com/blog/2016/netv2-details-live/), 1 November 2016, which links preliminary schematics.
+- The board's campaign page: [Crowd Supply NeTV2](https://www.crowdsupply.com/alphamax/netv2). Not checked: the page answered 403 to our fetch on 23 December 2026.
 
 ## Code and settings
 
