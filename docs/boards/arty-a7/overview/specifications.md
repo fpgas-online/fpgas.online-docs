@@ -13,7 +13,9 @@ The page covers the device, serial pins, memory, Ethernet, PMOD connectors, and 
 
 ## Key specifications
 
-Parameter names a feature of the board, Value gives it, and Source says where the value comes from. The sources are Digilent's [constraint file](https://github.com/Digilent/digilent-xdc/blob/c8644a9/Arty-A7-35-Master.xdc) (XDC) and its [Vivado board files](https://github.com/Digilent/vivado-boards/tree/d8d43ed/new/board_files/arty-a7-35/E.0/1.1), with their memory project `mig.prj`. Digilent's website refused the [Digilent Arty A7 Reference Manual](https://digilent.com/reference/programmable-logic/arty-a7/reference-manual) on 2026-12-23 (HTTP 403). The "2018 manual" is [the copy created 20 Jun 2018](https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Arty_A7_RM_Web.pdf) on DigiKey's server, sha256 `ece2f5e2e192ae97`. Values that no source gives are marked not sourced.
+The sources are Digilent's [constraint file](https://github.com/Digilent/digilent-xdc/blob/c8644a9/Arty-A7-35-Master.xdc) (XDC) and its [Vivado board files](https://github.com/Digilent/vivado-boards/tree/d8d43ed/new/board_files/arty-a7-35/E.0/1.1), with their memory project `mig.prj`. Digilent's website refused the [Digilent Arty A7 Reference Manual](https://digilent.com/reference/programmable-logic/arty-a7/reference-manual) on 2026-12-23 (HTTP 403). The "2018 manual" is [the copy created 20 Jun 2018](https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Arty_A7_RM_Web.pdf) on DigiKey's server, sha256 `ece2f5e2e192ae97`.
+
+Values from it are what the 2018 manual says, and a later board revision may differ. Values that no source gives are marked not sourced. Parameter names a feature of the board, Value gives it, and Source says where the value comes from.
 
 | Parameter | Value | Source |
 |-----------|-------|--------|
@@ -123,7 +125,7 @@ Bottom row:│ Pin7  Pin8  Pin9  Pin10 GND11 VCC12 │
 
 ### PMOD FPGA pin assignments
 
-LiteX Index is the signal's number in LiteX, and each other column is the ball on that connector. The balls are from `_connectors` in the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py). Digilent's XDC gives the same balls, as `ja[0]` to `jd[7]`, all LVCMOS33, and so does Table 4 of the 2018 manual.
+LiteX Index is the signal's number in LiteX, and each other column is the ball on that connector. The balls are from `_connectors` in the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py). Digilent's XDC gives the same balls, as `ja[0]` to `jd[7]`, all LVCMOS33. Table 4 of the 2018 manual gives the same balls.
 
 | LiteX Index | PMODA (JA) | PMODB (JB) | PMODC (JC) | PMODD (JD) |
 |-------------|-----------|-----------|-----------|-----------|
