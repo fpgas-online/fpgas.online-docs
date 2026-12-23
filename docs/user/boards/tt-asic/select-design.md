@@ -22,7 +22,7 @@ Everyone on the page drives the same board, so a project you select replaces the
    "not connected", or a status and "Read about it", has no controls: choose another card.
 2. In the Commander, beside the camera or on a phone under it, open the **Config** tab.
 3. Click the **Project** field and choose a project from the list. Type part of a title or an author to narrow the list.
-   The **Index** field shows its number, and **Clock speed (Hz)** fills in with the project's own clock.
+   The **Index** field shows its number, and **Clock speed (Hz)** fills in with the project's own clock, where it has one.
 4. Press **Select**. A project marked with a warning icon has a reason on the icon: hover over it to read it. A project
    marked with a red error icon cannot be selected. **Select** also unticks **ui_in**
    on the Interact tab.
@@ -42,7 +42,7 @@ Everyone on the page drives the same board, so a project you select replaces the
 
 ## Try it with the chip's own test
 
-On most of the chips, project 1 is the factory test: its title says "Factory Test", not "Analog". It counts clock pulses,
+On most of the chips, project 1 is the factory test: its title says "Factory Test", not "Analog" (not sourced). It counts clock pulses,
 so you can see that the board does what you press.
 
 1. In **Config**, choose the factory test and press **Select**.
@@ -73,10 +73,10 @@ a decimal number, a hexadecimal number and eight binary digits. The row changes 
 | a card with "not connected", or the board page's banner "This board is not connected" | no board's boot check reports it | choose a connected board on the index |
 | the board page says "This board is not ready" | its Raspberry Pi is restarting, or its boot check is running | wait: the page loads itself again, and says what to do if the wait goes on too long |
 | the board page says "This board is not offered" | a boot check did not pass | read what the page says helps, or choose another board ([When a board cannot be used](about.md#when-a-board-cannot-be-used)) |
-| the status pill reads "Pi offline" | the board's Pi is off or restarting | wait two minutes, then reload; if it stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
+| the status pill reads "Pi offline" | the board's Pi, or the board's service on it, does not answer: the Pi is off or restarting | wait two minutes: the pill asks again every 10 seconds by itself; if it stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
 | the status pill reads "board not detected", or the Commander shows "The Pi is reachable but no Tiny Tapeout board is detected on it. Try "Power-cycle board" on the page." | the Pi cannot see the board | press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
 | "Connecting to the board…" stays on screen | the page has not reached the board yet | wait; if it stays, reload the page |
-| "Disconnected (…). Retrying in N s", with **Retry now** | the page lost its link to the board | press **Retry now**, or wait: the page retries by itself |
+| "Disconnected (…). Retrying in N s (attempt N).", with **Retry now** | the page lost its link to the board | press **Retry now**, or wait: the page retries by itself |
 | a banner that starts "This board runs demo-board firmware" | the firmware is older than the Commander expects | some features may not work; the maintainers upgrade it, and a visitor cannot |
 | **Select** is greyed, with a red error icon | the project is marked as dangerous to select | choose another project |
 | **Select** is greyed, with an error icon whose text starts "Subtile projects require firmware" | the board's firmware is older than the project needs | choose another project |
