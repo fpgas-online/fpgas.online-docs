@@ -53,19 +53,34 @@ These steps are for the day one is. The Pi 5 steps are still waiting for their f
    $ lspci -D -s 0001:01:00.0
    ```
 
-3. Load the design into SRAM through the RP1's PIO peripheral. The pin order is `TDI:TDO:TCK:TMS`.
+3. Make sure `gpiochip0` is the header's GPIO chip, because the loader's cable opens `gpiochip0`.
 
-   ```console
-   $ sudo openFPGALoader --cable rp1pio --pins 27:22:4:17 Uploads/design.bit
+   ```{include} ../../../boards/acorn/inc/gpiochip0.inc
    ```
 
-4. Rescan the bus to bring the endpoint back.
+4. Load the design into SRAM. The pin order is `TDI:TDO:TCK:TMS`.
+
+   ```console
+   $ sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 Uploads/design.bit
+   ```
+
+   The steps use `libgpiod`, not `rp1pio`. On 23 December 2026 `rp1pio` loaded 5 % of an Acorn's bitstream in 3 minutes ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)).
+
+5. Put the JTAG pins back to inputs.
+
+   ```console
+   $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
+   ```
+
+   On an Acorn openFPGALoader left them driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)); on a NeTV2 that is not measured, so this step is a precaution.
+
+6. Rescan the bus to bring the endpoint back.
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/rescan
    ```
 
-5. List the host bridge's driver.
+7. List the host bridge's driver.
 
    ```console
    $ ls /sys/bus/platform/drivers/brcm-pcie/
@@ -107,6 +122,12 @@ These steps are for the day one is. The Pi 5 steps are still waiting for their f
    $ sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 Uploads/design.bit
    ```
 
+4. Put the JTAG pins back to inputs, as a precaution, as in step 5 of the Pi 5 part.
+
+   ```console
+   $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
+   ```
+
 ## Check
 
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT
@@ -130,7 +151,6 @@ board ([The camera on a board](../camera.md)).
 | What you see | Likely cause | Fix |
 |---|---|---|
 | The host crashes or drops off during the load on a Pi 5 | the endpoint was still enumerated | wait for the host to come back (press Reset, as on [How to reset a board](../reset.md), if it does not), then follow the steps again from step 1. If the host rebooted or you pressed Reset, `Uploads` is empty: upload the file again |
-| openFPGALoader does not know the `rp1pio` cable | the host's openFPGALoader build lacks it; only the fpgas.online build of openFPGALoader has the cable | choose another NeTV2 from the list: this host cannot load over `rp1pio` |
 | The Pi 3B+ drops off when the design starts | the design drives the serial TX line while the kernel console and SysRq are on | make both checks of step 1 before loading again |
 | your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for the board's FPGA |

@@ -20,7 +20,7 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 ## What you need
 
 - A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with its PCIe link in the Pi 5's PCIe connector. Connect the link while the Pi is shut down and unplugged.
-- The fpgas.online build of openFPGALoader, which carries the `rp1pio` cable ([What runs on a Pi host](../../../setup/pi.md)). `dpkg -l 'openfpgaloader*'` lists it as `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git`. The apt repository is added as on [fpgas-verify: installing it](../../../verify/installing.md).
+- The fpgas.online build of openFPGALoader ([What runs on a Pi host](../../../setup/pi.md)). `dpkg -l 'openfpgaloader*'` lists it as `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git`. The apt repository is added as on [fpgas-verify: installing it](../../../verify/installing.md).
 - The Pi set up as on [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md).
 - A bitstream, here `design.bit`. The test bitstreams that the NeTV2 packages install are a first one to try ([A NeTV2 on fpgas.online](../../../user/boards/netv2/about.md#designs-on-the-host)).
 
@@ -39,22 +39,36 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
    $ grep -x 0x10ee $CARD/vendor && echo 1 | sudo tee $CARD/remove
    ```
 
-3. On the Pi, run `sudo openFPGALoader --cable rp1pio --pins 27:22:4:17 design.bit` to load the bitstream through the RP1's PIO peripheral.
-4. On the Pi, run `echo 1 | sudo tee /sys/bus/pci/rescan` to bring the endpoint back. If `ls /sys/bus/platform/drivers/brcm-pcie/` lists no `1000110000.pcie`, the host bridge removed itself at boot, with no link. Bind it again, with no unbind first: `echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind`. Give the link a few seconds before the Check. This bind waits for its run on a Pi 5 (test-designs issue #246).
+3. On the Pi, make sure `gpiochip0` is the header's GPIO chip, because the `libgpiod` cable opens `gpiochip0`.
+
+   ```{include} ../../acorn/inc/gpiochip0.inc
+   ```
+
+4. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 design.bit` to load the bitstream.
+5. On the Pi, put the JTAG pins back to inputs.
+
+   ```console
+   $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
+   ```
+
+   On an Acorn openFPGALoader left them driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)); on a NeTV2 that is not measured, so this step is a precaution.
+
+6. On the Pi, run `echo 1 | sudo tee /sys/bus/pci/rescan` to bring the endpoint back. If `ls /sys/bus/platform/drivers/brcm-pcie/` lists no `1000110000.pcie`, the host bridge removed itself at boot, with no link. Bind it again, with no unbind first: `echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind`. Give the link a few seconds before the Check. This bind waits for its run on a Pi 5 (test-designs issue #246).
+
+The same build's `rp1pio` cable drives JTAG through the RP1's PIO block instead. On a NeTV2 it was measured once, on 22 September 2026: about 39 s for a 3.8 MB bitstream. `libgpiod` took about 75 s ([rp1-jtag's README](https://github.com/mithro/rp1-jtag#performance)). On 23 December 2026 it loaded 5 % of an Acorn's bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)). These steps use `libgpiod` until a NeTV2 load is measured with fpga-tools post160 or later.
 
 The pin order is `TDI:TDO:TCK:TMS`. The FPGA enumerates only after a bitstream is loaded, and from then on step 1 lists a line and step 2 is mandatory.
 
 ## Check
 
-The load's last line in step 3 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why.
+The load's last line in step 4 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why.
 
-After step 4, `lspci -D -s 0001:01:00.0` lists the NeTV2 as a Xilinx device, if the design has a PCIe endpoint. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` shows `Speed 5GT/s, Width x1`, a Gen2 x1 link.
+After step 6, `lspci -D -s 0001:01:00.0` lists the NeTV2 as a Xilinx device, if the design has a PCIe endpoint. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` shows `Speed 5GT/s, Width x1`, a Gen2 x1 link.
 
 ## If it fails
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| openFPGALoader does not know the `rp1pio` cable | The openFPGALoader build lacks it; the fpgas.online build has it | Install that build, or run the same command with `--cable libgpiod`, which is slower because the RP1 adds latency to GPIO access |
 | The Pi crashes or drops off during the load | The endpoint was still enumerated | Detach it as in step 2, then load again |
 
 ## Next

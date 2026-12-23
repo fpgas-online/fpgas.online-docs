@@ -20,7 +20,7 @@
 <rect x="303" y="100" width="228" height="28" rx="6" fill="#fff0d6" stroke="#b86e00" stroke-width="1.4"/>
 <text x="417" y="114" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#1b1f24">first detach it from PCIe</text>
 <text x="417" y="146" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#1b1f24">openFPGALoader</text>
-<text x="417" y="168" dy=".36em" font-size="13" text-anchor="middle" fill="#1b1f24">cable rp1pio</text>
+<text x="417" y="168" dy=".36em" font-size="13" text-anchor="middle" fill="#1b1f24">cable libgpiod</text>
 <rect x="296" y="194" width="242" height="76" rx="6" fill="#eef1f5" stroke="#8b95a3" stroke-width="1.4"/>
 <text x="417" y="209" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#4d545d">the check, to load</text>
 <text x="417" y="232" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#1b1f24">openFPGALoader</text>
