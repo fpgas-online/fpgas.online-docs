@@ -84,7 +84,7 @@ Item names the clock property, Value gives it, and From is the file that sets it
 |------|-------|------|
 | Pin | RP2350 PWM on GPIO16 (`RP_PROJCLK`) | `ttMicropython.cpp:725` |
 | Frequency, after the check's load | 50 MHz | `ttMicropython.cpp:722-735` |
-| Frequency, after a visitor's load | the design's own rate, which the daemon asks the SDK for | fpgas.online-tt `designs.py:397` |
+| Frequency, after a visitor's load | the design's own rate, which the daemon asks the SDK for; a design with no rate in its record gets no clock setting | fpgas.online-tt `designs.py:397` |
 | System clock for LiteX SoC designs | 12 MHz, divided down by the iCE40UP5K's internal PLL | `tt_fpga_crg.py:35-39` |
 
 ## 7-segment display
@@ -145,7 +145,7 @@ Each line names a file the Source column cites, at the commit read on 23 Decembe
 - `tt_fpga_platform.py`, `tt_fpga_crg.py` and `tt-fpga-sources.md`, `tt-fpga-pins-other.md` (under `docs/wiring/tt-fpga/generated/`), and `verify/src/fpgas_online_verify/boards/tt_fpga.py`: [fpgas.online-test-designs](https://github.com/fpgas-online/fpgas.online-test-designs) at d94e0fd.
 - `ttMicropython.cpp`: [mithro/openFPGALoader](https://github.com/mithro/openFPGALoader/blob/fpgas-online/master/src/ttMicropython.cpp), the same lines on `fpgas-online/master` (2e5bcf3) and `fpgas-online/v1.2.0` (2cb8947).
 - `designs.py` and `debian/60-fpgas-tt.rules`: [fpgas.online-tt](https://github.com/fpgas-online/fpgas.online-tt) at 1562929.
-- `fabricfoxv2.py` and `fpga_mux.py` under `src/ttboard/fpga/`: the [Tiny Tapeout SDK](https://github.com/TinyTapeout/tt-micropython-firmware/tree/v3.1.0) at its release v3.1.0, which a demo board ran on 5 October 2026.
+- `fabricfoxv2.py` and `fpga_mux.py` under `src/ttboard/fpga/`: the [Tiny Tapeout SDK](https://github.com/TinyTapeout/tt-micropython-firmware/tree/v3.1.0) at its release v3.1.0. A demo board ran v3.1.0 on 5 October 2026, as test-designs `designs/_host/tt_main_py.py:46` records.
 - `ports/rp2/mpconfigport.h`: MicroPython, github.com/micropython/micropython, at 2a26d8e.
 - Raspberry Pi's [USB PID list](https://github.com/raspberrypi/usb-pid).
 - The [iCE40 UltraPlus data sheet](https://www.latticesemi.com/view_document?document_id=51968), FPGA-DS-02008-2.4.

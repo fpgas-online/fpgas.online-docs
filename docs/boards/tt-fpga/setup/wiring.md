@@ -31,7 +31,7 @@ The check tests this cabling wire by wire: [The wiring test](../../../verify/tt-
 
 ## Shared GPIOs of JA and JB
 
-HAT JB pins 2-4 and HAT JA pins 2-4 are the [same RPi GPIO lines](../../pmod/rpi-hat.md), the shared SPI0 bus. The table agrees with test-designs `tt-fpga-pins-ui-uo.md:23-25` and `tt-fpga-pins-uio-uart.md:23-25`. That sharing is a property of the HAT. RPi GPIO is the shared line. HAT JA Pin and HAT JB Pin are the two connector pins on it, and TT Signal the signal on each.
+HAT JB pins 2-4 and HAT JA pins 2-4 are the [same RPi GPIO lines](../../pmod/rpi-hat.md), the shared SPI0 bus. That sharing is a property of the HAT. RPi GPIO is the shared line. HAT JA Pin and HAT JB Pin are the two connector pins on it, and TT Signal the signal on each. The table agrees with test-designs `tt-fpga-pins-ui-uo.md:23-25` and `tt-fpga-pins-uio-uart.md:23-25`.
 
 | RPi GPIO | HAT JA Pin | TT Signal (ui_in) | HAT JB Pin | TT Signal (uio) |
 | -------- | ---------- | ----------------- | ---------- | --------------- |

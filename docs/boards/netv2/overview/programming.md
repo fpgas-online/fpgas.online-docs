@@ -29,7 +29,7 @@ The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, 
 
 JTAG is wired directly to Raspberry Pi GPIO pins on the 40-pin header. TCK is on GPIO4, TMS on GPIO17, TDI on GPIO27, TDO on GPIO22 and SRST on GPIO24. The pins and their header positions are on [NeTV2 wiring to a Raspberry Pi](../setup/wiring.md#jtag). PCIe plays no part in programming.
 
-On a Raspberry Pi 5 the PCIe link matters for another reason. Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surprise removal, and it crashes the BCM2712 root complex. That crash is recorded with the Acorn, on [JTAG and the PCIe endpoint](../../acorn/checks/jtag-and-the-pcie-endpoint.md); for the NeTV2 it is not sourced. Detach the endpoint first, as on [How to load a design into a NeTV2 on a Raspberry Pi 5](../setup/load-pi-5.md#steps). The check does not detach it for you: detach it before you run the check, too.
+On a Raspberry Pi 5 the PCIe link matters for another reason. Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surprise removal, and it crashes the BCM2712 root complex. That crash is recorded with the Acorn, on [JTAG loads and the PCIe endpoint](../../acorn/checks/jtag-and-the-pcie-endpoint.md); for the NeTV2 it is not sourced. Detach the endpoint first, as on [How to load a design into a NeTV2 on a Raspberry Pi 5](../setup/load-pi-5.md#steps). The check does not detach it for you: detach it before you run the check, too.
 
 ## The tools
 
