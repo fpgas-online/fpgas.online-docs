@@ -14,7 +14,7 @@ setting one up, which is [Kosagi NeTV2](../../../boards/netv2/index.md) under Ad
 
 No NeTV2 is on welland's list, so a visitor cannot open one's page. The list shows only boards that passed
 their boot check. A NeTV2's boot check plans an Ethernet test that it does not run yet
-([fpgas.online-site `check_groups.py`](https://github.com/fpgas-online/fpgas.online-site/blob/1008aab082ee4fcc5ced5943ec7c697603c4750f/management/src/management/check_groups.py#L50-L52), [test-designs issue #341](https://github.com/fpgas-online/fpgas.online-test-designs/issues/341)). On 22 December 2026 that was the one
+([fpgas.online-site `check_groups.py`](https://github.com/fpgas-online/fpgas.online-site/blob/5d68fac321c784f60068e0765e7a75be09700b9c/management/src/management/check_groups.py#L50-L52), [test-designs issue #341](https://github.com/fpgas-online/fpgas.online-test-designs/issues/341)). On 22 December 2026 that was the one
 planned test of netv2-basil's check that did not pass ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7925508743)). The rest of this page
 describes a board that is not offered.
 
