@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2027-06-24
+review: 2026-11-10
 ---
 
 # A Fomu EVT on fpgas.online
@@ -36,7 +36,7 @@ Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt
 At welland the Fomu EVT is on a Raspberry Pi 3B+. It sits on the Pi's 40-pin header, where its boot check finds it
 ([`fomu.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd85bced7d2a1bef62afa74d5779bc052fd/verify/src/fpgas_online_verify/boards/fomu.py#L1-L5)),
 and a cable joins it to the Pi's USB. The host's USB also lists an OpenVizsla USB analyser, `1d50:607c`
-([bench run of 22 December 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7925128469)).
+([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)).
 
 ## What the board page offers
 

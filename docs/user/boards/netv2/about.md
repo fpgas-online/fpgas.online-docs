@@ -16,7 +16,7 @@ On 23 December 2026 none of welland's five NeTV2s was on the list, so a visitor 
 shows only boards whose boot check passed ([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/fleet/src/fleet/services.py#L368-L376)). Three of
 the five report, and each check failed only on its Ethernet test, which does not exist yet
 ([`check_groups.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/management/src/management/check_groups.py#L50-L52), [test-designs issue #341](https://github.com/fpgas-online/fpgas.online-test-designs/issues/341)).
-The other two have not reported since 12 December 2026. The rest of this page describes a board that is not offered.
+The other two have not reported since about 12 December 2026. The rest of this page describes a board that is not offered.
 
 ## The board
 
