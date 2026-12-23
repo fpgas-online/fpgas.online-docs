@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # Tiny Tapeout PMOD layouts
 
-**This page is the reference for the PMOD pin layouts that Tiny Tapeout recommends on its demo boards**. It covers the demo board's three PMOD connectors, its signal groups and the standard layouts built on them. It also covers community PMOD boards. The RP2350 (demo board v3, TT09+) and RP2040 (demo board v2, TT06 to TT08) GPIO maps behind the connectors are here too. The layouts follow the [PMOD interface](index.md), and the HAT that joins them to a Raspberry Pi is on Raspberry Pi PMOD HAT.
+**This page is the reference for the PMOD pin layouts that Tiny Tapeout recommends on its demo boards**. It covers the demo board's three PMOD connectors, its signal groups and the standard layouts built on them. It also covers community PMOD boards. The RP2350 (demo board v3, TT09+) and RP2040 (demo board v2, TT06 to TT08) GPIO maps behind the connectors are here too. The layouts follow the [PMOD interface](index.md), and the HAT that joins them to a Raspberry Pi is on [Raspberry Pi PMOD HAT](rpi-hat.md).
 
 ## Tiny Tapeout I/O signal groups
 
@@ -100,7 +100,7 @@ Quad SPI on both rows with multiple chip selects, for the [QSPI PMOD](https://gi
 
 ### SPI dual and quad I/O: bidirectional PMOD (full)
 
-The layout of the [Digilent PmodSF3](https://digilent.com/reference/pmod/pmodsf3/start), which differs from the QSPI PMOD's on the bottom row.
+The layout of the Digilent PmodSF3, which differs from the QSPI PMOD's on the bottom row.
 PMOD Pin is the connector pin, TT Signal the signal on it and Function its role.
 
 | PMOD Pin | TT Signal | Function |
@@ -241,7 +241,7 @@ Demo board v3 uses an RP2350B. Each table maps a TT signal to an RP2350 GPIO and
 
 ## RP2040 GPIO mapping (demo board v2, TT06-TT08)
 
-Each table maps a TT signal to an RP2040 GPIO and lists some of the I2C, SPI and UART functions of that GPIO, not all. The control signals are clock on GPIO0 and reset on GPIO1. TT04 and TT05 had a discrete MUX that shared uo_out[0:3] with the control signals; TT06 and later boards removed it. `gpio_map.py` shows the MUX for TT04 only, so TT05 is not sourced. The GPIO numbers are `GPIOMapTT06` in [`gpio_map.py`](https://github.com/TinyTapeout/tt-micropython-firmware/blob/v2.0.4/src/ttboard/pins/gpio_map.py) of SDK release 2.0.4, and the functions are the RP2040's in the pico-sdk's `io_bank0.h`.
+Each table maps a TT signal to an RP2040 GPIO and lists some of the I2C, SPI and UART functions of that GPIO, not all. The control signals are clock on GPIO0 and reset on GPIO1. TT04 and TT05 had a discrete MUX that shared uo_out[0:3] with the control signals; TT06 and later boards removed it. The same release's `platform.py` names that MUX on TT04/05 demo boards. The GPIO numbers are `GPIOMapTT06` in [`gpio_map.py`](https://github.com/TinyTapeout/tt-micropython-firmware/blob/v2.0.4/src/ttboard/pins/gpio_map.py) of SDK release 2.0.4, and the functions are the RP2040's in the pico-sdk's `io_bank0.h`.
 
 ### Input PMOD (ui_in)
 
@@ -284,7 +284,7 @@ Each table maps a TT signal to an RP2040 GPIO and lists some of the I2C, SPI and
 
 ## Community PMOD boards
 
-Board is the PMOD board's name and Description is what it provides. PMOD Port is the demo board connector it uses.
+Board is the PMOD board's name and Description is what it provides. PMOD Port is the demo board connector it uses. The rows are not sourced here; awesome-tinytapeout-pmods, below, lists the boards.
 
 | Board                                                                                         | Description                      | PMOD Port       |
 | --------------------------------------------------------------------------------------------- | --------------------------------- | ---------------- |
@@ -307,12 +307,3 @@ These are recommendations, not requirements.
 - **Bidir for protocols**: the bidir PMOD is the natural choice for bidirectional protocols.
 - **3.3V I/O**: all signals use 3.3V logic levels.
 - **Proposals**: a protocol not listed here is proposed on the Tiny Tapeout Discord.
-
-## References
-
-- Tiny Tapeout pinout recommendations: the pin layouts this page follows.
-- Tiny Tapeout PCB specifications: the demo board's connectors.
-- Tiny Tapeout demo PCB repository: the demo board's hardware.
-- Tiny Tapeout KiCad PMOD library: footprints for PMOD boards.
-- GPIO Spreadsheet
-- Digilent PMOD Specification

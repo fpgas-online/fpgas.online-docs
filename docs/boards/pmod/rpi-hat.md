@@ -83,9 +83,7 @@ The top row (pins 1-4) exactly matches the [Type 3 (UART)](index.md#type-3--uart
 | JC9      | I/O 7  | GPIO5    | Pin 29         | GPCLK1       | —               |
 | JC10     | I/O 8  | GPIO6    | Pin 31         | GPCLK2       | —               |
 
-GPIO14 and GPIO15 (JC2 and JC3) are the default UART TX and RX pins. If the GPIO UART is used for anything else, these pins are not available for PMOD.
-
-The port tables follow the [DesignSpark.Pmod HAT.py driver](https://github.com/DesignSparkRS/DesignSpark.Pmod/blob/master/DesignSpark/Pmod/HAT.py) and the Digilent PMOD HAT schematic.
+GPIO14 and GPIO15 (JC2 and JC3) are the default UART TX and RX pins. If the GPIO UART is used for anything else, these pins are not available for PMOD. The port tables follow the [DesignSpark.Pmod HAT.py driver](https://github.com/DesignSparkRS/DesignSpark.Pmod/blob/master/DesignSpark/Pmod/HAT.py) and the Digilent PMOD HAT schematic.
 
 ## Unused GPIO Pins
 
@@ -132,17 +130,12 @@ Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same
 | JB       | JB      | **BIDIR** (`uio`)       |
 | JC       | JC      | **OUTPUT** (`uo_out`)   |
 
-The ribbons leave pins 6 and 12 free, so that they do not join the 3.3 V supplies of the two boards. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
+The ribbons leave pins 6 and 12 free, so that they do not join the 3.3 V supplies of the two boards. Pin 1 to pin 1 is the design, not a guarantee for any individual cable. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
-Pin 1 to pin 1 is the design, not a guarantee for any individual cable. The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. Arty JC pins 1 and 2 read in the reverse of the documented order there, which follows the Arty's connector and not a cable.
+The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. On Arty JC, Digilent's manual and constraints put U12 on pin 1, but every scan reads V12 there. The cause is not known; it is not the cable.
 
 The full Raspberry Pi GPIO to PMOD pin to FPGA pin mappings for each board are on these pages:
 
 - [Arty A7 wiring to a Raspberry Pi](../arty-a7/setup/wiring.md)
 - [Tiny Tapeout FPGA demo board pin mapping](../tt-fpga/overview/pin-mapping.md)
 - [Tiny Tapeout chip demo board wiring to a Raspberry Pi](../tt-asic/setup/wiring.md)
-
-## References
-
-- PMOD interface
-- [Digilent PMOD HAT reference manual](https://digilent.com/reference/add-ons/pmod-hat/reference-manual): the HAT's own manual.
