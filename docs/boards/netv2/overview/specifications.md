@@ -106,14 +106,14 @@ Config is the link width and lane, and the four columns are the balls of that la
 
 ## PCIe detection on a Raspberry Pi 5
 
-Parameter names what the Raspberry Pi 5 reads, and Value gives it (test-designs `docs/hardware/netv2.md`). Only a Raspberry Pi 5 has a PCIe connection to the NeTV2: a Raspberry Pi 3B+ has no PCIe interface. The FPGA enumerates only after a bitstream with a PCIe endpoint is loaded.
+Parameter names what the Raspberry Pi 5 reads, and Value gives it for a design built with LitePCIe, as the test designs are. At the commit that test-designs pins, LitePCIe sets the device ID to 7020 plus the lane count. The NeTV2's design has one lane ([`s7pciephy.py`](https://github.com/enjoy-digital/litepcie/blob/aceef740dbfeae08c4349d2b497c917070d7bfe9/litepcie/phy/s7pciephy.py#L556)). test-designs still gives `7011`, the ID of the [XDMA sample image](../../acorn/which-one.md) ([test-designs issue #440](https://github.com/fpgas-online/fpgas.online-test-designs/issues/440)). Only a Raspberry Pi 5 has PCIe to the NeTV2, and the FPGA enumerates only once a design with a PCIe endpoint is loaded.
 
 | Parameter | Value                 |
 | --------- | --------------------- |
 | Vendor ID | `10ee` (Xilinx)       |
-| Device ID | `7011`                |
+| Device ID | `7021`                |
 | Link      | Gen2 x1               |
-| Command   | `lspci -d 10ee:7011`  |
+| Command   | `lspci -d 10ee:7021`  |
 
 ## RMII Ethernet
 
