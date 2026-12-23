@@ -18,15 +18,15 @@ PMOD connectors use standard 100 mil (2.54 mm) pitch pin headers in two widths.
 A single width connector has 4 signal pins, 1 GND and 1 VCC. The Function column names what each pin carries.
 
 ```text
-Host side (looking at board edge):
+A host's socket, seen from the front, with the host board below:
 
   ┌───┬───┬───┬───┬───┬───┐
-  │ 1 │ 2 │ 3 │ 4 │ 5 │ 6 │
+  │ 6 │ 5 │ 4 │ 3 │ 2 │ 1 │
   └───┴───┴───┴───┴───┴───┘
-   IO  IO  IO  IO GND VCC
+   VCC GND IO  IO  IO  IO
 ```
 
-The pins are 0.10" (2.54 mm) apart. The specification's Figures 1 and 3 give the connector's other dimensions.
+Pin 1 is at the right and VCC at the left, as the Arty A7's manual draws a host's socket (section 10, Figure 16). The pins are 0.10" (2.54 mm) apart, and Figures 1 and 3 of the specification give the other dimensions.
 
 | Pin | Function   |
 | --- | ---------- |
@@ -42,17 +42,17 @@ The pins are 0.10" (2.54 mm) apart. The specification's Figures 1 and 3 give the
 A double width connector has 8 signal pins, 2 GND and 2 VCC, and its top row (pins 1-6) matches the single width pinout. The two Pin and Function column pairs are the top and bottom rows.
 
 ```text
-Host side (looking at board edge):
+A host's socket, seen from the front, with the host board below:
 
   ┌───┬───┬───┬───┬───┬───┐
-  │ 1 │ 2 │ 3 │ 4 │ 5 │ 6 │  (top row)
+  │ 6 │ 5 │ 4 │ 3 │ 2 │ 1 │  (top row)
   ├───┼───┼───┼───┼───┼───┤
-  │ 7 │ 8 │ 9 │10 │11 │12 │  (bottom row)
+  │12 │11 │10 │ 9 │ 8 │ 7 │  (bottom row, nearer the board)
   └───┴───┴───┴───┴───┴───┘
-   IO  IO  IO  IO GND VCC   (both rows)
+   VCC GND IO  IO  IO  IO   (both rows)
 ```
 
-Pin 1 is beside pin 7, and pin 6 beside pin 12. The drawing turns the specification's figures on their side: they draw pins 1-6 as a column, with 7-12 beside it. Pin 7 is drawn left of pin 1 on a module's connector (Figure 2), and right of it on a host's (Figure 5). Section 4 calls this numbering mirrored.
+Pin 1 is at the right of the top row, above pin 7, and VCC is at the left. The Arty A7's manual draws a host's socket the same way (section 10, Figure 16). A module's male connector is numbered as the mirror image (section 4, Figure 2).
 
 | Pin | Function   | Pin | Function   |
 | --- | ---------- | --- | ---------- |
@@ -311,12 +311,6 @@ Width is single (6-pin) or double (12-pin), and Protocol is what the signal pins
 | 7 | I²S CODEC | Double | I²S |
 | — | I2C (extended) | Custom (8-pin) | I2C bus |
 
-## References
-
-- Digilent PMOD Interface Specification 1.3.1 (revised 28 October 2020): <https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf>
-- Digilent PMOD product listing: <https://digilent.com/reference/pmod/start>
-- High Speed PMOD Spreadsheet: <https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0>
-- Digilent PMOD HAT Adapter (for RPi): [Raspberry Pi PMOD HAT](rpi-hat.md)
 
 ## Board-specific pinouts
 
