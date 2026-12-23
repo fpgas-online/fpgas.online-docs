@@ -18,8 +18,8 @@ The fpgas.online Acorn design is
 [`designs/acorn-pcie`](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/acorn-pcie)
 in fpgas.online-test-designs. It has PCIe Gen2 x1 (`10ee:7021`), a UART bridge on P2, device DNA, XADC, the SPI flash
 core and ICAP. The board is named in the PCI subsystem ID: `1e24:021f` for a CLE-215+ and `1e24:0101` for a CLE-101.
-It is built with Vivado, because it uses Xilinx's own PCIe core, in two images. The [smaller designs](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md)
-in the same repository build for an Acorn with openXC7, which is open source.
+It is built with Vivado, because it uses Xilinx's own PCIe core, in two images: that core gives the `7021`. The [smaller designs](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md)
+in the same repository build for an Acorn with openXC7; their PCIe test uses the open-source `pcie_7x` core and would read `10ee:7011` ([specifications](specifications.md)).
 
 Image names the image and Build is the command that makes it. File is the file that goes into the flash, and Flash
 slot is where it sits.

@@ -46,7 +46,7 @@ Tell names what is read, Reads is the value it shows, and Identifies is the card
 | -------------------------------------------------------------- | ------------- | ---------------------------------- |
 | PCI ID as sold, with SQRL's factory firmware in flash          | `1e24:021f`   | Acorn CLE-215+                     |
 | PCI ID as sold, with SQRL's factory firmware in flash          | `1e24:0101`   | Acorn CLE-101                      |
-| PCI ID on the maker's XDMA sample image                        | `10ee:7011`   | a card running RHS's XDMA sample design, LiteFury, NiteFury or another: read the IDCODE |
+| PCI ID on the maker's XDMA sample image                        | `10ee:7011`   | a card running RHS's XDMA sample design, or test-designs' open-source PCIe test build, LiteFury, NiteFury or another: read the IDCODE |
 | PCI ID on the fpgas.online design                              | `10ee:7021`   | the same card as its PCI subsystem ID (`1e24:021f` or `1e24:0101`) |
 | JTAG IDCODE                                                    | `0x3636093`   | XC7A200T: CLE-215+, CLE-215, NiteFury |
 | JTAG IDCODE                                                    | `0x3631093`   | XC7A100T: CLE-101, LiteFury        |

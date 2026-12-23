@@ -27,7 +27,7 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 1. On the Pi, run `lspci -D -nn -s 0001:01:00.0`, and go by what it prints:
 
    - No line: there is nothing to detach. Go to step 3.
-   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on. Its LitePCIe design would read `[10ee:7021]` ([PCIe detection](../overview/specifications.md#pcie-detection-on-a-raspberry-pi-5)), but no NeTV2 has been read on a Pi 5 yet.
+   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on. The test bitstreams that CI builds would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]` ([PCIe detection](../overview/specifications.md#pcie-detection-on-a-raspberry-pi-5)). No NeTV2 has been read on a Pi 5 yet.
    - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older than 6.12 can number it so. Run `sudo apt update && sudo apt full-upgrade`, restart the Pi, and do this step again.
 
 2. On the Pi, detach it. The command acts only on a Xilinx device, and prints its ID `0x10ee` first. Then run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.
@@ -59,7 +59,7 @@ The pin order is `TDI:TDO:TCK:TMS`. The FPGA enumerates only after a bitstream i
 
 ## Check
 
-The load's last line in step 4 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why. After step 6, `lspci -D -nn -s 0001:01:00.0` lists the NeTV2, if the design has a PCIe endpoint: the LitePCIe design would read `[10ee:7021]`. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` would show `Speed 5GT/s, Width x1`, a Gen2 x1 link. No NeTV2 has been read on a Pi 5 yet, so both lines wait for this page's run.
+The load's last line in step 4 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why. After step 6, `lspci -D -nn -s 0001:01:00.0` lists the NeTV2, if the design has a PCIe endpoint. A CI-built test bitstream would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]`. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` would show `Speed 5GT/s, Width x1`, a Gen2 x1 link. No NeTV2 has been read on a Pi 5 yet, so both lines wait for this page's run.
 
 ## If it fails
 
