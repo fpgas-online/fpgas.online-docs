@@ -29,7 +29,7 @@ A board's page gives a terminal in the browser, an upload for files and a camera
 A host with only Tiny Tapeout boards has no upload: its page links to the Tiny Tapeout site instead.
 The page also shows the command for a visitor's own `ssh` client.
 
-Its Reset cuts the host's power for about 10 s, then switches it back on (infra `ansible/roles/site/defaults/main.yml`, line 44, at `aaaf32f`). On a Pi 5 Acorn host the board's check passed about 96 s after the press (docs issue 254, comment 8007315686). If a cycle's own switch-on does not come, the site's switch service switches the port on
+Its Reset cuts the host's power for about 10 s, then switches it back on (infra `aaaf32f`, `host_vars/fpgas.online.yml` line 191; poe `badd020`, `policy.py` line 53). In one timed Reset of a Pi 5 Acorn host, the board's check passed about 96 s after the press (docs issue 254, comment 8007315686). If a cycle's own switch-on does not come, the site's switch service switches the port on
 about 15 s after it was due ([`owed.py`](https://github.com/fpgas-online/fpgas.online-poe/blob/badd02095e4e1ca571e9eba3d5a3dff31df5e7f9/src/snmp_switch/owed.py#L42-L47)).
 Whatever a visitor writes on a host is gone after its next reset.
 
