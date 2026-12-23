@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # PMOD interface
 
-**The PMOD (Peripheral Module) interface is Digilent's standard for connecting peripheral modules to FPGA and microcontroller host boards**. This page is the reference for the standard PMOD connector types, their pins and the extended I2C interface. It follows the [Digilent PMOD Interface Specification 1.3.1](https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf) and does not cover the pins of any one board.
+**The PMOD (Peripheral Module) interface is Digilent's standard for connecting peripheral modules to FPGA and microcontroller host boards**. This page is the reference for the standard PMOD connector types, their pins and the extended I2C interface. It follows the [Digilent PMOD Interface Specification 1.3.1](https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf) and does not cover the pins of any one board. Digilent lists its modules at `digilent.com/reference/pmod/start`.
 
 ## Physical Connectors
 
@@ -18,15 +18,15 @@ PMOD connectors use standard 100 mil (2.54 mm) pitch pin headers in two widths.
 A single width connector has 4 signal pins, 1 GND and 1 VCC. The Function column names what each pin carries.
 
 ```text
-Host side (looking at board edge):
+A host's socket, seen from the front, with the host board below:
 
   ┌───┬───┬───┬───┬───┬───┐
-  │ 1 │ 2 │ 3 │ 4 │ 5 │ 6 │
+  │ 6 │ 5 │ 4 │ 3 │ 2 │ 1 │
   └───┴───┴───┴───┴───┴───┘
-   IO  IO  IO  IO GND VCC
-        ◄── 0.40" ──►
-   ◄0.15"►  (edge setback)
+   VCC GND IO  IO  IO  IO
 ```
+
+Pin 1 is at the right and VCC at the left. The Arty A7's manual draws a host's socket the same way (section 10, Figure 16). The pins are 0.10" (2.54 mm) apart, and Figures 1 and 3 of the specification give the other dimensions.
 
 | Pin | Function   |
 | --- | ---------- |
@@ -42,17 +42,17 @@ Host side (looking at board edge):
 A double width connector has 8 signal pins, 2 GND and 2 VCC, and its top row (pins 1-6) matches the single width pinout. The two Pin and Function column pairs are the top and bottom rows.
 
 ```text
-Host side (looking at board edge):
+A host's socket, seen from the front, with the host board below:
 
   ┌───┬───┬───┬───┬───┬───┐
-  │ 1 │ 2 │ 3 │ 4 │ 5 │ 6 │  (top row)
+  │ 6 │ 5 │ 4 │ 3 │ 2 │ 1 │  (top row)
   ├───┼───┼───┼───┼───┼───┤
-  │ 7 │ 8 │ 9 │10 │11 │12 │  (bottom row)
+  │12 │11 │10 │ 9 │ 8 │ 7 │  (bottom row, nearer the board)
   └───┴───┴───┴───┴───┴───┘
-   IO  IO  IO  IO GND VCC
-        ◄── 0.45" ──►
-   ◄0.20"►  (edge setback)
+   VCC GND IO  IO  IO  IO   (both rows)
 ```
+
+Pin 1 is at the right of the top row, above pin 7, and VCC is at the left. The Arty A7's manual draws a host's socket the same way (section 10, Figure 16). A module's male connector is numbered as the mirror image (section 4, Figure 2).
 
 | Pin | Function   | Pin | Function   |
 | --- | ---------- | --- | ---------- |
@@ -70,7 +70,7 @@ The Parameter column names a property of the connector and the Value column give
 | Parameter           | Value                       |
 | ------------------- | --------------------------- |
 | VCC voltage         | 3.3 V on a host of the reduced subset; the full interface lets the host switch it between 3.3 V and 5.0 V |
-| Max current per VCC | not specified; a module should not assume more than about 100 mA |
+| Max current from VCC | not specified; a module should not assume more than about 100 mA |
 | I/O standard        | not specified; generally LVCMOS 3.3 V or LVTTL 3.3 V |
 | Pin pitch           | 100 mil (2.54 mm)           |
 | Connector type      | Standard 100 mil pin header |
@@ -273,7 +273,7 @@ An I²S codec. Pin 9 may carry MCLK, a master clock that some I²S devices use.
 
 ## Extended Interface: I2C (8-pin)
 
-This 8-pin I2C connector is not one of the specification's types; their I²C type is [Type 6](#type-6--i²c-6-pin). The connector is listed in the [High Speed PMOD Spreadsheet](https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0). It uses an 8-pin connector with each signal on two pins. The pairing lowers impedance, which suits 400 kHz Fast Mode and 1 MHz Fast Mode Plus.
+This 8-pin I2C connector is not one of the specification's types; their I²C type is [Type 6](#type-6--i²c-6-pin). The connector is listed in the [High Speed PMOD Spreadsheet](https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0). It uses an 8-pin connector with each signal on two pins. The pairing lowers impedance, which suits 400 kHz Fast Mode and 1 MHz Fast Mode Plus (not sourced).
 
 ```text
   ┌───┬───┬───┬───┬───┬───┬───┬───┐
@@ -310,13 +310,6 @@ Width is single (6-pin) or double (12-pin), and Protocol is what the signal pins
 | 6A | Expanded I²C | Double | I²C bus + GPIO |
 | 7 | I²S CODEC | Double | I²S |
 | — | I2C (extended) | Custom (8-pin) | I2C bus |
-
-## References
-
-- Digilent PMOD Interface Specification 1.3.1 (revised 28 October 2020): <https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf>
-- Digilent PMOD product listing: <https://digilent.com/reference/pmod/start>
-- High Speed PMOD Spreadsheet: <https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0>
-- Digilent PMOD HAT Adapter (for RPi): [Raspberry Pi PMOD HAT](rpi-hat.md)
 
 ## Board-specific pinouts
 
