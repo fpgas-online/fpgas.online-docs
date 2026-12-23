@@ -27,6 +27,13 @@ On these hosts the FPGA's serial TX pin is the Pi's kernel console UART. A bitst
 1. On the Pi, run `/usr/sbin/sysctl kernel.sysrq` and `cat /proc/cmdline`. If `kernel.sysrq` does not read 0, run `sudo sysctl -w kernel.sysrq=0`, which holds until the next reboot. If the command line has `console=serial0`, do not load: the host is safe only without it. Step 3 of [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md) removes it.
 2. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --detect` to see the FPGA answer on JTAG.
 3. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 design.bit` to load the bitstream. The `libgpiod` cable bit-bangs the pins, so a load is slow.
+4. On the Pi, put the JTAG pins back to inputs.
+
+   ```console
+   $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
+   ```
+
+   On an Acorn openFPGALoader left three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)). On a NeTV2 that is not measured, so this step is a precaution.
 
 The pin order is `TDI:TDO:TCK:TMS`.
 

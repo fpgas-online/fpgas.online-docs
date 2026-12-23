@@ -30,7 +30,7 @@ on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock
 
 ## Steps
 
-Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
+Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
 
 1. Upload the file with the page's **upload** button, which puts it in `/home/pi/Uploads/` on the host.
 2. In the page's terminal, list the card, whose second line has `1e24:021f`, a CLE-215+:
@@ -60,7 +60,15 @@ Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
    ```
 
-6. Rescan the bus and list the card again:
+6. Put the JTAG pins back to inputs, because openFPGALoader leaves three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
+
+   ```console
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
+   ```
+
+   On 23 December 2026, after a stopped load and a reset, a rescan 0.2 s later found no card while the pins were driven. A rescan 21 s later, with the pins inputs, found it. The pins or the delay may have made the difference.
+
+7. Rescan the bus and list the card again:
 
    ```console
    $ echo 1 | sudo tee /sys/bus/pci/rescan
@@ -72,7 +80,7 @@ Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
 STAT register printed under it says why. The page's camera cannot show the load: the ready design is the one that a
 converted card already runs from its flash, the lit LEDs in the picture look as they did before, and the picture does
-not show which card it is. `done 1` and a line with `10ee:7021` in step 6 are the proof. A design without PCIe shows no
+not show which card it is. `done 1` and a line with `10ee:7021` in step 7 are the proof. A design without PCIe shows no
 line there, and the card stays off the bus until a Reset loads its flash image again.
 
 ## If it fails

@@ -38,7 +38,7 @@ Each row of the next table is a setting of JTAG from a Pi 5 and its value. To ru
 | Cable these pages use | `libgpiod`, which opens `/dev/gpiochip0` unless `--device` names another chip |
 | Link before the `libgpiod` cable runs | the header's chip as `/dev/gpiochip0`, made again at each boot |
 | Package in the Welland NFS root | `openfpgaloader-fpgasonline-git`, from [fpgas.online-fpga-tools](https://github.com/fpgas-online/fpgas.online-fpga-tools) ([What runs on a Pi host](../../../../setup/pi.md)) |
-| Other cable of that package | `rp1pio` (RP1 PIO-driven JTAG), which needs `/dev/pio0` |
+| Other cable of that package | `rp1pio` (RP1 PIO-driven JTAG), which needs `/dev/pio0`. Do not load an Acorn with it. On a CLE-215+ on a Raspberry Pi 5 at welland, 23 December 2026, `--detect` took 58 ms. A load of the 2.3 MB release bitstream reached 5 % in 3 minutes, and was stopped ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)). Load with `libgpiod`, as these pages do |
 
 Each row of the next table is an action of that openFPGALoader build and what it does to the card.
 

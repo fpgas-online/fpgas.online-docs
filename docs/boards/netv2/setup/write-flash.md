@@ -16,9 +16,9 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
 ## What you need
 
 - A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with the Pi [set up for it](pi-settings.md). The pins are `27:22:4:17`, in the order `TDI:TDO:TCK:TMS`.
-- The cable for your Pi: `-c rp1pio` on a Raspberry Pi 5, `--cable libgpiod` on a Raspberry Pi 3B+.
-- On a Raspberry Pi 5, and on any Pi that runs Debian bookworm: the fpgas.online build of openFPGALoader. Bookworm's own build cannot read back an XC7A35T board's flash, as step 4 does ([How to install the NeTV2 packages](packages.md)).
-- The FPGA's part and the size of its bitstream region in bytes. An XC7A35T board is `xc7a35tfgg484` and `2228224`; an XC7A100T board is `xc7a100tfgg484` and `3866624`. Step 3 says which of the two your board is.
+- The `libgpiod` cable, on a Raspberry Pi 5 as on a 3B+. On 23 December 2026 the `rp1pio` cable loaded 5 % of an Acorn's bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)).
+- On a Raspberry Pi 5, and on any Pi that runs Debian bookworm: the fpgas.online build of openFPGALoader. Bookworm's own build cannot read back an XC7A35T board's flash, as step 5 does ([How to install the NeTV2 packages](packages.md)).
+- The FPGA's part and the size of its bitstream region in bytes. An XC7A35T board is `xc7a35tfgg484` and `2228224`; an XC7A100T board is `xc7a100tfgg484` and `3866624`. Step 4 says which of the two your board is.
 - A bitstream, here `design.bit`, no larger than the region. The test bitstreams that the NeTV2 packages install are a first one to try ([A NeTV2 on fpgas.online](../../../user/boards/netv2/about.md#designs-on-the-host)).
 
 ## Steps
@@ -36,30 +36,43 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
    $ grep -x 0x10ee $CARD/vendor && echo 1 | sudo tee $CARD/remove
    ```
 
-3. On the Pi, find which FPGA your board has. Put your cable in place of `CABLE`. The `idcode` line reads `0x362d093` on an XC7A35T and `0x3631093` on an XC7A100T ([FPGA device variants](../overview/specifications.md#fpga-device-variants)).
+3. On a Raspberry Pi 5, make sure `gpiochip0` is the header's GPIO chip, because the `libgpiod` cable opens `gpiochip0`.
 
-   ```console
-   $ sudo openFPGALoader CABLE --pins 27:22:4:17 --detect
+   ```{include} ../../acorn/inc/gpiochip0.inc
    ```
 
-4. On the Pi, keep a copy of the bitstream region. Put your cable, part and size in place of `CABLE`, `PART` and `SIZE`. `ls -l backup.bin` shows `SIZE` bytes. Copy `backup.bin` to your own machine: a netbooted Pi loses it at its next reboot.
+4. On the Pi, find which FPGA your board has. The `idcode` line reads `0x362d093` on an XC7A35T and `0x3631093` on an XC7A100T ([FPGA device variants](../overview/specifications.md#fpga-device-variants)).
 
    ```console
-   $ sudo openFPGALoader CABLE --pins 27:22:4:17 --fpga-part PART --dump-flash --file-size SIZE backup.bin
+   $ sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --detect
    ```
 
-5. On a Raspberry Pi 5, run `lspci -D -s 0001:01:00.0` again. If it prints a line, the endpoint came back after step 4: repeat step 2.
-6. On the Pi, write the bitstream to the flash and read it back. Without `--fpga-part`, openFPGALoader writes nothing.
+5. On the Pi, keep a copy of the bitstream region. Put your part and size in place of `PART` and `SIZE`. `ls -l backup.bin` shows `SIZE` bytes. Copy `backup.bin` to your own machine: a netbooted Pi loses it at its next reboot.
 
    ```console
-   $ sudo openFPGALoader CABLE --pins 27:22:4:17 --fpga-part PART --write-flash --verify design.bit
+   $ sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --fpga-part PART --dump-flash --file-size SIZE backup.bin
    ```
 
-To put the old bitstream back, run step 5, then step 6 with `backup.bin` in place of `design.bit`.
+6. On a Raspberry Pi 5, run `lspci -D -s 0001:01:00.0` again. If it prints a line, the endpoint came back after step 5: repeat step 2.
+7. On the Pi, write the bitstream to the flash and read it back. Without `--fpga-part`, openFPGALoader writes nothing.
+
+   ```console
+   $ sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --fpga-part PART --write-flash --verify design.bit
+   ```
+
+8. On the Pi, put the JTAG pins back to inputs.
+
+   ```console
+   $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
+   ```
+
+   On an Acorn openFPGALoader left three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)). On a NeTV2 that is not measured, so this step is a precaution.
+
+To put the old bitstream back, run step 6, then step 7 with `backup.bin` in place of `design.bit`, then step 8.
 
 ## Check
 
-Step 6 prints no line with `failed` and no `Can't program SPI flash`. Read the output rather than the exit status: some openFPGALoader builds exit 0 after a failed write. With the jumper **JTAG MODE** fitted, the FPGA does not load from its flash ([The NeTV2 board](../overview/board.md)). Take it off before you look for the design after a power cycle. That the FPGA starts the design from flash waits for this page's run ([test-designs issue #249](https://github.com/fpgas-online/fpgas.online-test-designs/issues/249)).
+Step 7 prints no line with `failed` and no `Can't program SPI flash`. Read the output rather than the exit status: some openFPGALoader builds exit 0 after a failed write. With the jumper **JTAG MODE** fitted, the FPGA does not load from its flash ([The NeTV2 board](../overview/board.md)). Take it off before you look for the design after a power cycle. That the FPGA starts the design from flash waits for this page's run ([test-designs issue #249](https://github.com/fpgas-online/fpgas.online-test-designs/issues/249)).
 
 ## If it fails
 

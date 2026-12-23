@@ -51,7 +51,7 @@ TOOLS = [
     (
         "Raspberry Pi 5",
         [
-            ("by hand", "first detach it from PCIe", "openFPGALoader", "cable rp1pio"),
+            ("by hand", "first detach it from PCIe", "openFPGALoader", "cable libgpiod"),
             ("the check, to load", None, "openFPGALoader", "cable rp1pio"),
         ],
     ),

@@ -59,7 +59,10 @@ This procedure was run on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 $LOOPBACK
+   $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
+
+   `openFPGALoader` leaves three of the four JTAG pins driven; the second line makes them inputs again ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
 
 5. On the Pi, set the port and read it for three seconds without sending anything. Keep what it prints.
 
