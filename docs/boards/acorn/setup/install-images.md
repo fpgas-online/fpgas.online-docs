@@ -17,7 +17,7 @@ Read the name on the card first. These cards are not for this page:
 - **CLE-101 or LiteFury:** the design of step 3 does not come up on PCIe on a Pi 5 ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
 - **Any card on a Compute Blade:** [the Acorn check](../checks/about.md) says why.
 
-What the two images are is on [the fpgas.online Acorn design](../overview/design.md). Step 6 writes the operational image at `0x400000`, then the golden one at `0x0`, which chain-loads it at power-on. A golden write cut short leaves `0x0` partly erased or written, and only JTAG is known to bring the card back. The flash tool refuses any other address, and an image larger than its 4 MiB slot (`spi_flash.py`, lines 157-160).
+What the two images are is on [the fpgas.online Acorn design](../overview/design.md). Step 6 writes the operational image at `0x400000`, then the golden one at `0x0`, which chain-loads it at power-on. If a golden write fails while the power stays on, the design of step 3 still runs, and step 6 can run again. Once the power goes with `0x0` partly erased or written, only JTAG can bring the card back. The flash tool refuses any other address, and an image larger than its 4 MiB slot (`spi_flash.py`, lines 157-160).
 
 ## What you need
 

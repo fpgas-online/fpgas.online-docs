@@ -15,6 +15,8 @@ This procedure is waiting for its run: [test-designs issue #223](https://github.
 
 The flash holds two images, in slots of 4 MiB. The golden image at `0x0` starts first and chain-loads the operational image at `0x400000` ([Multiboot](../overview/design.md#multiboot)). This page writes only `0x400000`, and leaves the golden image, the way back, alone. If the new image fails to configure, its watchdog should start the golden image instead. That brings PCIe back without JTAG, but no run of that fallback on a card is recorded.
 
+An image that configures but has no working PCIe, or no flash core where the tool expects it, gives no fallback. Only a JTAG load brings that card back. Step 1's test load guards against it on a CLE-215+. A CLE-101 skips that test, and no published procedure brings one back ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
+
 ## What you need
 
 - The Acorn running the fpgas.online Acorn design from flash, and the flash tool `fpgas-acorn-flash` from [How to install the Acorn packages](packages.md).
@@ -44,14 +46,14 @@ On a CLE-101 leave out the test: do not load the `.bit`, and start at step 3. Lo
 
 ## Check
 
-Step 7 passes, and `lspci -nn -s 0001:01:00.0` lists the design's ID `10ee:7021` without any JTAG load. The golden image has the same ID, so also run `sudo fpgas-acorn-verify --no-publish`. It must not report `running the golden image: the operational slot did not boot`.
+Step 7 passes, and `lspci -nn -s 0001:01:00.0` lists the design's ID `10ee:7021` without any JTAG load. The golden image has the same ID, so also run `sudo fpgas-acorn-verify --no-publish`. Its `pcie-bar0` line must name your image, and must not say `running the golden image: the operational slot did not boot`.
 
-From then on the Acorn check's `flash` test fails with `flash does not hold release <tag>: 0x400000 differs at …`. It compares both slots with the images of the release its package pins. `--update` does not clear that: a failed test is not a change that the check records.
+From then on the Acorn check fails `pcie-bar0` with `runs '<id>', which is not in release <tag>`. Your image is not in the release its package pins. It then skips the tests that read BAR0, `flash` among them. `--update` does not clear that: a failed test is not a change that the check records.
 
 ## If it fails
 
 - **The check says the card runs the golden image.** The new image is bad, and the golden one works. Write a good operational image to `0x400000` as in step 5, and leave `0x0` alone ([Acorn image install faults](../troubleshooting/install-images.md)).
-- **No card in `lspci`.** Follow [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
+- **No card in `lspci`.** The new image configured but brought no PCIe up, so there was no fallback. Load a good `.bit` into SRAM as in step 1, then write a good image to `0x400000` as in step 5 (not run). If the card does not come up even then, follow [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
 - **`fpgas-acorn-flash` refuses to start, because the `litepcie` module is loaded.** Unload it with `sudo rmmod litepcie`, then run the step again.
 - **`fpgas-acorn-flash` refuses the write.** The image does not match the slot. The operational slot wants the flavour with the watchdog, and the IDCODE given with `--idcode`.
 

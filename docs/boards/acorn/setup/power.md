@@ -26,7 +26,7 @@ A Raspberry Pi 5 with the Waveshare PoE M.2 HAT+ (B) can be fed in one of two wa
 
 On PoE the HAT also puts 12 V on a 2-pin header of its own. Nothing on these pages goes there, and 12 V on a housing or a wire can destroy the card and the Pi. On PoE the HAT feeds the Pi 5 V through the 40-pin header. Waveshare does not say that USB-C may be plugged in as well. Raspberry Pi's [HAT+ specification](https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf) asks such a HAT only to tolerate USB-C power by accident.
 
-Never connect a supply to the header's 3.3 V pins. Raspberry Pi's [HAT design guide](https://github.com/raspberrypi/hats/blob/master/designguide.md) forbids it under all circumstances. The card's own 3.3 V is on pin 6 of its cables, which is why that wire is cut back.
+Never connect a supply to the header's 3.3 V pins. Raspberry Pi's [HAT design guide](https://github.com/raspberrypi/hats/blob/master/designguide.md) forbids it under all circumstances. That includes the card's own 3.3 V on pin 6 of its cables.
 
 ## A Compute Blade
 
