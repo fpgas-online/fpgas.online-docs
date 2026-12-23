@@ -22,20 +22,20 @@ Parameter names a property of the board, Value gives it, and Source says where i
 | Package              | FGG484 (484-ball BGA)                             | sheet 3, the part number |
 | System clock         | 50 MHz (pin J19, LVCMOS33)                        | sheet 3, U11F "50 MHz oscillator" on SYSCLK at J19; LiteX `clk50` |
 | DDR3 SDRAM           | 512 MB (32-bit wide, 4 byte lanes)                | sheet 4, U10D and U11D, MT41J128M16HA-125 (128M x 16 each); LiteX `ddram` |
-| Ethernet             | RMII PHY, 100Base-T (independent of host network) | sheet 6, KSZ8081RND; LiteX `eth` |
+| Ethernet             | RMII PHY, 100Base-T (independent of host network) | sheet 6, KSZ8081RND; LiteX `eth`; test-designs `docs/hardware/netv2.md:272` |
 | HDMI                 | 2x HDMI In + 2x HDMI Out (TMDS_33); output 1 is a micro (Type D) socket, the others Type A | sheet 5, "HDMI-D connector - source" and three HDMI-A; LiteX |
 | PCIe                 | x1 / x2 / x4                                      | sheet 5, P13H "PCIeX4"; LiteX `pcie_x1`, `pcie_x2`, `pcie_x4` |
-| SD Card              | Micro-SD slot (SPI and 4-bit modes)               | sheet 6, CTFD001; LiteX `spisdcard`, `sdcard` |
+| SD Card              | Micro-SD slot (SPI and 4-bit modes)               | sheet 6, CTFD001; the layout's J11E, "Captive Micro-SD card"; LiteX `spisdcard`, `sdcard` |
 | SPI Flash            | Quad SPI, 8 MB (64 Mbit)                          | sheet 2, U10C W25Q64JVSSIM |
 | User LEDs            | 6 (M21, N20, L21, AA21, R19, M16)                 | LiteX `user_led` |
 
 ## FPGA device variants
 
-Variant is the name the pages and CI use, Device string is the Vivado part, and JTAG IDCODE is what the JTAG scan reads. The device strings are LiteX's, and the IDCODEs are in AMD UG470 v1.17, Table 1-1. Both variants share the FGG484 package and identical pin assignments, so every table on this page applies to either. CI builds the bitstreams `*-netv2-a7-35t` and `*-netv2-a7-100t`.
+Variant is the name the pages and CI use, Device string is the Vivado part, and IDCODE is the part's code at version 0. The device strings are LiteX's, and the IDCODEs are in AMD UG470 v1.17, Table 1-1. A scan reads the version in the top digit, which varies: UG470 writes it as X. Both variants share the FGG484 package and identical pin assignments, so every table on this page applies to either. CI builds the bitstreams `*-netv2-a7-35t` and `*-netv2-a7-100t`.
 
 `openFPGALoader --detect` prints the IDCODE without its leading zero and without its version ([the JTAG IDCODE](../../../verify/idcode-and-dna.md#the-jtag-idcode)).
 
-| Variant  | Device string       | JTAG IDCODE  |
+| Variant  | Device string       | IDCODE       |
 | -------- | ------------------- | ------------ |
 | `a7-35`  | `xc7a35t-fgg484-2`  | `0x0362D093` |
 | `a7-100` | `xc7a100t-fgg484-2` | `0x03631093` |
@@ -91,7 +91,7 @@ The NeTV2 supports PCIe x1, x2 and x4 configurations, which share the same clock
 | Signal        | FPGA Pin(s) | Notes           |
 | ------------- | ----------- | --------------- |
 | RST_N         | E18         | LVCMOS33        |
-| CLK_P / CLK_N | F10 / E10   | Reference clock |
+| CLK_P / CLK_N | F10 / E10   | Reference clock, MGTREFCLK1 (sheet 3) |
 
 ## PCIe lane assignments
 
@@ -142,7 +142,7 @@ The board has two HDMI inputs and two HDMI outputs, all with the TMDS_33 I/O sta
 | DATA0_P / DATA0_N | K21 / K22 | Inverted   |
 | DATA1_P / DATA1_N | J20 / J21 | Inverted   |
 | DATA2_P / DATA2_N | J22 / H22 | Inverted   |
-| SCL / SDA         | T18 / V18 | I2C (EDID) |
+| SCL / SDA         | T18 / V18 | DDC, the I2C lines (sheet 5) |
 
 ## HDMI input 1
 
@@ -180,7 +180,7 @@ Signal is the HDMI signal pair, FPGA pins its balls, and Notes says whether the 
 
 ## SPI flash
 
-The on-board quad SPI flash holds a bitstream across power cycles, and the `spiflash4x` pad group gives quad SPI mode. Signal is the flash signal, FPGA pin its ball, and I/O standard its Vivado standard.
+The FPGA loads from the on-board quad SPI flash at power-up (Master SPI, UG470 Table 2-1), and the `spiflash4x` pad group gives quad SPI mode. Signal is the flash signal, FPGA pin its ball, and I/O standard its Vivado standard.
 
 | Signal     | FPGA Pin | I/O Standard |
 | ---------- | -------- | ------------ |

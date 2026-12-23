@@ -78,8 +78,11 @@ class NeTV2Programming(unittest.TestCase):
             tool, cable, first = hand[title]
             self.assertRegex(page, rf"\n\d\. [^\n]*`sudo {tool} --cable {cable} ", name)
             self.assertEqual(bool(first), bool(re.search(r"\n\d\. [^\n]*detach", page)), name)
-            self.assertIsNone(check[title][2], "the check detaches nothing")
         page = " ".join((NETV2 / "overview" / "programming.md").read_text().split())
+        # The check detaches nothing itself, so on a Pi 5 the person does it first, as the page says.
+        self.assertIn("detach it before you run the check", page)
+        self.assertEqual(check["Raspberry Pi 5"][2], hand["Raspberry Pi 5"][2])
+        self.assertIsNone(check["Raspberry Pi 3 or 4"][2], "no PCIe on a Pi 3 or 4")
         for title, tool, how in (
             ("a Raspberry Pi 3 or 4", "OpenOCD", "bcm2835gpio"),
             ("a Raspberry Pi 5 the check", "openFPGALoader", "rp1pio"),

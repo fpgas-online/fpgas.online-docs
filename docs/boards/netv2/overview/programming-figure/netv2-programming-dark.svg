@@ -15,16 +15,16 @@
 <path d="M143 279V293" stroke="#6b7480" stroke-width="4"/><path d="M136 293H150L143 302Z" fill="#6b7480"/>
 <rect x="286" y="34" width="262" height="244" rx="10" fill="#131416" stroke="#6b7480" stroke-width="1.4"/>
 <text x="417" y="54" dy=".36em" font-size="15" text-anchor="middle" font-weight="700" fill="#e3e6ea">Raspberry Pi 5</text>
-<rect x="296" y="72" width="242" height="112" rx="6" fill="#23262b" stroke="#6b7480" stroke-width="1.4"/>
-<text x="417" y="87" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#a9b0b9">by hand</text>
-<rect x="303" y="100" width="228" height="28" rx="6" fill="#43300f" stroke="#d99a3a" stroke-width="1.4"/>
-<text x="417" y="114" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">first detach it from PCIe</text>
-<text x="417" y="146" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader</text>
-<text x="417" y="168" dy=".36em" font-size="13" text-anchor="middle" fill="#e3e6ea">cable libgpiod</text>
-<rect x="296" y="194" width="242" height="76" rx="6" fill="#23262b" stroke="#6b7480" stroke-width="1.4"/>
-<text x="417" y="209" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#a9b0b9">the check, to load</text>
-<text x="417" y="232" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader</text>
-<text x="417" y="254" dy=".36em" font-size="13" text-anchor="middle" fill="#e3e6ea">cable rp1pio</text>
+<rect x="296" y="64" width="242" height="28" rx="6" fill="#43300f" stroke="#d99a3a" stroke-width="1.4"/>
+<text x="417" y="78" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#e3e6ea">first detach it from PCIe</text>
+<rect x="296" y="102" width="242" height="76" rx="6" fill="#23262b" stroke="#6b7480" stroke-width="1.4"/>
+<text x="417" y="117" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#a9b0b9">by hand</text>
+<text x="417" y="140" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader</text>
+<text x="417" y="162" dy=".36em" font-size="13" text-anchor="middle" fill="#e3e6ea">cable libgpiod</text>
+<rect x="296" y="188" width="242" height="76" rx="6" fill="#23262b" stroke="#6b7480" stroke-width="1.4"/>
+<text x="417" y="203" dy=".36em" font-size="13" text-anchor="middle" font-weight="700" fill="#a9b0b9">the check, to load</text>
+<text x="417" y="226" dy=".36em" font-size="16" text-anchor="middle" font-weight="700" fill="#e3e6ea">openFPGALoader</text>
+<text x="417" y="248" dy=".36em" font-size="13" text-anchor="middle" fill="#e3e6ea">cable rp1pio</text>
 <path d="M417 279V293" stroke="#6b7480" stroke-width="4"/><path d="M410 293H424L417 302Z" fill="#6b7480"/>
 <text x="12" y="318" dy=".36em" font-size="16" text-anchor="start" font-weight="700" fill="#e3e6ea">Connection</text>
 <text x="130" y="318" dy=".36em" font-size="13" text-anchor="start" fill="#a9b0b9">pins 1 to 20 of the Pi's 40-pin header, from above</text>
