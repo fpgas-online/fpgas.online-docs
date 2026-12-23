@@ -27,7 +27,7 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 1. On the Pi, run `lspci -D -nn -s 0001:01:00.0`, and go by what it prints:
 
    - No line: there is nothing to detach. Go to step 3.
-   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on. The test bitstreams that CI builds would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]` ([PCIe detection](../overview/specifications.md#pcie-detection-on-a-raspberry-pi-5)). No NeTV2 has been read on a Pi 5 yet.
+   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on. test-designs' PCIe test bitstream would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]` ([PCIe detection](../overview/specifications.md#pcie-detection-on-a-raspberry-pi-5)). No NeTV2 has been read on a Pi 5 yet.
    - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older than 6.12 can number it so. Run `sudo apt update && sudo apt full-upgrade`, restart the Pi, and do this step again.
 
 2. On the Pi, detach it. The command acts only on a Xilinx device, and prints its ID `0x10ee` first. Then run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.
@@ -55,11 +55,11 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 
 The same build's `rp1pio` cable drives JTAG through the RP1's PIO block instead. Its library, as shipped, was measured once on a NeTV2's Pi 5, on 22 September 2026: about 39 s for a 3.8 MB bitstream. `libgpiod` took about 75 s ([rp1-jtag's README](https://github.com/mithro/rp1-jtag#performance)). On 23 December 2026 it loaded 5 % of an Acorn's bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)). These steps use `libgpiod` until a NeTV2 load is measured with fpga-tools post160 or later.
 
-The pin order is `TDI:TDO:TCK:TMS`. The FPGA enumerates only after a bitstream is loaded, and from then on step 1 lists a line and step 2 is mandatory.
+The pin order is `TDI:TDO:TCK:TMS`. The FPGA enumerates only while it runs a design with a PCIe endpoint, and step 2 is then mandatory. None of the test bitstreams that the NeTV2 packages install has one.
 
 ## Check
 
-The load's last line in step 4 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why. After step 6, `lspci -D -nn -s 0001:01:00.0` lists the NeTV2, if the design has a PCIe endpoint. A CI-built test bitstream would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]`. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` would show `Speed 5GT/s, Width x1`, a Gen2 x1 link. No NeTV2 has been read on a Pi 5 yet, so both lines wait for this page's run.
+The load's last line in step 4 ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the STAT register printed under it says why. After step 6, `lspci -D -nn -s 0001:01:00.0` lists the NeTV2, if the design has a PCIe endpoint. The installed test bitstreams have none. test-designs' PCIe test bitstream would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]`. `sudo lspci -vv -s 0001:01:00.0 | grep LnkSta` would show `Speed 5GT/s, Width x1`, a Gen2 x1 link. No NeTV2 has been read on a Pi 5 yet, so both lines wait for this page's run.
 
 ## If it fails
 
