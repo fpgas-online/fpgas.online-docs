@@ -48,17 +48,16 @@ A Fomu's page is the page every board has: a terminal, an upload, the camera and
 
 A visitor loads a design onto the Fomu from its page: [How to load a design onto a Fomu EVT from its board
 page](load.md). The page's upload puts the file in `/home/pi/Uploads/` on the host. The terminal runs as the `pi`
-user, and a udev rule lets that user open the Fomu's bootloader on USB, `1209:5bf0`
-([fpgas.online-fpga-tools issue 33](https://github.com/fpgas-online/fpgas.online-fpga-tools/issues/33)). `openFPGALoader -b fomu` then hands the design to the bootloader, which starts it.
+user, and a udev rule lets that user open the Fomu's bootloader on USB, `1209:5bf0`. `openFPGALoader -b fomu` then hands the design to the bootloader, which starts it.
 
-On welland's Fomu on 23 December 2026 the load took about 6 s ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)). The Fomu then left USB, and on
+On welland's Fomu on 23 December 2026 the rule was in place, and the load as `pi` took about 6 s ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)). The Fomu then left USB, and on
 the camera the bootloader's cyan light went dark while a red light stayed lit. Whether the design is also written
 into the Fomu's flash has not been measured ([test-designs issue 260](https://github.com/fpgas-online/fpgas.online-test-designs/issues/260)).
 
 Each time the host starts, its boot check, which runs as root, loads test designs into the Fomu by DFU and tests
 them ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)). On 23 December 2026
 the bootloader was on USB 60 s after a Reset. The check then took it off USB and back until it passed, 97 s after the press
-([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)). So a visitor waits for
+(the same bench run). So a visitor waits for
 `piview: fpga-verified` in the status log before loading. A design you
 loaded kept running until the page's Reset, which brought the bootloader back.
 

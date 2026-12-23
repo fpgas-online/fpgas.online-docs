@@ -8,7 +8,7 @@ review: 2027-06-24
 # Using a board
 
 **New here? Start with a Tiny Tapeout FPGA demo board.** It has designs that start with one button, and you need only a
-browser: [How to run a bundled design](tt-fpga/run-design.md). After that, [run a design of your own](tt-fpga/own-bitstream.md)
+browser: [How to run a bundled design](tt-fpga/run-design.md). After that, run a design of your own
 on the same board.
 
 ## The boards
@@ -25,7 +25,7 @@ Several visitors can use one board at the same time, so it may change under you.
 - [Fomu EVT](fomu-evt/index.md): a Fomu EVT on welland, and why a visitor cannot load a design onto it.
 - [Tiny Tapeout chip demo boards](tt-asic/index.md): a chip that was made with many people's projects in it. Select one of them, and drive it.
 
-On 24 December 2026 these were not on welland's list ([what the site still has to provide](../../sites/welland.md#what-the-site-plans-to-provide)). Look for one on a
+On 24 December 2026 these were not on welland's list. Look for one on a
 list before you build a design for it:
 
 - [NeTV2](netv2/index.md): why none of welland's five is on the list, and how to load a design onto one.
