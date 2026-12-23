@@ -95,7 +95,7 @@ reading **Running**. Drive it from the Commander's **Interact** tab.
 | `… is a demo name; pick another` | the name is a bundled design's | choose another name |
 | `… is a VGA library design; pick another` | the name is one of the page's VGA library | choose another name |
 | `… is the daemon's own name for its idle display; pick another` | the name is the one the Pi uses for its idle design | choose another name |
-| your upload is gone from the list | the Pi keeps 16 uploads, and it drops the oldest; a reboot of the Pi drops them all | upload it again |
+| your upload is gone from the list | the Pi keeps 16 uploads, and it drops the oldest. A **Power-cycle board** drops them all, as its confirm says ("uploads included, will be lost") | upload it again |
 
 ## Next
 

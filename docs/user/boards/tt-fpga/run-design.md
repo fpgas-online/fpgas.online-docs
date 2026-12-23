@@ -21,7 +21,7 @@ Everyone on the page drives the same board, so a design you run replaces the one
 
 The top of a Tiny Tapeout FPGA board's page, 11 Oct 2026. **Designs on this board** and its **Run** buttons are
 below this part of the page. The page now also has a **Ping** button beside **Reset video**, and a **Linux shell** tab
-beside the **Commander** tab.
+beside the **Commander** tab. The banner at the top no longer reads as it did on 11 Oct 2026.
 ```
 
 ## Steps
@@ -50,8 +50,8 @@ outputs change as you set the inputs.
 | What you see | Likely cause | Fix |
 |---|---|---|
 | `another task is running` | the board was busy with another load | wait a moment, then press Run again |
-| `board not present` | the board is not on its Pi's USB | press **Power-cycle board** ([How to reset a board](../reset.md)), then try again |
-| a line that starts `Pi unreachable`, or `HTTP 502` | the board's Pi is restarting or off | wait five minutes, then reload the page: the Pi takes about two to start, and the board's check about three more |
+| `board not present` | the board is not on its Pi's USB | press **Power-cycle board** and confirm ([How to reset a board](../reset.md)). The power comes back on by itself, and the page loads itself again about five minutes later. If you opened the **Linux shell** tab or chose a file to upload, it does not reload: it says "The board should be ready. Load this page again when you have finished here." Then try again |
+| a line that starts `Pi unreachable`, or `HTTP 502` | the board's Pi is restarting or off | wait five minutes, then reload the page: the Pi takes about two to start, and the board's check about three more. Those are the site's own words ([`boards.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/ttsite/src/ttsite/boards.py#L146)): no Reset of a Tiny Tapeout host has been timed since its power-off became about 10 s |
 | no Commander and no designs, and "This board is not ready" or "This board is not offered" | the board's boot check is still running, or it did not pass | do what the page says, or choose another board ([When a board cannot be used](../tt-asic/about.md#when-a-board-cannot-be-used)) |
 | no picture from the camera | the board's Pi sends none | you can go on without it: the **uo_out** row shows the outputs. Or [see what the camera does](../camera.md) |
 | a line that starts `Could not reach the Pi` | your browser's connection to the site failed | check your connection, then reload the page |
