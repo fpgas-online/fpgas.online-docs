@@ -66,7 +66,7 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
    $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
    ```
 
-   On an Acorn openFPGALoader left them driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)); on a NeTV2 that is not measured, so this step is a precaution.
+   On an Acorn openFPGALoader left three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)). On a NeTV2 that is not measured, so this step is a precaution.
 
 To put the old bitstream back, run step 6, then step 7 with `backup.bin` in place of `design.bit`, then step 8.
 

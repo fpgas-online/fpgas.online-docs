@@ -51,7 +51,7 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
    $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
    ```
 
-   On an Acorn openFPGALoader left them driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)); on a NeTV2 that is not measured, so this step is a precaution.
+   On an Acorn openFPGALoader left three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)). On a NeTV2 that is not measured, so this step is a precaution.
 
 6. On the Pi, run `echo 1 | sudo tee /sys/bus/pci/rescan` to bring the endpoint back. If `ls /sys/bus/platform/drivers/brcm-pcie/` lists no `1000110000.pcie`, the host bridge removed itself at boot, with no link. Bind it again, with no unbind first: `echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind`. Give the link a few seconds before the Check. This bind waits for its run on a Pi 5 (test-designs issue #246).
 

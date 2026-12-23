@@ -30,7 +30,7 @@ on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock
 
 ## Steps
 
-Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
+Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
 
 1. Upload the file with the page's **upload** button, which puts it in `/home/pi/Uploads/` on the host.
 2. In the page's terminal, list the card, whose second line has `1e24:021f`, a CLE-215+:
@@ -60,7 +60,7 @@ Steps 2 to 6 run in the page's terminal. It is [shared](../../shared-terminal.md
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
    ```
 
-6. Put the JTAG pins back to inputs, because openFPGALoader leaves them driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
+6. Put the JTAG pins back to inputs, because openFPGALoader leaves three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
 
    ```console
    $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done

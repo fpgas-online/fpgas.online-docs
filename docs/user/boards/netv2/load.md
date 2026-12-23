@@ -72,7 +72,7 @@ These steps are for the day one is. The Pi 5 steps are still waiting for their f
    $ for p in 4 17 27 22; do sudo pinctrl set $p ip pd; done
    ```
 
-   On an Acorn openFPGALoader left them driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)); on a NeTV2 that is not measured, so this step is a precaution.
+   On an Acorn openFPGALoader left three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)). On a NeTV2 that is not measured, so this step is a precaution.
 
 6. Rescan the bus to bring the endpoint back.
 
