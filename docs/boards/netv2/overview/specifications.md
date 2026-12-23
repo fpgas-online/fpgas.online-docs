@@ -142,7 +142,7 @@ The board has two HDMI inputs and two HDMI outputs, all with the TMDS_33 I/O sta
 | DATA0_P / DATA0_N | K21 / K22 | Inverted   |
 | DATA1_P / DATA1_N | J20 / J21 | Inverted   |
 | DATA2_P / DATA2_N | J22 / H22 | Inverted   |
-| SCL / SDA         | T18 / V18 | DDC, the I2C lines (sheet 5) |
+| SCL / SDA         | T18 / V18 | DDC, the I2C lines: DDC_SCL_LV_N, DDC_SDA_LV_N (sheet 3) |
 
 ## HDMI input 1
 
