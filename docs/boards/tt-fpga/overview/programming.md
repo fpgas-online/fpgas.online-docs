@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone who wants to know how a design reaches the FPGA
-review: 2027-06-20
+review: 2026-11-10
 ---
 
 # Programming a Tiny Tapeout FPGA demo board
@@ -33,7 +33,9 @@ The iCE40 is programmed through the RP2350 on the demo PCB, over USB CDC, and no
 
 After the check's load, the RP2350 starts the 50 MHz clock on GPIO16 and then releases its GPIO pins to high impedance. The SPI pins and all `ui_in`, `uo_out` and `uio` pins (GPIO17 to GPIO40) become inputs with no pull (`ttMicropython.cpp:695-739`). This is critical, because the controller shares the same physical traces as the PMOD headers. Without the release its output drivers contend with the Raspberry Pi's GPIO signals coming through the PMOD HAT.
 
-A visitor's load goes through the `fpgas-tt` daemon and the Tiny Tapeout SDK, and leaves the board differently. Before the load, the daemon makes some `ui_in` pins inputs with a pull-down: those it drove before, and those outside the design's mask. The SDK's loader streams the bitstream at 1 MHz, and ends with SS high, leaving its SPI pins as they are. Then the daemon sets the design's own clock, when its record has one, and drives the `ui_in` bits of the design's mask. These are fpgas.online-tt `src/fpgas_tt/designs.py:336-375` and `:397`, and the SDK's `src/ttboard/fpga/fabricfoxv2.py:77-177` at its release v3.1.0.
+A visitor's load goes through the `fpgas-tt` daemon and the Tiny Tapeout SDK, and leaves the board differently. Before the load, the daemon makes the `ui_in` pins it drove for the last load inputs with a pull-down. The SDK's loader streams the bitstream at 1 MHz, and ends with SS high, leaving its SPI pins as they are. Then the daemon sets the design's own clock, when its record has one.
+
+A library design also has its other `ui_in` bits released. After a load that worked, its mask's bits are driven, skipping any that reads high. These are fpgas.online-tt `src/fpgas_tt/designs.py:336-397` and `:480`, and the SDK's `src/ttboard/fpga/fabricfoxv2.py:77-177` at its release v3.1.0.
 
 ## The tools
 

@@ -17,30 +17,37 @@ also empties `/home/pi`, uploads included.
 - A `.bit` file built for the FPGA of a CLE-215+, `xc7a200t-fbg484-3`. The card's own name is on its page.
 
 **No design of your own?** Load the ready one, which is [the fpgas.online Acorn design](../../../boards/acorn/overview/design.md).
-The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out step 1. Its name is
+The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out step 1 under Steps. Its name is
 `acorn-cle-215p-sqrl_acorn.bit`.
 
 ### To make a design
 
 Start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ with openXC7, an open-source toolchain.
-It changes nothing that the camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host.
+It drives none of the card's LEDs, so the camera shows no change: it answers on the card's serial port, `/dev/ttyAMA0` on the host.
 The card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
 Build it on your own computer:
 
-1. Install openXC7, `gcc-riscv64-unknown-elf` and meson, which [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) asks for.
-2. In a copy of the test-designs repository, install its build dependencies:
+1. Install `uv`, openXC7, `gcc-riscv64-unknown-elf` and meson, the last three of which [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) asks for.
+2. Clone the test-designs repository and go into it:
+
+   ```console
+   $ git clone https://github.com/fpgas-online/fpgas.online-test-designs.git
+   $ cd fpgas.online-test-designs
+   ```
+
+3. Install its build dependencies:
 
    ```console
    $ uv sync --extra build
    ```
 
-3. Build the design for the CLE-215+:
+4. Build the design for the CLE-215+:
 
    ```console
    $ uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build
    ```
 
-4. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
+5. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
 
 ## Steps
 
