@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: a visitor with their own Tiny Tapeout design, in Verilog or built already
-review: 2026-11-10
+review: 2027-06-24
 ---
 
 # How to run your own design
@@ -58,8 +58,8 @@ module to the FPGA's pins, and a pin list, which says which pin is which.
    $ icepack design.asc design.bin
    ```
 
-   `nextpnr-ice40` prints `Max frequency for clock` twice. The last one is the fastest clock your design runs at on
-   this FPGA. Note it.
+   `nextpnr-ice40` prints a line with the frequency for each clock after placing, and again after routing. The last
+   one, `Max frequency for clock`, is the fastest clock your design runs at on this FPGA. Note it.
 
 `design.bin` is the file to load.
 
@@ -70,7 +70,7 @@ module to the FPGA's pins, and a pin list, which says which pin is which.
    name that is there already is replaced.
 2. Choose the `.bin` file in **Bitstream**. It may be up to 256 KiB.
 3. If your design uses `clk`, type its clock in **Clock in Hz**: a whole number below the frequency that
-   `nextpnr-ice40` printed. Left empty, the board clocks your design at 100 Hz, so a design that needs a faster clock
+   `nextpnr-ice40` printed, and at most 125000000. Left empty, the board clocks your design at 100 Hz, so a design that needs a faster clock
    looks dead.
 4. Press **Upload & load**. The page shows `Uploaded <name> (<size> bytes)`, then loads it.
 5. To change the clock later, open the Commander's **Config** tab, type the clock in **Clock speed (Hz)** and press
