@@ -53,9 +53,9 @@ The NeTV2 makes its 5 V itself, from its power socket or the PCIe slot. The same
 
 ## Secondary UART on the PCIe hax pins
 
-Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are in bank 16, which sheet 3 supplies from 3.3 V.
+Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are in bank 16, which sheet 3 supplies from 3.3 V. These pins give a second serial channel.
 
-These pins give a second serial channel. On a Raspberry Pi 5 they are reachable over the PCIe connector (not sourced). They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8. Sheet 5 marks P15H "DNP", not fitted, so a board may have only its holes.
+On a Raspberry Pi 5 they are reachable over the PCIe connector (not sourced). They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8. Sheet 5 marks P15H "DNP", not fitted, so a board may have only its holes.
 
 | Signal | FPGA Pin | PCIe Hax Pin |
 | ------ | -------- | ------------ |
