@@ -11,14 +11,18 @@ This page explains how the flash tool `fpgas-acorn-flash` reads and writes an Ac
 
 ## What the tool does
 
-The tool drives the SoC's flash core through PCIe BAR0 from Python, with no kernel module. Its source is [`spi_flash.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/boards/acorn/spi_flash.py) in fpgas.online-test-designs. It is read-only unless told otherwise, and before anything is erased it checks the image against the slot. The golden slot wants the flavour that chain-loads `0x400000`, and the operational slot the one with the watchdog. Both want the IDCODE of the part that is there. It refuses the golden slot without `--i-know-this-writes-golden`.
+The tool drives the SoC's flash core through PCIe BAR0 from Python, with no kernel module. Its source is [`spi_flash.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/verify/src/fpgas_online_verify/boards/acorn/spi_flash.py) in fpgas.online-test-designs. It is read-only unless told otherwise, and before anything is erased it checks the image against the slot.
+
+The golden slot wants the flavour that chain-loads `0x400000`, and the operational slot the one with the watchdog. Both want the IDCODE given with `--idcode`: the tool compares the image with that, and does not read the card's own. It refuses the golden slot without `--i-know-this-writes-golden`.
 
 ## Two properties of the hardware
 
 The first SPI transfer after every configuration is lost. `STARTUPE2` does not pass the first three `USRCCLKO` edges to the flash clock pin. The first command therefore arrives three clocks short and reads back as all ones. The tool spends those clocks with the flash deselected.
 
-BAR0 answers only aligned 32-bit reads. Through `/sys/bus/pci/devices/<bdf>/resource0`, a 4-byte slice of the `mmap` (`struct.unpack("<I", m[off:off + 4])`) returns the register, and a byte-wise slice of the same window returns `0xff` for every byte. Memory decoding must be on first. The tool switches it on for its own reads and puts it back.
+BAR0 answers only aligned 32-bit reads. Through `/sys/bus/pci/devices/<bdf>/resource0`, a 4-byte slice of the `mmap` (`struct.unpack("<I", m[off:off + 4])`) returns the register. A byte-wise slice of the same window returns `0xff` for every byte (not sourced). Memory decoding must be on first. The tool switches it on for its own reads and puts it back.
 
 ## Why the power has to go
 
-After a `sudo reboot` the FPGA can keep its configuration, because a reboot need not drop the M.2 rail. A shutdown alone is no better: a halted Raspberry Pi 5 [keeps its power rails on](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf). The FPGA starts from its flash for certain only when the Pi's supply is unplugged, or its PoE port is switched off. A Pi 5 that boots from the network takes more than 90 s to come back.
+Do not count on a `sudo reboot` to start the FPGA from its flash, nor to keep its configuration. A reboot need not drop the M.2 rail. Yet on a Pi 5 at welland, one plain reboot did reload the FPGA ([bench run of 22 Dec 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7924922919)). A shutdown alone is no better: a halted Raspberry Pi 5 [keeps its power rails on](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf).
+
+The FPGA starts from its flash for certain only when the Pi's supply is unplugged, or its PoE port is switched off. On 23 December 2026 a JTAG `--reset` with the `libgpiod` cable also reloaded it, once the four JTAG pins were inputs again ([the record](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)). A Pi 5 that boots from the network takes more than 90 s to come back. On 21 December 2026 one took 96 s to the end of its boot check ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7894630999)).
