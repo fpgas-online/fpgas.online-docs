@@ -41,12 +41,12 @@ From outside the site, `ssh` reaches tweed over IPv6, at `2404:e80:a137:2100::1`
 `tweed.welland.mithis.com` also has an IPv4 address, 87.121.95.37. That is the site's upstream gateway, where port 22 is not tweed's `ssh`
 (the same `host_vars`, lines 3 to 13 and 485). The name's other IPv6 address, `2404:e80:a137:9921::2`,
 does not answer `ssh` from outside the site. Inside the site the name gives `10.99.21.2` and `10.21.0.1`
-(both as seen in September 2026, and recorded on the page on tweed's logins).
+(both as seen in September 2026, on the page *The gateway, tweed*).
 
 ## Reaching a Pi
 
 From upstream of tweed a Pi is reached only on its forwarded port: tweed's firewall drops the rest
-([`nftables.conf.j2`](https://github.com/fpgas-online/fpgas.online-infra/blob/56199333fb55b03b2cb7489e68dfb0e2c5c7b504/ansible/roles/firewall/templates/nftables.conf.j2#L150-L162)). Jump through tweed to the Pi's
+([`nftables.conf.j2`](https://github.com/fpgas-online/fpgas.online-infra/blob/56199333fb55b03b2cb7489e68dfb0e2c5c7b504/ansible/roles/firewall/templates/nftables.conf.j2#L148-L162)). Jump through tweed to the Pi's
 address, `10.21.<switch>.<port>`:
 
 ```console
