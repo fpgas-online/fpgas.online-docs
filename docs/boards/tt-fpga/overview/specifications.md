@@ -24,11 +24,11 @@ Parameter names the figure, Value gives it, and Source is where it comes from. T
 | Block RAM (EBR) | 120 Kbit (30 blocks of 4 Kbit, 15 KB total) | data sheet, Table 2.1 |
 | Clock | 50 MHz from RP2350 PWM (GPIO16), after the check's load; see Clock, below | `ttMicropython.cpp:722-735` |
 | Toolchain | Yosys, nextpnr-ice40 and IceStorm (open source) | `tt_fpga_platform.py:68`, LiteX's `icestorm` toolchain |
-| Controller | RP2350B (on demo PCB) | the ETR specification names the RP2350; `ttMicropython.cpp:701` the B |
-| USB | USB-C (via the controller) | not sourced |
+| Controller | RP2350B (on demo PCB) | `tinytapeout-demo.kicad_pcb` U3, RP2350 in the 80-pin QFN, which is the B |
+| USB | USB-C (via the controller) | `tinytapeout-demo.kicad_pcb` J1, a USB-C receptacle |
 | Display | 7-segment LED display | the ETR specification |
 | DIP switches | 8, on the `ui_in` pins | `tt-fpga-sources.md:29`, from Tiny Tapeout's KiCad files |
-| PMOD headers | Two sets, following the Digilent spec: three for `ui_in`, `uio` and `uo_out`, and a set in the SPI, I2C and UART layouts | not sourced: the ETR specification says only "Pmod expansion headers" |
+| PMOD headers | Three 12-pin sockets: J11 for `ui_in`, J12 for `uio`, J13 for `uo_out` | `tinytapeout-demo.kicad_pcb` J11 to J13 |
 | I/O voltage | 3.3V | `tt_fpga_platform.py`, LVCMOS33 on every pin |
 
 ## Tiny Tapeout I/O interface
@@ -46,7 +46,7 @@ Signal Group names the signals, Width their count, Direction the direction seen 
 
 ## Serial interface
 
-Signal is the UART signal, TT Pin the Tiny Tapeout pin that carries it, and Direction the direction from the FPGA's perspective. Option 1 is from `tt_fpga_platform.py:13`; option 2 is not sourced.
+Signal is the UART signal, TT Pin the Tiny Tapeout pin that carries it, and Direction the direction from the FPGA's perspective. Both options are on Tiny Tapeout's pinouts page, under "UART to USB"; option 1 is also in `tt_fpga_platform.py:13`.
 
 ### Option 1 (Default TT UART)
 
@@ -59,7 +59,7 @@ Signal is the UART signal, TT Pin the Tiny Tapeout pin that carries it, and Dire
 
 | Signal | TT Pin | Direction (FPGA perspective) |
 |--------|--------|------------------------------|
-| RX | ui_in[7] | Input |
+| RX | ui_in[1] | Input |
 | TX | uo_out[0] | Output |
 
 ## PMOD headers
@@ -68,13 +68,13 @@ Item names the property and Value gives it.
 
 | Item | Value |
 |------|-------|
-| Count | Two sets: three along the bottom edge, one each for `ui_in`, `uio` and `uo_out`, and a second set that mixes the groups into the SPI, I2C and UART layouts |
+| Count | Three, along the bottom edge: J11 for `ui_in`, J12 for `uio` and J13 for `uo_out` |
 | Standard | All follow the [Digilent specification](../../pmod/index.md) |
 | Connector | 12-pin (8 signal + 2 GND + 2 VCC) |
 | Signal voltage | 3.3V |
-| Routing | through the Tiny Tapeout bidirectional I/O (`uio`) or directly to the FPGA breakout board |
+| Routing | each signal is one net, from its socket pin to the breakout's connector (J5) and to the RP2350 (U3) |
 | Recommended layouts | [Tiny Tapeout PMOD layouts](../../pmod/tinytapeout.md) |
-| Source | not sourced, apart from the layouts page |
+| Source | `tinytapeout-demo.kicad_pcb`, footprints J11 to J13, J5 and U3; the Digilent standard row is not sourced |
 
 ## Clock
 
@@ -121,7 +121,7 @@ Parameter names the interface item, Value gives it, and Source is where it comes
 | Programmed through | the RP2350 over USB CDC, not directly from the Raspberry Pi | both loaders below |
 | Interface, the check | RP2350 SPI0 → iCE40 SPI configuration port; SS is a plain GPIO | `ttMicropython.cpp:494-498` |
 | Interface, a visitor's load | an RP2350 PIO state machine that writes SPI | SDK `fabricfoxv2.py:77-101`; fpgas.online-tt `designs.py:11-14` |
-| USB device | `/dev/ttyACM0` (MicroPython REPL) | not sourced |
+| USB device | `/dev/ttyACM0` (MicroPython REPL) | the check's port, `tt_fpga.py:386`; its raw REPL, `ttMicropython.cpp:662-665` |
 | USB VID:PID | `2e8a:0005`, MicroPython's id, read on an FPGA board | `tt_fpga.py:308-312`; MicroPython `ports/rp2/mpconfigport.h:286` |
 | Also matched | `2e8a:000f`, which Raspberry Pi lists as "RP2350 boot", not MicroPython | fpgas.online-tt `60-fpgas-tt.rules:4`; Raspberry Pi's USB PID list |
 | Bitstream type | `.bin` (volatile SRAM load) | the FPGA breakout guide |
@@ -148,4 +148,6 @@ Each line names a file the Source column cites, at the commit read on 23 Decembe
 - `fabricfoxv2.py` and `fpga_mux.py` under `src/ttboard/fpga/`: the [Tiny Tapeout SDK](https://github.com/TinyTapeout/tt-micropython-firmware/tree/v3.1.0) at its release v3.1.0. A demo board ran v3.1.0 on 5 October 2026, as test-designs `designs/_host/tt_main_py.py:46` records.
 - `ports/rp2/mpconfigport.h`: MicroPython, github.com/micropython/micropython, at 2a26d8e.
 - Raspberry Pi's [USB PID list](https://github.com/raspberrypi/usb-pid).
+- `tinytapeout-demo.kicad_pcb`: Tiny Tapeout's tt-demo-pcb at 0277545, demo board v3.2, read on 23 December 2026.
+- The pinouts page: tinytapeout.com/specs/pinouts/, read on 23 December 2026.
 - The [iCE40 UltraPlus data sheet](https://www.latticesemi.com/view_document?document_id=51968), FPGA-DS-02008-2.4.
