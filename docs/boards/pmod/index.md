@@ -24,9 +24,9 @@ Host side (looking at board edge):
   │ 1 │ 2 │ 3 │ 4 │ 5 │ 6 │
   └───┴───┴───┴───┴───┴───┘
    IO  IO  IO  IO GND VCC
-        ◄── 0.40" ──►
-   ◄0.15"►  (edge setback)
 ```
+
+The pins are 0.10" (2.54 mm) apart. The specification's Figures 1 and 3 give the connector's other dimensions.
 
 | Pin | Function   |
 | --- | ---------- |
@@ -49,10 +49,10 @@ Host side (looking at board edge):
   ├───┼───┼───┼───┼───┼───┤
   │ 7 │ 8 │ 9 │10 │11 │12 │  (bottom row)
   └───┴───┴───┴───┴───┴───┘
-   IO  IO  IO  IO GND VCC
-        ◄── 0.45" ──►
-   ◄0.20"►  (edge setback)
+   IO  IO  IO  IO GND VCC   (both rows)
 ```
+
+Pin 1 is beside pin 7, and pin 6 beside pin 12. The drawing turns the specification's figures on their side: they draw pins 1-6 as a column, with 7-12 beside it. Pin 7 is drawn left of pin 1 on a module's connector (Figure 2), and right of it on a host's (Figure 5). Section 4 calls this numbering mirrored.
 
 | Pin | Function   | Pin | Function   |
 | --- | ---------- | --- | ---------- |
@@ -70,7 +70,7 @@ The Parameter column names a property of the connector and the Value column give
 | Parameter           | Value                       |
 | ------------------- | --------------------------- |
 | VCC voltage         | 3.3 V on a host of the reduced subset; the full interface lets the host switch it between 3.3 V and 5.0 V |
-| Max current per VCC | not specified; a module should not assume more than about 100 mA |
+| Max current from VCC | not specified; a module should not assume more than about 100 mA |
 | I/O standard        | not specified; generally LVCMOS 3.3 V or LVTTL 3.3 V |
 | Pin pitch           | 100 mil (2.54 mm)           |
 | Connector type      | Standard 100 mil pin header |
@@ -273,7 +273,7 @@ An I²S codec. Pin 9 may carry MCLK, a master clock that some I²S devices use.
 
 ## Extended Interface: I2C (8-pin)
 
-This 8-pin I2C connector is not one of the specification's types; their I²C type is [Type 6](#type-6--i²c-6-pin). The connector is listed in the [High Speed PMOD Spreadsheet](https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0). It uses an 8-pin connector with each signal on two pins. The pairing lowers impedance, which suits 400 kHz Fast Mode and 1 MHz Fast Mode Plus.
+This 8-pin I2C connector is not one of the specification's types; their I²C type is [Type 6](#type-6--i²c-6-pin). The connector is listed in the [High Speed PMOD Spreadsheet](https://docs.google.com/spreadsheets/d/1D-GboyrP57VVpejQzEm0P1WEORo1LAIt92hk1bZGEoo/edit?gid=0#gid=0). It uses an 8-pin connector with each signal on two pins. The pairing lowers impedance, which suits 400 kHz Fast Mode and 1 MHz Fast Mode Plus (not sourced).
 
 ```text
   ┌───┬───┬───┬───┬───┬───┬───┬───┐
