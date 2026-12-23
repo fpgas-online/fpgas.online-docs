@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: a visitor with a Tiny Tapeout FPGA demo board's page open
-review: 2026-11-10
+review: 2027-06-24
 ---
 
 # How to run a bundled design
@@ -20,7 +20,8 @@ Everyone on the page drives the same board, so a design you run replaces the one
 :alt: The top of a board's page: the camera on the left, the Tiny Tapeout Commander on the right, and the Power-cycle board button above them
 
 The top of a Tiny Tapeout FPGA board's page, 11 Oct 2026. **Designs on this board** and its **Run** buttons are
-below this part of the page.
+below this part of the page. The page now also has a **Ping** button beside **Reset video**, and a **Linux shell** tab
+beside the **Commander** tab.
 ```
 
 ## Steps
