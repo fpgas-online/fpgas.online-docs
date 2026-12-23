@@ -21,7 +21,7 @@ Tiny Tapeout projects have three groups of 8 signals, 24 in all. Signal Group is
 
 ## Demo board PMOD connectors
 
-The TT demo board has three 12-pin PMOD connectors on the bottom edge, one per signal group. Its hardware is Tiny Tapeout's `tt-demo-pcb` repository on GitHub, and its connectors are in the PCB specifications at `tinytapeout.com/specs/pcb`. The diagram shows the board from the top, with the connectors in the order ui_in, uio, uo_out. The ribbons from them to a Raspberry Pi are drawn on [Tiny Tapeout FPGA demo board wiring to a Raspberry Pi](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
+The TT demo board has three 12-pin PMOD connectors on the bottom edge, one per signal group. Its hardware is in Tiny Tapeout's `github.com/TinyTapeout/tt-demo-pcb`, and its connectors are in the PCB specifications at `tinytapeout.com/specs/pcb`. The diagram shows the board from the top, with the connectors in the order ui_in, uio, uo_out. The ribbons from them to a Raspberry Pi are drawn on [Tiny Tapeout FPGA demo board wiring to a Raspberry Pi](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
 ```text
 ┌─────────────────────────────────────────┐
@@ -100,7 +100,7 @@ Quad SPI on both rows with multiple chip selects, for the [QSPI PMOD](https://gi
 
 ### SPI dual and quad I/O: bidirectional PMOD (full)
 
-The layout of the Digilent PmodSF3, which differs from the QSPI PMOD's on the bottom row.
+The layout of the Digilent PmodSF3 (`digilent.com/reference/pmod/pmodsf3/start`), which differs from the QSPI PMOD's on the bottom row.
 PMOD Pin is the connector pin, TT Signal the signal on it and Function its role.
 
 | PMOD Pin | TT Signal | Function |
@@ -284,17 +284,17 @@ Each table maps a TT signal to an RP2040 GPIO and lists some of the I2C, SPI and
 
 ## Community PMOD boards
 
-Board is the PMOD board's name and Description is what it provides. PMOD Port is the demo board connector it uses. The rows are not sourced here; awesome-tinytapeout-pmods, below, lists the boards.
+Board is the PMOD board's name, Repository is where its design is, and Description is what it provides. PMOD Port is the demo board connector it uses. The rows are not checked here against their repositories.
 
-| Board                                                                                         | Description                      | PMOD Port       |
-| --------------------------------------------------------------------------------------------- | --------------------------------- | ---------------- |
-| Tiny VGA                                                | VGA output, 2-bit/channel         | Output           |
-| QSPI PMOD                                              | One SPI flash and two PSRAMs      | Bidir            |
-| TT Audio                                      | Mono PWM audio, line out + piezo  | Bidir or Output  |
-| VGA Clock                                 | VGA + 3 buttons                   | Input + Output   |
-| Simon Says                                          | 4 LEDs, 4 buttons, piezo, 7-seg   | Custom           |
-| ChipTune PWM                                     | PWM audio filter + USB UART       | Custom           |
-| KianV QSPI | 8 MB Flash + 8 MB RAM             | Bidir            |
+| Board | Repository | Description | PMOD Port |
+| --- | --- | --- | --- |
+| Tiny VGA | `github.com/mole99/tiny-vga` | VGA output, 2-bit/channel         | Output           |
+| QSPI PMOD | `github.com/mole99/qspi-pmod` | One SPI flash and two PSRAMs      | Bidir            |
+| TT Audio | `github.com/MichaelBell/tt-audio-pmod` | Mono PWM audio, line out + piezo  | Bidir or Output  |
+| VGA Clock | `github.com/TinyTapeout/tt-vga-clock-pmod` | VGA + 3 buttons                   | Input + Output   |
+| Simon Says | `github.com/urish/tt-simon-pmod` | 4 LEDs, 4 buttons, piezo, 7-seg   | Custom           |
+| ChipTune PWM | `github.com/WallieEverest/pmod_pwm` | PWM audio filter + USB UART       | Custom           |
+| KianV QSPI | `github.com/splinedrive/kianRiscV/tree/d54b7d8d4040a9a1248587d49e57ac15cea8e62a/archive/pcb/pmod_nor_psram` | 8 MB Flash + 8 MB RAM             | Bidir            |
 
 More boards are listed in [awesome-tinytapeout-pmods](https://github.com/TinyTapeout/awesome-tinytapeout-pmods).
 
@@ -306,5 +306,5 @@ These are recommendations, not requirements.
 - **Top row**: for protocols that use one row (SPI, UART, I2C), use pins 1-4 (signals [0:3]).
 - **Bidir for protocols**: the bidir PMOD is the natural choice for bidirectional protocols.
 - **3.3V I/O**: all signals use 3.3V logic levels.
-- **Proposals**: a protocol not listed here is proposed on the Tiny Tapeout Discord.
-- **Footprints**: Tiny Tapeout's `kicad-tinytapeout-pmod-lib` repository on GitHub has KiCad footprints for PMOD boards.
+- **Proposals**: a protocol not listed here is proposed on the Tiny Tapeout Discord (`discord.gg/tinytapeout`).
+- **Footprints**: `github.com/TinyTapeout/kicad-tinytapeout-pmod-lib` has KiCad footprints for PMOD boards.
