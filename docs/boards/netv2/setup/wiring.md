@@ -9,11 +9,11 @@ review: 2026-11-10
 
 **You want to know which NeTV2 signal goes to which Raspberry Pi pin.**
 
-The NeTV2's 20-pin socket goes on pins 1 to 20 of the Pi's 40-pin header, so these connections are direct GPIO wires. The board's own pins are on [NeTV2 specifications](../overview/specifications.md).
+The NeTV2's 20-pin socket goes on pins 1 to 20 of the Pi's 40-pin header, so these connections are direct GPIO wires. Sheets 2 and 3 of the schematic put no buffer or series part on them. The board's own pins are on [NeTV2 specifications](../overview/specifications.md).
 
 ## JTAG
 
-JTAG signal is the NeTV2's signal, RPi GPIO and RPi header pin are where it lands, and Direction is seen from the Pi. The mapping comes from the NeTV2 MVP scripts' [alphamax-rpi OpenOCD configuration](https://github.com/alphamaxmedia/netv2mvp-scripts/blob/master/alphamax-rpi.cfg). openFPGALoader's `--pins` order is TDI:TDO:TCK:TMS, so these pins are `--pins 27:22:4:17`.
+JTAG signal is the NeTV2's signal, RPi GPIO and RPi header pin are where it lands, and Direction is seen from the Pi. The mapping comes from the NeTV2 MVP scripts' [alphamax-rpi OpenOCD configuration](https://github.com/alphamaxmedia/netv2mvp-scripts/blob/master/alphamax-rpi.cfg). openFPGALoader's `--pins` order is TDI:TDO:TCK:TMS, so these pins are `--pins 27:22:4:17`. That configuration sets `reset_config none`, so OpenOCD does not drive SRST, and test-designs' `boards/netv2.py` does not use GPIO24.
 
 | JTAG Signal | RPi GPIO | RPi Header Pin | Direction (from RPi) |
 | ----------- | -------- | -------------- | -------------------- |
@@ -34,7 +34,7 @@ Signal is the NeTV2's serial signal, FPGA pin its ball, and RPi GPIO and RPi hea
 
 ## Other pins of the header
 
-Signal is the net on the NeTV2's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/3ec104df3c818e4047db3680e910a49be251559d/netv2mvp-pvt1.pdf), and FPGA pin is its ball on sheet 3. RPi GPIO and RPi header pin are where it lands, through the socket P11C on sheet 2. SRST in the JTAG table is the FPGA's PROGRAM_B.
+Signal is a short name for the net on the NeTV2's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/3ec104df3c818e4047db3680e910a49be251559d/netv2mvp-pvt1.pdf), and FPGA pin is its ball on sheet 3. RPi GPIO and RPi header pin are where it lands, through the socket P11C on sheet 2. The nets are FPGA_DONE, FPGA_INIT, MCU_INT0 and MCU_INT1, and INIT_B is the FPGA ball's name. SRST in the JTAG table is the FPGA's PROGRAM_B.
 
 | Signal | FPGA Pin | RPi GPIO | RPi Header Pin |
 | ------ | -------- | -------- | -------------- |
@@ -53,7 +53,7 @@ The NeTV2 makes its 5 V itself, from its power socket or the PCIe slot. The same
 
 ## Secondary UART on the PCIe hax pins
 
-Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are in bank 16, which sheet 3 supplies from 3.3 V. These pins give a second serial channel.
+Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are in bank 16, which sheet 3 supplies from 3.3 V. These pins give a second serial channel. Which of the two is TX is in test-designs' notes only (not sourced).
 
 On a Raspberry Pi 5 they are reachable over the PCIe connector (not sourced). They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8. Sheet 5 marks P15H "DNP", not fitted, so a board may have only its holes.
 
