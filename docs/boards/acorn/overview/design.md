@@ -54,7 +54,7 @@ than the fpgas.online one are in service:
 - **SQRL factory firmware** (`1e24:021f`): a cryptocurrency mining design, not
   LiteX, so neither `spi_flash.py` nor `litepcie_util` can talk to it. Its BAR0
   (128 KB) is a repeating mining parameter pattern. It is itself a multiboot
-  pair. Its header at `0x0` sets `WBSTAR = 0x680000` and issues `IPROG`, so the mining design lives at `0x680000`,
+  pair. Its header at `0x0` sets `WBSTAR = 0x680000` and issues `IPROG`, so the mining design lives at `0x680000` ([the layout](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8007004421)),
   clear of the fpgas.online operational slot.
 - **The vendor (RHS Research) XDMA sample image** (`10ee:7011`): x4-capable, two
   BARs, also not LiteX.

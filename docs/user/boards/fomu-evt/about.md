@@ -57,7 +57,9 @@ into the Fomu's flash has not been measured ([test-designs issue 260](https://gi
 Each time the host starts, its boot check, which runs as root, loads test designs into the Fomu by DFU and tests
 them ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)). On 23 December 2026
 the bootloader was on USB 60 s after a Reset. The check then took it off USB and back until it passed, 97 s after the press
-(the same bench run). So a visitor waits for
+(the same bench run).
+
+Those times were measured before the Reset's power-off became about 10 s longer (docs issue 254, comment 8007315686). So a visitor waits for
 `piview: fpga-verified` in the status log before loading. A design you
 loaded kept running until the page's Reset, which brought the bootloader back.
 
