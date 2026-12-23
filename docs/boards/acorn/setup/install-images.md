@@ -17,7 +17,7 @@ Read the name on the card first. These cards are not for this page:
 - **CLE-101 or LiteFury:** the design of step 3 does not come up on PCIe on a Pi 5 ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)).
 - **Any card on a Compute Blade:** [the Acorn check](../checks/about.md) says why.
 
-What the two images are is on [the fpgas.online Acorn design](../overview/design.md).
+What the two images are is on [the fpgas.online Acorn design](../overview/design.md). Step 6 writes the operational image at `0x400000`, then the golden one at `0x0`, which chain-loads it at power-on. If a golden write fails while the power stays on, the design of step 3 still runs, and step 6 can run again. Once the power goes with `0x0` partly erased or written, only JTAG can bring the card back. The flash tool refuses any other address, and an image larger than its 4 MiB slot (`spi_flash.py`, lines 157-160).
 
 ## What you need
 
@@ -117,13 +117,13 @@ What the two images are is on [the fpgas.online Acorn design](../overview/design
 
 ## Check
 
-On the Pi, run the check and record the card as it now is. Without `--update`, a Pi that has checked the card before ends with `RESULT: CHANGED` and a `CHANGED` line for each difference, because the card is not the one it recorded.
+On the Pi, run the check and record the card as it now is. Without `--update`, a Pi that has checked the card before ends with `RESULT: CHANGED`. It prints a `CHANGED` line for each difference, because the card is not the one it recorded.
 
 ```console
 $ sudo fpgas-acorn-verify --no-publish --update
 ```
 
-The first line starts with `fpgas-verify: pass`, and the card's lines include `flash 0x000000 match` and `flash 0x400000 match`. The card started from the golden image, which handed over to the operational one ([Multiboot](../overview/design.md#multiboot)).
+The first line starts with `fpgas-verify: pass`, and the card's lines include `flash 0x000000 match` and `flash 0x400000 match`. The card started from the golden image, which handed over to the operational one ([Multiboot](../overview/design.md#multiboot)). A card left on the golden image fails with `running the golden image: the operational slot did not boot`.
 
 ## If it fails
 

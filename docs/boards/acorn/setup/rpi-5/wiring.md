@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking up which wire goes to which pin of a Raspberry Pi 5
-review: 2026-11-10
+review: 2027-06-24
 ---
 
 # Acorn wiring on a Raspberry Pi 5
@@ -14,7 +14,7 @@ This page is for someone with an Acorn on a Raspberry Pi 5 with an M.2 HAT. It l
 [![Acorn to Raspberry Pi 5 wiring sheet](../../generated/acorn-wiring-pi5.png)](../../generated/acorn-wiring-pi5.svg){.only-light}
 [![Acorn to Raspberry Pi 5 wiring sheet](../../generated/acorn-wiring-pi5-dark.png)](../../generated/acorn-wiring-pi5-dark.svg){.only-dark}
 
-The `--pins` numbers at the top right of the sheet are GPIO numbers, not header pin numbers. A dashed outline is one Dupont housing, and a red cross is a pin or a wire that nothing goes on. Select the sheet for the full-size drawing.
+The `--pins` numbers at the top right of the sheet are GPIO numbers, not header pin numbers. A dashed outline is one Dupont housing, and a red cross is a pin or a wire that nothing goes on. Select the sheet for the full-size drawing. The tables and the sheet are made from test-designs' [`wiring.toml`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd/docs/wiring/acorn/wiring.toml), which names the source of each fact.
 
 ```{include} ../../inc/board-connectors.inc
 ```

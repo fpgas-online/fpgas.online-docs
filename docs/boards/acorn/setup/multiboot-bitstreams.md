@@ -45,6 +45,10 @@ The order matters: a property set stays set for the rest of the session. Built a
 
 The working directory holds `golden.bit`, `golden.bin`, `operational.bit` and `operational.bin`. The two `.bin` files are what goes into the flash. `fpgas-acorn-flash write` checks each against its slot before it erases anything.
 
+:::{warning}
+**The golden image is the card's only way back without JTAG.** For the golden slot the tool checks only the image's header: the chain-load and the IDCODE. It reaches the flash core at fixed addresses (`spi_flash.py`, lines 46-53). A golden image without PCIe, or with its flash core elsewhere, still passes. Then a bad operational image leaves a card that only JTAG can reach. The project's rule 6 asks for a minimal LiteX SoC as the golden image, with PCIe, SPI flash, ICAP and UART (test-designs `acorn-pcie-programming.md`).
+:::
+
 ## If it fails
 
 - **`fpgas-acorn-flash` refuses `operational.bin`: "this image chain-loads another one (the golden flavour): not for the operational slot".** It was built after the golden image in the same session. Build both again, in the order of the steps.

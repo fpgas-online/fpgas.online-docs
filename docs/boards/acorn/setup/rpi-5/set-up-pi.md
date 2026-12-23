@@ -7,9 +7,9 @@ review: 2026-11-10
 
 # How to set up a Raspberry Pi 5 for an Acorn
 
-**You want a Raspberry Pi 5 ready for an Acorn, with its serial port free and its PCIe port on.** Do this before the card's cables are on the Pi's header.
+**You want a Raspberry Pi 5 ready for an Acorn, with its serial port free and its PCIe port on.**
 
-The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A Pi that starts from fpgas.online's network has its own settings: [A Raspberry Pi 5's settings for an Acorn](pi-settings.md) lists them.
+Do this before the card's cables are on the Pi's header. The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A Pi that starts from fpgas.online's network has its own settings: [A Raspberry Pi 5's settings for an Acorn](pi-settings.md) lists them. The steps have not been run on a Pi that starts from its own card. On a Pi at welland only the Check could run, and it matched ([bench run of 21 Dec 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7894104201)).
 
 :::{warning}
 **The card's serial wires go to the Pi's GPIO14 and GPIO15.** A design that sends there while the kernel console is on that port gives the kernel garbage. Some of it is SysRq commands that restart or crash the Pi ([why](serial-and-console.md#the-kernel-console)).
@@ -29,7 +29,7 @@ The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A
    $ sudo cp /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.before-acorn
    ```
 
-2. Open `config.txt` with `sudo nano /boot/firmware/config.txt` and add these lines at its end. The first setting switches the PCIe port on, as [Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B)) asks. The second switches the header's serial port on. A Pi 5 leaves both off.
+2. Open `config.txt` with `sudo nano /boot/firmware/config.txt` and add these lines at its end. The first setting switches the PCIe port on, as [Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B)) asks. The second switches the header's serial port on. A Pi 5 leaves both off: Raspberry Pi's [overlays README](https://github.com/raspberrypi/linux/blob/73f9ff1d14b6/arch/arm/boot/dts/overlays/README) gives `pciex1` the default "off", and [the overlay](serial-and-console.md#the-overlay) says why the serial port is off.
 
    ```text
    [pi5]
