@@ -26,7 +26,7 @@ A host's socket, seen from the front, with the host board below:
    VCC GND IO  IO  IO  IO
 ```
 
-Pin 1 is at the right and VCC at the left, as the Arty A7's manual draws a host's socket (section 10, Figure 16). The pins are 0.10" (2.54 mm) apart, and Figures 1 and 3 of the specification give the other dimensions.
+Pin 1 is at the right and VCC at the left. The Arty A7's manual draws a host's socket the same way (section 10, Figure 16). The pins are 0.10" (2.54 mm) apart, and Figures 1 and 3 of the specification give the other dimensions.
 
 | Pin | Function   |
 | --- | ---------- |
@@ -310,7 +310,6 @@ Width is single (6-pin) or double (12-pin), and Protocol is what the signal pins
 | 6A | Expanded I²C | Double | I²C bus + GPIO |
 | 7 | I²S CODEC | Double | I²S |
 | — | I2C (extended) | Custom (8-pin) | I2C bus |
-
 
 ## Board-specific pinouts
 

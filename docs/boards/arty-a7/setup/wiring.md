@@ -83,7 +83,7 @@ The check tests pins 1 and 7-10. Pins 2-4 share GPIOs with HAT JA pins 2-4 (\*),
 
 ### HAT JC to Arty JC
 
-Pins 1 and 2 read in the reverse of Digilent's documented order. That follows the Arty's JC connector, not the cable.
+Pins 1 and 2 read in the reverse of Digilent's documented order. The cause is not known; it is not the cable.
 
 | HAT Pin | RPi GPIO | Scanned FPGA Pin | Expected (Arty JC) | Match |
 | ------- | -------- | ---------------- | ------------------ | ----- |
