@@ -37,7 +37,7 @@ The FPGA's UART reaches the host through the FTDI FT2232H (channel B) as a USB s
 
 The Ethernet test uses a USB Ethernet adapter on the Raspberry Pi connected to the Arty's RJ45 jack. The test takes the one adapter that the Pi does not use itself, and fails when there is none or more than one.
 
-The built-in Ethernet port of a Raspberry Pi 4 or 5 never counts as an adapter. That of a Raspberry Pi 3B+ is on USB inside the Pi, so it counts whenever the Pi does not use it for its own network. A 3B+ on Wi-Fi with the adapter plugged in therefore has two, and the test fails.
+The built-in Ethernet port of a Raspberry Pi 4 or 5 never counts as an adapter. That of a Raspberry Pi 3B+ is on USB inside the Pi. It counts whenever the Pi does not use it for its own network. A 3B+ on Wi-Fi with the adapter plugged in therefore has two, and the test fails.
 
 The MII pins are on [Arty A7 specifications](../overview/specifications.md#mii-ethernet).
 
@@ -68,7 +68,7 @@ Nothing in these tables has to be set: the `wiring` test of the [check](packages
 
 ### HAT JB to Arty JB
 
-Pins 1 and 7-10 are verified. Pins 2-4 share GPIOs with HAT JA pins 2-4 (\*), so the check leaves them untested.
+The check tests pins 1 and 7-10. Pins 2-4 share GPIOs with HAT JA pins 2-4 (\*), so the check leaves them untested.
 
 | HAT Pin | RPi GPIO | Scanned FPGA Pin | Expected (Arty JB) | Match |
 | ------- | -------- | ---------------- | ------------------ | ----- |
@@ -96,4 +96,4 @@ Pins 1 and 2 read in the reverse of Digilent's documented order. That follows th
 | 9       | GPIO5    | T13              | T13                | yes   |
 | 10      | GPIO6    | U13              | U13                | yes   |
 
-The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It reads the same on every Arty scanned, wherever that connector is cabled. It is not a cable fault, and the check expects V12 and then U12 on these two pins. All other pins match 1:1.
+The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, wherever that connector was cabled. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). It is not a cable fault, and the check expects V12 and then U12 on these two pins. All other pins match 1:1.
