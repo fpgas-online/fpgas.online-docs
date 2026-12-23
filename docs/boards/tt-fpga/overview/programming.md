@@ -25,7 +25,9 @@ This page keeps the protocol, the connection and the tools apart. The pins are o
 
 ## The protocol
 
-The iCE40UP5K is configured over its slave SPI configuration port (iCE40 UltraPlus data sheet, 3.2.2 Device Configuration). The bitstream is a `.bin` file (Tiny Tapeout's FPGA breakout guide), and a load into the FPGA's SRAM is volatile (not sourced). The RP2350 asserts CRESET_B low and then high, which resets the iCE40 into configuration mode (`ttMicropython.cpp:474-483`; the SDK's `fabricfoxv2.py:67-73`). It then streams the bitstream over SPI. Nothing reads the FPGA's CDONE afterwards: neither `ttMicropython.cpp` nor the SDK's `fabricfoxv2.py` and `fpga_mux.py` read it.
+The iCE40UP5K is configured over its slave SPI configuration port (iCE40 UltraPlus data sheet, 3.2.2 Device Configuration). The bitstream is a `.bin` file (Tiny Tapeout's FPGA breakout guide), and a load into the FPGA's SRAM is volatile. Lattice's FPGA-TN-02001-3.5, section 1: "once power is removed from the device, its configuration is lost".
+
+The RP2350 asserts CRESET_B low and then high, which resets the iCE40 into configuration mode (`ttMicropython.cpp:474-483`; the SDK's `fabricfoxv2.py:67-73`). It then streams the bitstream over SPI. Nothing reads the FPGA's CDONE afterwards: neither `ttMicropython.cpp` nor the SDK's `fabricfoxv2.py` and `fpga_mux.py` read it.
 
 ## The connection
 

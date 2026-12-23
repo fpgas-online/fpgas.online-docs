@@ -25,7 +25,7 @@ JTAG signal is the NeTV2's signal, RPi GPIO and RPi header pin are where it land
 
 ## Primary UART
 
-Signal is the NeTV2's serial signal, FPGA pin its ball, and RPi GPIO and RPi header pin the Pi's side. Both FPGA pins are LVCMOS33. The FPGA's TX connects to the Pi's RX (GPIO15) and the FPGA's RX to the Pi's TX (GPIO14). The Pi's device for this port is in [Serial device by Raspberry Pi model](../overview/specifications.md#serial-device-by-raspberry-pi-model).
+Signal is the NeTV2's serial signal, FPGA pin its ball, and RPi GPIO and RPi header pin the Pi's side. Both FPGA pins are LVCMOS33 in LiteX's `kosagi_netv2.py` platform. The FPGA's TX connects to the Pi's RX (GPIO15) and the FPGA's RX to the Pi's TX (GPIO14). The Pi's device for this port is in [Serial device by Raspberry Pi model](../overview/specifications.md#serial-device-by-raspberry-pi-model).
 
 | Board | Signal  | FPGA Pin | RPi GPIO     | RPi Header Pin |
 | ----- | ------- | -------- | ------------ | -------------- |
@@ -34,7 +34,7 @@ Signal is the NeTV2's serial signal, FPGA pin its ball, and RPi GPIO and RPi hea
 
 ## Other pins of the header
 
-Signal is the net on the NeTV2's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/master/netv2mvp-pvt1.pdf), sheet 2. FPGA pin is its ball, and RPi GPIO and RPi header pin are where it lands. SRST in the JTAG table is the FPGA's PROGRAM_B.
+Signal is the net on the NeTV2's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/3ec104df3c818e4047db3680e910a49be251559d/netv2mvp-pvt1.pdf), and FPGA pin is its ball on sheet 3. RPi GPIO and RPi header pin are where it lands, through the socket P11C on sheet 2. SRST in the JTAG table is the FPGA's PROGRAM_B.
 
 | Signal | FPGA Pin | RPi GPIO | RPi Header Pin |
 | ------ | -------- | -------- | -------------- |
@@ -45,15 +45,17 @@ Signal is the net on the NeTV2's [schematic](https://github.com/AlphamaxMedia/ne
 | 5 V    |          |          | Pins 2 and 4   |
 | Ground |          |          | Pins 6, 9, 14 and 20 |
 
-Pins 1, 17 and 19 have no connection on the NeTV2. Pins 21 to 40 are beyond its socket.
+Pins 1, 17 and 19 have no connection on the NeTV2. Pins 21 to 40 are beyond its socket. The JTAG and serial pins above also agree with P11C.
 
-These are the Pi's pin numbers. **The numbers printed on the NeTV2 beside its socket are others.** In each pair the two change places: its 1 is the Pi's 2, and its 2 is the Pi's 1. [The NeTV2 board](../overview/board.md) shows where the Pi lies under it.
+These are the Pi's pin numbers. **The numbers printed on the NeTV2 beside its socket are others.** In each pair the two change places: its 1 is the Pi's 2, and its 2 is the Pi's 1. Sheet 2 numbers P11C the same way, with the note "mirrored pinout because connector faces \*down\* on FPGA board". [The NeTV2 board](../overview/board.md) shows where the Pi lies under it.
 
 The NeTV2 makes its 5 V itself, from its power socket or the PCIe slot. The same wire goes to the Pi's 5 V pins. A NeTV2 with power therefore feeds the Pi, and a Pi with power feeds the NeTV2's 5 V. Only one of them may have a supply connected ([Power: one supply, never two](put-on-pi.md#power-one-supply-never-two)).
 
 ## Secondary UART on the PCIe hax pins
 
-Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are LVCMOS33. These pins give a second serial channel. On a Raspberry Pi 5 they are reachable over the PCIe connector. They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8.
+Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary pin on the PCIe connector that carries it. Both FPGA pins are in bank 16, which sheet 3 supplies from 3.3 V. These pins give a second serial channel.
+
+On a Raspberry Pi 5 they are reachable over the PCIe connector (not sourced). They are also on the board's 3-pin header P15H: pin 1 is ground, pin 2 hax7 and pin 3 hax8. Sheet 5 marks P15H "DNP", not fitted, so a board may have only its holes.
 
 | Signal | FPGA Pin | PCIe Hax Pin |
 | ------ | -------- | ------------ |
@@ -62,7 +64,7 @@ Signal is the serial signal, FPGA pin its ball, and PCIe hax pin the auxiliary p
 
 ## GPIO loopback
 
-Drive RPi GPIO is the Pi pin that drives the FPGA input, and Read RPi GPIO is the Pi pin that reads the FPGA output. The loopback uses the same FPGA pins as the primary UART: a 1-bit loopback through GPIO14 and GPIO15.
+Drive RPi GPIO is the Pi pin that drives the FPGA input, and Read RPi GPIO is the Pi pin that reads the FPGA output. The loopback uses the same FPGA pins as the primary UART: a 1-bit loopback through GPIO14 and GPIO15. **The FPGA inverts it**, so GPIO15 reads the opposite of GPIO14 (`gpio_loopback_netv2.py` in the test designs).
 
 | Drive RPi GPIO | FPGA Pin (Input) | Read RPi GPIO | FPGA Pin (Output) |
 | -------------- | ---------------- | ------------- | ----------------- |
