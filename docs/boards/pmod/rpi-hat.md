@@ -24,7 +24,7 @@ The Parameter column names a property of the HAT, and the Value column gives it,
 
 ## RPi GPIO to PMOD Pin Mapping
 
-The PMOD HAT maps Raspberry Pi GPIO pins to three PMOD ports, JA, JB and JC. Each port has 8 signal pins, in the top row (pins 1-4) and the bottom row (pins 7-10). Only the top rows conform to standard [PMOD interface types](index.md). The bottom rows carry Raspberry Pi hardware peripherals, but not in standard PMOD type positions.
+The PMOD HAT maps Raspberry Pi GPIO pins to three PMOD ports, JA, JB and JC. Each port has 8 signal pins, in the top row (pins 1-4) and the bottom row (pins 7-10). Only the top rows conform to standard PMOD interface types. The bottom rows carry Raspberry Pi hardware peripherals, but not in standard PMOD type positions.
 
 In the table, Top Row gives the type and peripheral. Bottom Row gives the peripheral. Full 12-pin Type says whether the port matches a double width type.
 
@@ -80,12 +80,12 @@ The top row (pins 1-4) exactly matches the [Type 3 (UART)](index.md#type-3--uart
 | JC4      | RTS    | GPIO17   | Pin 11         | RTS0         | RTS (Out)       |
 | JC7      | I/O 5  | GPIO4    | Pin 7          | GPCLK0       | —               |
 | JC8      | I/O 6  | GPIO12   | Pin 32         | PWM0         | —               |
-| JC9      | I/O 7  | GPIO5    | Pin 29         |              | —               |
-| JC10     | I/O 8  | GPIO6    | Pin 31         |              | —               |
+| JC9      | I/O 7  | GPIO5    | Pin 29         | GPCLK1       | —               |
+| JC10     | I/O 8  | GPIO6    | Pin 31         | GPCLK2       | —               |
 
 GPIO14 and GPIO15 (JC2 and JC3) are the default UART TX and RX pins. If the GPIO UART is used for anything else, these pins are not available for PMOD.
 
-The port tables follow the [DesignSpark.Pmod HAT.py driver](https://github.com/DesignSparkRS/DesignSpark.Pmod/blob/master/DesignSpark/Pmod/HAT.py) and the [Digilent PMOD HAT schematic](https://digilent.com/reference/_media/learn/documentation/schematics/pmod_hat_adapter_sch.pdf).
+The port tables follow the [DesignSpark.Pmod HAT.py driver](https://github.com/DesignSparkRS/DesignSpark.Pmod/blob/master/DesignSpark/Pmod/HAT.py) and the Digilent PMOD HAT schematic.
 
 ## Unused GPIO Pins
 
@@ -108,14 +108,14 @@ The Parameter column names an electrical property and the Value column gives it.
 | Parameter                 | Value                                   |
 | ------------------------- | --------------------------------------- |
 | Logic voltage             | 3.3V, the level of a Raspberry Pi GPIO  |
-| Max current per GPIO pin  | 16 mA ([Raspberry Pi's limit](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc)) |
+| Max current per GPIO pin  | 16 mA (Raspberry Pi's limit) |
 | Total GPIO current budget | 50 mA across all pins (the same source) |
 | VCC on PMOD connectors    | 3.3V, from the HAT's own regulator (IC2, an LMR10515) fed from 5 V |
 
-The PMOD HAT has no level shifters or buffers. Each PMOD signal reaches its Raspberry Pi GPIO through a 200 Ω resistor in series ([schematic](https://digilent.com/reference/_media/learn/documentation/schematics/pmod_hat_adapter_sch.pdf)). The 3.3V logic level and the current limits of the Raspberry Pi GPIO therefore apply.
+The PMOD HAT has no level shifters or buffers. Each PMOD signal reaches its Raspberry Pi GPIO through a 200 Ω resistor in series (schematic). The 3.3V logic level and the current limits of the Raspberry Pi GPIO therefore apply.
 
 :::{warning}
-**Never connect a supply to the HAT's power jack and one to the Raspberry Pi at the same time.** The Digilent manual says so, and it asks you to disconnect the first supply fully before you connect the other.
+**Never connect a supply to the HAT's power jack and one to the Raspberry Pi at the same time.** The Digilent manual says so, and it asks you to disconnect the first supply fully before you connect the other (not sourced).
 :::
 
 ## Boards that use the HAT
@@ -132,7 +132,7 @@ Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same
 | JB       | JB      | **BIDIR** (`uio`)       |
 | JC       | JC      | **OUTPUT** (`uo_out`)   |
 
-The ribbons leave pins 6 and 12 free, so that they do not join the 3.3 V supplies of the two boards. Figures with the ports of the HAT and pin 1 of each are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and on [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling) of a Tiny Tapeout board.
+The ribbons leave pins 6 and 12 free, so that they do not join the 3.3 V supplies of the two boards. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
 Pin 1 to pin 1 is the design, not a guarantee for any individual cable. The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. Arty JC pins 1 and 2 read in the reverse of the documented order there, which follows the Arty's connector and not a cable.
 
@@ -144,5 +144,5 @@ The full Raspberry Pi GPIO to PMOD pin to FPGA pin mappings for each board are o
 
 ## References
 
-- [PMOD interface](index.md)
+- PMOD interface
 - [Digilent PMOD HAT reference manual](https://digilent.com/reference/add-ons/pmod-hat/reference-manual): the HAT's own manual.
