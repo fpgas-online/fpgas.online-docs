@@ -2,7 +2,7 @@
 type: landing
 owner: documentation maintainers
 reader: a visitor using a board from a website
-review: 2026-11-10
+review: 2027-06-24
 ---
 
 # Using a board
@@ -16,7 +16,8 @@ on the same board.
 The boards to use at a given moment are on the lists of [welland](https://welland.fpgas.online/fpgas/),
 [ps1](https://ps1.fpgas.online/fpgas/) and [Tiny Tapeout](https://tinytapeout.fpgas.online/).
 
-Each board is tested when its Raspberry Pi starts, and it is on a list only while it passes that test, the boot check.
+Each board is tested when its Raspberry Pi starts, and it is on a list only while it passes that test, the boot check
+([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/fleet/src/fleet/services.py#L368-L376)).
 Several visitors can use one board at the same time, so it may change under you. Is somebody else busy on it? Choose another.
 
 - [Tiny Tapeout FPGA demo board](tt-fpga/index.md): an FPGA, which becomes the design that you load. Run a bundled design, or your own.
@@ -24,11 +25,11 @@ Several visitors can use one board at the same time, so it may change under you.
 - [Fomu EVT](fomu-evt/index.md): a Fomu EVT on welland, and why a visitor cannot load a design onto it.
 - [Tiny Tapeout chip demo boards](tt-asic/index.md): a chip that was made with many people's projects in it. Select one of them, and drive it.
 
-These are not on welland's list ([what the site still has to provide](../../sites/welland.md#what-the-site-plans-to-provide)). Look for one on a
+On 24 December 2026 these were not on welland's list ([what the site still has to provide](../../sites/welland.md#what-the-site-plans-to-provide)). Look for one on a
 list before you build a design for it:
 
-- [NeTV2](netv2/index.md): how to load a design onto one.
-- [Arty A7](arty-a7/index.md): how to load a design onto one.
+- [NeTV2](netv2/index.md): why none of welland's five is on the list, and how to load a design onto one.
+- [Arty A7](arty-a7/index.md): why none of welland's six is on the list, and how to load a design onto one.
 
 ## Words on these pages
 

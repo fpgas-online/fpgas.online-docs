@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-24
 ---
 
 # A Fomu EVT on fpgas.online
@@ -15,7 +15,7 @@ setting one up, which is [Fomu EVT](../../../boards/fomu-evt/index.md) under Adm
 The Fomu is a tiny FPGA board that fits inside a USB Type-A port. The EVT is a larger board made to test its
 design, 90 mm by 50 mm. It is built around the same FPGA, a Lattice iCE40UP5K with native USB. The board enumerates as a
 USB device by itself, and it is programmed over USB DFU, not over JTAG
-([The Fomu EVT board](../../../boards/fomu-evt/overview/board.md)).
+([Fomu EVT specifications](../../../boards/fomu-evt/overview/specifications.md)).
 
 ## The host
 
@@ -33,7 +33,8 @@ Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt
 Adapted from the [EVT2 layout](https://github.com/im-tomu/fomu-hardware/blob/evt2/hardware/pcb/tomu-fpga.kicad_pcb) © 2018 Sean Cross, [BSD 3-Clause](https://github.com/im-tomu/fomu-hardware/blob/evt2/LICENSE). Both boards are to one scale.
 ```
 
-At welland the Fomu EVT is on a Raspberry Pi. It sits on the Pi's 40-pin header,
+At welland the Fomu EVT is on a Raspberry Pi 3B+. It sits on the Pi's 40-pin header, where its boot check finds it
+([`fomu.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd85bced7d2a1bef62afa74d5779bc052fd/verify/src/fpgas_online_verify/boards/fomu.py#L1-L5)),
 and a cable joins it to the Pi's USB. The host's USB also lists an OpenVizsla USB analyser, `1d50:607c`
 ([bench run of 22 December 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7925128469)).
 
@@ -55,9 +56,10 @@ the camera the bootloader's cyan light went dark while a red light stayed lit. W
 into the Fomu's flash has not been measured ([test-designs issue 260](https://github.com/fpgas-online/fpgas.online-test-designs/issues/260)).
 
 Each time the host starts, its boot check, which runs as root, loads test designs into the Fomu by DFU and tests
-them. The bootloader is on USB about 60 s after a Reset. The check then takes it off USB and back until it passes,
-about 100 s after the press. So a visitor waits for `piview: fpga-verified` in the status log before loading
-([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)). A design you
+them ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)). On 23 December 2026
+the bootloader was on USB 60 s after a Reset. The check then took it off USB and back until it passed, 97 s after the press
+([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)). So a visitor waits for
+`piview: fpga-verified` in the status log before loading. A design you
 loaded kept running until the page's Reset, which brought the bootloader back.
 
 ## What the Fomu runs after a check

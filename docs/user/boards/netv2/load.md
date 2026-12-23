@@ -43,7 +43,7 @@ These steps are for the day one is. The Pi 5 steps are still waiting for their f
    - No line: there is nothing to detach. Go to step 3.
    - A line with `[10ee:` in it: the NeTV2's endpoint. Go on.
    - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older
-     than 6.12 can number it so. Choose another board.
+     than 6.12 can number it so (not sourced). Choose another board.
 
 2. Detach it. The same `lspci` command then prints nothing. If it still prints the line, stop. The host's PCIe
    controller does not survive a load while the endpoint is enumerated.

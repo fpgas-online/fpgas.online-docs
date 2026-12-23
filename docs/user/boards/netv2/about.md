@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-24
 ---
 
 # A NeTV2 on fpgas.online
@@ -12,23 +12,23 @@ setting one up, which is [Kosagi NeTV2](../../../boards/netv2/index.md) under Ad
 
 ## On welland today
 
-No NeTV2 is on welland's list, so a visitor cannot open one's page. The list shows only boards that passed
-their boot check. A NeTV2's boot check plans an Ethernet test that it does not run yet
-([fpgas.online-site `check_groups.py`](https://github.com/fpgas-online/fpgas.online-site/blob/5d68fac321c784f60068e0765e7a75be09700b9c/management/src/management/check_groups.py#L50-L52), [test-designs issue #341](https://github.com/fpgas-online/fpgas.online-test-designs/issues/341)). On 22 December 2026 that was the one
-planned test of netv2-basil's check that did not pass ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7925508743)). The rest of this page
-describes a board that is not offered.
+On 23 December 2026 none of welland's five NeTV2s was on the list, so a visitor cannot open one's page. The list
+shows only boards whose boot check passed ([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/fleet/src/fleet/services.py#L368-L376)). Three of
+the five report, and each check failed only on its Ethernet test, which does not exist yet
+([`check_groups.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/management/src/management/check_groups.py#L50-L52), [test-designs issue #341](https://github.com/fpgas-online/fpgas.online-test-designs/issues/341)).
+The other two have not reported since 12 December 2026. The rest of this page describes a board that is not offered.
 
 ## The board
 
-The Kosagi NeTV2 is a Xilinx Artix-7 video overlay and processing board. It stacks on a Raspberry Pi's 40-pin header.
-The FPGA is an XC7A35T, or an XC7A100T on the large variant. It also carries 512 MB of DDR3 memory, two HDMI inputs and
-two HDMI outputs. It has a quad SPI flash and six user LEDs ([The NeTV2 board](../../../boards/netv2/overview/board.md)).
+The Kosagi NeTV2 is a Xilinx Artix-7 board for video, with two HDMI inputs and two HDMI outputs. It stacks on a
+Raspberry Pi's 40-pin header. The FPGA is an XC7A35T, or an XC7A100T on the large variant. It also carries 512 MB of
+DDR3 memory, a quad SPI flash and six user LEDs ([NeTV2 specifications](../../../boards/netv2/overview/specifications.md)).
 
 ## The host
 
-At welland each NeTV2 sits on a Raspberry Pi ([welland](../../../sites/welland.md)). The Pi may be a Pi 5 or a Pi 3B+,
-and the load steps differ between them. A Pi 5 also has a PCIe link to the board. A Pi 3B+ has none, so it drives the
-board only over its GPIO header.
+At welland on 23 December 2026 each of the five NeTV2s sat on a Raspberry Pi 3B+ ([welland](../../../sites/welland.md)).
+A Pi 3B+ has no PCIe link, so it drives the board only over its GPIO header. The load page also has steps for a Pi 5,
+which has a PCIe link to the board. Those steps have not been run yet ([test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246)).
 
 ## What the board page offers
 
