@@ -11,6 +11,10 @@ review: 2026-11-10
 
 The write replaces the bitstream in the NeTV2's own SPI flash. Step 4 copies that bitstream region into `backup.bin` on the Pi, and you copy it to your own machine. This page is for someone setting up or looking after a NeTV2; a visitor to a site's board page never writes the flash. Loading into SRAM only is on [the Raspberry Pi 3B+ page](load-pi-3b-plus.md) and [the Raspberry Pi 5 page](load-pi-5.md).
 
+:::{warning}
+On a Raspberry Pi 5, writing the flash while the PCIe endpoint is enumerated is a surprise removal. It crashes the BCM2712 root complex. That is recorded with the Acorn; for the NeTV2 it is not sourced. Steps 1, 2 and 6 detach it.
+:::
+
 This procedure is waiting for its run: [test-designs issue #249](https://github.com/fpgas-online/fpgas.online-test-designs/issues/249).
 
 ## What you need
@@ -18,7 +22,7 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
 - A NeTV2 wired as on [NeTV2 wiring to a Raspberry Pi](wiring.md#jtag), with the Pi [set up for it](pi-settings.md). The pins are `27:22:4:17`, in the order `TDI:TDO:TCK:TMS`.
 - The `libgpiod` cable, on a Raspberry Pi 5 as on a 3B+. On 23 December 2026 the `rp1pio` cable loaded 5 % of an Acorn's bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)).
 - On a Raspberry Pi 5, and on any Pi that runs Debian bookworm: the fpgas.online build of openFPGALoader. Bookworm's own build cannot read back an XC7A35T board's flash, as step 5 does ([How to install the NeTV2 packages](packages.md)).
-- The FPGA's part and the size of its bitstream region in bytes. An XC7A35T board is `xc7a35tfgg484` and `2228224`; an XC7A100T board is `xc7a100tfgg484` and `3866624`. Step 4 says which of the two your board is.
+- The FPGA's part and the size of its bitstream region in bytes. An XC7A35T board is `xc7a35tfgg484` and `2228224`; an XC7A100T board is `xc7a100tfgg484` and `3866624`. Those are `FPGA_PART` and `flash_region` (`0x220000` and `0x3B0000`) in test-designs' `boards/netv2.py`. Step 4 says which of the two your board is.
 - A bitstream, here `design.bit`, no larger than the region. The test bitstreams that the NeTV2 packages install are a first one to try ([A NeTV2 on fpgas.online](../../../user/boards/netv2/about.md#designs-on-the-host)).
 
 ## Steps
@@ -26,7 +30,7 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
 1. On a Raspberry Pi 5, run `lspci -D -nn -s 0001:01:00.0`, and go by what it prints:
 
    - No line: there is nothing to detach. Go to step 3.
-   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on.
+   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on. Its LitePCIe design would read `[10ee:7021]` ([PCIe detection](../overview/specifications.md#pcie-detection-on-a-raspberry-pi-5)), but no NeTV2 has been read on a Pi 5 yet.
    - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older than 6.12 can number it so. Run `sudo apt update && sudo apt full-upgrade`, restart the Pi, and do this step again.
 
 2. On a Raspberry Pi 5, detach it. The command acts only on a Xilinx device, and prints its ID `0x10ee` first. Then run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.
@@ -54,7 +58,7 @@ This procedure is waiting for its run: [test-designs issue #249](https://github.
    ```
 
 6. On a Raspberry Pi 5, run `lspci -D -s 0001:01:00.0` again. If it prints a line, the endpoint came back after step 5: repeat step 2.
-7. On the Pi, write the bitstream to the flash and read it back. Without `--fpga-part`, openFPGALoader writes nothing.
+7. On the Pi, write the bitstream to the flash and read it back. Without `--fpga-part`, openFPGALoader writes nothing: it needs the part to load its SPI bridge (`Xilinx::load_bridge` in its `src/xilinx.cpp`).
 
    ```console
    $ sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 --fpga-part PART --write-flash --verify design.bit
@@ -72,7 +76,7 @@ To put the old bitstream back, run step 6, then step 7 with `backup.bin` in plac
 
 ## Check
 
-Step 7 prints no line with `failed` and no `Can't program SPI flash`. Read the output rather than the exit status: some openFPGALoader builds exit 0 after a failed write. With the jumper **JTAG MODE** fitted, the FPGA does not load from its flash ([The NeTV2 board](../overview/board.md)). Take it off before you look for the design after a power cycle. That the FPGA starts the design from flash waits for this page's run ([test-designs issue #249](https://github.com/fpgas-online/fpgas.online-test-designs/issues/249)).
+Step 7 prints no line with `failed` and no `Can't program SPI flash`. Read the output rather than the exit status: some openFPGALoader builds exit 0 after a failed write (not sourced). With the jumper **JTAG MODE** fitted, the FPGA does not load from its flash ([The NeTV2 board](../overview/board.md)). Take it off before you look for the design after a power cycle. That the FPGA starts the design from flash waits for this page's run (test-designs issue #249).
 
 ## If it fails
 
