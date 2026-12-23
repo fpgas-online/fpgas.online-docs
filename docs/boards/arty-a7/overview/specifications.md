@@ -168,7 +168,7 @@ The columns are as for PMODA.
 
 ### PMODC
 
-The columns are as for PMODA. The table is the documented order. On every Arty scanned, a pin-id scan reads V12 on HAT JC pin 1 and U12 on HAT JC pin 2. The scans were of one Arty at PS1 and the four at Welland (2026-03-17 and 2026-09-29). The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
+The columns are as for PMODA. The table is the documented order. On every Arty scanned, a pin-id scan reads V12 on HAT JC pin 1 and U12 on HAT JC pin 2. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
 
 | PMOD Pin | Signal Index | FPGA Pin | IO Standard |
 | -------- | ------------ | -------- | ----------- |
