@@ -14,15 +14,15 @@ page](https://welland.fpgas.online/management/), failures first, with no login.
 
 ## What the gateway provides
 
-Each row names a part of tweed and gives its value. The addresses are from `host_vars`:
-`ansible/inventory/host_vars/fpgas.online.yml` in fpgas.online-infra.
+Each row names a part of tweed and gives its value. The addresses are from fpgas.online-infra's
+[`host_vars`](https://github.com/fpgas-online/fpgas.online-infra/blob/56199333fb55b03b2cb7489e68dfb0e2c5c7b504/ansible/inventory/host_vars/fpgas.online.yml#L26-L65) at commit 5619933, lines 26 to 65.
 
 | | |
 |---|---|
 | Name | tweed. Ansible names it `fpgas.online` and reaches it as `gw.welland.fpgas.online` |
 | Serves | DHCP, DNS and TFTP (dnsmasq), the NFS root, and the web tier of welland.fpgas.online and tinytapeout.fpgas.online |
-| System | Debian 13 (trixie) |
-| Uplink | `eth-uplink`, 10.99.21.2/30 and 2404:e80:a137:9921::2/126: a point-to-point link to the site's upstream gateway, 10.99.21.1, which forwards the web ports to tweed |
+| System | Debian 13 (trixie), since its [rebuild of 25 August 2026](https://github.com/fpgas-online/fpgas.online-infra/blob/56199333fb55b03b2cb7489e68dfb0e2c5c7b504/docs/rebuilds/2026-08-25-tweed-rebuild.md) |
+| Uplink | `eth-uplink`, 10.99.21.2/30 and 2404:e80:a137:9921::2/126: a point-to-point link to the site's upstream gateway, 10.99.21.1, which forwards the web ports to tweed (not sourced) |
 | Pi network | `eth-local`, 10.21.0.1/24 on the trunk to the switches, with one VLAN sub-interface per switch port; the Pis' addresses are in 10.21.0.0/16 |
 | NFS root | `/srv/nfs/rpi/bookworm/{boot,root}`. The image it serves is named in `/srv/nfs/rpi/bookworm/.image-digest` ([Netboot and the NFS root](../setup/netboot.md)) |
 
@@ -33,14 +33,14 @@ $ dpkg-query --admindir=/srv/nfs/rpi/bookworm/root/var/lib/dpkg -W 'fpgas-online
 ```
 
 tweed has no FPGA board of its own. Login is by key only. Ansible logs in as `ansible`. People log in to their
-own operator accounts, or to the restricted `pi` jump account ([Accounts and logins](../setup/access.md)).
+own operator accounts, or to the restricted `pi` jump account.
 
 ## Reaching tweed
 
 From outside the site, `ssh` reaches tweed over IPv6, at `2404:e80:a137:2100::1`. The name
-`tweed.welland.mithis.com` also has an IPv4 address, 87.121.95.37. That is the site's upstream gateway, which
-does not pass `ssh` to tweed (`host_vars`). The name's other IPv6 address, `2404:e80:a137:9921::2`,
-does not answer `ssh` from outside the site. Inside the site the name gives `10.99.21.2` and `10.21.0.1`.
+`tweed.welland.mithis.com` also has an IPv4 address, 87.121.95.37. That is the site's one public address, where port 22 is not tweed's `ssh`
+(the same `host_vars`, lines 3 to 13 and 485). The name's other IPv6 address, `2404:e80:a137:9921::2`,
+does not answer `ssh` from outside the site (not sourced). Inside the site the name gives `10.99.21.2` and `10.21.0.1` (not sourced).
 
 ## Reaching a Pi
 
