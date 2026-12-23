@@ -38,7 +38,7 @@ Both boards are drawn from above and to one scale. The length of the ribbons is 
 3. Plug the three ribbons between the ports of the same name, as in the next section.
 4. Plug the Ethernet adapter into a USB port of the Pi, and join it to the Arty's Ethernet jack with the network cable.
 5. Plug the USB cable into the Arty's micro-USB connector, at the corner beside **JA**, and into another USB port of the Pi.
-6. On an older Arty with a jumper marked **5V SELECT**, put the cap in its **USB** position. A newer Arty has no such jumper.
+6. On an older Arty with a jumper marked **5V SELECT**, put the cap in its **USB** position (not sourced). The 2018 manual describes no such jumper.
 7. Give the Pi its power. The Arty starts with it.
 
 ### The three ribbons
@@ -52,12 +52,12 @@ Both boards are drawn from above and to one scale. The length of the ribbons is 
 On the Arty, **JA** is the one nearest the USB connector. The fourth, **JD**, stays empty.
 
 :::{warning}
-**Plug the ribbons only while both boards are off.** A ribbon of ten wires with one plug turned by half a turn puts ground on the signal pins 1 and 7. On **JB** and **JC** nothing in the Arty protects against such a short. Let the `wiring` test of the [check](packages.md) confirm the ribbons before you run a design of your own.
+**Plug the ribbons only while both boards are off.** A ribbon of ten wires with one plug turned by half a turn puts ground on the signal pins 1 and 7. On **JB** and **JC** nothing in the Arty protects against such a short (2018 manual, section 10.2). Let the `wiring` test of the [check](packages.md) confirm the ribbons before you run a design of your own.
 :::
 
 Each ribbon has to meet three conditions.
 
-- **Pin 1 goes to pin 1.** On the Arty, pins 5 and 6 of each connector have **GND** and **VCC** printed at them, and pin 1 is at the other end of that row. On the HAT a **1** is printed beside it.
+- **Pin 1 goes to pin 1.** On the Arty, pins 5 and 6 of each connector have **GND** and **VCC** printed at them, and pin 1 is at the other end of that row. On the HAT a **1** is printed beside it. Neither printing is sourced: the 2018 manual's photograph is too small to read.
 - **Pins 6 and 12 stay free at both ends**, the two pins at the **VCC** end. A ribbon of ten wires on pins 1 to 5 and 7 to 11 leaves them free. The reason is under [Power](#power).
 - **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. That is for an ordinary ribbon, with both plugs on the same face.
 
@@ -69,24 +69,26 @@ The Arty takes its power from the USB cable, and needs nothing else for most des
 
 | Socket | What to connect |
 | ------ | --------------- |
-| The Arty's micro-USB connector, J10 | The Pi. The Arty takes up to 1 A from it. |
-| The Arty's power socket, for 7 to 15 V | Nothing, or a supply of 7 to 15 V DC and 1 A or more, **plus on the inner contact** of a 2.1 mm plug |
+| The Arty's micro-USB connector, J10 | The Pi. The Arty takes up to 1 A from it, the limit of its USB load switch. |
+| The Arty's power socket, for 7 to 15 V | Nothing, or a supply of 7 to 15 V DC and 1 A or more, **plus on the inner contact** of a 2.1 mm (or 2.5 mm) plug |
 | Pin 8 (**VIN**) of the Arty's header J7 | Nothing. It is for a battery, and the manual forbids a battery there while a supply is in the power socket. |
-| The HAT's power jack | Nothing. The HAT's manual forbids a supply there while the Pi has its own. |
+| The HAT's power jack | Nothing. The HAT's manual forbids a supply there while the Pi has its own (not sourced). |
+
+The Arty's values in this table are what the 2018 manual says. The revision of a given board is not in it, and a later one may differ. The Arty's pins 6 and 12, below, are from section 10 of the same manual.
 
 - **When a supply in the power socket is worth it:** the design needs more than the USB port gives. The four USB ports of a Raspberry Pi 3B+ give [1.2 A together](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply), and the Ethernet adapter takes its part.
-- **Which of the two the Arty uses** depends on its age. Look for a jumper marked **5V SELECT** between the power socket and the Ethernet jack.
-  - An Arty with that jumper, such as revision C, uses USB with the cap on **USB**, and the power socket with the cap on **REG**.
-  - An Arty A7 without it chooses by itself. It uses a supply in the power socket, whatever is on USB.
+- **Which of the two the Arty uses** depends on its age (not sourced). Look for a jumper marked **5V SELECT** between the power socket and the Ethernet jack (not sourced).
+  - An Arty with that jumper, such as revision C, uses USB with the cap on **USB**, and the power socket with the cap on **REG**. That is not sourced.
+  - The 2018 manual says the Arty A7 chooses by itself. It uses a supply in the power socket, whatever is on USB.
 - **The USB cable stays in either way.** It carries JTAG and the serial port.
 - **With a supply in the power socket the Arty stays on when the Pi is off.** Switch that supply on after the Pi and off before it. Otherwise one board drives pins of the other while it has no power.
-- **Why pins 6 and 12 stay free:** on both boards they are the output of that board's own 3.3 V supply. A ribbon of twelve wires joins the two supplies, and then one works against the other.
+- **Why pins 6 and 12 stay free:** on both boards they are the output of that board's own 3.3 V supply. For the HAT that is not sourced. A ribbon of twelve wires joins the two supplies, and then one works against the other.
 
-The facts about the Arty are from sections 3 and 10 of Digilent's [Arty A7 reference manual](https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Arty_A7_RM_Web.pdf), and for the older board from its [revision C manual](https://www.farnell.com/datasheets/2549187.pdf). Those for the HAT are from [its manual](https://digilent.com/reference/add-ons/pmod-hat/reference-manual).
+The facts about the Arty are from sections 3, 8 and 10 of Digilent's [Arty A7 reference manual](https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Arty_A7_RM_Web.pdf). That is the copy created 20 Jun 2018, sha256 `ece2f5e2e192ae97`. Those for the older board would be from its [revision C manual](https://www.farnell.com/datasheets/2549187.pdf), whose server did not answer on 2026-12-23. Those for the HAT would be from [its manual](https://digilent.com/reference/add-ons/pmod-hat/reference-manual), which Digilent's website refused (HTTP 403). The lines marked not sourced wait on those two.
 
 ## Check
 
-- The Arty's power LED, LD11 beside the power socket, is lit. **POWER** is printed at it.
+- The Arty's power-good LED, LD11, is lit. Where it sits, and what is printed at it, is not sourced.
 - On the Pi, `lsusb` lists `0403:6010`, the Arty's USB chip.
 - On the Pi, `ls /dev/ttyUSB*` lists two devices: the JTAG channel, then the serial port.
 - On the Pi, `ip -brief link` lists one Ethernet interface more than without the adapter.

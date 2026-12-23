@@ -13,25 +13,27 @@ The page covers the device, serial pins, memory, Ethernet, PMOD connectors, and 
 
 ## Key specifications
 
-Parameter names a feature of the board, Value gives it, and Source says where the value comes from. The sources are Digilent's [constraint file](https://github.com/Digilent/digilent-xdc/blob/c8644a9/Arty-A7-35-Master.xdc) (XDC) and its [Vivado board files](https://github.com/Digilent/vivado-boards/tree/d8d43ed/new/board_files/arty-a7-35/E.0/1.1), with their memory project `mig.prj`. Digilent's website refused the [Digilent Arty A7 Reference Manual](https://digilent.com/reference/programmable-logic/arty-a7/reference-manual) on 2026-12-23 (HTTP 403), so values only it gives are marked not sourced.
+The sources are Digilent's [constraint file](https://github.com/Digilent/digilent-xdc/blob/c8644a9/Arty-A7-35-Master.xdc) (XDC) and its [Vivado board files](https://github.com/Digilent/vivado-boards/tree/d8d43ed/new/board_files/arty-a7-35/E.0/1.1), with their memory project `mig.prj`. Digilent's website refused the [Digilent Arty A7 Reference Manual](https://digilent.com/reference/programmable-logic/arty-a7/reference-manual) on 2026-12-23 (HTTP 403). The "2018 manual" is [the copy created 20 Jun 2018](https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Arty_A7_RM_Web.pdf) on DigiKey's server, sha256 `ece2f5e2e192ae97`.
+
+Values from it are what the 2018 manual says, and a later board revision may differ. Values that no source gives are marked not sourced. Parameter names a feature of the board, Value gives it, and Source says where the value comes from.
 
 | Parameter | Value | Source |
 |-----------|-------|--------|
-| FPGA (A7-35 variant) | Xilinx Artix-7 XC7A35T**I**CSG324-1L | Board file, `part_name` |
+| FPGA (A7-35 variant) | Xilinx Artix-7 XC7A35T**I**CSG324-1L | Board file, `part_name`; 2018 manual, table of variants |
 | FPGA (A7-100 variant) | Xilinx Artix-7 XC7A100TCSG324-1 | Board file for the A7-100, `part_name` |
 | Package | CSG324 (324-ball BGA) | The part name |
 | System clock | 100 MHz (pin E3, LVCMOS33) | XDC, `CLK100MHZ`, period 10 ns |
 | DDR3 SDRAM | 256 MB DDR3L, 16-bit bus, 1.35 V | Board file; `mig.prj`, `DataWidth` and `MemoryVoltage` |
-| DDR3 part | MT41K128M16 | LiteX target's module; `mig.prj` selects MT41K128M16XX-15E; the fitted part's full number, MT41K128M16JT-125, is not sourced |
-| Ethernet PHY | MII interface, 10/100 Mbps | Board file, `eth_mii`; the part, TI DP83848J, is not sourced, and the XDC heads its section "SMSC Ethernet PHY" |
-| USB-UART/JTAG | FTDI FT2232H (dual-channel, USB ID 0403:6010) | test-designs `boards/arty.py` names the FT2232H; openFPGALoader's `digilent` cable gives the ID and channel A; the HQ package is not sourced |
+| DDR3 part | MT41K128M16JT-125 | 2018 manual, section 5.1; LiteX's module is MT41K128M16, and `mig.prj` selects MT41K128M16XX-15E |
+| Ethernet PHY | TI DP83848J, MII interface, 10/100 Mbps | 2018 manual, section 6; board file, `eth_mii`; the XDC heads its section "SMSC Ethernet PHY" |
+| USB-UART/JTAG | FTDI FT2232H (dual-channel, USB ID 0403:6010) | test-designs `boards/arty.py` names the FT2232H; openFPGALoader's `digilent` cable gives the ID and channel A; the 2018 manual, section 8, names the part FT2232HQ |
 | SPI Flash | Quad SPI (pins L13, L16, K17, K18, L14, M14) | LiteX `spiflash4x`; XDC `qspi_*` for all but the clock, L16 |
 | User LEDs | 4 green (H5, J5, T9, T10) + 4 RGB | XDC `led[0]` to `led[3]`; board file, "4 RGB LEDs"; the colour is not sourced |
 | User switches | 4 (A8, C11, C10, A10) | XDC `sw[0]` to `sw[3]` |
 | User buttons | 4 (D9, C9, B9, B8) | XDC `btn[0]` to `btn[3]` |
 | PMOD connectors | 4x 12-pin (JA, JB, JC, JD) | XDC `ja` to `jd`, 8 signals each; board file, connectors JA to JD |
 | I/O standard | LVCMOS33 (3.3V) for most I/O | XDC |
-| Power | USB or external 7-15V | Not sourced: the reference manual |
+| Power | USB or external 7-15V | 2018 manual, section 3 |
 
 The bold **I** in the A7-35 device string is the temperature grade (not sourced). The boards in the fleet are the industrial-grade, low-power part (not sourced), which is the `a7-35` variant below.
 
@@ -59,7 +61,7 @@ Signal names the line and its direction as seen from the Raspberry Pi. FPGA Pin 
 
 The memory has these properties, from the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py):
 
-- Part: MT41K128M16 (Micron, 128M x 16-bit = 256 MB); `mig.prj` selects MT41K128M16XX-15E, and the full number, MT41K128M16JT-125, is not sourced
+- Part: MT41K128M16JT-125 (Micron, 128M x 16-bit = 256 MB), from the 2018 manual; `mig.prj` selects MT41K128M16XX-15E
 - Interface: 16-bit data bus (DQ[15:0]), 2 byte lanes (DM/DQS pairs)
 - I/O Standard: SSTL135 (1.35V)
 - FPGA I/O bank 34 has INTERNAL_VREF set to 0.675V
@@ -86,7 +88,7 @@ Signal is a DDR3 line or bus, FPGA Pins lists its balls in bit order, and IO Sta
 
 ## MII Ethernet
 
-The Arty's Ethernet PHY, a TI DP83848J (not sourced), uses a standard MII (Media Independent Interface), supporting 10/100 Mbps. Every MII signal is LVCMOS33. The pins are from the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py), and Digilent's XDC `eth_*` lines give the same balls. The LiteX target drives ref_clk at 25 MHz.
+The Arty's Ethernet PHY, a TI DP83848J (2018 manual, section 6), uses a standard MII (Media Independent Interface), supporting 10/100 Mbps. Every MII signal is LVCMOS33. The pins are from the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py), and Digilent's XDC `eth_*` lines give the same balls. The LiteX target drives ref_clk at 25 MHz.
 
 Signal is the MII line, FPGA Pin is its ball, and Direction is as the FPGA sees it.
 
@@ -123,7 +125,7 @@ Bottom row:│ Pin7  Pin8  Pin9  Pin10 GND11 VCC12 │
 
 ### PMOD FPGA pin assignments
 
-LiteX Index is the signal's number in LiteX, and each other column is the ball on that connector. The balls are from `_connectors` in the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py). Digilent's XDC gives the same balls, as `ja[0]` to `jd[7]`, all LVCMOS33.
+LiteX Index is the signal's number in LiteX, and each other column is the ball on that connector. The balls are from `_connectors` in the [LiteX platform file](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/digilent_arty.py). Digilent's XDC gives the same balls, as `ja[0]` to `jd[7]`, all LVCMOS33. Table 4 of the 2018 manual gives the same balls.
 
 | LiteX Index | PMODA (JA) | PMODB (JB) | PMODC (JC) | PMODD (JD) |
 |-------------|-----------|-----------|-----------|-----------|
@@ -213,7 +215,7 @@ Signal is the flash line and FPGA Pin is its ball.
 
 ### Which flash part a board has
 
-Digilent has fitted three 128 Mbit parts over the board's life, and they differ in software. The Arty A7 Reference Manual, section 5.2, gives the part by PCB revision and by a sticker with the part number. Digilent's website refused the manual on 2026-12-23, so this table is not sourced here. Digilent's board file names only the Micron part. Manufacturer and P/N name the part, PCB revision and sticker say which boards have it, and Package marking is what the chip shows.
+Digilent has fitted three 128 Mbit parts over the board's life, and they differ in software. The Arty A7 Reference Manual, section 5.2, gives the part by PCB revision and by a sticker with the part number. This table is from a later edition, which Digilent's website refused, so it is not sourced here. The 2018 manual and Digilent's board file name only the Micron part. Manufacturer and P/N name the part, PCB revision and sticker say which boards have it, and Package marking is what the chip shows.
 
 | Manufacturer | P/N | PCB revision and sticker | Package marking |
 |---|---|---|---|
