@@ -95,7 +95,7 @@ The facts about the Arty are from sections 3, 8 and 10 of Digilent's [Arty A7 re
 - On the Pi, `ls /dev/ttyUSB*` lists two devices: the JTAG channel, then the serial port.
 - On the Pi, `ip -brief link` lists one Ethernet interface more than without the adapter.
 
-The ribbons are tested by the `wiring` test of the [check](packages.md), which names a ribbon that is missing or in the wrong port. [What the wiring test says](wiring.md#what-the-wiring-test-says-when-a-ribbon-is-wrong) lists what each of its readings means, and what to change. A turned plug shorts signal pins to ground, and a plug one column off can short a supply, so switch both boards off before you plug again.
+The ribbons are tested by the `wiring` test of the [check](packages.md), which names a ribbon that is missing or in the wrong port. [What the wiring test says](wiring.md#what-the-wiring-test-says-when-a-ribbon-is-wrong) lists what each of its readings means, and what to change. A turned plug shorts signal pins to ground, and a plug one column off can short a supply. Switch both boards off before you plug again.
 
 ## If it fails
 
