@@ -57,7 +57,7 @@ On the Arty, **JA** is the one nearest the USB connector. The fourth, **JD**, st
 
 Each ribbon has to meet three conditions.
 
-- **Pin 1 goes to pin 1.** On the Arty, pins 5 and 6 of each connector have **GND** and **VCC** printed at them, and pin 1 is at the other end of that row. On the HAT a **1** is printed beside it. The Arty's printing is from the 2018 manual's photograph, and the HAT's is not sourced.
+- **Pin 1 goes to pin 1.** On the Arty, pins 5 and 6 of each connector have **GND** and **VCC** printed at them, and pin 1 is at the other end of that row. On the HAT a **1** is printed beside it. Neither printing is sourced: the 2018 manual's photograph is too small to read.
 - **Pins 6 and 12 stay free at both ends**, the two pins at the **VCC** end. A ribbon of ten wires on pins 1 to 5 and 7 to 11 leaves them free. The reason is under [Power](#power).
 - **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. That is for an ordinary ribbon, with both plugs on the same face.
 
@@ -74,10 +74,10 @@ The Arty takes its power from the USB cable, and needs nothing else for most des
 | Pin 8 (**VIN**) of the Arty's header J7 | Nothing. It is for a battery, and the manual forbids a battery there while a supply is in the power socket. |
 | The HAT's power jack | Nothing. The HAT's manual forbids a supply there while the Pi has its own (not sourced). |
 
-The Arty's values in this table are what the 2018 manual says. The revision of a given board is not in it, and a later one may differ.
+The Arty's values in this table are what the 2018 manual says. The revision of a given board is not in it, and a later one may differ. The Arty's pins 6 and 12, below, are from section 10 of the same manual.
 
 - **When a supply in the power socket is worth it:** the design needs more than the USB port gives. The four USB ports of a Raspberry Pi 3B+ give [1.2 A together](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply), and the Ethernet adapter takes its part.
-- **Which of the two the Arty uses** depends on its age (not sourced). Look for a jumper marked **5V SELECT** between the power socket and the Ethernet jack.
+- **Which of the two the Arty uses** depends on its age (not sourced). Look for a jumper marked **5V SELECT** between the power socket and the Ethernet jack (not sourced).
   - An Arty with that jumper, such as revision C, uses USB with the cap on **USB**, and the power socket with the cap on **REG**. That is not sourced.
   - The 2018 manual says the Arty A7 chooses by itself. It uses a supply in the power socket, whatever is on USB.
 - **The USB cable stays in either way.** It carries JTAG and the serial port.
