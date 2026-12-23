@@ -52,7 +52,7 @@ TOOLS = [
         "Raspberry Pi 5",
         [
             ("by hand", "first detach it from PCIe", "openFPGALoader", "cable libgpiod"),
-            ("the check, to load", None, "openFPGALoader", "cable rp1pio"),
+            ("the check, to load", "first detach it from PCIe", "openFPGALoader", "cable rp1pio"),
         ],
     ),
 ]
@@ -132,7 +132,14 @@ def tools(ink):
             bf.words(middle, 54, title, 15, ink["words"]),
         ]
         y = 72
+        firsts = {card[1] for card in cards}
+        shared = firsts.pop() if len(firsts) == 1 else None  # one step before every card: drawn once, above them
+        if shared:
+            out.append(box(x + 10, 64, COLUMN - 20, 28, ink["warning"], ink["warning edge"]))
+            out.append(bf.words(middle, 78, shared, 13, ink["words"]))
+            y = 102
         for who, first, tool, how in cards:
+            first = None if shared else first
             high = 112 if first else 76
             out.append(box(x + 10, y, COLUMN - 20, high, ink["card"], ink["card edge"]))
             out.append(bf.words(middle, y + 15, who, 13, ink["note"]))

@@ -2,47 +2,47 @@
 type: reference
 owner: documentation maintainers
 reader: someone looking up a figure or a pin of the NeTV2
-review: 2026-11-10
+review: 2027-06-23
 ---
 
 # NeTV2 specifications
 
 **You want to look up a figure or a pin of a NeTV2.**
 
-The board as a whole is on [The NeTV2 board](board.md). The pins that go to the Raspberry Pi are on [NeTV2 wiring to a Raspberry Pi](../setup/wiring.md). Every FPGA pin here is a ball of the FGG484 package.
+The board as a whole is on [The NeTV2 board](board.md). The pins that go to the Raspberry Pi are on [NeTV2 wiring to a Raspberry Pi](../setup/wiring.md). Every FPGA pin here is a ball of the FGG484 package. Every pin table below matches LiteX's NeTV2 platform at commit a32bc4d.
 
 ## Key specifications
 
-Parameter names a property of the board, and Value gives it.
+Parameter names a property of the board, Value gives it, and Source says where it is written. Sheet means a sheet of the maker's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/3ec104df3c818e4047db3680e910a49be251559d/netv2mvp-pvt1.pdf), and LiteX means its [NeTV2 platform](https://github.com/litex-hub/litex-boards/blob/a32bc4d/litex_boards/platforms/kosagi_netv2.py) at commit a32bc4d.
 
-| Parameter            | Value                                             |
-| -------------------- | ------------------------------------------------- |
-| FPGA (default)       | Xilinx Artix-7 XC7A35T-FGG484-2                   |
-| FPGA (large variant) | Xilinx Artix-7 XC7A100T-FGG484-2                  |
-| Package              | FGG484 (484-ball BGA)                             |
-| System clock         | 50 MHz (pin J19, LVCMOS33)                        |
-| DDR3 SDRAM           | 512 MB (32-bit wide, 4 byte lanes)                |
-| Ethernet             | RMII PHY, 100Base-T (independent of host network) |
-| HDMI                 | 2x HDMI In + 2x HDMI Out (TMDS_33); output 1 is a micro (Type D) socket, the others Type A |
-| PCIe                 | x1 / x2 / x4                                      |
-| SD Card              | Micro-SD slot (SPI and 4-bit modes)               |
-| SPI Flash            | Quad SPI, 8 MB (64 Mbit)                          |
-| User LEDs            | 6 (M21, N20, L21, AA21, R19, M16)                 |
+| Parameter            | Value                                             | Source |
+| -------------------- | ------------------------------------------------- | ------ |
+| FPGA (default)       | Xilinx Artix-7 XC7A35T-FGG484-2                   | sheet 3, U10 "XC7A35T-2FGG484C" |
+| FPGA (large variant) | Xilinx Artix-7 XC7A100T-FGG484-2                  | LiteX, variant `a7-100` |
+| Package              | FGG484 (484-ball BGA)                             | sheet 3, the part number |
+| System clock         | 50 MHz (pin J19, LVCMOS33)                        | sheet 3, U11F "50 MHz oscillator" on SYSCLK at J19; LiteX `clk50` |
+| DDR3 SDRAM           | 512 MB (32-bit wide, 4 byte lanes)                | sheet 4, U10D and U11D, MT41J128M16HA-125 (128M x 16 each); LiteX `ddram` |
+| Ethernet             | RMII PHY, 100Base-T (independent of host network) | sheet 6, KSZ8081RND; LiteX `eth`; test-designs `docs/hardware/netv2.md:272` |
+| HDMI                 | 2x HDMI In + 2x HDMI Out (TMDS_33); output 1 is a micro (Type D) socket, the others Type A | sheet 5, "HDMI-D connector - source" and three HDMI-A; LiteX |
+| PCIe                 | x1 / x2 / x4                                      | sheet 5, P13H "PCIeX4"; LiteX `pcie_x1`, `pcie_x2`, `pcie_x4` |
+| SD Card              | Micro-SD slot (SPI and 4-bit modes)               | sheet 6, CTFD001; the layout's J11E, "Captive Micro-SD card"; LiteX `spisdcard`, `sdcard` |
+| SPI Flash            | Quad SPI, 8 MB (64 Mbit)                          | sheet 2, U10C W25Q64JVSSIM |
+| User LEDs            | 6 (M21, N20, L21, AA21, R19, M16)                 | LiteX `user_led` |
 
 ## FPGA device variants
 
-Variant is the name the pages and CI use, Device string is the Vivado part, and JTAG IDCODE is what the JTAG scan reads. Both variants share the FGG484 package and identical pin assignments, so every table on this page applies to either. CI builds the bitstreams `*-netv2-a7-35t` and `*-netv2-a7-100t`.
+Variant is the name the pages and CI use, Device string is the Vivado part, and IDCODE is the part's code at version 0. The device strings are LiteX's, and the IDCODEs are in AMD UG470 v1.17, Table 1-1. A scan reads the version in the top digit, which varies: UG470 writes it as X. Both variants share the FGG484 package and identical pin assignments, so every table on this page applies to either. CI builds the bitstreams `*-netv2-a7-35t` and `*-netv2-a7-100t`.
 
 `openFPGALoader --detect` prints the IDCODE without its leading zero and without its version ([the JTAG IDCODE](../../../verify/idcode-and-dna.md#the-jtag-idcode)).
 
-| Variant  | Device string       | JTAG IDCODE  |
+| Variant  | Device string       | IDCODE       |
 | -------- | ------------------- | ------------ |
 | `a7-35`  | `xc7a35t-fgg484-2`  | `0x0362D093` |
 | `a7-100` | `xc7a100t-fgg484-2` | `0x03631093` |
 
 ## Serial device by Raspberry Pi model
 
-Raspberry Pi is the model and its configuration. GPIO UART device is the kernel device that GPIO14 and GPIO15 appear as. Symlink is its stable name, and Reason says why.
+Raspberry Pi is the model and its configuration, from Raspberry Pi's documentation, "Primary and secondary UARTs" and "Linux device names". GPIO UART device is the kernel device that GPIO14 and GPIO15 appear as. Symlink is its stable name, and Reason says why.
 
 | Raspberry Pi                      | GPIO UART device | Symlink        | Reason                                     |
 | --------------------------------- | ---------------- | -------------- | ------------------------------------------ |
@@ -52,13 +52,13 @@ Raspberry Pi is the model and its configuration. GPIO UART device is the kernel 
 
 ## UART test parameters
 
-Parameter is an option or setting of the UART test, and Value is what the NeTV2 uses. `/dev/ttyAMA0` is the device on a Raspberry Pi 5, and on a Raspberry Pi 3B+ with Bluetooth off. Change `--port` to match the host, for example `/dev/ttyS0` on a Raspberry Pi 3 with Bluetooth enabled.
+Parameter is an option or setting of the UART test, and Value is what the NeTV2 uses (test-designs `test_uart.py` and `boards/netv2.py`). `/dev/ttyAMA0` is the device on a Raspberry Pi 5, and on a Raspberry Pi 3B+ with Bluetooth off. Change `--port` to match the host, for example `/dev/ttyS0` on a Raspberry Pi 3 with Bluetooth enabled.
 
 | Parameter        | Value                                                                                |
 | ---------------- | ------------------------------------------------------------------------------------ |
 | Baud rate        | 115200                                                                               |
 | Test args        | `--port /dev/ttyAMA0 --board netv2 --skip-banner`                                    |
-| `--skip-banner`  | Required when programming takes about 10 s, because the BIOS banner is missed        |
+| `--skip-banner`  | Skips the wait for the BIOS banner, "assume FPGA is already booted"                  |
 
 ## DDR3 SDRAM
 
@@ -91,7 +91,7 @@ The NeTV2 supports PCIe x1, x2 and x4 configurations, which share the same clock
 | Signal        | FPGA Pin(s) | Notes           |
 | ------------- | ----------- | --------------- |
 | RST_N         | E18         | LVCMOS33        |
-| CLK_P / CLK_N | F10 / E10   | Reference clock |
+| CLK_P / CLK_N | F10 / E10   | Reference clock, MGTREFCLK1 (sheet 3) |
 
 ## PCIe lane assignments
 
@@ -106,7 +106,7 @@ Config is the link width and lane, and the four columns are the balls of that la
 
 ## PCIe detection on a Raspberry Pi 5
 
-Parameter names what the Raspberry Pi 5 reads, and Value gives it. Only a Raspberry Pi 5 has a PCIe connection to the NeTV2: a Raspberry Pi 3B+ has no PCIe interface. The FPGA enumerates only after a bitstream with a PCIe endpoint is loaded.
+Parameter names what the Raspberry Pi 5 reads, and Value gives it (test-designs `docs/hardware/netv2.md`). Only a Raspberry Pi 5 has a PCIe connection to the NeTV2: a Raspberry Pi 3B+ has no PCIe interface. The FPGA enumerates only after a bitstream with a PCIe endpoint is loaded.
 
 | Parameter | Value                 |
 | --------- | --------------------- |
@@ -142,7 +142,7 @@ The board has two HDMI inputs and two HDMI outputs, all with the TMDS_33 I/O sta
 | DATA0_P / DATA0_N | K21 / K22 | Inverted   |
 | DATA1_P / DATA1_N | J20 / J21 | Inverted   |
 | DATA2_P / DATA2_N | J22 / H22 | Inverted   |
-| SCL / SDA         | T18 / V18 | I2C (EDID) |
+| SCL / SDA         | T18 / V18 | DDC, the I2C lines: DDC_SCL_LV_N, DDC_SDA_LV_N (sheet 3) |
 
 ## HDMI input 1
 
@@ -180,7 +180,7 @@ Signal is the HDMI signal pair, FPGA pins its balls, and Notes says whether the 
 
 ## SPI flash
 
-The on-board quad SPI flash holds a bitstream across power cycles, and the `spiflash4x` pad group gives quad SPI mode. Signal is the flash signal, FPGA pin its ball, and I/O standard its Vivado standard.
+The FPGA loads from the on-board quad SPI flash at power-up: sheet 3 straps its mode pins to Master SPI (UG470 Table 2-1). The `spiflash4x` pad group gives quad SPI mode. Signal is the flash signal, FPGA pin its ball, and I/O standard its Vivado standard.
 
 | Signal     | FPGA Pin | I/O Standard |
 | ---------- | -------- | ------------ |
@@ -234,4 +234,4 @@ Property names a LiteX setting of the board, and Value gives it.
 | Target module   | `litex_boards.targets.kosagi_netv2`                    |
 | Default clock   | `clk50` (50 MHz, pin J19)                              |
 | Programmer      | `create_programmer()`: OpenOCD with `openocd_netv2_rpi.cfg` (the default), or openFPGALoader with `digilent_hs2`. fpgas.online loads it its own way: [Programming](programming.md) |
-| Toolchain       | Vivado (proprietary) or openXC7 (open source)          |
+| Toolchain       | Vivado (proprietary), or the open-source f4pga, yosys+nextpnr or openxc7 (LiteX's `xilinx/platform.py`) |
