@@ -28,7 +28,7 @@ On a Raspberry Pi 5, loading openFPGALoader's SPI bridge, as steps 5 and 7 do, w
 1. On a Raspberry Pi 5, run `lspci -D -nn -s 0001:01:00.0`, and go by what it prints:
 
    - No line: there is nothing to detach. Go to step 3.
-   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on. Its LitePCIe design would read `[10ee:7021]` ([PCIe detection](../overview/specifications.md#pcie-detection-on-a-raspberry-pi-5)), but no NeTV2 has been read on a Pi 5 yet.
+   - A line with `[10ee:` in it: the NeTV2's endpoint. Go on. test-designs' PCIe test bitstream would read `[10ee:7011]`, and a Vivado IP build `[10ee:7021]` ([PCIe detection](../overview/specifications.md#pcie-detection-on-a-raspberry-pi-5)). No NeTV2 has been read on a Pi 5 yet.
    - **Any other line: stop.** `[1de4:0001]` is the Pi's own chip for its network, USB and GPIO, and a kernel older than 6.12 can number it so. Run `sudo apt update && sudo apt full-upgrade`, restart the Pi, and do this step again.
 
 2. On a Raspberry Pi 5, detach it. The command acts only on a Xilinx device, and prints its ID `0x10ee` first. Then run `lspci -D -s 0001:01:00.0` again: it prints nothing. If it still prints the line, stop.

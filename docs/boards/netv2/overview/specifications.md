@@ -106,14 +106,16 @@ Config is the link width and lane, and the four columns are the balls of that la
 
 ## PCIe detection on a Raspberry Pi 5
 
-Parameter names what a Raspberry Pi 5 would read, and Value gives it for the NeTV2's LitePCIe design, which has one lane ([`pcie_soc_netv2.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd85bced7d2a1bef62afa74d5779bc052fd/designs/pcie-enumeration/gateware/pcie_soc_netv2.py#L165-L167)). At the commit that test-designs pins, LitePCIe sets the device ID to 7020 plus the lane count ([`s7pciephy.py`](https://github.com/enjoy-digital/litepcie/blob/aceef740dbfeae08c4349d2b497c917070d7bfe9/litepcie/phy/s7pciephy.py#L556)). test-designs still gives `7011`, the ID of the [XDMA sample image](../../acorn/which-one.md) ([test-designs issue #440](https://github.com/fpgas-online/fpgas.online-test-designs/issues/440)). Only a Raspberry Pi 5 has PCIe to the NeTV2, and no NeTV2 has been read on one yet. The FPGA enumerates only once a design with a PCIe endpoint is loaded.
+Parameter names what a Raspberry Pi 5 would read, and Value gives it for the NeTV2's one-lane test design ([`pcie_soc_netv2.py`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/d94e0fd85bced7d2a1bef62afa74d5779bc052fd/designs/pcie-enumeration/gateware/pcie_soc_netv2.py#L165-L175)). The device ID depends on the core: the two Yosys flows use the open-source `pcie_7x` core, whose ID is `7011` ([`pcie_7x.v`](https://github.com/regymm/pcie_7x/blob/fbf811181cb081dfc8196fd1c24890f13c99deef/src/pcie_7x.v#L11)). A pure Vivado build uses Xilinx's IP instead, and LitePCIe then sets 7020 plus the lane count, `7021` ([`s7pciephy.py`](https://github.com/enjoy-digital/litepcie/blob/aceef740dbfeae08c4349d2b497c917070d7bfe9/litepcie/phy/s7pciephy.py#L556)). CI builds the NeTV2's PCIe test bitstreams in the `yosys-nextpnr` flow only (`pcie-enumeration-build.yml`, lines 87 and 140): expect `7011`. They are CI artifacts only: the NeTV2 packages install six other designs, none with PCIe (`verify/src/fpgas_online_verify/boards/netv2.py`, lines 62-81).
+
+test-designs' `docs/toolchains/vivado.md`, line 194, also gives `7011` for the Yosys flows. `7011` is also the ID of the vendor's [XDMA sample image](../../acorn/which-one.md) on an Acorn, so the ID alone does not tell the two apart. Earlier on 24 December 2026 this page gave `7021`, from the LitePCIe line alone ([test-designs issue #440](https://github.com/fpgas-online/fpgas.online-test-designs/issues/440)). Only a Raspberry Pi 5 has PCIe to the NeTV2, and no NeTV2 has been read on one yet. The FPGA enumerates only once a design with a PCIe endpoint is loaded.
 
 | Parameter | Value                 |
 | --------- | --------------------- |
 | Vendor ID | `10ee` (Xilinx)       |
-| Device ID | `7021`                |
+| Device ID | `7011` (a Vivado IP build: `7021`) |
 | Link      | Gen2 x1               |
-| Command   | `lspci -d 10ee:7021`  |
+| Command   | `lspci -d 10ee:` |
 
 ## RMII Ethernet
 

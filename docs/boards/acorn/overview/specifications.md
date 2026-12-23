@@ -54,7 +54,8 @@ Parameter names a property, Value is what the card or the host shows for it, and
 | Vendor:Device, CLE-215+ factory (mining) firmware | `1e24:021f` (Squirrels Research Labs "Acorn CLE-215+") | seen at welland, SoC lines 93-99; the name from `pci.ids` |
 | Vendor:Device, CLE-101 factory firmware | `1e24:0101` | seen on a CLE-101, SoC lines 93-99; `pci.ids` names it "Acorn CLE-101" |
 | Vendor:Device, vendor (RHS Research) XDMA sample image | `10ee:7011` (Xilinx) | RHS Research's LiteFury sample `Top.bd`, lines 1812-1837 |
-| Vendor:Device, LiteX x1 PCIe design | `10ee:7021` | SoC line 93; `lspci` on a welland Pi 5 |
+| Vendor:Device, the fpgas.online SoC (built with Vivado and Xilinx's PCIe IP) | `10ee:7021` | SoC line 93; `lspci` on a welland Pi 5 |
+| Vendor:Device, test-designs' `pcie-enumeration` Acorn builds (the open-source `pcie_7x` core) | `10ee:7011` | test-designs `docs/toolchains/vivado.md`, line 194; CI builds them in the `yosys-nextpnr` flow only, and the Acorn packages do not install them (`packaging/debs/build_debs.py`, lines 11-12); not read on a card |
 | PCIe bus address on a Raspberry Pi 5 | `0001:01:00.0` | `lspci` on a welland Pi 5 |
 | PCIe bus address of the RP1 south bridge on a Raspberry Pi 5 | `0002:01:00.0` | `lspci` on a welland Pi 5; the Pi 5 device tree puts RP1 on `pcie2`, domain 2 |
 
