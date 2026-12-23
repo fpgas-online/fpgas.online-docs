@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone with a Raspberry Pi 5 that is about to carry an Acorn
-review: 2026-11-10
+review: 2027-06-24
 ---
 
 # How to set up a Raspberry Pi 5 for an Acorn
@@ -29,7 +29,7 @@ The page is for a Pi 5 that starts Raspberry Pi OS from its own card or drive. A
    $ sudo cp /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.before-acorn
    ```
 
-2. Open `config.txt` with `sudo nano /boot/firmware/config.txt` and add these lines at its end. The first setting switches the PCIe port on, as [Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B)) asks. The second switches the header's serial port on. A Pi 5 leaves both off.
+2. Open `config.txt` with `sudo nano /boot/firmware/config.txt` and add these lines at its end. The first setting switches the PCIe port on, as [Waveshare's page for the HAT](https://www.waveshare.com/wiki/PoE_M.2_HAT%2B_(B)) asks. The second switches the header's serial port on. A Pi 5 leaves both off: Raspberry Pi's [overlays README](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/overlays/README) gives `pciex1` the default "off", and [the overlay](serial-and-console.md#the-overlay) says why the serial port is off.
 
    ```text
    [pi5]
