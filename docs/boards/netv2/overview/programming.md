@@ -23,7 +23,7 @@ This page keeps the protocol, the connection and the tool apart. The commands ar
 
 ## The protocol
 
-The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, TDI and TDO, and a reset line, SRST. A load over JTAG lands in the FPGA's SRAM. With `--write-flash` the same protocol writes the on-board SPI flash, so that the bitstream survives a power cycle.
+The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, TDI and TDO, and a reset line, SRST. A load over JTAG lands in the FPGA's SRAM. With `--write-flash` openFPGALoader writes the on-board SPI flash through its SPI-over-JTAG bridge, so that the bitstream survives a power cycle (test-designs `boards/netv2.py:16-18`).
 
 ## The connection
 
@@ -35,7 +35,7 @@ On a Raspberry Pi 5 the PCIe link matters for another reason. Reconfiguring the 
 
 openFPGALoader drives the JTAG signals, and its `--pins` order is `TDI:TDO:TCK:TMS`. On a Raspberry Pi 3B+ it uses the `libgpiod` cable, which drives the pins through the Linux GPIO subsystem. That is bit-banging.
 
-On a Raspberry Pi 5 the same `libgpiod` cable works but is slower, because each pin change crosses PCIe to the RP1 I/O controller. The `rp1pio` cable drives JTAG through the RP1's PIO block instead. Measured on 22 September 2026 on one Pi 5 under kernel 6.12.47, loading a 3.8 MB XC7A100T bitstream took about 75 s with `libgpiod` and about 39 s with `rp1pio` ([rp1-jtag's README](https://github.com/mithro/rp1-jtag#performance)). That was its one measurement on a NeTV2. On 23 December 2026 `rp1pio` loaded 5 % of an Acorn's 2.3 MB bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)). The load-by-hand pages use `libgpiod`. The `rp1pio` cable is not in upstream openFPGALoader. It comes in the fpgas.online build of openFPGALoader (the `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git` package, [What runs on a Pi host](../../../setup/pi.md)).
+On a Raspberry Pi 5 the `libgpiod` cable is slower: the Pi 5's GPIO pins sit on the RP1 chip, across PCIe (rp1-jtag's README). The `rp1pio` cable drives JTAG through the RP1's PIO block instead. Measured on 22 September 2026 on one Pi 5 under kernel 6.12.47, loading a 3.8 MB XC7A100T bitstream took about 75 s with `libgpiod` and about 39 s with `rp1pio` ([rp1-jtag's README](https://github.com/mithro/rp1-jtag#performance)). That was its one measurement on a NeTV2. On 23 December 2026 `rp1pio` loaded 5 % of an Acorn's 2.3 MB bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)). The load-by-hand pages use `libgpiod`. The `rp1pio` cable is not in upstream openFPGALoader. It comes in the fpgas.online build of openFPGALoader (the `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git` package, [What runs on a Pi host](../../../setup/pi.md)).
 
 The check on the host uses a second tool on a Raspberry Pi 3 or 4. There it runs OpenOCD with the `bcm2835gpio` adapter, both to find the NeTV2 and to load a bitstream. The device DNA and the flash are still read there, with openFPGALoader and `libgpiod`. These are test-designs `boards/netv2.py:1-18` and `:156-180`. On a Raspberry Pi 5 the check uses openFPGALoader with the `rp1pio` cable, and the NeTV2 tools package installs both tools.
 
