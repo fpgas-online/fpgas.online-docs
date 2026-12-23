@@ -29,9 +29,11 @@ The iCE40UP5K is configured over its SPI configuration port. The bitstream is a 
 
 ## The connection
 
-The iCE40 is programmed through the RP2350 on the demo PCB, over USB CDC, and not directly from the Raspberry Pi. The Raspberry Pi reaches the RP2350 over USB-C as the serial port `/dev/ttyACM0`, which shows the MicroPython REPL. The RP2350 drives the iCE40 configuration port with SCK on GPIO6, MOSI on GPIO3, SS on GPIO5 and CRESET_B on GPIO1.
+The iCE40 is programmed through the RP2350 on the demo PCB, over USB CDC, and not directly from the Raspberry Pi. The Raspberry Pi reaches the RP2350 over USB-C as the serial port `/dev/ttyACM0`, which shows the MicroPython REPL. The check's loader drives the iCE40 configuration port with SCK on GPIO6, MOSI on GPIO3, SS on GPIO5 and CRESET_B on GPIO1. Those pins are in openFPGALoader's `src/ttMicropython.cpp:494-498`.
 
-After every load, the RP2350 starts the 50 MHz clock on GPIO16 and then releases its GPIO pins to high impedance: the SPI pins and all `ui_in`, `uo_out` and `uio` pins (GPIO17 to GPIO40) become inputs with no pull. This is critical, because the controller shares the same physical traces as the PMOD headers. Without the release its output drivers contend with the Raspberry Pi's GPIO signals coming through the PMOD HAT.
+After the check's load, the RP2350 starts the 50 MHz clock on GPIO16 and then releases its GPIO pins to high impedance. The SPI pins and all `ui_in`, `uo_out` and `uio` pins (GPIO17 to GPIO40) become inputs with no pull (`ttMicropython.cpp:695-739`). This is critical, because the controller shares the same physical traces as the PMOD headers. Without the release its output drivers contend with the Raspberry Pi's GPIO signals coming through the PMOD HAT.
+
+A visitor's load goes through the `fpgas-tt` daemon and the Tiny Tapeout SDK, and leaves the board differently. Before the load, the daemon makes some `ui_in` pins inputs with a pull-down: those it drove before, and those outside the design's mask. The SDK's loader streams the bitstream at 1 MHz, and ends with SS high, leaving its SPI pins as they are. Then the daemon sets the design's own clock, when its record has one, and drives the `ui_in` bits of the design's mask. These are fpgas.online-tt `src/fpgas_tt/designs.py:336-375` and `:397`, and the SDK's `src/ttboard/fpga/fabricfoxv2.py:77-177` at its release v3.1.0.
 
 ## The tools
 

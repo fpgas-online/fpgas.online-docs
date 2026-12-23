@@ -18,5 +18,12 @@ The [OpenVizsla](https://github.com/openvizsla/ov_ftdi) is an open-source USB pr
 
 ## Cynthion with LUNA
 
+```{figure} usb-analysers/cynthion.jpg
+:alt: A Cynthion in its black case, with its two 12-pin headers, A and B, at the front and its TARGET A and TARGET C ports at the side
+:width: 60%
+
+Photo: Great Scott Gadgets, [`docs/images/cynthion.jpg`](https://github.com/greatscottgadgets/cynthion/blob/c4c0f31/docs/images/cynthion.jpg) in greatscottgadgets/cynthion, [BSD 3-Clause](https://github.com/greatscottgadgets/cynthion/blob/c4c0f31/LICENSE.txt), copyright Great Scott Gadgets.
+```
+
 The [Cynthion](https://greatscottgadgets.com/cynthion/), from Great Scott Gadgets, is a USB multitool that runs the [LUNA](https://github.com/greatscottgadgets/luna) USB framework. It provides USB protocol analysis and traffic capture. It can also act as a USB host or device for testing. Like the OpenVizsla, it would sit inline between the Fomu and the
 Raspberry Pi host.

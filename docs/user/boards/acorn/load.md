@@ -20,13 +20,27 @@ also empties `/home/pi`, uploads included.
 The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out step 1. Its name is
 `acorn-cle-215p-sqrl_acorn.bit`.
 
-**To make one,** start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ once you
-have installed openXC7, an open-source toolchain, `gcc-riscv64-unknown-elf` and meson
-([`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types)). In a copy of that repository on your own computer,
-run `uv sync --extra build`, then `uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build`.
-The `.bit` is written under `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`. It changes nothing that the
-camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host. The card's clock, LEDs and other pins are
-on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
+### To make a design
+
+Start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ with openXC7, an open-source toolchain.
+It changes nothing that the camera shows: it answers on the card's serial port, `/dev/ttyAMA0` on the host.
+The card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
+Build it on your own computer:
+
+1. Install openXC7, `gcc-riscv64-unknown-elf` and meson, which [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) asks for.
+2. In a copy of the test-designs repository, install its build dependencies:
+
+   ```console
+   $ uv sync --extra build
+   ```
+
+3. Build the design for the CLE-215+:
+
+   ```console
+   $ uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build
+   ```
+
+4. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
 
 ## Steps
 
