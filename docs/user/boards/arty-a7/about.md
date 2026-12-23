@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-23
 ---
 
 # An Arty A7 on fpgas.online
@@ -10,12 +10,10 @@ review: 2026-11-10
 This page explains what an Arty A7 is and what a visitor can do with one on welland.fpgas.online or ps1.fpgas.online. It does not cover
 setting one up, which is [Digilent Arty A7](../../../boards/arty-a7/index.md) under Admin documentation.
 
-:::{admonition} Is there no Arty A7 on the list?
+:::{admonition} No Arty A7 is on the list
 :class: warning
 
-Then none is in service: a board is listed only while its check passes. The boards that are out of service:
-[infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125) for welland,
-[infra issue #272](https://github.com/fpgas-online/fpgas.online-infra/issues/272) for ps1.
+On 23 December 2026 none of welland's six Arty A7s was on the list ([infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125)), so none has a page to open. The two that report failed their boot check on their PMOD wiring: the ribbons are in the wrong ports. One of them also failed its Ethernet test, and the other four have not reported since October 2026. Each of those four failed its wiring test when it last did. The list offers a board only while its check passes ([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/5d68fac321c784f60068e0765e7a75be09700b9c/fleet/src/fleet/services.py#L368-L376)), and ps1's Artys are in [infra issue #272](https://github.com/fpgas-online/fpgas.online-infra/issues/272).
 :::
 
 ## The board

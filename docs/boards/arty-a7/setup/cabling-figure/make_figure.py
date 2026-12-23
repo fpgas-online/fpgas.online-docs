@@ -12,7 +12,8 @@ Where the numbers are from:
   The Arty A7: fpga/boards.py of fpgas-online/fpgas.online-mechanical at 2273d7d, from Digilent's drawing of 2 September
   2020: the outline, the pins and the sockets of JA to JD, the micro-USB connector J10 and the Ethernet jack J9.
   The power socket, J13 or on older boards J12: measured in the photograph of the Arty A7 Reference Manual (within 2 mm), to the board's edges.
-  In that photograph GND and VCC are printed at the right end of each PMOD connector, which puts pin 1 at the left.
+  Pin 1 of each PMOD connector is at the left: that rests on the PMOD numbering, pins 1 to 6 in one row with GND and
+  VCC at 5 and 6. The manual's photograph is too small to confirm the silkscreen.
   The HAT and the Raspberry Pi: tools/pmod_hat.py.
   The plugs: ten wires, so that pins 6 and 12, the 3.3 V of each board, stay free (docs/boards/arty-a7/setup/connect.md).
 """

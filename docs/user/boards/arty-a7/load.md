@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: a visitor with an Arty A7's page open on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-23
 ---
 
 # How to load a design onto an Arty A7 from its board page
@@ -11,13 +11,15 @@ review: 2026-11-10
 run**. The load goes into the FPGA's SRAM, so a reset or a power cycle ends it. A reset or a reboot also empties
 `/home/pi`, uploads included.
 
-:::{admonition} Is there no Arty A7 on the list?
+:::{admonition} No Arty A7 is on the list
 :class: warning
 
-Then none is in service: a board is listed only while its check passes. The boards that are out of service:
-[infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125) for welland. The steps below
-are for welland only: the ps1 list shows host names, not board types ([the board page](../board-page.md)).
+On 23 December 2026 none of welland's six Arty A7s was on the list ([infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125)), so none has a page to open. The two that report failed their boot check on their PMOD wiring: the ribbons are in the wrong ports. One of them also failed its Ethernet test, and the other four have not reported since October 2026. Each of those four failed its wiring test when it last did. The list offers a board only while its check passes ([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/5d68fac321c784f60068e0765e7a75be09700b9c/fleet/src/fleet/services.py#L368-L376)), and ps1's Artys are in [infra issue #272](https://github.com/fpgas-online/fpgas.online-infra/issues/272).
 :::
+
+The steps below are for the day one is back, and for welland only. The ps1 list shows host names, not board types
+([the board page](../board-page.md)). A reset empties `/home/pi` because the host's writable layer is a tmpfs, thrown away at every
+reboot ([Netboot](../../../setup/netboot.md)).
 
 ## What you need
 
