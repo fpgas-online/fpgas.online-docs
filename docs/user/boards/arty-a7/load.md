@@ -14,7 +14,7 @@ run**. The load goes into the FPGA's SRAM, so a reset or a power cycle ends it. 
 :::{admonition} No Arty A7 is on the list
 :class: warning
 
-On 23 December 2026 no Arty A7 was on welland's list, so none has a page to open. The two that report failed their boot check on their PMOD wiring: the ribbons are in the wrong ports. One also failed its Ethernet test, and a third has not reported since 15 October 2026. The list offers a board only while its check passes ([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/5d68fac321c784f60068e0765e7a75be09700b9c/fleet/src/fleet/services.py#L368-L376)). The issues are [infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125) for welland and [infra issue #272](https://github.com/fpgas-online/fpgas.online-infra/issues/272) for ps1.
+On 23 December 2026 none of welland's six Arty A7s was on the list ([infra issue #125](https://github.com/fpgas-online/fpgas.online-infra/issues/125)), so none has a page to open. The two that report failed their boot check on their PMOD wiring: the ribbons are in the wrong ports. One of them also failed its Ethernet test, and the other four have not reported since October 2026. Each of those four failed its wiring test when it last did. The list offers a board only while its check passes ([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/5d68fac321c784f60068e0765e7a75be09700b9c/fleet/src/fleet/services.py#L368-L376)), and ps1's Artys are [infra issue #272](https://github.com/fpgas-online/fpgas.online-infra/issues/272).
 :::
 
 The steps below are for the day one is back, and for welland only. The ps1 list shows host names, not board types
