@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # Tiny Tapeout PMOD layouts
 
-**This page is the reference for the PMOD pin layouts that Tiny Tapeout recommends on its demo boards**. It covers the demo board's three PMOD connectors, its signal groups and the standard layouts built on them. It also covers community PMOD boards. The RP2350 (demo board v3, TT09+) and RP2040 (demo board v2, TT06 to TT08) GPIO maps behind the connectors are here too. The layouts follow the [PMOD interface](index.md), and the HAT that joins them to a Raspberry Pi is on [Raspberry Pi PMOD HAT](rpi-hat.md).
+**This page is the reference for the PMOD pin layouts that Tiny Tapeout recommends on its demo boards**. It covers the demo board's three PMOD connectors, its signal groups and the standard layouts built on them. It also covers community PMOD boards. The RP2350 (demo board v3, TT09+) and RP2040 (demo board v2, TT06 to TT08) GPIO maps behind the connectors are here too. The layouts follow Digilent's specification (`digilent.com/reference/pmod/specification`), summarised on [PMOD interface](index.md); the HAT that joins them to a Pi is on [Raspberry Pi PMOD HAT](rpi-hat.md).
 
 ## Tiny Tapeout I/O signal groups
 
@@ -21,7 +21,7 @@ Tiny Tapeout projects have three groups of 8 signals, 24 in all. Signal Group is
 
 ## Demo board PMOD connectors
 
-The TT demo board has three 12-pin PMOD connectors on the bottom edge, one per signal group. The diagram shows the board from the top, with the connectors in the order ui_in, uio, uo_out. The ribbons from them to a Raspberry Pi are drawn on [Tiny Tapeout FPGA demo board wiring to a Raspberry Pi](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
+The TT demo board has three 12-pin PMOD connectors on the bottom edge, one per signal group. Its hardware is Tiny Tapeout's `tt-demo-pcb` repository on GitHub, and its connectors are in the PCB specifications at `tinytapeout.com/specs/pcb`. The diagram shows the board from the top, with the connectors in the order ui_in, uio, uo_out. The ribbons from them to a Raspberry Pi are drawn on [Tiny Tapeout FPGA demo board wiring to a Raspberry Pi](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
 ```text
 ┌─────────────────────────────────────────┐
@@ -307,3 +307,4 @@ These are recommendations, not requirements.
 - **Bidir for protocols**: the bidir PMOD is the natural choice for bidirectional protocols.
 - **3.3V I/O**: all signals use 3.3V logic levels.
 - **Proposals**: a protocol not listed here is proposed on the Tiny Tapeout Discord.
+- **Footprints**: Tiny Tapeout's `kicad-tinytapeout-pmod-lib` repository on GitHub has KiCad footprints for PMOD boards.

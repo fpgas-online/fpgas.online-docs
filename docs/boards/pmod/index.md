@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # PMOD interface
 
-**The PMOD (Peripheral Module) interface is Digilent's standard for connecting peripheral modules to FPGA and microcontroller host boards**. This page is the reference for the standard PMOD connector types, their pins and the extended I2C interface. It follows the [Digilent PMOD Interface Specification 1.3.1](https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf) and does not cover the pins of any one board.
+**The PMOD (Peripheral Module) interface is Digilent's standard for connecting peripheral modules to FPGA and microcontroller host boards**. This page is the reference for the standard PMOD connector types, their pins and the extended I2C interface. It follows the [Digilent PMOD Interface Specification 1.3.1](https://digilent.com/reference/_media/reference/pmod/pmod-interface-specification-1_3_1.pdf) and does not cover the pins of any one board. Digilent lists its modules at `digilent.com/reference/pmod/start`.
 
 ## Physical Connectors
 
