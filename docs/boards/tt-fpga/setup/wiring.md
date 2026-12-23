@@ -13,13 +13,14 @@ The pin of every signal is on [Tiny Tapeout FPGA demo board pin mapping](../over
 
 ## USB
 
-Connection names the link and Value gives it.
+Connection names the link, Value gives it, and Source is where it comes from.
 
-| Connection | Value |
-|------------|-------|
-| Cable | USB-C from the demo PCB to the Raspberry Pi |
-| Device | `/dev/ttyACM0` (VID:PID `2e8a:0005` or `2e8a:000f`, MicroPython Board in FS mode) |
-| Symlink | `/dev/ttboard`, which the Pi daemon opens |
+| Connection | Value | Source |
+|------------|-------|--------|
+| Cable | USB-C from the demo PCB to the Raspberry Pi | not sourced |
+| Device | `/dev/ttyACM0`, VID:PID `2e8a:0005`, the product "Board in FS mode" | MicroPython's rp2 port and `shared/tinyusb/tusb_config.h`; our check's `tt_fpga.py:308-312`, which has read `0005` on an FPGA board |
+| Symlink | `/dev/ttboard`, which the Pi daemon opens | fpgas.online-tt `debian/60-fpgas-tt.rules:3-4` |
+| `2e8a:000f` | the rule also matches it, but Raspberry Pi's [USB PID list](https://github.com/raspberrypi/usb-pid) names it "RP2350 boot", the boot loader, not MicroPython | fpgas.online-tt `debian/60-fpgas-tt.rules:4` |
 
 ## PMOD HAT cabling
 
@@ -30,7 +31,7 @@ The check tests this cabling wire by wire: [The wiring test](../../../verify/tt-
 
 ## Shared GPIOs of JA and JB
 
-HAT JB pins 2-4 and HAT JA pins 2-4 are the [same RPi GPIO lines](../../pmod/rpi-hat.md), the shared SPI0 bus. That sharing is a property of the HAT. RPi GPIO is the shared line. HAT JA Pin and HAT JB Pin are the two connector pins on it, and TT Signal the signal on each.
+HAT JB pins 2-4 and HAT JA pins 2-4 are the [same RPi GPIO lines](../../pmod/rpi-hat.md), the shared SPI0 bus. That sharing is a property of the HAT. RPi GPIO is the shared line. HAT JA Pin and HAT JB Pin are the two connector pins on it, and TT Signal the signal on each. The table agrees with test-designs `tt-fpga-pins-ui-uo.md:23-25` and `tt-fpga-pins-uio-uart.md:23-25`.
 
 | RPi GPIO | HAT JA Pin | TT Signal (ui_in) | HAT JB Pin | TT Signal (uio) |
 | -------- | ---------- | ----------------- | ---------- | --------------- |
@@ -40,7 +41,7 @@ HAT JB pins 2-4 and HAT JA pins 2-4 are the [same RPi GPIO lines](../../pmod/rpi
 
 ## Effect of the shared GPIOs
 
-Three `ui_in` signals and three `uio` signals are electrically connected at the Raspberry Pi side. In a normal design `ui_in` is an input, so the short does not make two FPGA outputs fight. The pin-id design, which drives everything, is the exception. Case names the situation, and Effect what happens.
+Three `ui_in` signals and three `uio` signals are electrically connected at the Raspberry Pi side. In a normal design `ui_in` is an input, so the short does not make two FPGA outputs fight. The pin-id design, which drives everything, is the exception. Case names the situation, and Effect what happens. The loopback design's pins are in test-designs `gpio_loopback_tt.py:28-29`, and the SPI modules in `tt_pmod_wiring.py:1636`.
 
 | Case | Effect |
 |------|--------|
