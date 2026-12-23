@@ -9,6 +9,8 @@ review: 2026-11-10
 
 **You have an Arty A7 on a Raspberry Pi and want to know what connects them.** One USB cable carries JTAG and the console. On a host fitted with a PMOD HAT, three ribbon cables also run from the HAT to the Arty. How to plug them, and what gives the board its power, is on [How to connect an Arty A7 to its Raspberry Pi](connect.md). The FPGA pins of each connector are on [Arty A7 specifications](../overview/specifications.md).
 
+**Before you rewire a ribbon, read this.** Look into a socket from the front, with its board below you. Pin 1 is at the right end of the top row, and VCC is at the left. Each ribbon joins pin 1 to pin 1, HAT JA to Arty JA, HAT JB to Arty JB and HAT JC to Arty JC. On Arty JC the maker's documents put U12 on pin 1, but the wiring test expects V12 there, as every scan read. The cause is not known ([test-designs issue 247](https://github.com/fpgas-online/fpgas.online-test-designs/issues/247)), and the cabling is pin 1 to pin 1 either way. [What the wiring test says](#what-the-wiring-test-says-when-a-ribbon-is-wrong) tells you from its line what to change.
+
 ## The USB cable
 
 The Arty has an on-board FTDI FT2232H that provides both JTAG and UART over a single USB connection. Parameter names a property of the JTAG channel and Value gives it.
@@ -47,22 +49,22 @@ The Raspberry Pi side of these cables is on [RPi GPIO to PMOD pin mapping](../..
 
 The cabling found on other boards differs from these tables: [test-designs issue #58](https://github.com/fpgas-online/fpgas.online-test-designs/issues/58) holds that survey. The ribbon cables in these tables connect straight through: **HAT JA to Arty JA**, **HAT JB to Arty JB** and **HAT JC to Arty JC**. Arty JD is not connected, because the HAT has only 3 ports. Pins 6 and 12 of each port, the 3.3 V of each board, [stay free](connect.md#power). The routing was read with the [`pmod-pin-id` design](../../pin-id.md), which sends each FPGA pin's ball name as 1200-baud UART on every PMOD pin.
 
-Each table below has one row per HAT pin. RPi GPIO is the Raspberry Pi GPIO the pin lands on and Scanned FPGA Pin is the ball the scan read there. Expected is the ball that the documented pin order puts there under straight-through routing. For Arty JC pins 1 and 2 the check expects the scanned ball instead: [HAT JC to Arty JC](#hat-jc-to-arty-jc).
+Each table below has one row per HAT pin, and RPi GPIO is the Raspberry Pi GPIO the pin lands on. Digilent's order is the ball that the 2018 manual's Table 4 and Digilent's XDC put on that Arty pin. The check expects is the ball in the wiring test's map, `BOARDS["arty"]` in test-designs' `identify_pmod_pins.py`. Scanned FPGA Pin is the ball the scan read there. The columns differ only on the shared pins and on Arty JC pins 1 and 2.
 
-Nothing in these tables has to be set: the `wiring` test of the [check](packages.md) reads the cables and compares them. Match says whether the two agree. It is `yes`, `shared` where the GPIO is shared with another port, or `reversed` where two pins read in each other's place.
+Nothing in these tables has to be set: the `wiring` test of the [check](packages.md) reads the cables and compares them with its map.
 
 ### HAT JA to Arty JA
 
-| HAT Pin | RPi GPIO | Scanned FPGA Pin | Expected (Arty JA) | Match |
-| ------- | -------- | ---------------- | ------------------ | ----- |
-| 1       | GPIO8    | G13              | G13                | yes   |
-| 2       | GPIO10   | E16              | B11 (but shared\*) | shared |
-| 3       | GPIO9    | D15              | A11 (but shared\*) | shared |
-| 4       | GPIO11   | C15              | D12 (but shared\*) | shared |
-| 7       | GPIO19   | D13              | D13                | yes   |
-| 8       | GPIO21   | B18              | B18                | yes   |
-| 9       | GPIO20   | A18              | A18                | yes   |
-| 10      | GPIO18   | K16              | K16                | yes   |
+| HAT Pin | RPi GPIO | Digilent's order (Arty JA) | The check expects | Scanned FPGA Pin |
+| --- | --- | --- | --- | --- |
+| 1 | GPIO8 | G13 | G13 | G13 |
+| 2 | GPIO10 | B11 | not tested (shared\*) | E16 |
+| 3 | GPIO9 | A11 | not tested (shared\*) | D15 |
+| 4 | GPIO11 | D12 | not tested (shared\*) | C15 |
+| 7 | GPIO19 | D13 | D13 | D13 |
+| 8 | GPIO21 | B18 | B18 | B18 |
+| 9 | GPIO20 | A18 | A18 | A18 |
+| 10 | GPIO18 | K16 | K16 | K16 |
 
 (\*) Pins 2-4 share GPIOs with JB pins 2-4. Both cables drive the same GPIO lines, and whichever wins is read: the scan in this table read Arty JB's balls (E16, D15, C15). The check leaves pins 2-4 of both HAT JA and HAT JB untested.
 
@@ -70,30 +72,57 @@ Nothing in these tables has to be set: the `wiring` test of the [check](packages
 
 The check tests pins 1 and 7-10. Pins 2-4 share GPIOs with HAT JA pins 2-4 (\*), so the check leaves them untested.
 
-| HAT Pin | RPi GPIO | Scanned FPGA Pin | Expected (Arty JB) | Match |
-| ------- | -------- | ---------------- | ------------------ | ----- |
-| 1       | GPIO7    | E15              | E15                | yes   |
-| 2       | GPIO10   | E16              | E16 (but shared\*) | shared |
-| 3       | GPIO9    | D15              | D15 (but shared\*) | shared |
-| 4       | GPIO11   | C15              | C15 (but shared\*) | shared |
-| 7       | GPIO26   | J17              | J17                | yes   |
-| 8       | GPIO13   | J18              | J18                | yes   |
-| 9       | GPIO3    | K15              | K15                | yes   |
-| 10      | GPIO2    | J15              | J15                | yes   |
+| HAT Pin | RPi GPIO | Digilent's order (Arty JB) | The check expects | Scanned FPGA Pin |
+| --- | --- | --- | --- | --- |
+| 1 | GPIO7 | E15 | E15 | E15 |
+| 2 | GPIO10 | E16 | not tested (shared\*) | E16 |
+| 3 | GPIO9 | D15 | not tested (shared\*) | D15 |
+| 4 | GPIO11 | C15 | not tested (shared\*) | C15 |
+| 7 | GPIO26 | J17 | J17 | J17 |
+| 8 | GPIO13 | J18 | J18 | J18 |
+| 9 | GPIO3 | K15 | K15 | K15 |
+| 10 | GPIO2 | J15 | J15 | J15 |
 
 ### HAT JC to Arty JC
 
-Pins 1 and 2 read in the reverse of Digilent's documented order. The cause is not known; it is not the cable.
+On pins 1 and 2 the check expects, and every scan read, the reverse of Digilent's order. The cause is not known. It is not one faulty cable: five Artys at two sites read the same.
 
-| HAT Pin | RPi GPIO | Scanned FPGA Pin | Expected (Arty JC) | Match |
-| ------- | -------- | ---------------- | ------------------ | ----- |
-| 1       | GPIO16   | V12              | U12                | reversed |
-| 2       | GPIO14   | U12              | V12                | reversed |
-| 3       | GPIO15   | V10              | V10                | yes   |
-| 4       | GPIO17   | V11              | V11                | yes   |
-| 7       | GPIO4    | U14              | U14                | yes   |
-| 8       | GPIO12   | V14              | V14                | yes   |
-| 9       | GPIO5    | T13              | T13                | yes   |
-| 10      | GPIO6    | U13              | U13                | yes   |
+| HAT Pin | RPi GPIO | Digilent's order (Arty JC) | The check expects | Scanned FPGA Pin |
+| --- | --- | --- | --- | --- |
+| 1 | GPIO16 | U12 | **V12** | V12 |
+| 2 | GPIO14 | V12 | **U12** | U12 |
+| 3 | GPIO15 | V10 | V10 | V10 |
+| 4 | GPIO17 | V11 | V11 | V11 |
+| 7 | GPIO4 | U14 | U14 | U14 |
+| 8 | GPIO12 | V14 | V14 | V14 |
+| 9 | GPIO5 | T13 | T13 | T13 |
+| 10 | GPIO6 | U13 | U13 | U13 |
 
-The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, wherever that connector was cabled. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). It is not a cable fault, and the check expects V12 and then U12 on these two pins. All other pins match 1:1.
+The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, wherever that connector was cabled. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The check expects V12 and then U12 on these two pins. All other pins match 1:1.
+
+## What the wiring test says when a ribbon is wrong
+
+The check's line for the `wiring` test gives its reason, as in this example:
+
+```text
+13/18 pins match: HAT JA reads Arty JA, HAT JB reads Arty JB, HAT JC reads Arty JC (no signal on HAT JA.1, HAT JA.7)
+```
+
+For each HAT port it names the Arty connector its wires come from, and it lists the HAT pins that heard nothing. `sudo fpgas-arty-debug test wiring`, from the package `fpgas-online-arty-debug`, prints the whole test. Its table has one row per pin, with the ball expected and the ball read.
+
+The table below comes from the test's code, not from a board. The test's own functions, `evaluate_board` and `routing` in `identify_pmod_pins.py` at test-designs `d94e0fd`, were run on each miscabling of a ten-wire ribbon. None of these readings has been seen on a board. In the table, X is the HAT port, and "Arty pin 7's ball" is the ball that The check expects gives for that Arty pin. On HAT JA and JB the check does not test pins 2 to 4, so it says nothing about them there.
+
+| What is wrong | The reason says | The test's rows show | What to change |
+|---|---|---|---|
+| Two ribbons are in each other's ports, such as JA and JC | `HAT JA reads Arty JC, HAT JB reads Arty JB, HAT JC reads Arty JA` | Each tested pin of the two ports has the other connector's ball | Swap the two ribbons at one end |
+| All three ribbons are moved round | Each HAT port reads another Arty connector | Each tested pin has another connector's ball | Plug each ribbon into the Arty connector of its HAT port's name |
+| A ribbon is on Arty JD | `HAT JC reads Arty JD`, if it is HAT JC's ribbon | Balls D4, D3, F4, F3, E2, D2, H2 and G2 | Move it from JD to the Arty connector the line leaves out |
+| A ribbon is missing or not pushed home | `HAT JB reads nothing (no signal on HAT JB.1, …)` | `(none)` on each pin of that port | Plug it in at both ends |
+| The two rows of one plug change places | `HAT X reads Arty X`, with no pin silent | X.1 has Arty pin 7's ball, and X.8 to X.10 have pins 2 to 4's | Plug that ribbon again, pin 1 to pin 1 |
+| One plug is turned half a turn | `HAT X reads Arty X (no signal on HAT X.1, HAT X.7)` | X.8, X.9 and X.10 have Arty pins 4, 3 and 2's balls | Plug that ribbon again, pin 1 to pin 1 |
+| One plug has its columns in reverse order | `HAT X reads Arty X (no signal on HAT X.1, HAT X.7)` | X.9 matches, X.8 has Arty pin 10's ball and X.10 pin 8's | Plug that ribbon again, pin 1 to pin 1 |
+| One plug is one column off, so each HAT pin reads the Arty pin one lower | `HAT X reads Arty X (no signal on HAT X.1, HAT X.7)` | X.8, X.9 and X.10 have Arty pins 7, 8 and 9's balls | Plug that ribbon again, pin 1 to pin 1 |
+| One plug is one column off the other way, so each HAT pin reads the Arty pin one higher | `HAT X reads Arty X (no signal on HAT X.10)`, and on JC also `HAT JC.4` | X.1 has Arty pin 2's ball, and X.7 to X.9 have pins 8 to 10's | Plug that ribbon again, pin 1 to pin 1 |
+| One plug is one row off, so one row hangs free | `HAT X reads Arty X (no signal on HAT X.7, HAT X.8, HAT X.9, HAT X.10)` | X.1 has Arty pin 7's ball | Plug that ribbon again, pin 1 to pin 1 |
+
+Three faults give the same reason: a turned plug, reversed columns, and a plug one column off with each HAT pin one lower. The test's rows tell them apart, and each is fixed the same way. The reason alone cannot tell them apart; test-designs issue 443 proposes that it should. With both boards off, find pin 1 at each end as [the connect page](connect.md#the-three-ribbons) says.
