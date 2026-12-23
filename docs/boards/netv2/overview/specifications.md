@@ -180,7 +180,7 @@ Signal is the HDMI signal pair, FPGA pins its balls, and Notes says whether the 
 
 ## SPI flash
 
-The FPGA loads from the on-board quad SPI flash at power-up (Master SPI, UG470 Table 2-1), and the `spiflash4x` pad group gives quad SPI mode. Signal is the flash signal, FPGA pin its ball, and I/O standard its Vivado standard.
+The FPGA loads from the on-board quad SPI flash at power-up: sheet 3 straps its mode pins to Master SPI (UG470 Table 2-1). The `spiflash4x` pad group gives quad SPI mode. Signal is the flash signal, FPGA pin its ball, and I/O standard its Vivado standard.
 
 | Signal     | FPGA Pin | I/O Standard |
 | ---------- | -------- | ------------ |

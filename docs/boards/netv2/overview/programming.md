@@ -23,7 +23,7 @@ This page keeps the protocol, the connection and the tool apart. The commands ar
 
 ## The protocol
 
-The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, TDI and TDO, and a reset line, SRST. A load over JTAG lands in the FPGA's SRAM. With `--write-flash` openFPGALoader writes the on-board SPI flash (test-designs `docs/hardware/netv2.md:146-147`). The FPGA loads from that flash at power-up, in Master SPI mode (UG470 Table 2-1).
+The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, TDI and TDO, and a reset line, SRST. A load over JTAG lands in the FPGA's SRAM. With `--write-flash` openFPGALoader writes the on-board SPI flash (test-designs `docs/hardware/netv2.md:146-147`). The FPGA loads from that flash at power-up: sheet 3 of the schematic straps its mode pins to Master SPI (UG470 Table 2-1).
 
 ## The connection
 
