@@ -31,7 +31,7 @@ After a load the endpoint has to come back. The first way is a bus rescan. Where
 
 On 24 December 2026, a walk on a CLE-215+ in a Pi 5 at welland matched that row ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8027719127)). One rescan, 0.1 s after the load, found the card at 5 GT/s x1. That design has no LTSSM register, so the walk did not read the LTSSM. The blade rows, the CLE-101 row, the serial-port section and a load on an enumerated endpoint were not run. Welland had no blade then, and no CLE-101 in a Pi 5.
 
-So try the rescan first, and re-probe only when `lspci` still shows nothing. After a load from flash with `openFPGALoader --reset`, wait one second before the rescan. In five timed runs on that CLE-215+, a rescan the moment `--reset` returned found nothing. One 0.5 s later found the card each time.
+So try the rescan first, and re-probe only when `lspci` still shows nothing. After a load from flash with `openFPGALoader --reset`, wait one second before the rescan. In four timed runs on that CLE-215+, a rescan the moment `--reset` returned found nothing, and one 0.5 s later found the card. In a fifth, a single rescan after 1 s found it.
 
 On a CLE-101 in a Pi 5, have the FPGA load from its flash again, and then re-probe: [PCIe by hand, If it fails](pcie-by-hand.md#if-it-fails). The re-probe toggles PERST# by unbinding and rebinding the slot's root complex. That touches only the FPGA's PCI domain, because the RP1 southbridge (Ethernet, USB, GPIO) hangs off a different platform device. The platform device behind the slot is `1000110000.pcie` on a Pi 5 and on a CM5 blade.
 
