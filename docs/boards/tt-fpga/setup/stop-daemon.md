@@ -2,14 +2,14 @@
 type: how-to
 owner: documentation maintainers
 reader: someone using a demo board's serial port with their own tool
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to stop the fpgas-tt daemon and start it again
 
 **You want to run a tool on the serial port of a Tiny Tapeout FPGA demo board, and the `fpgas-tt` daemon holds that port.**
 
-The board drops off the public site until the daemon is started again. Why the daemon owns the port is on [Serial port ownership on a Tiny Tapeout FPGA demo board](../overview/serial-port.md). A tool can also drive the board through the daemon's `/serial` socket, which needs no stop.
+The board stays on the public site's list while the daemon is stopped, because the list does not ask the daemon. Its page then says "Pi offline" and its controls do not work. So stop it only while nobody is using the board, and keep the stop short. Why the daemon owns the port is on [Serial port ownership on a Tiny Tapeout FPGA demo board](../overview/serial-port.md). A tool can also drive the board through the daemon's `/serial` socket, which needs no stop.
 
 ## What you need
 
@@ -21,18 +21,22 @@ The board drops off the public site until the daemon is started again. Why the d
 
 1. On the Pi, run `sudo systemctl stop fpgas-tt` to stop the daemon, which releases `/dev/ttboard`.
 2. On the Pi, run your tool on `/dev/ttboard`, and wait until it has closed the port.
-3. On the Pi, run `sudo systemctl start fpgas-tt` to start the daemon again, whether or not step 2 succeeded, which puts the board back on the public site.
+3. On the Pi, run `sudo systemctl start fpgas-tt` to start the daemon again, whether or not step 2 succeeded. The board's page then works again.
 
 ## Check
 
-After step 3, `sudo fuser /dev/ttboard` shows the daemon's python3 process again. The board's `status.json`, whose address is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), reports the daemon's `/health` and `reachable`.
+After step 3, `sudo fuser -v /dev/ttboard` shows the daemon's process again: user `pi`, command `python3`, with a new PID. Without `-v`, `fuser` prints only the PID.
+
+The board's `status.json`, whose address is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), says `"reachable": true` again, beside the daemon's own fields. While the daemon was stopped it said `{"reachable": false, "error": "the connection failed"}`. For about the first minute after the start, its `idle_display` state is `waiting`; it then goes back to `loaded`.
+
+This was walked on a Tiny Tapeout FPGA demo board at welland on 24 December 2026.
 
 ## If it fails
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| Your tool cannot open `/dev/ttboard` | The daemon holds the port | Stop the daemon first, as in step 1 |
-| The board is missing from the public site after your tool ended | The daemon was not started again | Run step 3 |
+| Your tool opens `/dev/ttboard` while the daemon runs, and reads too little or nothing | The daemon opens the port without a lock, so both programs read from it and each gets only part of the bytes | Close your tool, then stop the daemon first, as in step 1 |
+| The board's `status.json` still says `"reachable": false` after your tool ended | The daemon was not started again | Run step 3 |
 
 ## Next
 
