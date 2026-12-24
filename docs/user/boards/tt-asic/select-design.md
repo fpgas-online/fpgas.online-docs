@@ -58,7 +58,7 @@ so you can see that the board does what you press.
 
 5. Press **Reset (R)**. **uo_out** is 0 again.
 
-If the number jumps by itself, most likely another visitor is using it (the page is shared); a second page of yours does the same.
+If the number jumps by itself, most likely another visitor is using the board (the page is shared); a second page of yours does too.
 
 ## Check
 
@@ -74,7 +74,7 @@ a decimal number, a hexadecimal number and eight binary digits. The row changes 
 | the board page says "This board is not ready" | its Raspberry Pi is restarting, or its boot check is running | wait: the page loads itself again, and says what to do if the wait goes on too long |
 | the board page says "This board is not offered" | a boot check did not pass | read what the page says helps, or choose another board ([When a board cannot be used](about.md#when-a-board-cannot-be-used)) |
 | the status pill reads "board service not answering" | the Pi still checks in with the site, but the board's service on it does not answer. Or the Pi went down less than 3 minutes ago (fpgas.online-site PR 330's code; no walk had seen it by 25 December 2026) | wait two minutes: the pill asks again every 10 seconds by itself. Hold the pointer over the pill to see when the Pi last checked in, in UTC. If it stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
-| the status pill reads "Pi offline" | the site heard the Pi go offline, or has not heard from it for 3 minutes, or its power was cut: it is off or restarting. The pill's title gives when it last checked in | wait two minutes: the pill asks again every 10 seconds by itself; if it stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)). The power comes back on by itself, and the page loads itself again about five minutes later. If you opened the **Linux shell** tab or chose a file to upload, it does not reload: it says "The board should be ready. Load this page again when you have finished here." |
+| the status pill reads "Pi offline" | the site heard the Pi go offline, or has not heard from it for 3 minutes, or its power was cut (off or restarting). The pill's title gives when it last checked in (site PR 330's code; no walk saw it by 25 December 2026) | wait two minutes: the pill asks again every 10 seconds by itself; if it stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)). The power comes back on by itself, and the page loads itself again about five minutes later. If you opened the **Linux shell** tab or chose a file to upload, it does not reload: it says "The board should be ready. Load this page again when you have finished here." |
 | the status pill reads "board not detected", or the Commander shows "The Pi is reachable but no Tiny Tapeout board is detected on it. Try "Power-cycle board" on the page." | the Pi cannot see the board | press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
 | "Connecting to the board…" stays on screen | the page has not reached the board yet | wait; if it stays, reload the page |
 | "Disconnected (…). Retrying in N s (attempt N).", with **Retry now** | the page lost its link to the board | press **Retry now**, or wait: the page retries by itself |
