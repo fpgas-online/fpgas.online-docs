@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: a visitor with a Tiny Tapeout chip demo board's page open
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to select a design on a Tiny Tapeout chip demo board
@@ -42,7 +42,7 @@ Everyone on the page drives the same board, so a project you select replaces the
 
 ## Try it with the chip's own test
 
-On most of the chips, project 1 is the factory test: its title says "Factory Test", not "Analog" (not sourced). It counts clock pulses,
+On most of the chips, project 1 is the factory test: its title says "Factory Test", not "Analog". On 24 December 2026 that held on 7 of the 8 shuttles at welland. On TT03p5, project 1 is "Simon Says", and the test is at 54. These come from Tiny Tapeout's project index, `index.tinytapeout.com`, which the Commander's list loads. The test counts clock pulses,
 so you can see that the board does what you press.
 
 1. In **Config**, choose the factory test and press **Select**.
@@ -64,7 +64,7 @@ If the number jumps by itself, another visitor is using the board.
 
 At the bottom of the Commander, the **Debug log** shows a line that starts `> select_design(`, with the project's
 number in it: Select was sent. With **uo_out** ticked, its row shows the project's output as
-a decimal number, a hexadecimal number and eight binary digits. The row changes as you set the inputs.
+a decimal number, a hexadecimal number and eight binary digits. The row changes as you set the inputs. On a Tiny Tapeout 7 chip demo board at welland on 24 December 2026, the steps matched, with `> select_design(1, 0)`. Another clock, a Preset, an author's name and the keys were not tried ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028682869)).
 
 ## If it fails
 
