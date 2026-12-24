@@ -54,7 +54,7 @@ Build it on your own computer:
 Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md): everybody on the board sees what you type there, and its output. Never type a password or a token there.
 
 1. Upload the file with the page's **upload** button, which puts it in `/home/pi/Uploads/` on the host.
-2. In the page's terminal, list the card. On 22 December 2026 its first line had `[10ee:7021]`, the fpgas.online design. Its second had the subsystem `[1e24:021f]`, a CLE-215+ ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7924922919)):
+2. In the page's terminal, list the card. On 22 December 2026 its first line had `[10ee:7021]`, the fpgas.online design. Its second had the subsystem `[1e24:021f]`, a CLE-215+ ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7924922919)). Both were the same on 24 December 2026:
 
    ```console
    $ lspci -vnn -s 0001:01:00.0 | head -2
@@ -81,17 +81,18 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
    ```
 
+   The ready design's load took 23 s on 24 December 2026, in a walk through these steps in the page's terminal ([the walk's record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028427413)).
+
 6. Put the JTAG pins back to inputs, because openFPGALoader leaves three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
 
    ```console
    $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
 
-   On 23 December 2026, after a stopped load and a reset, a rescan 0.2 s later found no card while the pins were driven. A rescan 21 s later, with the pins inputs, found it. The pins or the delay may have made the difference.
-
-7. Rescan the bus and list the card again:
+7. Wait one second, then rescan the bus and list the card again. After a load on 24 December 2026, a rescan 0.1 s later found the card ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8027719127)). After an `openFPGALoader --reset`, one at once missed it, so the wait is a precaution.
 
    ```console
+   $ sleep 1
    $ echo 1 | sudo tee /sys/bus/pci/rescan
    $ lspci -nn -s 0001:01:00.0
    ```
@@ -99,10 +100,11 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
 ## Check
 
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
-STAT register printed under it says why. The page's camera is no proof of the load. The ready design is the one that a
-converted card already runs from its flash, so the lit LEDs should look as they did before (not observed). `done 1` and a
-line with `10ee:7021` in step 7 are the proof. A design without PCIe shows no
+STAT register printed under it says why. `done 1` and a line with `10ee:7021` in step 7 are the proof. A design without PCIe shows no
 line there, and the card stays off the bus until a Reset loads its flash image again.
+
+The page's camera is no proof of the load. The ready design is the one that a
+converted card already runs from its flash, so the lit LEDs should look as they did before. In the walk the frames before and after looked the same, but too blurred to count the LEDs.
 
 ## If it fails
 
