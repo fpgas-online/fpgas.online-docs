@@ -21,7 +21,7 @@ The serial port has a permanent owner. Every Tiny Tapeout host runs the [`fpgas-
 
 The daemon opens `/dev/ttboard` without a lock, so another tool can open it too, and the two then share the bytes. So the daemon is stopped first and started again afterwards. The tools documented for the board are the check's: [How to install the Tiny Tapeout FPGA packages](../setup/packages.md). The other way is to drive the board through the daemon's `/serial` socket.
 
-The daemon must be started again, because the board is on a public web site while you work. With the daemon stopped, the board stays on the site's list, but its page says "Pi offline" and its controls do not work. The bitstream-loading and design-listing features live in the daemon, as `/designs` and `/bitstream`, with demos from the `fpgas-online-tt-demos` package. The public site uses them.
+The daemon must be started again, because the board is on a public web site while you work. With the daemon stopped, the board stays on the site's list, and its controls do not work. Its status pill then says "board service not answering" (by the site's code, fpgas.online-site PR 330, not yet seen on a board). The bitstream-loading and design-listing features live in the daemon, as `/designs` and `/bitstream`, with demos from the `fpgas-online-tt-demos` package. The public site uses them.
 
 ## How a test reaches the FPGA UART
 

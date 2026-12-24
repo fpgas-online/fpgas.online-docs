@@ -9,7 +9,7 @@ review: 2027-06-20
 
 **You want to run a program on the serial port of a Tiny Tapeout chip demo board, and the `fpgas-tt` daemon holds that port.**
 
-The daemon opens the port without a lock, so your program can share its bytes with the daemon: stop the daemon first. While it is stopped, the board stays on the public site's list, but its page says "Pi offline" and its controls do not work. So before step 1, check that the board's `status.json` says `"clients": 0`: nobody is using the board through the daemon.
+The daemon opens the port without a lock, so your program can share its bytes with the daemon: stop the daemon first. While it is stopped, the board stays on the public site's list, and its controls do not work. Its status pill then says "board service not answering" (by the site's code, fpgas.online-site PR 330, not yet seen on a board). So before step 1, check that the board's `status.json` says `"clients": 0`: nobody is using the board through the daemon.
 This page does not cover installing the daemon: [The Tiny Tapeout stack](../../../setup/tinytapeout.md).
 
 ## What you need
