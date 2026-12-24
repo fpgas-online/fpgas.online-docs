@@ -20,7 +20,7 @@ The suite is `tests/shared`. It runs once per site, against `welland` and `ps1`,
 each site it opens the index page, picks one board at random, and drives its page in Google Chrome as a visitor would. A
 board with a camera is picked before one without.
 
-On the picked board the scheduled run does four things:
+On the picked board the scheduled run does six things at welland, and the first four at ps1:
 
 - It opens the board's page and waits for the camera: a live picture, shown by the burned-in clock advancing. If the
   player is stuck, it presses the page's "Restart the video" button first.
@@ -30,15 +30,31 @@ On the picked board the scheduled run does four things:
   clipboard, and OCR of the screen. The first two must show it, and the screen must show it or read like the first.
 - It logs in with the ssh command the page prints, using the password from the login banner, and runs `hostname`.
   The answer must name the same board.
+- At welland, it reads the line under the board page's title. That line must be the one the site writes for an offered board whose
+  boot check passed: "Passed its boot check …, and has been running since." The line could instead say the board is
+  restarting, is offline, or is not offered, that the site could not read the board's state, or that its boot check has
+  just finished, or match none of the site's wordings. Each of those fails, and the failure
+  names where in the site's code each wording was taken from (`e2e/pagestate.py`,
+  [fpgas.online-e2e-tests issue 91](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/91)).
+- It keeps the page open until the status log's socket has sent its first heartbeat and the site has answered it with
+  the same number. The page sends one 25 s after the socket opens. The socket must not have closed, and the log must not
+  say it lost the site. This wait overlaps the steps above, so it adds little: 2.5 s in run 51582748739 on 24 Dec 2026.
+  When the site never answers, the test stops waiting 37 s after the socket opened, and fails.
+  These two are checked only at the sites in `PAGE_STATE_SITES` (`e2e/sites.py`). ps1's board pages are older and have
+  no such line. A page at another site that does have the line fails, so that its site is added rather than left
+  unchecked.
 
 The test types only into a tmux window its own login made, which it knows from setup-pi's join hint on tmux's status
 row, or into a login where tmux never started, whose shell is its own. A login that joined a window someone else made
 types nothing and fails
 ([fpgas.online-e2e-tests issue 74](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/74)). So does a
 terminal that is on the page but whose connection was never seen
-([fpgas.online-e2e-tests issue 70](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/70)). What tmux paints
+(fpgas.online-e2e-tests issue 70). What tmux paints
 on its own row, its bar or that hint, is never read as part of a command's echo or answer
-([fpgas.online-e2e-tests issue 59](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/59)).
+([fpgas.online-e2e-tests issue 59](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/59)). When the test
+ends, it closes its own window. A page that logged in more than once, as after a Reset, passes only if tmux's bar then
+lists the help window alone: every login's window is in one session group, so the bar shows any that is left
+(fpgas.online-e2e-tests issue 94).
 
 A site passes when every one of these holds. A test never passes on what the page says about itself alone: it must also
 record something observed outside the web application, such as the camera picture or the Pi's own answer. A visitor
@@ -152,11 +168,29 @@ Run the suite only by hand against a site you may test: it uses the live boards 
 
 - **Upload and load of a design.** `test_bitstream_upload.py` exists but carries the `disruptive` marker, so it is
   skipped unless `--disruptive` is given with named boards. The scheduled workflow never passes it.
-- **The Reset button.** `test_power_cycle.py` is also marked `disruptive` and is skipped the same way.
+- **The Reset button.** `test_power_cycle.py` is also marked `disruptive` and is skipped the same way. Run by hand, it
+  checks, in order:
+  - that the camera is live and the Pi's uptime can be read, before the press;
+  - that the status box reports the switch;
+  - the gateway's two lines in the pressing page's own log, the off and then the on, "by the Reset" or by the switch
+    poller. The poller's on ends the Reset, but it comes 15 s after the on was due, so its off time fails the 9 to 20 s
+    check below on purpose;
+  - that every state line read is in one of the site's wordings;
+  - that the power stayed off 9 to 20 s by the gateway's times;
+  - that the state line gives the same cut and on times as the gateway, to the second;
+  - that the camera stops sending, so the power really went, and then comes back;
+  - that the status log reports the Pi's ssh server back with the Pi's own line, `piview: ssh-up`. A site whose pages
+    are older than those in `PAGE_STATE_SITES`, ps1 today, may still write "ssh server started.", and there that counts
+    (fpgas.online-e2e-tests issue 93);
+  - that the terminal works again, and the Pi's uptime is less than the time since the press, so it really restarted;
+  - that the site's registry called the board only operational or checking throughout, never attention or missing.
+- **The release of a board's address lease at a Reset.** The browser test does not see it. The gateway's own tests in
+  fpgas.online-poe cover it: `tests/test_snmp_switch.py` and `tests/test_leave_off.py` for the release a power
+  cycle makes, and `tests/test_release.py` for the release command.
 - **The Tiny Tapeout Commander page.** `tinytapeout.fpgas.online` is not among the sites in `e2e/sites.py`, and
   `tests/tinytapeout` holds only a README that says it is not implemented.
-- **Page contents beyond the camera, terminal and ssh.** The board page's heading, "Check PoE" and the other
-  buttons are checked only in the audit, which runs by hand, or not at all.
+- **Page contents beyond the camera, terminal, ssh, the state line and the status log's socket.** The board page's
+  heading, "Check PoE" and the other buttons are checked only in the audit, which runs by hand, or not at all.
 - **ssh over IPv6.** The test is skipped on GitHub's hosted runners, which have no IPv6 route, and is skipped at ps1.
 - **All the boards.** One board per site is tested per run; the audit covers every board but runs by hand only.
 - **A schedule GitHub stops altogether.** The alarm is itself scheduled, so it stops with it, and GitHub drops its
