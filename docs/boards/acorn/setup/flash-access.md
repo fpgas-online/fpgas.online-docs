@@ -19,7 +19,7 @@ The golden slot wants the flavour that chain-loads `0x400000`, and the operation
 
 The first SPI transfer after every configuration is lost. `STARTUPE2` does not pass the first three `USRCCLKO` edges to the flash clock pin. The first command therefore arrives three clocks short and reads back as all ones. The tool spends those clocks with the flash deselected.
 
-BAR0 answers only aligned 32-bit reads. Through `/sys/bus/pci/devices/<bdf>/resource0`, a 4-byte slice of the `mmap` (`struct.unpack("<I", m[off:off + 4])`) returns the register. A byte-wise slice of the same window returns `0xff` for every byte (not sourced). Memory decoding must be on first. The tool switches it on for its own reads and puts it back.
+The tool reads BAR0 only with aligned 32-bit reads. Through `/sys/bus/pci/devices/<bdf>/resource0`, a 4-byte slice of the `mmap` (`struct.unpack("<I", m[off:off + 4])`) returns the register. Never take a 1-byte or 2-byte slice: what a Pi 5 does with such a read is untested ([test-designs issue 454](https://github.com/fpgas-online/fpgas.online-test-designs/issues/454)). Memory decoding must be on first. The tool switches it on for its own reads and puts it back.
 
 ## Why the power has to go
 
