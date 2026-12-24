@@ -54,9 +54,11 @@ On welland's Fomu on 23 December 2026 the rule was in place, and the load as `pi
 the camera the bootloader's cyan light went dark while a red light stayed lit. Whether the design is also written
 into the Fomu's flash has not been measured ([test-designs issue 260](https://github.com/fpgas-online/fpgas.online-test-designs/issues/260)).
 
-Each time the host starts, its boot check, which runs as root, loads test designs into the Fomu by DFU and tests
+Each time the host starts, its boot check loads test designs into the Fomu by DFU, as root, and tests
 them ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)). On 23 December 2026
 the bootloader was on USB 60 s after a Reset (the same bench run; the off: docs issue 254, comment 8007315686). The check took it off USB and back until it passed, 97 s after the press, both before the off grew by about 10 s.
+
+On 24 December 2026, with the longer off, two Resets from the board page each took 105 s to `piview: fpga-verified` ([timed runs](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028633589)).
 So a visitor waits for
 `piview: fpga-verified` in the status log before loading. A design you
 loaded kept running until the page's Reset, which brought the bootloader back.
