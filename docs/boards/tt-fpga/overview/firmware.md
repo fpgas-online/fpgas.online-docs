@@ -17,6 +17,6 @@ With that release the SDK's `tt` object reports the shuttle as `FPGA`, and the T
 
 The `ttdbv3` build the boards shipped with hung in `DemoBoard()` at boot. The stock `main.py` of the RP2350 calls `DemoBoard()`, and a power cycle of the board's Pi resets a board that hangs there. These come from test-designs' `docs/hardware/tt-fpga.md`. The walk did not try to make a board hang.
 
-The site depends on the SDK's boot. The boot check starts the SDK before it asks who the board is. The daemon loads a design only once the SDK has started (fpgas.online-tt `src/fpgas_tt/designs.py:432-442`). A `main.py` that does nothing never starts the SDK, so the boot check cannot identify the board ([test-designs issue 117](https://github.com/fpgas-online/fpgas.online-test-designs/issues/117)). The board's `main.py` therefore stays the SDK's own.
+[The Tiny Tapeout site](https://tinytapeout.fpgas.online) depends on the SDK's boot. The boot check starts the SDK before it asks who the board is. The daemon loads a design only once the SDK has started (fpgas.online-tt `src/fpgas_tt/designs.py:432-442`). A `main.py` that does nothing never starts the SDK, so the boot check cannot identify the board ([test-designs issue 117](https://github.com/fpgas-online/fpgas.online-test-designs/issues/117)). The board's `main.py` therefore stays the SDK's own.
 
 The check that runs on the host is on [fpgas-verify: the Tiny Tapeout demo boards](../../../verify/tt-fpga.md).
