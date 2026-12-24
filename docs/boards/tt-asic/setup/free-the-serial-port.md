@@ -2,14 +2,14 @@
 type: how-to
 owner: documentation maintainers
 reader: someone who needs a program to use a Tiny Tapeout board's serial port on its Raspberry Pi
-review: 2026-11-10
+review: 2027-06-20
 ---
 
 # How to free a Tiny Tapeout board's serial port from fpgas-tt
 
 **You want to run a program on the serial port of a Tiny Tapeout chip demo board, and the `fpgas-tt` daemon holds that port.**
 
-The daemon opens the port without a lock, so your program can share its bytes with the daemon: stop the daemon first. While it is stopped, the board stays on the public site's list, but its page says "Pi offline" and its controls do not work.
+The daemon opens the port without a lock, so your program can share its bytes with the daemon: stop the daemon first. While it is stopped, the board stays on the public site's list, but its page says "Pi offline" and its controls do not work. So before step 1, check that the board's `status.json` says `"clients": 0`: nobody is using the board through the daemon.
 This page does not cover installing the daemon: [The Tiny Tapeout stack](../../../setup/tinytapeout.md).
 
 ## What you need
@@ -26,14 +26,14 @@ This page does not cover installing the daemon: [The Tiny Tapeout stack](../../.
 
 ## Check
 
-The daemon runs again: `systemctl is-active fpgas-tt` prints `active`, and `sudo fuser -v /dev/ttboard` shows its python3 process.
+The daemon runs again: `systemctl is-active fpgas-tt` prints `active`, and `sudo fuser -v /dev/ttboard` shows its python3 process, with a new PID.
 
 ```console
 $ systemctl is-active fpgas-tt
 active
 ```
 
-The board's `https://tinytapeout.fpgas.online/board/<slug>/status.json` says `"reachable": true` beside the daemon's own fields. While the daemon is stopped it says `{"reachable": false, "error": "the connection failed"}`.
+The board's `https://tinytapeout.fpgas.online/board/<slug>/status.json` says `"reachable": true` beside the daemon's own fields. While the daemon is stopped it says `{"reachable": false, "error": "the connection failed"}`. On a chip board the daemon's fields include `"kind": "other"` and a `safe_start` state. This was walked on a Tiny Tapeout 7 chip demo board at welland on 24 December 2026 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028682390)). Step 2's program there was `stty -F /dev/ttboard -a`, which only reads the port's settings.
 
 ## If it fails
 
