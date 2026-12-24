@@ -89,7 +89,7 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
    $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
    ```
 
-7. Wait one second, then rescan the bus and list the card again. A rescan at once can miss the card: after a reset it came back within 0.52 s in four timed runs ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8027719127)).
+7. Wait one second, then rescan the bus and list the card again. After a load on 24 December 2026, a rescan 0.1 s later found the card ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8027719127)). After an `openFPGALoader --reset`, one at once missed it, so the wait is a precaution.
 
    ```console
    $ sleep 1
@@ -100,11 +100,11 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
 ## Check
 
 The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
-STAT register printed under it says why. `done 1` and a line with `10ee:7021` in step 7 are the proof.
+STAT register printed under it says why. `done 1` and a line with `10ee:7021` in step 7 are the proof. A design without PCIe shows no
+line there, and the card stays off the bus until a Reset loads its flash image again.
 
 The page's camera is no proof of the load. The ready design is the one that a
-converted card already runs from its flash, so the lit LEDs should look as they did before. In the walk the frames before and after looked the same, but too blurred to count the LEDs. A design without PCIe shows no
-line there, and the card stays off the bus until a Reset loads its flash image again.
+converted card already runs from its flash, so the lit LEDs should look as they did before. In the walk the frames before and after looked the same, but too blurred to count the LEDs.
 
 ## If it fails
 
