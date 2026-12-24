@@ -26,8 +26,8 @@ the design is reachable two ways, with the same registers behind both:
   Blade](../setup/compute-blade/wiring.md).
 - The BIOS console is on the crossover UART, so it can be read through either bridge.
 
-A host reads BAR0 with aligned 32-bit reads, after it turns memory decoding on in the endpoint's `COMMAND` register. With no driver bound it is off: `COMMAND` read `0000` on a CLE-215+ in a Pi 5 on 24 December 2026. Aligned reads at `0x800`, `0x804` and `0x4` then gave the identifier's first two characters and the scratch register's `0x12345678`. An unaligned 32-bit read ended in a bus error in the reading program, before it reached the card ([the walk's record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028426863)). The steps are in
-[How to install the fpgas.online images on an Acorn](../setup/install-images.md).
+A host reads BAR0 with aligned 32-bit reads, after it turns memory decoding on in the endpoint's `COMMAND` register. With no driver bound it is off: `COMMAND` read `0000` on a CLE-215+ in a Pi 5 on 24 December 2026. With decoding turned on, aligned reads at `0x800`, `0x804` and `0x4` gave the identifier's first two characters and the scratch register's `0x12345678`. An unaligned 32-bit read ended in a bus error in the reading program, before it reached the card ([the walk's record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028426863)). The flash tool that
+[How to install the fpgas.online images on an Acorn](../setup/install-images.md) uses, `fpgas-acorn-flash`, turns decoding on the same way (test-designs `spi_flash.py:344-369`).
 
 Never read BAR0 with a 1-byte or 2-byte read. The design answers every read with one whole 32-bit word, so a narrower read gets a reply that does not match it ([test-designs issue 454](https://github.com/fpgas-online/fpgas.online-test-designs/issues/454)). What a Pi 5 does with that reply is not known: the read may hang, or the host may go down. So it was not tried on hardware.
 
@@ -43,7 +43,6 @@ From the check's document ([fpgas-verify: what an Acorn check tests](../../../ve
 
 On a Raspberry Pi 5, a `p2-uart` test needs the header's serial port on (`/dev/ttyAMA0`) and the kernel console off it:
 [the Pi's settings](../setup/rpi-5/pi-settings.md#the-serial-port).
-
 The check runs these tests alone as `sudo fpgas-acorn-verify --test pcie-bar0 --test p2-uart --test scratch`. It runs on either carrier: [on a Raspberry Pi 5](rpi-5.md), [on a Compute Blade](compute-blade.md). On a Compute Blade the P2 tests need a boot with the header's serial port on ([why](jtag-and-the-pcie-endpoint.md#why-a-blade-needs-its-serial-port-off-for-jtag)). On 24 December 2026 all three passed on a CLE-215+ in a Pi 5, in the walk above.
 
 More: the design's source is [`designs/acorn-pcie`](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/acorn-pcie) in fpgas.online-test-designs, and its programming notes are [`docs/hardware/acorn-pcie-programming.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/hardware/acorn-pcie-programming.md).
