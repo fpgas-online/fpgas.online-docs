@@ -31,7 +31,7 @@ After step 3, `sudo fuser -v /dev/ttboard` shows the daemon's process again: use
 
 The board's `status.json`, whose address is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), says `"reachable": true` again, beside the daemon's own fields. While the daemon was stopped it said `{"reachable": false, "error": "the connection failed"}`. For a minute or more after the start, its `idle_display` state is `waiting`; it then goes back to `loaded`.
 
-This was walked on a Tiny Tapeout FPGA demo board at welland on 24 December 2026.
+This was walked on a Tiny Tapeout FPGA demo board at welland on 24 December 2026 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8027710505)).
 
 ## If it fails
 
