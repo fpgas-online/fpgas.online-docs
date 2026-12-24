@@ -9,7 +9,7 @@ review: 2027-06-20
 
 **You want to run a tool on the serial port of a Tiny Tapeout FPGA demo board, and the `fpgas-tt` daemon holds that port.**
 
-The board stays on the public site's list while the daemon is stopped, because the list does not ask the daemon. Its controls then do not work, and its pill says "board service not answering" (fpgas.online-site PR 330's code; not yet seen on a board). So stop it only while nobody is using the board, and keep the stop short. Before step 1, check that the board's `status.json` says `"clients": 0`. It is above 0 while anything uses the board through the daemon, such as a `/serial` connection or the daemon's own load.
+The board stays on the public site's list while the daemon is stopped, because the list does not ask the daemon. Its controls stop working, and its pill says "board service not answering" (fpgas.online-site PR 330's code; no walk had seen it by 25 December 2026). So stop it only while nobody is using the board, and keep the stop short. Before step 1, check that the board's `status.json` says `"clients": 0`. It is above 0 while anything uses the board through the daemon, such as a `/serial` connection or the daemon's own load.
 
 Why the daemon owns the port is on [Serial port ownership on a Tiny Tapeout FPGA demo board](../overview/serial-port.md). A tool can also drive the board through the daemon's `/serial` socket, which needs no stop.
 
