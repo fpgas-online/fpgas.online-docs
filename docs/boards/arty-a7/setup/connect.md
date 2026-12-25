@@ -23,7 +23,7 @@ Without those parts, do steps 1 and 5 to 7, and install the packages without run
 :class: only-dark
 ```
 
-Both boards are drawn from above and to one scale. The length of the ribbons is not to scale, and the lower part of the Arty is left out.
+Both boards are drawn from above and to one scale. The length of the ribbons is not to scale, and the lower part of the Arty is left out. The figure places pin 1 of each Arty socket by the PMOD numbering; it has not been confirmed on a board. Confirm pin 1 against the printing on your own board, as the section on the three ribbons below says, before you connect anything.
 
 ## What you need
 
