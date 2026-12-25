@@ -31,7 +31,7 @@ To build for a CLE-101 or a LiteFury, use a test design that picks the chip from
 **Corrected on 25 December 2026.** From 3 September 2026 this page said to "change only the device string". That
 builds a CLE-101's DDR3 controller for the 1 GiB chip. The sources are litex-boards at `dc89d11`, which test-designs
 pins: `litex_boards/targets/sqrl_acorn.py` lines 44, 99 and 107, and `litex_boards/platforms/sqrl_acorn.py` lines
-11-12 and 167-169. In fpgas.online-test-designs they are `ddr_soc_acorn.py` lines 45-49 and 138-143, and
+11-12 and 167-169. In fpgas.online-test-designs at 59fc812 they are `ddr_soc_acorn.py` lines 45-49 and 138-143, and
 `acorn_pcie_soc.py` lines 118-120.
 :::
 
