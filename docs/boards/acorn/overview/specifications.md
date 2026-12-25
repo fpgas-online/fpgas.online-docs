@@ -53,9 +53,9 @@ Parameter names a property, Value is what the card or the host shows for it, and
 | Reset | LVCMOS33 (FPGA pin J1, internal pull-up) | SoC line 106 |
 | Vendor:Device, CLE-215+ factory (mining) firmware | `1e24:021f` (Squirrels Research Labs "Acorn CLE-215+") | seen at welland, SoC lines 93-99; the name from `pci.ids` |
 | Vendor:Device, CLE-101 factory firmware | `1e24:0101` | seen on a CLE-101, SoC lines 93-99; `pci.ids` names it "Acorn CLE-101" |
-| Vendor:Device, vendor (RHS Research) XDMA sample image | `10ee:7011` (Xilinx) | RHS Research's LiteFury sample `Top.bd`, lines 1812-1837 |
+| Vendor:Device, vendor (RHS Research) XDMA sample image | `10ee:7011` (Xilinx) | RHS Research's [LiteFury sample `Top.bd`](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury/blob/6d1b8512f74c2faecec00a25a1cbf362eee2bf72/Sample-Projects/Project-0/FPGA/LiteFury/project/project.srcs/sources_1/bd/Top/Top.bd#L1812-L1837) at 6d1b851, lines 1812-1837 |
 | Vendor:Device, the fpgas.online SoC (built with Vivado and Xilinx's PCIe IP) | `10ee:7021` | SoC line 93; `lspci` on a welland Pi 5 |
-| Vendor:Device, test-designs' `pcie-enumeration` Acorn builds (the open-source `pcie_7x` core) | `10ee:7011` | test-designs `docs/toolchains/vivado.md`, line 194; CI builds them in the `yosys-nextpnr` flow only, and the Acorn packages do not install them (`packaging/debs/build_debs.py`, lines 11-12); not read on a card |
+| Vendor:Device, test-designs' `pcie-enumeration` Acorn builds (the open-source `pcie_7x` core) | `10ee:7011` | test-designs `docs/toolchains/vivado.md` at 59fc812, line 194; CI builds them in the `yosys-nextpnr` flow only, and the Acorn packages do not install them (`packaging/debs/build_debs.py` at 59fc812, lines 11-12); not read on a card |
 | PCIe bus address on a Raspberry Pi 5 | `0001:01:00.0` | `lspci` on a welland Pi 5 |
 | PCIe bus address of the RP1 south bridge on a Raspberry Pi 5 | `0002:01:00.0` | `lspci` on a welland Pi 5; the Pi 5 device tree puts RP1 on `pcie2`, domain 2 |
 
