@@ -55,7 +55,7 @@ When the load finishes, the design drives J2, which is on GPIO14. openFPGALoader
 2. On the blade, type the load and the restore as one command line, so that the pins are put back even if the load fails. GPIO14 is then an input with no pull.
 
    ```console
-   $ openFPGALoader --cable libgpiod --pins 2:3:4:14 $PINID; pinctrl set 14 ip pn; pinctrl set 2,4 no pu
+   $ openFPGALoader --cable libgpiod --pins 2:3:4:14 $PINID; sudo pinctrl set 14 ip pn; sudo pinctrl set 2,4 no pu
    ```
 
 3. On the blade, run the host scanner with GPIO14 kept an input throughout, and read the name each pin sends. Do not set GPIO14 to `a0` or `a4` while pin ID runs.
