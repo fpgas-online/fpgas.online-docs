@@ -56,7 +56,7 @@ On a [Compute Blade with a CM4 or CM5](../setup/compute-blade/wiring.md) only GP
 - The UART header's TX pin is the same GPIO14 as TMS. The J2 wire has a 470 Ω resistor in it, so that JTAG wins by design; its measurement is [test-designs issue #221](https://github.com/fpgas-online/fpgas.online-test-designs/issues/221).
 - The `gpiochip0` link of the Pi 5 is not made, and the PCIe bus address differs per blade.
 
-The blade's pins are read off Uptime Lab's board photo and GPIO table. The test-designs repository states that no blade has been wired this way yet.
+The blade's pins are read off Uptime Lab's board photo and GPIO table. The test-designs repository states that no blade has been wired this way by us yet.
 
 On both carriers the serial pair lands on the same GPIOs: K2 (FPGA TX) on GPIO15 and J2 (FPGA RX) on GPIO14. One set of
 FPGA pin constraints and one set of host scripts therefore serves every host.
