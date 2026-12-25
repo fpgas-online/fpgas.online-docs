@@ -78,8 +78,9 @@ welland's root sets `kernel.sysrq = 0` as well as keeping the console off that U
 - **A Tiny Tapeout board's own USB serial** is `/dev/ttboard`: a udev rule in `fpgas-online-tt`
   (`debian/60-fpgas-tt.rules`) gives the demo board's RP2040/RP2350 CDC port that
   symlink, matching `2e8a:0005` and `2e8a:000f`, `GROUP="dialout"`, mode 0660. The `fpgas-tt` daemon holds the
-  port open permanently and fans it out over WebSocket, so `mpremote` and the programming scripts cannot open
-  it while the daemon runs ([The Tiny Tapeout stack](../tinytapeout.md);
+  port open permanently and fans it out over WebSocket. It opens the port without a lock, so `mpremote` or
+  another script can open it too, and the two then share the bytes; stop the daemon first and start it again
+  afterwards, or go through the daemon's `/serial` socket ([The Tiny Tapeout stack](../tinytapeout.md);
   the consequences are under [Serial port
   ownership](../../boards/tt-fpga/overview/serial-port.md)).
 - **The USB-C console** on a Pi 4 or Pi 5, and **the kernel log over the network** (`netconsole` to the
