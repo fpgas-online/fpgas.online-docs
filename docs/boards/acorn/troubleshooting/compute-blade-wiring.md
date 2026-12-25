@@ -17,5 +17,11 @@ Each row gives what you see, the likely cause, and the fix. The dead-UART fix ap
 |---------|--------------|-----|
 | GPIO pins don't respond | Cable wired incorrectly | Buzz each wire from its Pico-EZmate position (pin 1 = GND, nearest the M.2 edge) to its pin in [the wiring tables](../setup/compute-blade/wiring.md) |
 | Blade reboots when a serial design loads | Kernel console on the FPGA UART; SysRq | `console=tty1` and `kernel.sysrq=0`: [How to set up a Compute Blade for an Acorn](../setup/compute-blade/set-up-blade.md) |
-| UART dead after JTAG on a CM4 | openFPGALoader left GPIO14 a plain output | `pinctrl set 14,15 a0`, then open `/dev/ttyAMA0` |
-| UART dead after JTAG on a CM5 | openFPGALoader left GPIO14 a plain output | `pinctrl set 14,15 a4`, then open `/dev/ttyAMA0` |
+| UART dead after JTAG | openFPGALoader left GPIO14 a plain output | Give GPIO14 and GPIO15 back to the UART with the line below for your module, then open `/dev/ttyAMA0` |
+
+The dead-UART fix differs per module:
+
+```console
+$ sudo pinctrl set 14,15 a0   # on a CM4
+$ sudo pinctrl set 14,15 a4   # on a CM5
+```

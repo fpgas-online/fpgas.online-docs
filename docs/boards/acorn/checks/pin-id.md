@@ -106,11 +106,13 @@ This procedure was run on a CLE-215+ on a Raspberry Pi 5 at welland, 21 December
 
 7. On the Pi, put the card back first and the serial pins last.
 
-   Make the JTAG pins inputs with a pull-down, because `openFPGALoader` leaves them driven. Rescan the PCIe bus and
-   check that the card is there.
+   Make the JTAG pins inputs with a pull-down, because `openFPGALoader` leaves them driven. Wait one second after
+   step 6 before the rescan. In our timing a rescan straight after `--reset` found nothing, and one about half a
+   second later found the card. Then rescan the PCIe bus and check that the card is there.
 
    ```console
    $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
+   $ sleep 1
    $ echo 1 | sudo tee /sys/bus/pci/rescan
    $ lspci -nn -s 0001:01:00.0
    ```

@@ -97,7 +97,7 @@ Two items below send you to the pin-ID design. Read its hazard first:
 ```
 
 - **Step 5 and step 6 both print nothing:** K2 or GPIO15 is not connected, serial-getty holds the port, or the baud is wrong. Check step 1 again, and that step 5 set 115200. Then run pin ID and check that GPIO15 reads `K2`.
-- **Step 6 prints no more bytes than step 5:** nothing reached J2. J2 or GPIO14 is not connected, or K2 and J2 are not crossed over. Run pin ID and check that GPIO14 reads `J2`, then give GPIO14 back with `pinctrl set 14 a4` and run again from step 4.
+- **Step 6 prints no more bytes than step 5:** nothing reached J2. J2 or GPIO14 is not connected, or K2 and J2 are not crossed over. Run pin ID and check that GPIO14 reads `J2`, then give GPIO14 back with `sudo pinctrl set 14 a4` and run again from step 4.
 - **After any failure:** step 7 puts the card and the Pi back.
 - **The Pi reboots when the design loads:** the kernel console is on the FPGA's serial port; fix it as in [How to set up a Raspberry Pi 5 for an Acorn](../setup/rpi-5/set-up-pi.md).
 

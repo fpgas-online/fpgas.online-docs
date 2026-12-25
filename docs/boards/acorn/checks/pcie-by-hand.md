@@ -91,6 +91,8 @@ $ openFPGALoader --cable libgpiod --pins 10:9:11:8 --reset
 $ for p in 8 9 10 11; do sudo pinctrl set $p ip pd; done
 ```
 
+Wait one second after the reset before the re-probe or the `bind`. In our timing a rescan straight after `--reset` found nothing, and one about half a second later found the card.
+
 Re-probe the slot. `1000110000.pcie` is the root complex behind the M.2 HAT on every Pi 5.
 
 ```console
