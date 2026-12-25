@@ -75,7 +75,7 @@ GPIO14 -> "J2"
 
 ## If it fails
 
-- **The blade crashes when a GPIO is set to output:** pin ID drives all four P2 balls, so a blade output fights an FPGA output. Keep GPIO14 an input (`pinctrl set 14 ip pn`) while pin ID runs.
+- **The blade crashes when a GPIO is set to output:** pin ID drives all four P2 balls, so a blade output fights an FPGA output. Keep GPIO14 an input (`sudo pinctrl set 14 ip pn`) while pin ID runs.
 - **JTAG is lost after the load:** the J2 wire has no 470 Ω resistor, and the design drives J2 against TMS on GPIO14. Ask the site operator, then power-cycle the blade, and fit the resistor.
 - **`gpiod_line_request_set_values_subset: Assertion 'request' failed`:** the serial driver holds GPIO14. Ask the site operator, then boot with the header's serial port off.
 

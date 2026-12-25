@@ -54,7 +54,7 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
 3. On the blade, load the design into SRAM and put the pins back; the load's last line ends with `done 1`.
 
    :::{warning}
-   The one run of steps 2 to 6 on a Compute Blade, on 7 October 2026 under kernel 6.18, did not bring the endpoint back.
+   The one run of steps 2 to 6 under kernel 6.18, on a Compute Blade on 7 October 2026, did not bring the endpoint back.
    After a reboot, the blade restarted every few minutes for about two hours, and the cause is not known: [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213).
    :::
 
