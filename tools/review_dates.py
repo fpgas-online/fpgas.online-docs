@@ -132,7 +132,7 @@ def wrapper_faults(pages: list[Path], today: datetime.date) -> list[tuple[str, s
 def report(found: list[tuple[datetime.date, str]], total: int, copies: int = 0,
            wrappers: list[tuple[str, str, str, str, str]] | None = None) -> tuple[str, str]:
     """The one-line warning and the Markdown summary. The pages written here, the copies past their own date and the
-    wrappers with an include that is not reviewed are each told apart: never added into one figure."""
+    wrappers that are not fully reviewed are each told apart: never added into one figure."""
     wrappers = wrappers or []
     if not found and not wrappers and not copies:
         return "", ""
