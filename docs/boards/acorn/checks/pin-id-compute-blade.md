@@ -55,7 +55,7 @@ When the load finishes, the design drives J2, which is on GPIO14. openFPGALoader
 2. On the blade, type the load and the restore as one command line, so that the pins are put back even if the load fails. GPIO14 is then an input with no pull.
 
    ```console
-   $ openFPGALoader --cable libgpiod --pins 2:3:4:14 $PINID; pinctrl set 14 ip pn; pinctrl set 2,4 no pu
+   $ openFPGALoader --cable libgpiod --pins 2:3:4:14 $PINID; sudo pinctrl set 14 ip pn; sudo pinctrl set 2,4 no pu
    ```
 
 3. On the blade, run the host scanner with GPIO14 kept an input throughout, and read the name each pin sends. Do not set GPIO14 to `a0` or `a4` while pin ID runs.
@@ -75,7 +75,7 @@ GPIO14 -> "J2"
 
 ## If it fails
 
-- **The blade crashes when a GPIO is set to output:** pin ID drives all four P2 balls, so a blade output fights an FPGA output. Keep GPIO14 an input (`pinctrl set 14 ip pn`) while pin ID runs.
+- **The blade crashes when a GPIO is set to output:** pin ID drives all four P2 balls, so a blade output fights an FPGA output. Keep GPIO14 an input (`sudo pinctrl set 14 ip pn`) while pin ID runs.
 - **JTAG is lost after the load:** the J2 wire has no 470 Ω resistor, and the design drives J2 against TMS on GPIO14. Ask the site operator, then power-cycle the blade, and fit the resistor.
 - **`gpiod_line_request_set_values_subset: Assertion 'request' failed`:** the serial driver holds GPIO14. Ask the site operator, then boot with the header's serial port off.
 

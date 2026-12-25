@@ -58,14 +58,19 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
 
    ```console
    $ openFPGALoader --cable libgpiod --pins 2:3:4:14 --detect
-   $ pinctrl set 2,4 no pu
+   $ sudo pinctrl set 2,4 no pu
    ```
 
 5. On the blade, load the design into SRAM and put the pins back again; the load's last line ends with `done 1`.
 
+   :::{warning}
+   After the one load of the design under kernel 6.18, on a Compute Blade on 7 October 2026, the endpoint did not come back.
+   After a reboot, the blade restarted every few minutes for about two hours, and the cause is not known: [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213).
+   :::
+
    ```console
    $ openFPGALoader --cable libgpiod --pins 2:3:4:14 $SOC
-   $ pinctrl set 2,4 no pu
+   $ sudo pinctrl set 2,4 no pu
    ```
 
 6. If this boot has the serial port on, give GPIO14 and GPIO15 back to the serial port with the line for your module. Do this only when the loaded design treats J2 as an input: the fpgas.online design does, pin ID does not. The UART function differs per module, and `pinctrl funcs 14,15` lists them.
@@ -73,13 +78,13 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
    On a CM4 (BCM2711), GPIO14 is TXD0 and GPIO15 is RXD0 at `a0`:
 
    ```console
-   $ pinctrl set 14,15 a0
+   $ sudo pinctrl set 14,15 a0
    ```
 
    On a CM5 (RP1), they are TXD0 and RXD0 at `a4`:
 
    ```console
-   $ pinctrl set 14,15 a4
+   $ sudo pinctrl set 14,15 a4
    ```
 
 ## Check
