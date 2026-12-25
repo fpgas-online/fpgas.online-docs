@@ -591,11 +591,12 @@ class Wrappers(unittest.TestCase):
             self.assertLessEqual(len(w.title), 65, w.title)
             self.assertEqual(w.title.startswith("How to "), w.kind == "how-to", w.title)
 
-    def test_a_wrapper_with_a_type_opens_with_its_front_matter(self):
+    def test_a_wrapper_with_a_type_opens_with_its_front_matter_and_no_review_date(self):
         w = s.Wrapper("docs/w/a.md", "How to a", s.Interim("**Lead.**"), kind="how-to", reader="someone doing a")
         text = s.wrapper_text(s.REPOS["infra"], w, "**Lead.**")
         self.assertTrue(text.startswith("---\ntype: how-to\nowner: infra maintainers\nreader: someone doing a\n"
-                                        f"review: {s.WRAPPER_REVIEW}\n---\n\n% This page is generated"), text)
+                                        "---\n\n% This page is generated"), text)
+        self.assertNotIn("review:", text)
         self.assertRegex(text[:600], s.OUR_COMMENT)
 
     def test_interim_leads_are_listed_on_every_run(self):

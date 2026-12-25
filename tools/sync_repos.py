@@ -96,7 +96,6 @@ SOURCE = "SOURCE"
 SUMS = DOCS / "docs" / "copied-files.sha256"
 # Where this site is published: a link to it from a pulled page is turned into a link inside the site.
 PUBLISHED = "https://docs.fpgas.online/en/latest/"
-WRAPPER_REVIEW = "2026-11-10"  # the review date in a wrapper page's front matter
 # tools/moved_pages.json: {old page or "old page#fragment": new page, with its "#fragment" if it has one}, as
 # document names. A repository that still writes a link by a page's old published address gets the page that
 # took its place. The site itself serves no redirect from an old address: an entry goes once no repository
@@ -1340,7 +1339,7 @@ def wrapper_text(repo, w, lead):
     front = ""
     if w.kind:
         front = (f"---\ntype: {w.kind}\nowner: {repo.name} maintainers\nreader: {w.reader}\n"
-                 f"review: {WRAPPER_REVIEW}\n---\n\n")
+                 "---\n\n")
     if lead:
         blocks.append(lead.strip("\n"))
     for inc in w.includes:
