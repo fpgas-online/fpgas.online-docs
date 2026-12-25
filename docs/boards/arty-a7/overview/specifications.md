@@ -233,9 +233,9 @@ Digilent has fitted three 128 Mbit parts over the board's life, and they differ 
 | Spansion/Infineon | `S25FL128SAG[M\|N]FI00` | after C and up to E with no sticker, or E or later with a sticker | `FL128SAIF00` |
 | Spansion/Infineon | `S25FL127SABMFx00` | E or later with a sticker | `FL127SxF00` |
 
-The S25FL128S answers JEDEC ID `0x012018`, and the S25FL127S is said to answer the same (not sourced). If so, a JEDEC read tells the Micron part from the Spansion parts and no more. The two Spansion parts are told apart by the package marking or the sticker, read by eye. How to read the ID from the board is in the [test-designs Arty A7 page](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/hardware/arty-a7.md#which-flash-part-a-board-has).
+The S25FL128S answers JEDEC ID `0x012018`, and the S25FL127S is said to answer the same (not sourced; the fpgas.online openFPGALoader assumes it, below). If so, a JEDEC read tells the Micron part from the Spansion parts and no more. The two Spansion parts are told apart by the package marking or the sticker, read by eye. How to read the ID from the board is in the [test-designs Arty A7 page](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/docs/hardware/arty-a7.md#which-flash-part-a-board-has).
 
-openFPGALoader's flash list gives `0x012018` for the S25FL128S and `0x20ba18` for the N25Q128. LiteSPI's module list gives the same two IDs. Neither list has the S25FL127S.
+Upstream openFPGALoader's flash list gives `0x012018` for the S25FL128S and `0x20ba18` for the N25Q128. LiteSPI's module list gives the same two IDs and has no S25FL127S. The fpgas.online build of openFPGALoader names `0x012018` "S25FL128S/S25FL127S", as two parts that share the ID.
 
 ### Secondary SPI
 
