@@ -54,7 +54,7 @@ The drawing is adapted from two board layouts of Tiny Tapeout: the [demo board v
 The demo board consists of two PCBs.
 
 1. **The Tiny Tapeout demo PCB** carries the RP2350B microcontroller, the USB-C connector, the 7-segment display, the DIP switches and the PMOD headers. It is designed to interface with Tiny Tapeout ASICs and also accepts the FPGA breakout board.
-2. **The FPGA breakout board** carries the iCE40UP5K FPGA. It has no SPI flash, and the place for a clock oscillator on it is empty. In the breakout's layout that place is X1, 24 MHz, marked not fitted. It plugs into the chip socket of the demo PCB and presents the same interface as a Tiny Tapeout ASIC.
+2. **The FPGA breakout board** carries the iCE40UP5K FPGA. It has no SPI flash, and the place for a clock oscillator on it is empty. In the breakout's layout that place is X1, 24 MHz, marked not fitted. It sits on the demo PCB's Hirose DF12 board-to-board connectors, where an ASIC breakout goes. It presents the same interface as a Tiny Tapeout ASIC.
 
 The 7-segment display hangs off the `uo_out` nets through the bridged solder jumpers JP1 to JP8, so it shows whatever the design puts on `uo_out`.
 

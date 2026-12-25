@@ -40,9 +40,10 @@ Signal Group names the signals, Width their count, Direction the direction seen 
 | `ui_in[7:0]` | 8 bits | Input | User inputs (directly from DIP switches or RP2350) |
 | `uo_out[7:0]` | 8 bits | Output | User outputs (directly to 7-segment display or RP2350) |
 | `uio[7:0]` | 8 bits | Bidirectional | User bidirectional I/O |
-| `ena` | 1 bit | Input | Enable signal |
 | `clk` | 1 bit | Input | Clock |
 | `rst_n` | 1 bit | Input | Active-low reset |
+
+A Tiny Tapeout design also has an `ena` port, but the FPGA board has no pin for it: the breakout's `fabricfox.pcf` maps none.
 
 ## Serial interface
 

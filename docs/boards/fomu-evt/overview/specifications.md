@@ -46,8 +46,8 @@ Signal is the USB line, iCE40 Pin its pin, I/O Standard its standard and Descrip
 | --------- | --------- | ------------ | --------------------------------------- |
 | D+        | 34        | LVCMOS33     | USB data positive                       |
 | D-        | 37        | LVCMOS33     | USB data negative                       |
-| Pull-up   | 35        | LVCMOS33     | 1.5K resistor to D+: pulls it up for Full Speed |
-| Pull-down | 36        | LVCMOS33     | 1.5K resistor to D-. The row has LiteX's name; the board's net is `PU_CTRL_USBN` |
+| Pull-up on D+ | 35  | LVCMOS33     | 1.5K resistor to D+: pulls it up for Full Speed |
+| Pull-up on D- | 36  | LVCMOS33     | 1.5K resistor to D-: pulls it up for Low Speed. LiteX names this signal `pulldown`; the board's net is `PU_CTRL_USBN`. Corrected on 26 December 2026: from 3 September 2026 this row called it a pull-down; it is a pull-up on D- |
 
 ## Serial (UART)
 
