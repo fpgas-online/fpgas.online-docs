@@ -44,7 +44,7 @@ RESULT: PASS — UART test completed successfully
 |---|---|---|
 | The design's output is missing or corrupt | A login console still holds the port | Run `sudo systemctl stop 'serial-getty@*'` on the Pi, then the test again |
 | The output is still corrupt on the maker's stock NeTV2 image | A `netv2-status.js` monitor under pm2 also holds the port | `pm2 stop all`, then `pkill -f netv2-status` |
-| On a Raspberry Pi 5 the port is silent | GPIO14 and GPIO15 are plain GPIO, not the UART | Run `pinctrl set 14 a4; pinctrl set 15 a4` on the Pi, which restores ALT4 (TXD0/RXD0), then the test again |
+| On a Raspberry Pi 5 the port is silent | GPIO14 and GPIO15 are plain GPIO, not the UART | Run `sudo pinctrl set 14 a4` and `sudo pinctrl set 15 a4` on the Pi, which restores ALT4 (TXD0/RXD0), then the test again |
 | The test reads nothing on `/dev/ttyAMA0` on a Raspberry Pi 3 with Bluetooth enabled | The GPIO UART there is the mini UART at `/dev/ttyS0` | Do step 1 of [How to set up a Raspberry Pi's serial port for a NeTV2](pi-settings.md), or change the test's `--port` to `/dev/ttyS0` |
 
 ## Next
