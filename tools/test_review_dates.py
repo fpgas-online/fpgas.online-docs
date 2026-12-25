@@ -164,7 +164,7 @@ class Report(unittest.TestCase):
         line, summary = rd.report([(D(2026, 11, 10), "c.md")], 9, 0, self.ROWS)
         self.assertTrue(line.startswith("1 of 9 pages written here are past their review date; "), line)
         self.assertTrue(line.endswith(" 2 wrapper pages have an include with no review date."), line)
-        self.assertIn("## Wrapper pages with an include that is not reviewed\n\n2 wrapper pages have an include "
+        self.assertIn("## Wrapper pages that are not fully reviewed\n\n2 wrapper pages have an include "
                       "with no review date.", summary)
         self.assertIn("- `w.md`: `generated/g.md` (fpgas.online-test-designs, generated from data): no review date",
                       summary)

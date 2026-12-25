@@ -181,7 +181,7 @@ def report(found: list[tuple[datetime.date, str]], total: int, copies: int = 0,
         lines += [f"### {date.isoformat()}, {len(names)} page{'' if len(names) == 1 else 's'}", ""]
         lines += [f"- `{name}`" for name in names] + [""]
     if named:
-        lines += ["## Wrapper pages with an include that is not reviewed", "", wline.strip(), ""]
+        lines += ["## Wrapper pages that are not fully reviewed", "", wline.strip(), ""]
         for w, inc, repo, kind, why in wrappers:
             told = ", ".join(x for x in (repo, KINDS[kind] if KINDS[kind] != why else "") if x)
             lines.append(f"- `{w}`: `{inc}`{f' ({told})' if told else ''}: {why}")
