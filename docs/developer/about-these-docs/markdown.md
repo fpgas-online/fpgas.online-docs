@@ -43,7 +43,7 @@ Without that, each row is several lines tall. Leave it off a table whose cells h
 ````
 
 A command longer than 20 characters goes in a code block below the table, not in a table cell. The cell says what it does,
-and the block is labelled with its row's name when several rows have one. Code in a table cell does not wrap, because
+and the block is labelled with its row's name when several rows have one. A command in a table cell does not wrap, because
 a wrapped command could read as two. So a long one makes the table scroll sideways, or scroll in a narrow box of its own.
 
 ## Drawings: one for each theme
