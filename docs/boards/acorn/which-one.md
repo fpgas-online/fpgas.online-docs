@@ -18,8 +18,24 @@ The five variants side by side, in the same orientation and at the same scale, w
 
 ## Compatible boards
 
-All five share one PCB layout and pin assignments. The LiteX platform file `sqrl_acorn.py` works for all of them: change
-only the device string. Board names the card, and the other columns are its FPGA, speed grade, DDR3 size and PCIe link.
+All five share one PCB layout and pin assignments. LiteX's platform file `litex_boards/platforms/sqrl_acorn.py` picks
+the FPGA from its variant: `cle-101`, `cle-215` or `cle-215+`. Its header calls the LiteFury the `cle-101` and the
+NiteFury the `cle-215`. LiteX's target `litex_boards/targets/sqrl_acorn.py` builds any DDR3 controller for an
+MT41K512M16, the 1 GiB chip. A CLE-101 or a LiteFury has the 512 MiB MT41K256M16 instead.
+
+To build for a CLE-101 or a LiteFury, use a test design that picks the chip from the variant. One is
+`designs/ddr-memory/gateware/ddr_soc_acorn.py` in fpgas.online-test-designs, run with `--variant cle-101`. Its
+`DDR3_MODULE` table gives the MT41K256M16 for `cle-101`, as `designs/acorn-pcie/gateware/acorn_pcie_soc.py` does.
+
+:::{note}
+**Corrected on 25 December 2026.** From 3 September 2026 this page said to "change only the device string". That
+builds a CLE-101's DDR3 controller for the 1 GiB chip. The sources are litex-boards at `dc89d11`, which test-designs
+pins: `litex_boards/targets/sqrl_acorn.py` lines 44, 99 and 107, and `litex_boards/platforms/sqrl_acorn.py` lines
+11-12 and 167-169. In fpgas.online-test-designs they are `ddr_soc_acorn.py` lines 45-49 and 138-143, and
+`acorn_pcie_soc.py` lines 118-120.
+:::
+
+Board names the card, and the other columns are its FPGA, speed grade, DDR3 size and PCIe link.
 
 | Board          | FPGA     | Speed Grade | DDR3   | PCIe    |
 | -------------- | -------- | ----------- | ------ | ------- |
