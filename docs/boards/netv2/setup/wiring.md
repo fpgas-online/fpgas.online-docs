@@ -13,7 +13,7 @@ The NeTV2's 20-pin socket goes on pins 1 to 20 of the Pi's 40-pin header, so the
 
 ## JTAG
 
-JTAG signal is the NeTV2's signal, RPi GPIO and RPi header pin are where it lands, and Direction is seen from the Pi. The mapping comes from the NeTV2 MVP scripts' [alphamax-rpi OpenOCD configuration](https://github.com/alphamaxmedia/netv2mvp-scripts/blob/master/alphamax-rpi.cfg). openFPGALoader's `--pins` order is TDI:TDO:TCK:TMS, so these pins are `--pins 27:22:4:17`. That configuration sets `reset_config none`, so OpenOCD does not drive SRST, and test-designs' `boards/netv2.py` does not use GPIO24.
+JTAG signal is the NeTV2's signal, RPi GPIO and RPi header pin are where it lands, and Direction is seen from the Pi. The mapping comes from the NeTV2 MVP scripts' [alphamax-rpi OpenOCD configuration](https://github.com/alphamaxmedia/netv2mvp-scripts/blob/7da9a5246fbe/alphamax-rpi.cfg). openFPGALoader's `--pins` order is TDI:TDO:TCK:TMS, so these pins are `--pins 27:22:4:17`. That configuration sets `reset_config none`, so OpenOCD does not drive SRST, and test-designs' `boards/netv2.py` does not use GPIO24.
 
 | JTAG Signal | RPi GPIO | RPi Header Pin | Direction (from RPi) |
 | ----------- | -------- | -------------- | -------------------- |

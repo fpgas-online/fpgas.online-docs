@@ -54,8 +54,9 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
 3. On the blade, load the design into SRAM and put the pins back; the load's last line ends with `done 1`.
 
    :::{warning}
-   The one run of steps 2 to 6 under kernel 6.18, on a Compute Blade on 7 October 2026, did not bring the endpoint back.
-   After a reboot, the blade restarted every few minutes for about two hours, and the cause is not known: [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213).
+   The one run of steps 2 to 6 on a Compute Blade, on 7 October 2026, did not bring the endpoint back.
+   It ran under kernel 6.18 (read that morning; the run was in a later boot, from the 14:22 reboot, where it was not read again).
+   From 15:52, after the load, the blade restarted every few minutes for about two hours; the cause is not known: [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213#issuecomment-8077748842).
    :::
 
    ```console
@@ -77,7 +78,7 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
    $ echo $RC
    ```
 
-6. On the blade, unbind and bind the root complex to re-probe the slot. Under kernel 6.12 the link came up at 5 GT/s x1, on a CM5 on 20 September 2026 (this repository's `docs/boards/acorn/pcie-programming.md` at e4c5dc4). Under 6.18 it did not ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)).
+6. On the blade, unbind and bind the root complex to re-probe the slot. Under kernel 6.12 the link came up at 5 GT/s x1, on a CM5 on 20 September 2026 (this repository's `docs/boards/acorn/pcie-programming.md` at e4c5dc4). Under kernel 6.18 (read on the morning of 7 October 2026: the warning at step 3), it did not ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)).
 
    ```console
    $ echo $RC | sudo tee /sys/bus/platform/drivers/brcm-pcie/unbind
