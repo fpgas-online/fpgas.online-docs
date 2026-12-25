@@ -178,6 +178,20 @@ class Section(unittest.TestCase):
             s.section(self.TEXT + "\n## Next\n", "Next", "x.md")
         self.assertEqual(s.headings_twice(self.TEXT + "\n## Next\n```\n## Installing\n```\n"), ["## Next"])
 
+    def test_a_copied_section_carries_its_page_s_review_date_as_a_comment(self):
+        page = "---\ntype: how-to\nreview: 2027-03-01\n---\n\n# P\n\n## Install\n\nText.\n"
+        m = s.section_marker(s.TEST_DESIGNS, "docs/p.md", "Install", "main", page)
+        self.assertEqual(m, s.marker(s.TEST_DESIGNS, "docs/p.md", 'This section ("Install")', "main")[:-1]
+                         + "% review: 2027-03-01\n\n")
+
+    def test_a_section_of_a_page_with_no_date_carries_none(self):
+        m = s.section_marker(s.TEST_DESIGNS, "docs/p.md", "Install", "main", "# P\n\n## Install\n")
+        self.assertEqual(m, s.marker(s.TEST_DESIGNS, "docs/p.md", 'This section ("Install")', "main"))
+
+    def test_a_page_whose_review_is_no_date_stops_the_sync(self):
+        with self.assertRaisesRegex(s.Stop, r"docs/p\.md.*12 Jan 2027"):
+            s.section_marker(s.TEST_DESIGNS, "docs/p.md", "Install", "main", "---\nreview: 12 Jan 2027\n---\n\n# P\n")
+
     def test_a_section_that_is_a_page_s_body_keeps_its_anchor_and_raises_its_headings(self):
         part = "## Installing\n\n```bash\n### fenced\n#### deeper fenced\n```\n\n### Sub\n\n#### Deeper\n\nbody\n"
         self.assertEqual(s.as_body(part, "Installing"),

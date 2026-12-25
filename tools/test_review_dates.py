@@ -132,7 +132,18 @@ class Wrappers(unittest.TestCase):
             text = wrapper("a.md").replace("```{include} generated/a.md\n```", f"{fence}{{include}} generated/a.md\n{fence}")
             self.assertEqual(self.judge({"w.md": text, "generated/a.md": SECTION})[0][1], "generated/a.md")
         self.assertEqual(self.judge({"w.md": wrapper()}),
-                         [("w.md", "", "fpgas.online-test-designs", "none", "no include found")])
+                         [("w.md", "(none)", "fpgas.online-test-designs", "none", "no include found")])
+
+    def test_an_include_outside_docs_is_named_with_its_wrapper(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as tmp:
+            root = Path(tmp) / "docs"
+            root.mkdir()
+            (Path(tmp) / "outside.inc").write_text("1. A step.\n", encoding="utf-8")
+            (root / "w.md").write_text(wrapper("x").replace("generated/x", "../outside.inc"), encoding="utf-8")
+            with mock.patch.object(rd, "DOCS", root):
+                found = rd.wrapper_faults(sorted(root.glob("*.md")), D(2026, 12, 20))
+        self.assertEqual(found, [("w.md", "../outside.inc", "fpgas.online-test-designs", "outside",
+                                  "outside docs/")])
 
     def test_pages_written_here_and_copies_are_not_wrappers(self):
         self.assertEqual(self.judge({"a.md": page("2020-01-01"),
@@ -162,7 +173,15 @@ class Report(unittest.TestCase):
                 ("v.md", "generated/h.md", "fpgas.online-test-designs", "generated", "no review date")]
         line, _ = rd.report([], 9, 0, rows)
         self.assertEqual(line, "No page of the 9 written here is past its review date. 2 wrapper pages have an include "
-                               "that is not reviewed: 1 with no review date, 1 past its review date, 1 missing.")
+                               "that is not reviewed: 1 include with no review date, 1 past its review date, 1 missing.")
+
+    def test_the_wrapper_sentence_counts_includes_and_reads_well_for_no_include(self):
+        rows = [("w.md", "(none)", "fpgas.online-test-designs", "none", "no include found"),
+                ("v.md", "generated/a.md", "fpgas.online-test-designs", "missing", "no such file"),
+                ("v.md", "generated/b.md", "fpgas.online-test-designs", "missing", "no such file")]
+        line, _ = rd.report([], 9, 0, rows)
+        self.assertEqual(line, "No page of the 9 written here is past its review date. 2 wrapper pages have an include "
+                               "that is not reviewed: 2 includes missing, 1 wrapper with no include found.")
 
     def test_copies_alone_are_still_reported(self):
         line, summary = rd.report([], 9, 1)
