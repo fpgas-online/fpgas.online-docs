@@ -104,6 +104,10 @@ class Wrappers(unittest.TestCase):
         self.assertEqual(found, [("w.md", "generated/g.md", "fpgas.online-test-designs", "generated", "no review date"),
                                  ("w.md", "generated/s.md", "fpgas.online-test-designs", "section", "no review date")])
 
+    def test_an_include_written_here_is_named_as_ours(self):
+        files = {"w.md": wrapper("x.inc").replace("generated/x.inc", "x.inc"), "x.inc": "1. A step.\n"}
+        self.assertEqual(self.judge(files), [("w.md", "x.inc", "fpgas.online-docs", "here", "no review date")])
+
     def test_a_missing_include_is_listed_too(self):
         self.assertEqual(self.judge({"w.md": wrapper("gone.md")}),
                          [("w.md", "generated/gone.md", "fpgas.online-test-designs", "missing", "no such file")])
