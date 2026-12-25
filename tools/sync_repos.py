@@ -75,6 +75,7 @@ pins one commit for them.
 """
 import argparse
 import collections
+import datetime
 import hashlib
 import json
 import posixpath
@@ -1308,6 +1309,22 @@ def marker(repo, src, what, ref):
             f"% by tools/sync_repos.py. Do not edit it here: change it in {repo.name}.\n\n")
 
 
+def section_marker(repo, src, heading, ref, page):
+    """The marker of a section copied from page, with the page's own review date as a "% review:" line, so that
+    tools/review_dates.py can judge a wrapper that includes it. A page with no date gives none; one that is no
+    date stops the sync."""
+    front, _ = split_front_matter(page, src)
+    m = re.search(r"(?m)^review:[ \t]*(.*?)[ \t]*$", front)
+    line = ""
+    if m:
+        try:
+            datetime.date.fromisoformat(m[1])
+        except ValueError:
+            raise Stop(f"{src}: review {m[1]!r} is no date like 2027-01-31") from None
+        line = f"% review: {m[1]}\n"
+    return marker(repo, src, f'This section ("{heading}")', ref)[:-1] + line + "\n"
+
+
 def split_front_matter(text, src):
     """A page's leading front matter (the "---" lines and what is between them, with one blank line after)
     and the rest. MyST reads front matter only at the very start of a file, so a copied page keeps its own
@@ -1472,7 +1489,7 @@ def take(repo, ref, commit, titles_for, notes):
                 part = as_body(part, heading)
             body = alerts_to_admonitions(rewrite_links(part, src, page, ref, repo=repo.name,
                                                        own_fragments=fragments_in(part), titles=titles, notes=notes))
-            wanted[DOCS / dest] = (marker(repo, src, f'This section ("{heading}")', ref) + body).encode("utf-8")
+            wanted[DOCS / dest] = (section_marker(repo, src, heading, ref, texts[src]) + body).encode("utf-8")
     for w in repo.WRAPPERS:
         for inc in w.includes:
             if inc.docs_owned and not (DOCS / inc.path).is_file():
