@@ -78,7 +78,7 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
    $ echo $RC
    ```
 
-6. On the blade, unbind and bind the root complex to re-probe the slot. Under kernel 6.12 the link came up at 5 GT/s x1, on a CM5 on 20 September 2026 (this repository's `docs/boards/acorn/pcie-programming.md` at e4c5dc4). Under kernel 6.18, as read on the morning of 7 October 2026 (the warning at step 3), it did not ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)).
+6. On the blade, unbind and bind the root complex to re-probe the slot. Under kernel 6.12 the link came up at 5 GT/s x1, on a CM5 on 20 September 2026 (this repository's `docs/boards/acorn/pcie-programming.md` at e4c5dc4). Under kernel 6.18 (read on the morning of 7 October 2026: the warning at step 3), it did not ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)).
 
    ```console
    $ echo $RC | sudo tee /sys/bus/platform/drivers/brcm-pcie/unbind
