@@ -98,7 +98,7 @@ On pins 1 and 2 the check expects, and every scan read, the reverse of Digilent'
 | 9 | GPIO5 | T13 | T13 | T13 |
 | 10 | GPIO6 | U13 | U13 | U13 |
 
-The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, wherever that connector was cabled. The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The check expects V12 and then U12 on these two pins. The Scanned column is from test-designs' `docs/hardware/arty-a7-pin-mapping.md`, and on every other JC pin it agrees with Digilent's order.
+The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). It read the same on every Arty scanned, wherever that connector was cabled. The scans were of one Arty at PS1 (2026-03-17) and the four at Welland (2026-09-29). The check expects V12 and then U12 on these two pins. The Scanned column is from test-designs' `docs/hardware/arty-a7-pin-mapping.md`, and on every other JC pin it agrees with Digilent's order.
 
 ## What the wiring test says when a ribbon is wrong
 

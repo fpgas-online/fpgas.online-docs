@@ -180,7 +180,7 @@ The columns are as for PMODA.
 
 The columns are as for PMODA, with one more. The FPGA Pin column is the documented order. The 2018 manual's Table 4, the XDC and LiteX all put U12 on pin 1. The column "The wiring test expects" gives the ball the `wiring` test expects there, from `identify_pmod_pins.py`. It differs on pins 1 and 2, as every pin-id scan read.
 
-The scans were of one Arty at PS1 (no date given) and the four at Welland (2026-03-17 and 2026-09-29). The cause is not known, and [test-designs issue 247](https://github.com/fpgas-online/fpgas.online-test-designs/issues/247) holds what would settle it. A board is cabled pin 1 to pin 1 whichever source is right. The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
+The scans were of one Arty at PS1 (2026-03-17) and the four at Welland (2026-09-29). The cause is not known, and [test-designs issue 247](https://github.com/fpgas-online/fpgas.online-test-designs/issues/247) holds what would settle it. A board is cabled pin 1 to pin 1 whichever source is right. The scan is on [Arty A7 wiring to a Raspberry Pi](../setup/wiring.md#hat-jc-to-arty-jc).
 
 | PMOD Pin | Signal Index | FPGA Pin | IO Standard | The wiring test expects |
 | --- | --- | --- | --- | --- |
