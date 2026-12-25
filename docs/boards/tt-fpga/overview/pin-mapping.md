@@ -13,7 +13,7 @@ This is the mapping as connected in the fpgas.online test infrastructure. The wi
 
 The check expects `ui_in` on HAT JA, `uio` on HAT JB and `uo_out` on HAT JC. The boards measured with the pin-id design and by the check are cabled that way.
 
-The shipped RP2350 firmware loaded `GPIOMapTT04` instead of `GPIOMapTTDBv3`, returning incorrect GPIO numbers. All pin numbers on this page are the correct TTDBv3 values, not the firmware-reported ones.
+All pin numbers on this page are TTDBv3 values. Every public SDK release with the FPGA loader, v3.0.0 and later, sets `GPIOMap = GPIOMapTTDBv3`. `GPIOMapTT04` exists only in v1.2.0 to v2.0.4, which have no FPGA loader.
 
 The spec-derived map ([PMOD layouts](../../pmod/tinytapeout.md#rp2350-gpio-mapping-demo-board-v3-tt09)) agrees. `ui_in[0:7]` is on GPIO17 to GPIO24, `uio[0:7]` on GPIO25 to GPIO32 and `uo_out[0:7]` on GPIO33 to GPIO40. Each PMOD connector is wired straight through, with bit 0 on pin 1 and bit 7 on pin 10.
 
