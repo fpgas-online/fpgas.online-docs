@@ -23,7 +23,7 @@ This page keeps the protocol, the connection and the tool apart. The commands ar
 
 ## The protocol
 
-The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, TDI and TDO, and a reset line, SRST. A load over JTAG lands in the FPGA's SRAM. With `--write-flash` openFPGALoader writes the on-board SPI flash (test-designs `docs/hardware/netv2.md:146-147`). The FPGA loads from that flash at power-up: sheet 3 of the schematic straps its mode pins to Master SPI (UG470 Table 2-1).
+The NeTV2 is configured over JTAG. Its JTAG interface has the signals TCK, TMS, TDI and TDO, and a reset line, SRST. A load over JTAG lands in the FPGA's SRAM. With `--write-flash` openFPGALoader writes the on-board SPI flash (test-designs `docs/hardware/netv2.md:146-147` at 59fc812). The FPGA loads from that flash at power-up: sheet 3 of the schematic straps its mode pins to Master SPI (UG470 Table 2-1).
 
 ## The connection
 
@@ -39,6 +39,6 @@ On a Raspberry Pi 5 the `libgpiod` cable is slower: the Pi 5's GPIO pins sit on 
 
 On 23 December 2026 `rp1pio` loaded 5 % of an Acorn's 2.3 MB bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)). The load-by-hand pages use `libgpiod`. The `rp1pio` cable is not in upstream openFPGALoader. It comes in the fpgas.online build of openFPGALoader (the `openfpgaloader-fpgasonline` or `openfpgaloader-fpgasonline-git` package, [What runs on a Pi host](../../../setup/pi.md)).
 
-The check on the host uses a second tool on a Raspberry Pi 3 or 4. There it runs OpenOCD with the `bcm2835gpio` adapter, both to find the NeTV2 and to load a bitstream. The device DNA and the flash are still read there, with openFPGALoader and `libgpiod`. These are test-designs `boards/netv2.py:1-18` and `:156-180`. On a Raspberry Pi 5 the check uses openFPGALoader with the `rp1pio` cable, and the NeTV2 tools package installs both tools.
+The check on the host uses a second tool on a Raspberry Pi 3 or 4. There it runs OpenOCD with the `bcm2835gpio` adapter, both to find the NeTV2 and to load a bitstream. The device DNA and the flash are still read there, with openFPGALoader and `libgpiod`. These are test-designs `boards/netv2.py:1-18` and `:156-180`, at 59fc812. On a Raspberry Pi 5 the check uses openFPGALoader with the `rp1pio` cable, and the NeTV2 tools package installs both tools.
 
 The package is built from the fork's integration branches [`fpgas-online/master`](https://github.com/mithro/openFPGALoader/tree/fpgas-online/master) and [`fpgas-online/v1.2.0`](https://github.com/mithro/openFPGALoader/tree/fpgas-online/v1.2.0) of mithro/openFPGALoader, which take the `rp1pio` cable from [`feature/rp1pio-cable`](https://github.com/mithro/openFPGALoader/tree/feature/rp1pio-cable), and the RP1 JTAG shared library [mithro/rp1-jtag](https://github.com/mithro/rp1-jtag).
