@@ -113,7 +113,7 @@ The Parameter column names an electrical property and the Value column gives it.
 The PMOD HAT has no level shifters or buffers. Each PMOD signal reaches its Raspberry Pi GPIO through a 200 Ω resistor in series (schematic). The 3.3V logic level and the current limits of the Raspberry Pi GPIO therefore apply.
 
 :::{warning}
-**Never connect a supply to the HAT's power jack and one to the Raspberry Pi at the same time.** Digilent's Pmod HAT Adapter reference manual (`digilent.com/reference/add-ons/pmod-hat/reference-manual`) says so (not sourced). It asks you to disconnect the first supply fully before you connect the other.
+**Never connect a supply to the HAT's power jack and one to the Raspberry Pi at the same time.** Section 1.2 of Digilent's Pmod HAT Adapter reference manual (Rev. B) says to "never connect both" supplies "at the same time". When you change supplies, it says to "first fully disconnect the original supply". The copy read on 25 Dec 2026 is a distributor's, `store.comet.bg/download-file.php?id=18577`. Digilent's own page, `digilent.com/reference/add-ons/pmod-hat/reference-manual`, refuses automated reads.
 :::
 
 ## Boards that use the HAT
