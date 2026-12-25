@@ -42,8 +42,9 @@ Without that, each row is several lines tall. Leave it off a table whose cells h
 |---|---|---|
 ````
 
-A command goes in a code block below the table, not in a table cell; the cell names the step. A cell's code stays on
-one line, so a long command widens the whole table, and a wrapped one could read as two.
+A command longer than 20 characters goes in a code block below the table, not in a table cell. The cell says what it does,
+and the block is labelled with its row's name when several rows have one. Code in a table cell does not wrap: a long
+command makes the table scroll sideways, or scroll in a narrow box of its own, and a wrapped one could read as two.
 
 ## Drawings: one for each theme
 
