@@ -55,9 +55,9 @@ A host's socket, seen from the front, with the host board below:
 Pin 1 is at the right of the top row, above pin 7, and VCC is at the left. The Arty A7's manual draws a host's socket the same way (section 10, Figure 16). A module's male connector is numbered as the mirror image (section 4, Figure 2).
 
 :::{note}
-**Corrected on 24 December 2026.** Until then, from 3 September 2026, both drawings on this page put pin 1 at the
-left of a host's socket. Pin 1 at the right is right, as they are drawn now. If you wired a module or a ribbon from
-the old drawings, check that its pin 1 meets the socket's pin 1 before you power the boards. For an Arty A7, follow
+**Corrected on 24 December 2026.** Until then both drawings on this page put pin 1 at the left of a host's socket.
+The fault dates from 3 September 2026. Pin 1 at the right is right, as they are drawn now. Check that a module or
+ribbon wired from the old drawings meets pin 1 to pin 1. For an Arty A7, follow
 [How to connect an Arty A7 to its Raspberry Pi](../arty-a7/setup/connect.md).
 :::
 
