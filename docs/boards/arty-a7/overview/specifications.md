@@ -126,7 +126,7 @@ Bottom row:│ VCC12 GND11 Pin10 Pin9  Pin8  Pin7  │
 
 :::{note}
 **Corrected on 20 and 24 December 2026.** Until 20 December this drawing numbered the bottom row as pins 5 to 8.
-Pins 7 to 10 is right, with GND on 11 and VCC on 12. Until 24 December it put pin 1 at the left; seen from the front,
+Pins 7 to 10 are right, with GND on 11 and VCC on 12. Until 24 December it put pin 1 at the left; seen from the front,
 pin 1 is at the right. Both faults date from 3 September 2026. Check any wiring taken from the old drawing against
 [How to connect an Arty A7 to its Raspberry Pi](../setup/connect.md).
 :::

@@ -56,7 +56,7 @@ Pin 1 is at the right of the top row, above pin 7, and VCC is at the left. The A
 
 :::{note}
 **Corrected on 24 December 2026.** Until then both drawings on this page put pin 1 at the left of a host's socket.
-The fault dates from 3 September 2026. Pin 1 at the right is right, as they are drawn now. Check that a module or
+The fault dates from 3 September 2026. Pin 1 is at the right, as they are drawn now. Check that a module or
 ribbon wired from the old drawings meets pin 1 to pin 1. For an Arty A7, follow
 [How to connect an Arty A7 to its Raspberry Pi](../arty-a7/setup/connect.md).
 :::
