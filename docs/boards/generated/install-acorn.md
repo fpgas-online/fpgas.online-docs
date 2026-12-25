@@ -45,7 +45,8 @@ ls -l /etc/apt/keyrings/fpgas.online-fpga-tools.gpg
 sudo apt update
 ```
 
-**4.** Install the Acorn's packages. This also turns the check at boot on (`fpgas-verify.service`).
+**4.** Install the Acorn's packages. This also turns the check at boot on (`fpgas-verify.service`). Apt lists the
+packages it will install and asks `Do you want to continue? [Y/n]`: answer `Y`.
 
 ```bash
 sudo apt install fpgas-online-acorn
