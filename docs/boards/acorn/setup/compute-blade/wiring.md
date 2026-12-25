@@ -9,7 +9,7 @@ review: 2027-06-20
 
 This page is for someone with an Acorn in a [Compute Blade](https://computeblade.com/) with a Compute Module 5, which has no 40-pin header. It lists which wire of the card's two connectors goes to which pin of the blade's Extension Port and UART header. The blade's settings are on [the blade's pins and settings](blade-settings.md).
 
-This wiring has not been checked wire by wire on a Compute Blade. Its JTAG GPIOs have read the FPGA's ID code on a Compute Module 5, and its serial pair has not been run. The record is [test-designs issue 241](https://github.com/fpgas-online/fpgas.online-test-designs/issues/241).
+This wiring has not been checked wire by wire on a Compute Blade. Its JTAG GPIOs have read the FPGA's ID code on a Compute Module 5, and its serial-pair tests have not been run on a blade. The record is [test-designs issue 241](https://github.com/fpgas-online/fpgas.online-test-designs/issues/241).
 
 Why JTAG and the serial pair share a line is on [The line JTAG and the serial port share on a Compute Blade](shared-line.md). An Acorn on a Raspberry Pi 5 is wired differently and has [its own page](../rpi-5/wiring.md). To build and fit the cables, follow [The two cables on a Compute Blade](cables.md).
 
