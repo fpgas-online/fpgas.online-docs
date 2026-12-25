@@ -27,7 +27,7 @@ the tool. It does not give the commands. Loading is on [How to run JTAG by hand 
 ## The protocol: JTAG
 
 The Acorn is configured over JTAG. A load over JTAG lands in the FPGA's SRAM and is gone at the next power cycle.
-A JTAG load works whatever the card has loaded, as test-designs states; not confirmed by a run of ours.
+The test-designs repository states that a JTAG load works whatever the card has loaded.
 
 Anything persistent has to go into the SPI flash. The fpgas.online tools write it through PCIe. Writing it over the GPIO
 JTAG wiring, with openFPGALoader's JTAG-to-flash bridge, has worked once, on a CLE-101: both images read back
@@ -47,14 +47,16 @@ On a [Raspberry Pi 5 with an M.2 HAT](../setup/rpi-5/wiring.md) the full 40-pin 
 - P2 goes to header pins 5-10 and P1 to header pins 19-25.
 - JTAG has its own pins, `10:9:11:8` in the order TDI:TDO:TCK:TMS.
 - The serial pair is on GPIO14/15, and both spare balls (J5, H5) are wired.
-- libgpiod opens `gpiochip0`, so on a Pi 5 `/dev/gpiochip0` must be the header's chip, the RP1's. Its number varies from 11 to 15, and was `gpiochip15` under kernel 6.12, as test-designs states; not confirmed by a run of ours.
+- libgpiod opens `gpiochip0`, so on a Pi 5 `/dev/gpiochip0` must be the header's chip, the RP1's. Its number varies from 11 to 15, as test-designs states. A run of ours on 3 September 2026 found `gpiochip15` under kernel 6.12.
 
-On a [Compute Blade with a CM4 or CM5](../setup/compute-blade/wiring.md) only GPIO2, 3, 4, 14 and 15 are brought out. That comes from Uptime Lab's board photo and GPIO table, as test-designs states; no run of ours has confirmed it:
+On a [Compute Blade with a CM4 or CM5](../setup/compute-blade/wiring.md) only GPIO2, 3, 4, 14 and 15 are brought out:
 
 - P1 goes to the Extension Port, and JTAG is `2:3:4:14`: the I²C pair, GPIO4 and the UART TX line.
 - P2's serial pair goes to the 4-pin UART header, and J5 and H5 are not connected.
 - The UART header's TX pin is the same GPIO14 as TMS. The J2 wire has a 470 Ω resistor in it, so that JTAG wins by design; its measurement is [test-designs issue #221](https://github.com/fpgas-online/fpgas.online-test-designs/issues/221).
 - The `gpiochip0` link of the Pi 5 is not made, and the PCIe bus address differs per blade.
+
+The blade's pins are read off Uptime Lab's board photo and GPIO table. The test-designs repository states that no blade has been wired this way yet.
 
 On both carriers the serial pair lands on the same GPIOs: K2 (FPGA TX) on GPIO15 and J2 (FPGA RX) on GPIO14. One set of
 FPGA pin constraints and one set of host scripts therefore serves every host.
@@ -65,7 +67,7 @@ The pin order and the Pi 5 link are in [JTAG from the Pi](../setup/rpi-5/pi-sett
 
 :::{warning}
 Detach the PCIe endpoint before loading a bitstream. Reconfiguring the FPGA underneath an enumerated endpoint is a
-surprise removal, and the BCM2712 root complex does not survive it: the host crashes, as test-designs states; not confirmed by a run of ours. The rule, the per-host bus
+surprise removal, and the BCM2712 root complex does not survive it: the host crashes. A JTAG load on a Pi 5 at welland on 31 August 2026 did this. With the endpoint removed first, the same load completed. The rule, the per-host bus
 address and bringing the endpoint back are in [why the endpoint is detached before a load](../checks/jtag-and-the-pcie-endpoint.md#why-the-endpoint-is-detached-before-a-load).
 :::
 
