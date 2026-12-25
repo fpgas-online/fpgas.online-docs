@@ -62,6 +62,12 @@ Signal is the UART signal, TT Pin the Tiny Tapeout pin that carries it, and Dire
 | RX | ui_in[1] | Input |
 | TX | uo_out[0] | Output |
 
+:::{note}
+**Corrected on 23 December 2026.** Until then, from 3 September 2026, option 2 gave RX on `ui_in[7]`. `ui_in[1]` is
+right, as the table says now; TX on `uo_out[0]` was right. A design built for option 2 from the old table listens on
+the wrong pin.
+:::
+
 ## PMOD headers
 
 Item names the property and Value gives it.

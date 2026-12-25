@@ -35,6 +35,12 @@ pins: `litex_boards/targets/sqrl_acorn.py` lines 44, 99 and 107, and `litex_boar
 `acorn_pcie_soc.py` lines 118-120.
 :::
 
+:::{note}
+**Corrected on 12 December 2026.** Until then, from 3 September 2026, the table gave the CLE-101 and the LiteFury the
+FBG484 package. A sentence below it said that LiteX's platform file disagreed. FGG484 is right for both, as the table
+says now.
+:::
+
 Board names the card, and the other columns are its FPGA, speed grade, DDR3 size and PCIe link.
 
 | Board          | FPGA     | Speed Grade | DDR3   | PCIe    |
