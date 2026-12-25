@@ -112,6 +112,28 @@ class Wrappers(unittest.TestCase):
         self.assertEqual(self.judge({"w.md": wrapper("gone.md")}),
                          [("w.md", "generated/gone.md", "fpgas.online-test-designs", "missing", "no such file")])
 
+    def test_a_review_line_with_no_date_or_a_bad_one_stops_and_names_the_include(self):
+        for bad in ("% review:\nText.\n", "% review: 2027-13-01\n"):
+            with self.assertRaisesRegex(ValueError, r"generated/a\.md"):
+                self.judge({"w.md": wrapper("a.md"), "generated/a.md": bad + SECTION})
+
+    def test_the_kind_comes_from_the_path_under_docs_not_above_it(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as tmp:
+            root = Path(tmp) / "generated" / "docs"
+            root.mkdir(parents=True)
+            (root / "w.md").write_text(wrapper("x.inc").replace("generated/x.inc", "x.inc"), encoding="utf-8")
+            (root / "x.inc").write_text("1. A step.\n", encoding="utf-8")
+            with mock.patch.object(rd, "DOCS", root):
+                found = rd.wrapper_faults(sorted(root.glob("*.md")), D(2026, 12, 20))
+        self.assertEqual(found, [("w.md", "x.inc", "fpgas.online-docs", "here", "no review date")])
+
+    def test_every_fence_of_an_include_is_read_and_a_wrapper_with_none_is_listed(self):
+        for fence in ("~~~", ":::"):
+            text = wrapper("a.md").replace("```{include} generated/a.md\n```", f"{fence}{{include}} generated/a.md\n{fence}")
+            self.assertEqual(self.judge({"w.md": text, "generated/a.md": SECTION})[0][1], "generated/a.md")
+        self.assertEqual(self.judge({"w.md": wrapper()}),
+                         [("w.md", "", "fpgas.online-test-designs", "none", "no include found")])
+
     def test_pages_written_here_and_copies_are_not_wrappers(self):
         self.assertEqual(self.judge({"a.md": page("2020-01-01"),
                                      "c.md": sync.marker(sync.INFRA, "docs/c.md", "This page", "main")
@@ -134,16 +156,24 @@ class Report(unittest.TestCase):
         self.assertIn("- `w.md`: `generated/s.md` (fpgas.online-test-designs, a section copied from a page): "
                       "no review date", summary)
 
-    def test_a_past_date_changes_the_wrapper_line(self):
-        rows = [("w.md", "generated/s.md", "fpgas.online-test-designs", "section", "past its review date 2026-11-10")]
+    def test_other_faults_change_the_wrapper_line_and_say_what_they_are(self):
+        rows = [("w.md", "generated/s.md", "fpgas.online-test-designs", "section", "past its review date 2026-11-10"),
+                ("v.md", "generated/g.md", "fpgas.online-test-designs", "missing", "no such file"),
+                ("v.md", "generated/h.md", "fpgas.online-test-designs", "generated", "no review date")]
         line, _ = rd.report([], 9, 0, rows)
-        self.assertEqual(line, "No page of the 9 written here is past its review date. 1 wrapper page has an include "
-                               "with no review date or one past it.")
+        self.assertEqual(line, "No page of the 9 written here is past its review date. 2 wrapper pages have an include "
+                               "that is not reviewed: 1 with no review date, 1 past its review date, 1 missing.")
+
+    def test_copies_alone_are_still_reported(self):
+        line, summary = rd.report([], 9, 1)
+        self.assertEqual(line, "No page of the 9 written here is past its review date. 1 copied page is past its own "
+                               "date, which an edit here cannot renew (its owning repository's file).")
+        self.assertIn("1 copied page", summary)
 
     def test_copies_past_their_own_date_are_a_sentence_of_their_own(self):
         line, summary = rd.report([(D(2026, 11, 10), "c.md")], 9, 3)
         self.assertTrue(line.endswith(" Besides these, 3 copied pages are past their own date, which an edit here "
-                                      "cannot renew (their owning repository's file)."), line)
+                                      "cannot renew (their owning repositories' files)."), line)
         self.assertIn("3 copied pages", summary)
 
 
