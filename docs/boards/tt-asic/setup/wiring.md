@@ -19,7 +19,7 @@ Item names a property of the link; Value is what the Raspberry Pi sees.
 | ---- | ----- |
 | Carries | the controller's USB CDC serial console, the MicroPython REPL |
 | USB name | "MicroPython Board in FS mode" |
-| VID:PID | `2e8a:0005` or `2e8a:000f` |
+| VID:PID | `2e8a:0005`; the udev rule also matches `2e8a:000f`, but Raspberry Pi's [USB PID list](https://github.com/raspberrypi/usb-pid) names it "RP2350 boot", the boot loader, not MicroPython |
 | Device | `/dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_<serial>-if00` |
 | udev symlink | `/dev/ttboard`, to the board's `/dev/ttyACM<n>` (the kernel picks the number) |
 | Owner of the port | the `fpgas-tt` daemon, which republishes it as a WebSocket on port 8765 |
