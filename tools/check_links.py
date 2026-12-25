@@ -43,6 +43,20 @@ API, with GITHUB_TOKEN. It fails only when the API says 404 or 410, or gives no
 answer after spaced retries. After one link without an answer the API counts as down: the links after it are
 not asked, and fail too. Any other answer, or a link the API cannot be
 asked about, stops the run as a fault in this tool: it never counts as working.
+
+A link the check did not judge never counts as working either. Sphinx writes a 503 as "ignored" ("service
+unavailable"); the raw files of our repositories came back so 96 times in one run (docs issue 445). Any status
+other than working, redirected, local, unchecked, broken and timeout, and "ignored" with a reason (the configuration's
+own ignores have none), is not judged:
+
+* a file or folder link into a repository of ours is judged from the repository's tree: one listing per repository and
+  ref covers every link into it (tree_verdicts()), so a run costs one API call per repository linked, not one per link.
+  A link into these docs at main is judged from this checkout, with no call at all;
+* any other github.com link of ours is asked of the API as above;
+* any other link of ours fails, by name;
+* somebody else's is listed as not judged and fails nothing: a later run judges it.
+
+The last line counts the links by how each was judged, and the API calls made.
 """
 
 import json
@@ -51,6 +65,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -73,6 +88,12 @@ GITHUB_FILE = re.compile(r"^https://github\.com/([^/?#]+)/([^/?#]+)/blob/([^?#]+
 RAW_FILE = re.compile(r"^https://raw\.githubusercontent\.com/([^/?#]+)/([^/?#]+)/([^?#]+)")
 
 API = "https://api.github.com/"
+# The statuses that judge a link (sphinx.builders.linkcheck, Sphinx 8.1): any other is not a judgement.
+JUDGED = ("working", "redirected", "local", "unchecked", "broken", "timeout")
+OUR_GITHUB_PATH = re.compile(r"^https?://github\.com/(fpgas-online|mithro)/([^/?#]+)/(blob|tree)/([^?#]*)", re.I)
+# The repository this tool lives in: a link into it at main is judged from its own checkout.
+DOCS_REPO = ("fpgas-online", "fpgas.online-docs")
+DOCS_ROOT = Path(__file__).resolve().parents[1]
 WAITS = (10, 30, 90)  # seconds before each retry of a GitHub API request that got no answer
 NO_ANSWER = re.compile(r"^(429|5\d\d)$")
 SILENT = "broken (GitHub API gave no answer"
@@ -179,23 +200,44 @@ def verdict(uri, get, sleep=time.sleep):
     return f"{SILENT} for {path}: {', '.join(answers)})"
 
 
-def broken(lines):
+def judged(entry):
+    """Whether the link check judged this entry: a status that judges, or one of the configuration's own ignores."""
+    return entry["status"] in JUDGED or (entry["status"] == "ignored" and not entry.get("info"))
+
+
+def broken(lines, counts=None):
     """The link check's broken links, from the lines of its output.json: (must be fixed, only warned about, to ask GitHub).
 
     A timeout counts as broken for a link of ours. A link of ours on github.com that the check could not judge
     (a 5xx or a 429) goes to the third list as (where, uri). Stops the run if the lines hold no entry at all.
     """
     ours, others, ask, entries = [], [], [], 0
+    tally = counts if counts is not None else {}
+    for key in ("judged", "not judged", "others not judged"):
+        tally.setdefault(key, 0)
     for line in lines:
         if not line.strip():
             continue
         entry = json.loads(line)
         entries += 1
+        uri = entry["uri"]
+        page = github_page(uri)
+        if not judged(entry):
+            tally["not judged"] += 1
+            where = f"{entry['filename']}:{entry['lineno']}: {uri} (not judged: {entry['status']}"
+            where += f", {entry['info']})" if entry.get("info") else ")"
+            if OUR_GITHUB.match(page):
+                ask.append((where, page))
+            elif OURS.match(uri):
+                ours.append(where)  # ours, and no way to judge it here: it fails by name
+            else:
+                tally["others not judged"] += 1
+                others.append(where)
+            continue
+        tally["judged"] += 1
         if entry["status"] not in ("broken", "timeout"):
             continue
         where = f"{entry['filename']}:{entry['lineno']}: {entry['uri']} ({entry['info']})"
-        uri = entry["uri"]
-        page = github_page(uri)
         if entry["status"] == "broken" and OUR_GITHUB.match(page) and NOT_JUDGED.search(entry["info"]):
             ask.append((where, page))
             continue
@@ -211,18 +253,124 @@ def broken(lines):
     return ours, others, ask
 
 
-def main(argv, get=None, sleep=time.sleep):
+def fetch_json(path, token):
+    """GET path from the GitHub API: (HTTP status, the parsed body or None); "no answer (...)" for a network failure."""
+    request = urllib.request.Request(API + path, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return str(response.status), json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return str(e.code), None
+    except (urllib.error.URLError, TimeoutError) as e:
+        return f"no answer ({e})", None
+
+
+def is_file_link(page):
+    """Whether a github.com link of ours names a file or a folder of a repository (a blob or a tree)."""
+    return bool(OUR_GITHUB_PATH.match(page))
+
+
+def in_docs_checkout(page):
+    """Whether a file or folder link names these docs at main, which this checkout judges with no API call."""
+    m = OUR_GITHUB_PATH.match(page)
+    return bool(m) and (m[1].lower(), m[2].lower()) == DOCS_REPO and m[4].split("/")[0] == "main"
+
+
+def tree_verdicts(pages, get_json, sleep=time.sleep, docs_root=DOCS_ROOT):
+    """Judge file and folder links of ours from their repositories' trees: ({page: "ok" or "broken (...)"}, API calls).
+
+    get_json(path) returns (status, body). One listing (git/trees/<ref>?recursive=1) is fetched per repository and
+    ref, and every link into it is judged from it. A ref with a / in it is tried a segment at a time, as longer_refs()
+    does. A link into these docs at main is judged from docs_root. A 5xx, a 429 or no answer is asked again after
+    each of WAITS; after a listing without an answer the links after it are not asked and are broken. A truncated
+    listing, or any other status, stops the run: it never counts as working.
+    """
+    listings, results, calls, silent = {}, {}, 0, False
+    for page in pages:
+        if page in results:
+            continue
+        m = OUR_GITHUB_PATH.match(page)
+        owner, repo, kind = m[1], m[2], m[3].lower()
+        rest = [urllib.parse.unquote(p) for p in m[4].split("/") if p]
+        if not rest:
+            raise SystemExit(f"check_links: no ref in {page}")
+        if in_docs_checkout(page):
+            found = docs_root.joinpath(*rest[1:]).exists()
+            results[page] = "ok" if found else f"broken (not in this checkout: {'/'.join(rest[1:])})"
+            continue
+        if silent:
+            results[page] = "broken (not asked: the GitHub API gave no answer before)"
+            continue
+        result = None
+        last = len(rest) if kind == "tree" else len(rest) - 1  # a blob link names at least a file
+        for n in range(1, max(last, 1) + 1):
+            ref, path = "/".join(rest[:n]), "/".join(rest[n:])
+            key = (owner.lower(), repo.lower(), ref)
+            if key not in listings:
+                api = f"repos/{owner}/{repo}/git/trees/{urllib.parse.quote(ref, safe='')}?recursive=1"
+                answers = []
+                for wait in (0, *WAITS):
+                    if wait:
+                        sleep(wait)
+                    status, body = get_json(api)
+                    calls += 1
+                    answers.append(status)
+                    if not (NO_ANSWER.match(status) or status.startswith("no answer")):
+                        break
+                if status == "200":
+                    if body.get("truncated"):
+                        raise SystemExit(f"check_links: the tree of {owner}/{repo} at {ref} is truncated:"
+                                         " its links cannot be judged from it")
+                    listings[key] = {item["path"] for item in body["tree"]}
+                elif status in ("404", "409", "422"):
+                    listings[key] = None  # no such ref under this reading (409: an empty repository)
+                elif NO_ANSWER.match(status) or status.startswith("no answer"):
+                    silent = True
+                    result = f"{SILENT} for {api}: {', '.join(answers)})"
+                    break
+                else:
+                    raise SystemExit(f"check_links: GitHub API answered {status} for {api} ({page}):"
+                                     " neither working nor broken")
+            listing = listings[key]
+            if listing is not None and (not path or path in listing):
+                result = "ok"
+                break
+        results[page] = result or f"broken (not in the tree of {owner}/{repo} under any reading of its ref)"
+    return results, calls
+
+
+def main(argv, get=None, sleep=time.sleep, get_json=None):
     if len(argv) != 2:
         raise SystemExit("usage: check_links.py docs/_build/linkcheck/output.json")
-    ours, others, ask = broken(Path(argv[1]).read_text(encoding="utf-8").splitlines())
-    if ask and get is None:
+    counts = {}
+    ours, others, ask = broken(Path(argv[1]).read_text(encoding="utf-8").splitlines(), counts)
+    files = [(where, uri) for where, uri in ask if is_file_link(uri)]
+    ask = [(where, uri) for where, uri in ask if not is_file_link(uri)]
+    tree_links = sum(not in_docs_checkout(uri) for _, uri in files)
+    if (ask and get is None) or (tree_links and get_json is None):
         token = os.environ.get("GITHUB_TOKEN")
         if not token:
-            raise SystemExit(f"check_links: {len(ask)} GitHub link(s) of ours to ask the API about, and no GITHUB_TOKEN")
-        get = lambda path: fetch(path, token)  # noqa: E731
+            raise SystemExit(f"check_links: {len(ask) + tree_links} GitHub link(s) of ours to judge through the API,"
+                             " and no GITHUB_TOKEN")
+        get = get or (lambda path: fetch(path, token))  # noqa: E731
+        get_json = get_json or (lambda path: fetch_json(path, token))  # noqa: E731
+    verdicts, calls = tree_verdicts([uri for _, uri in files], get_json, sleep) if files else ({}, 0)
+    for where, uri in files:
+        print(f"judged from its repository's tree: {uri}: {verdicts[uri]}")
+        if verdicts[uri] != "ok":
+            ours.append(f"{where}; {verdicts[uri]}")
     silent = False
     for where, uri in ask:
-        result = "broken (not asked: the GitHub API gave no answer before)" if silent else verdict(uri, get, sleep)
+        if silent:
+            result = "broken (not asked: the GitHub API gave no answer before)"
+        else:
+            asked = []
+            result = verdict(uri, lambda path: asked.append(path) or get(path), sleep)
+            calls += len(asked)
         silent = silent or result.startswith(SILENT)
         print(f"asked GitHub: {uri}: {result}")
         if result != "ok":
@@ -233,6 +381,10 @@ def main(argv, get=None, sleep=time.sleep):
         print(f"BROKEN, ours: {where}")
     print(f"{len(ours)} broken link(s) into our own repositories and sites; {len(others)} other(s), not failing;"
           f" {len(ask)} asked of the GitHub API")
+    ours_by_name = counts["not judged"] - len(files) - len(ask) - counts["others not judged"]
+    print(f"link check: {counts['judged']} judged by it; {counts['not judged']} not judged by it: {len(files)} judged"
+          f" from repository trees, {len(ask)} asked of the GitHub API one by one, {ours_by_name} of ours failing by"
+          f" name, {counts['others not judged']} of other people's listed, not failing; {calls} GitHub API call(s)")
     return 1 if ours else 0
 
 
