@@ -66,7 +66,7 @@ This procedure is waiting for its run: [test-designs issue #237](https://github.
    :::{warning}
    After the one load of the design on a Compute Blade, on 7 October 2026, the endpoint did not come back.
    It ran under kernel 6.18 (read that morning; the run was in a later boot, from the 14:22 reboot, where it was not read again).
-   After a reboot, the blade restarted every few minutes for about two hours, and the cause is not known: [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213#issuecomment-8077748842).
+   From 15:52, after the load, the blade restarted every few minutes for about two hours; the cause is not known: [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213#issuecomment-8077748842).
    :::
 
    ```console
