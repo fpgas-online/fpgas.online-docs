@@ -85,7 +85,7 @@ The check tests pins 1 and 7-10. Pins 2-4 share GPIOs with HAT JA pins 2-4 (\*),
 
 ### HAT JC to Arty JC
 
-On pins 1 and 2 the check expects the reverse of Digilent's order. Pin 1 read V12 on all five Artys scanned there, at two sites. Pin 2 read U12 on three of them. The cause is not known, but it is not one faulty cable.
+On pins 1 and 2 the check expects the reverse of Digilent's order. Pin 1 read V12 on all five Artys that gave a reading, at two sites. Pin 2 read U12 on three of them. The cause is not known, but it is not one faulty cable.
 
 | HAT Pin | RPi GPIO | Digilent's order (Arty JC) | The check expects | Scanned FPGA Pin |
 | --- | --- | --- | --- | --- |
@@ -98,9 +98,9 @@ On pins 1 and 2 the check expects the reverse of Digilent's order. Pin 1 read V1
 | 9 | GPIO5 | T13 | T13 | T13 |
 | 10 | GPIO6 | U13 | U13 | U13 |
 
-The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). The check expects V12 and then U12 on these two pins. The Scanned column is from test-designs' `docs/hardware/arty-a7-pin-mapping.md`, and on every other JC pin it agrees with Digilent's order. A second Arty at PS1 read nothing on these two pins.
+The pin-id scan reads V12 on HAT JC pin 1 (GPIO16) and U12 on HAT JC pin 2 (GPIO14). The check expects V12 and then U12 on these two pins. The Scanned column is from test-designs' `docs/hardware/arty-a7-pin-mapping.md`, and on every other JC pin it agrees with Digilent's order.
 
-The scans were of one Arty at PS1 (2026-03-17) and the four at Welland (2026-09-29), and pin 1 read V12 on all five. At Welland Arty JC was cabled to HAT JA, so its pin 2 landed on GPIO10, which HAT JB shares. There pin 2 read U12 on two of the four Welland Artys, and a ball on no Pmod on the other two. The check leaves GPIO10 out, so on a board cabled this way it does not test that wire. A rescan of the four with HAT JB's cable unplugged would settle pin 2, as the Arty design sends on both shared ports at once.
+Two Artys at PS1 were scanned on 2026-03-17, and the four at Welland on 2026-09-29. One at PS1 read nothing on these two pins, and the other five read V12 on pin 1. At Welland Arty JC was cabled to HAT JA, so its pin 2 landed on GPIO10, which HAT JB shares. There the two cables collided on pin 2: two of the four read U12, and the other two a ball on no Pmod. The check leaves GPIO10 out, so it does not test that wire there; a rescan with HAT JB's cable unplugged would settle it.
 
 ## What the wiring test says when a ribbon is wrong
 
