@@ -38,7 +38,7 @@ DS180 is AMD's [7 Series overview](https://docs.amd.com/v/u/en-US/ds180_7Series_
 | Flash layout     | multiboot: a fallback image at `0x0` that loads the operational one at `0x400000` | platform file, lines 186 and 197-209 |
 | PCIe             | Gen2 x4 (M.2 M-key) | README line 11 for Gen2 x4; M-key not sourced |
 | Form factor      | M.2 2280 | README line 17: 22 x 80 mm |
-| Power            | Via the M.2 slot (3.3V) | README line 1 for the M.2 form factor; 3.3V not sourced |
+| Power            | Via the M.2 slot (3.3 V) | the NiteFury schematic, pages 2 and 8, as [Power for an Acorn](../setup/power.md) says |
 | Process          | 28 nm HPL | DS180, the first paragraph |
 
 ## PCIe interface
