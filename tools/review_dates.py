@@ -104,9 +104,10 @@ def wrapper_faults(pages: list[Path], today: datetime.date) -> list[tuple[str, s
         if not includes:
             found.append((str(page.relative_to(DOCS)), "(none)", wrapper_repo, "none", "no include found"))
         for rel in includes:
-            target = (page.parent / rel).resolve()
+            # As Sphinx does, a path that starts with / is read from docs/.
+            target = (DOCS / rel.lstrip("/") if rel.startswith("/") else page.parent / rel).resolve()
             if not target.is_relative_to(DOCS.resolve()):
-                found.append((str(page.relative_to(DOCS)), os.path.relpath(target, DOCS.resolve()), wrapper_repo,
+                found.append((str(page.relative_to(DOCS)), os.path.relpath(target, DOCS.resolve()), "",
                               "outside", "outside docs/"))
                 continue
             inc = target.read_text(encoding="utf-8") if target.is_file() else None
@@ -165,7 +166,7 @@ def report(found: list[tuple[datetime.date, str]], total: int, copies: int = 0,
             if none:
                 told.append(f"{none} wrapper{'' if none == 1 else 's'} with no include found")
             told = ", ".join(told)
-            wline = f" {len(named)} wrapper page{has} an include that is not reviewed: {told}."
+            wline = f" {len(named)} wrapper page{' is' if len(named) == 1 else 's are'} not fully reviewed: {told}."
     if found:
         line = (f"{len(found)} of {total} pages written here are past their review date; the oldest is "
                 f"{found[0][0].isoformat()}. `python tools/review_dates.py` lists them, as does the job's summary."
@@ -181,7 +182,10 @@ def report(found: list[tuple[datetime.date, str]], total: int, copies: int = 0,
         lines += [f"- `{name}`" for name in names] + [""]
     if named:
         lines += ["## Wrapper pages with an include that is not reviewed", "", wline.strip(), ""]
-        lines += [f"- `{w}`: `{inc}` ({repo}, {KINDS[kind]}): {why}" for w, inc, repo, kind, why in wrappers] + [""]
+        for w, inc, repo, kind, why in wrappers:
+            told = ", ".join(x for x in (repo, KINDS[kind] if KINDS[kind] != why else "") if x)
+            lines.append(f"- `{w}`: `{inc}`{f' ({told})' if told else ''}: {why}")
+        lines.append("")
     return line, "\n".join(lines)
 
 
