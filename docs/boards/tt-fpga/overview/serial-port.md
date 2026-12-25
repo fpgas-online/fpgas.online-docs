@@ -15,7 +15,7 @@ The steps to stop and start the owner are on [How to stop the fpgas-tt daemon an
 
 The demo board shows up on the Raspberry Pi as `/dev/ttyACM0`, with VID:PID `2e8a:0005` or `2e8a:000f`. A udev symlink, **`/dev/ttboard`**, points at it, and it is the name the Pi daemon opens.
 
-The serial port has a permanent owner. Every Tiny Tapeout host runs the [`fpgas-tt`](https://github.com/fpgas-online/fpgas.online-tt) daemon, which holds `/dev/ttboard` open at 115200 baud. It fans the port out as a WebSocket on port 8765, with `WS /serial` and `GET /health`. The port is reachable only from the gateway, thanks to the per-port VLANs. While the daemon runs, `sudo fuser -v /dev/ttboard` shows the daemon's python3 process.
+The serial port has a permanent owner. Every Tiny Tapeout host runs the [`fpgas-tt`](https://github.com/fpgas-online/fpgas.online-tt) daemon, which holds `/dev/ttboard` open at 115200 baud. It fans the port out as a WebSocket on port 8765, with `WS /serial` and `GET /health`. At welland each board host is on its own VLAN, so the daemon's port is reachable only from the host itself and the gateway. While the daemon runs, `sudo fuser -v /dev/ttboard` shows the daemon's python3 process.
 
 ## What that means for a tool
 
