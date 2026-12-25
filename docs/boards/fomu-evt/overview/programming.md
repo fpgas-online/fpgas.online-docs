@@ -23,7 +23,7 @@ review: 2027-06-20
 
 ## The protocol: USB DFU
 
-The Fomu boots from its SPI flash into a DFU bootloader (DFU Bootloader v2.0.4). The DFU (Device Firmware Upgrade) protocol then writes a replacement bitstream into the flash's user image over USB and starts it. The bootloader resides in the SPI flash. It provides the USB DFU interface when no valid application is present or when the user triggers DFU mode. The iCE40UP5K otherwise loads its bitstream from the flash automatically on power-up.
+The Fomu boots from its SPI flash into a DFU bootloader (DFU Bootloader v2.0.4). The DFU (Device Firmware Upgrade) protocol then writes a replacement bitstream into the flash's user image over USB and starts it. The bootloader resides in the SPI flash. It starts at every power-up and every reset, also with a design in the flash's user image, and provides the USB DFU interface. At power-up the iCE40UP5K loads the bootloader from the flash; a design in the user image starts only when the bootloader starts it.
 
 The Fomu is programmed over USB DFU rather than over JTAG. The same USB interface can act as a CDC-ACM serial port or a custom USB device, depending on the loaded design.
 
