@@ -71,7 +71,7 @@ HEAD = re.compile(r"\A(?:(?:% |<!--).*\n)*")  # the comment lines at the top of 
 INCLUDE_REVIEW = re.compile(r"\A(?:% .*\n)*?% review:[ \t]*(\S*)[ \t]*$", re.M)
 HERE = "fpgas.online-docs"  # this repository
 KINDS = {"section": "a section copied from a page", "generated": "generated from data", "here": "written here",
-         "missing": "missing", "none": "no include found", "other": "of no known kind"}
+         "missing": "missing", "none": "no include found", "outside": "outside docs/", "other": "of no known kind"}
 
 
 def include_kind_and_repo(text: str | None, wrapper_repo: str, path: Path) -> tuple[str, str]:
@@ -102,9 +102,14 @@ def wrapper_faults(pages: list[Path], today: datetime.date) -> list[tuple[str, s
         wrapper_repo = m[1] if m else "an unnamed repository"
         includes = INCLUDE.findall(text)
         if not includes:
-            found.append((str(page.relative_to(DOCS)), "", wrapper_repo, "none", "no include found"))
+            found.append((str(page.relative_to(DOCS)), "(none)", wrapper_repo, "none", "no include found"))
         for rel in includes:
-            target = (page.parent / rel).resolve()
+            # As Sphinx does, a path that starts with / is read from docs/.
+            target = (DOCS / rel.lstrip("/") if rel.startswith("/") else page.parent / rel).resolve()
+            if not target.is_relative_to(DOCS.resolve()):
+                found.append((str(page.relative_to(DOCS)), os.path.relpath(target, DOCS.resolve()), "",
+                              "outside", "outside docs/"))
+                continue
             inc = target.read_text(encoding="utf-8") if target.is_file() else None
             kind, repo = include_kind_and_repo(inc, wrapper_repo, target)
             name = os.path.relpath(target, DOCS.resolve())
@@ -127,7 +132,7 @@ def wrapper_faults(pages: list[Path], today: datetime.date) -> list[tuple[str, s
 def report(found: list[tuple[datetime.date, str]], total: int, copies: int = 0,
            wrappers: list[tuple[str, str, str, str, str]] | None = None) -> tuple[str, str]:
     """The one-line warning and the Markdown summary. The pages written here, the copies past their own date and the
-    wrappers with an include that is not reviewed are each told apart: never added into one figure."""
+    wrappers that are not fully reviewed are each told apart: never added into one figure."""
     wrappers = wrappers or []
     if not found and not wrappers and not copies:
         return "", ""
@@ -145,12 +150,23 @@ def report(found: list[tuple[datetime.date, str]], total: int, copies: int = 0,
         if all(w[4] == "no review date" for w in wrappers):
             wline = f" {len(named)} wrapper page{has} an include with no review date."
         else:
-            reasons = {"no review date": 0, "past its review date": 0, "missing": 0, "no include found": 0}
+            reasons = {"with no review date": 0, "past its review date": 0, "missing": 0, "outside docs/": 0}
+            none = 0
             for w in wrappers:
-                key = "past its review date" if w[4].startswith("past") else "missing" if w[3] == "missing" else w[4]
+                if w[3] == "none":
+                    none += 1
+                    continue
+                key = ("past its review date" if w[4].startswith("past") else "missing" if w[3] == "missing"
+                       else "outside docs/" if w[3] == "outside" else "with no review date")
                 reasons[key] += 1
-            told = ", ".join(f"{n} {'with ' if k == 'no review date' else ''}{k}" for k, n in reasons.items() if n)
-            wline = f" {len(named)} wrapper page{has} an include that is not reviewed: {told}."
+            told = []
+            for k, n in reasons.items():
+                if n:
+                    told.append(f"{n} {'' if told else 'include ' if n == 1 else 'includes '}{k}")
+            if none:
+                told.append(f"{none} wrapper{'' if none == 1 else 's'} with no include found")
+            told = ", ".join(told)
+            wline = f" {len(named)} wrapper page{' is' if len(named) == 1 else 's are'} not fully reviewed: {told}."
     if found:
         line = (f"{len(found)} of {total} pages written here are past their review date; the oldest is "
                 f"{found[0][0].isoformat()}. `python tools/review_dates.py` lists them, as does the job's summary."
@@ -165,8 +181,11 @@ def report(found: list[tuple[datetime.date, str]], total: int, copies: int = 0,
         lines += [f"### {date.isoformat()}, {len(names)} page{'' if len(names) == 1 else 's'}", ""]
         lines += [f"- `{name}`" for name in names] + [""]
     if named:
-        lines += ["## Wrapper pages with an include that is not reviewed", "", wline.strip(), ""]
-        lines += [f"- `{w}`: `{inc}` ({repo}, {KINDS[kind]}): {why}" for w, inc, repo, kind, why in wrappers] + [""]
+        lines += ["## Wrapper pages that are not fully reviewed", "", wline.strip(), ""]
+        for w, inc, repo, kind, why in wrappers:
+            told = ", ".join(x for x in (repo, KINDS[kind] if KINDS[kind] != why else "") if x)
+            lines.append(f"- `{w}`: `{inc}`{f' ({told})' if told else ''}: {why}")
+        lines.append("")
     return line, "\n".join(lines)
 
 
