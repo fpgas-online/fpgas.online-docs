@@ -131,7 +131,7 @@ Either row can be used: the top row (uio[0:3]) or the bottom row (uio[4:7]), and
 
 Two choices for UART-to-USB through the on-board microcontroller. The specification names the RP2040; the RP2350 is not sourced. RX is the signal into the chip and TX is the signal out of it. Tiny Tapeout's [pinout data](https://github.com/TinyTapeout/skills/blob/fe32f8f7ea5d2deb6682833fdddcdac21d354c6c/skills/pinout/pinouts.yaml#L105-L113) gives both rows as shown. For the Second row, test-designs' notes give `ui_in[7]` as RX instead.
 
-The GPIO functions suggest that each is right for one board. On demo board v3, the Second row is the RP2350's UART0. There `ui_in[1]` is GPIO18, which can be `UART0_TX`, and `uo_out[0]` is GPIO33, `UART0_RX`. On demo board v2 the RP2040 has no UART transmit on `ui_in[1]`, GPIO10. There `ui_in[7]`, GPIO20 (`UART1_TX`), pairs with `uo_out[0]`, GPIO5 (`UART1_RX`). The functions are from pico-sdk's `io_bank0.h` for each chip, at `079c6f3`.
+The GPIO functions suggest that each is right for one board. On demo board v3, the Second row is the RP2350's UART0: `ui_in[1]` is GPIO18, which can be `UART0_TX`, and `uo_out[0]` is GPIO33, `UART0_RX`. On demo board v2 the RP2040 has no UART transmit on `ui_in[1]`, GPIO10. There `ui_in[7]`, GPIO20 (`UART1_TX`), pairs with `uo_out[0]`, GPIO5 (`UART1_RX`). The functions are from pico-sdk's `io_bank0.h` for each chip, at `079c6f3`.
 
 | Choice  | RX (to chip) | TX (from chip) |
 | ------- | ------------ | --------------- |
