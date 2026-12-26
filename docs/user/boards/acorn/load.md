@@ -121,7 +121,7 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
 ## Check
 
 The load's last line ends with `done 1`. Note the whole line. A good load on 26 December 2026 ended `ir: 1 isc_done 1 isc_ena 0 init 1 done 1`
-(the walk of step 5's record).
+(the walk's record, linked in step 5).
 Of five loads on acorn-olive on 26 and 27 December 2026, four ended the same way and the card came back.
 One ended `ir: 1 isc_done 0 isc_ena 0 init 1 done 1`, and step 7 then listed no card (e2e-tests issue 124, comment 8105512713).
 With `done 0` the FPGA is not configured, whatever the exit status; the
