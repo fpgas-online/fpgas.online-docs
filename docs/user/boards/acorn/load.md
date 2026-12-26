@@ -61,7 +61,7 @@ Build it on your own computer, with the build that test-designs CI runs for this
    $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --variant cle-215+ --toolchain openxc7 --build
    ```
 
-   openXC7 keeps its chip databases in `chipdb/` at the repository's top, which the build creates. The first build
+   The build keeps openXC7's chip databases in `chipdb/` at the repository's top, and creates it. The first build
    writes the card's database there. To use another directory, set `CHIPDB` to its absolute path; that directory must
    exist.
 
