@@ -468,6 +468,11 @@ class TreeVerdicts(unittest.TestCase):
                                                       " docs/untracked.md)",
                 base + "blob/main/docs/../docs/index.md": "broken (a path with a . or .. in it: docs/../docs/index.md)",
                 base + "blob/main/./docs/index.md": "broken (a path with a . or .. in it: ./docs/index.md)",
+                base + "blob/main/docs/*.md": "broken (not a tracked file or folder of this checkout: docs/*.md)",
+                base + "blob/main/docs/ind%3Fx.md": "broken (not a tracked file or folder of this checkout:"
+                                                  " docs/ind?x.md)",
+                base + "blob/main/docs/[i]ndex.md": "broken (not a tracked file or folder of this checkout:"
+                                                    " docs/[i]ndex.md)",
             }
             t = Trees()
             results, calls, silent = c.tree_verdicts(list(pages), t.get_json, t.sleep, docs_root=Path(d))

@@ -295,7 +295,8 @@ def tracked(root, parts):
         return f"broken (a path with a . or .. in it: {path})"
     if not parts:
         return "ok"
-    listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--", path],
+    # --literal-pathspecs: a * ? or [ in a link is a character of its path, never a wildcard
+    listed = subprocess.run(["git", "-C", str(root), "--literal-pathspecs", "ls-files", "-z", "--", path],
                             capture_output=True, text=True, check=True).stdout
     return "ok" if listed else f"broken (not a tracked file or folder of this checkout: {path})"
 
