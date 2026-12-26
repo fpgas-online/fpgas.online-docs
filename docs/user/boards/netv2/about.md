@@ -28,7 +28,7 @@ DDR3 memory, a quad SPI flash and six user LEDs ([NeTV2 specifications](../../..
 
 At welland on 23 December 2026 each of the five NeTV2s sat on a Raspberry Pi 3B+ ([welland](../../../sites/welland.md)).
 A Pi 3B+ has no PCIe link, so it drives the board only over its GPIO header. The load page also has steps for a Pi 5,
-which has a PCIe link to the board. No run of those steps is recorded: [test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246) asks for one.
+which has a PCIe link to the board. No run of those steps on a Pi 5 is recorded: [test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246) asks for one.
 
 ## What the board page offers
 
