@@ -14,7 +14,10 @@ on:
 permissions:
   contents: read
   # tools/check_links.py asks the GitHub API about links of ours that github.com
-  # answered with a 5xx or a 429: issues and pull requests among them.
+  # answered with a 5xx or a 429: issues and pull requests among them. A file
+  # link of ours the link check did not judge is looked up in its repository's
+  # tree, one listing per repository and ref (docs issue 445). The token is this
+  # workflow's own GITHUB_TOKEN.
   issues: read
   pull-requests: read
 
@@ -55,6 +58,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/check_links.py docs/_build/linkcheck/output.json
+
+      - name: The link checker's tree path works here (self-test, one API call)
+        # judges a pinned file of ours that exists and one that does not, from the tree listing, and two docs paths
+        # from git ls-files: the path an unjudged link takes (docs issue 445), seen working on every run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/check_links.py --self-test
 
       - uses: actions/upload-artifact@v4
         with:
