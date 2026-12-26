@@ -25,11 +25,22 @@ The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out st
 Start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ with openXC7, an open-source toolchain.
 It drives none of the card's LEDs, so the camera shows no change: it answers on the card's serial port, `/dev/ttyAMA0` on the host.
 The card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
-Build it on your own computer, with the build test-designs CI runs for this card. [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) gives it, under Design Types and Building:
+Build it on your own computer, with the build that test-designs CI runs for this card. [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) gives it, under Design Types and Building:
 
-1. Install `uv` and the tools CI installs before the build: the packages `yosys`, `gcc-riscv64-unknown-elf` and
-   `picolibc-riscv64-unknown-elf`, and the openXC7 snap, version 0.8.2. The snap needs its aliases `nextpnr-xilinx`,
-   `fasm2frames`, `xc7frames2bit` and `bbasm`. Meson, which an SoC design such as this one needs, comes with step 3.
+1. Install `uv`, then the tools CI installs before the build, here as CI installs them on its Ubuntu runner. Meson, which
+   an SoC design such as this one needs, comes with step 3.
+
+   ```console
+   $ sudo apt-get update
+   $ sudo apt-get install -y yosys gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf
+   $ wget -q https://github.com/openXC7/openXC7-snap/releases/download/0.8.2/openxc7_0.8.2_amd64.snap
+   $ sudo snap install --classic --dangerous ./openxc7_0.8.2_amd64.snap
+   $ sudo snap alias openxc7.nextpnr-xilinx nextpnr-xilinx
+   $ sudo snap alias openxc7.fasm2frames fasm2frames
+   $ sudo snap alias openxc7.xc7frames2bit xc7frames2bit
+   $ sudo snap alias openxc7.bbasm bbasm
+   ```
+
 2. Clone the test-designs repository and go into it:
 
    ```console
@@ -51,8 +62,8 @@ Build it on your own computer, with the build test-designs CI runs for this card
    $ mkdir -p "$CHIPDB"
    ```
 
-5. Build the design for the CLE-215+. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out of the design's BIOS, so
-   that the build is reproducible; a build without it works.
+5. Build the design for the CLE-215+. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out of the design's BIOS. A
+   build without it works.
 
    ```console
    $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --variant cle-215+ --toolchain openxc7 --build
