@@ -28,7 +28,7 @@ makes, and Runs on is where that ends up. How the packages reach a host is on [P
 | [nfsroot-watchdog](https://github.com/fpgas-online/nfsroot-watchdog) | Rebooting NFS-root machines whose root changed underneath them, one at a time and only once the update is finished | Debian packages `nfsroot-watchdog` (client) and `nfsroot-watchdog-server`, in its own signed apt repository | the gateway (server) and the Pis (client) |
 | [fpgas-online.github.io](https://github.com/fpgas-online/fpgas-online.github.io) | The landing page at <https://fpgas.online>. Static HTML, no build step | GitHub Pages | GitHub |
 | [sshpiper](https://github.com/fpgas-online/sshpiper) | A fork of sshpiper, an ssh reverse proxy, kept for reaching a board by its own name ([infra issue #191](https://github.com/fpgas-online/fpgas.online-infra/issues/191)) | nothing | not deployed |
-| [fpgas.online-api](https://github.com/fpgas-online/fpgas.online-api) | A public HTTPS API for leasing a board, uploading, running commands and reading the camera. **Design only: there is no code yet** | nothing yet | not deployed |
+| [fpgas.online-api](https://github.com/fpgas-online/fpgas.online-api) | A public HTTPS API for leasing a board, uploading, running commands and reading the camera. **Design only: the repository holds a design and no code** | nothing | not deployed |
 
 ## What a visitor sees, and what it needs
 
