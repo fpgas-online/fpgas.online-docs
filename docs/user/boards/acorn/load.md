@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: a visitor with an Acorn's page open on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-26
 ---
 
 # How to load a design onto an Acorn from its board page
@@ -25,9 +25,22 @@ The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out st
 Start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ with openXC7, an open-source toolchain.
 It drives none of the card's LEDs, so the camera shows no change: it answers on the card's serial port, `/dev/ttyAMA0` on the host.
 The card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
-Build it on your own computer:
+Build it on your own computer, with the build that test-designs CI runs for this card. [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) gives it, under Design Types and Building:
 
-1. Install `uv`, openXC7, `gcc-riscv64-unknown-elf` and meson, the last three of which [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) asks for.
+1. Install `uv`, then the tools CI installs before the build, here as CI installs them on its Ubuntu runner. Meson, which
+   an SoC design such as this one needs, comes with step 3.
+
+   ```console
+   $ sudo apt-get update
+   $ sudo apt-get install -y yosys gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf
+   $ wget -q https://github.com/openXC7/openXC7-snap/releases/download/0.8.2/openxc7_0.8.2_amd64.snap
+   $ sudo snap install --classic --dangerous ./openxc7_0.8.2_amd64.snap
+   $ sudo snap alias openxc7.nextpnr-xilinx nextpnr-xilinx
+   $ sudo snap alias openxc7.fasm2frames fasm2frames
+   $ sudo snap alias openxc7.xc7frames2bit xc7frames2bit
+   $ sudo snap alias openxc7.bbasm bbasm
+   ```
+
 2. Clone the test-designs repository and go into it:
 
    ```console
@@ -41,13 +54,24 @@ Build it on your own computer:
    $ uv sync --extra build
    ```
 
-4. Build the design for the CLE-215+:
+4. Give openXC7 a directory for its chip databases in `CHIPDB`, or the build stops before place and route. The
+   directory may start empty: the first build writes the card's database there.
 
    ```console
-   $ uv run python designs/uart/gateware/uart_soc_acorn.py --toolchain openxc7 --build
+   $ export CHIPDB="$PWD/chipdb"
+   $ mkdir -p "$CHIPDB"
    ```
 
-5. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
+5. Build the design for the CLE-215+. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out of the design's BIOS. A
+   build without it works.
+
+   ```console
+   $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --variant cle-215+ --toolchain openxc7 --build
+   ```
+
+6. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
+
+CI ran this build for the CLE-215+ on 26 December 2026, with `CHIPDB` set in its environment: test-designs run 51900485065, job "Acorn CLE-215+". A build by hand outside CI has not been checked.
 
 ## Steps
 
@@ -81,7 +105,8 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
    $ openFPGALoader --cable libgpiod --pins 10:9:11:8 /usr/share/fpgas-online/acorn-pcie/images/acorn-cle-215p-sqrl_acorn.bit
    ```
 
-   The ready design's load took 23 s on 24 December 2026, in a walk through these steps in the page's terminal ([the walk's record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028427413)).
+   On 26 December 2026 a walk through these steps uploaded the ready design's file and loaded it from `Uploads`. The load
+   took about 24 s, from the command to the prompt ([the walk's record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8092027092)).
 
 6. Put the JTAG pins back to inputs, because openFPGALoader leaves three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
 
@@ -104,7 +129,7 @@ STAT register printed under it says why. `done 1` and a line with `10ee:7021` in
 line there, and the card stays off the bus until a Reset loads its flash image again.
 
 The page's camera is no proof of the load. The ready design is the one that a
-converted card already runs from its flash, so the lit LEDs should look as they did before. In the walk the frames before and after looked the same, but too blurred to count the LEDs.
+converted card already runs from its flash, so the lit LEDs should look as they did before. In [the walk of 24 December 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028427413) the frames before and after looked the same, but too blurred to count the LEDs.
 
 ## If it fails
 
