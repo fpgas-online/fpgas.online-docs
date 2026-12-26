@@ -923,11 +923,17 @@ class Ssh(unittest.TestCase):
         for argv in (["--ssh", "--checkout", f"zz-ssh={self.clone}"],
                      ["--ssh", "--checkout", f"nosuch={self.clone}"],
                      ["--ssh", "--checkout", str(self.clone)],
-                     ["--ssh", "--checkout", f"zz-ssh={self.clone}", "--checkout", f"zz-ssh={self.clone}"],
                      ["--checkout", f"zz-ssh={self.clone}"]):
             with self.assertRaises(SystemExit) as e, unittest.mock.patch("sys.stderr"):
                 s.main(argv)
             self.assertEqual(e.exception.code, 2, argv)
+
+    def test_a_second_checkout_for_the_same_name_is_refused(self):
+        with unittest.mock.patch.dict(s.REPOS, {"zz-ssh": s.Repo("zz-ssh")}):
+            self.assertEqual(s.checkouts([f"zz-ssh={self.clone}"]),
+                             {"fpgas-online/fpgas.online-zz-ssh": str(self.clone)})
+            with self.assertRaisesRegex(ValueError, "zz-ssh has a --checkout already"):
+                s.checkouts([f"zz-ssh={self.clone}", f"zz-ssh={self.clone}"])
 
     def test_without_ssh_the_https_path_is_unchanged(self):
         calls = []

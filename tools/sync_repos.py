@@ -1655,8 +1655,8 @@ def main(argv=None):
     ap.add_argument("--ref", help="the branch to take (default main); only with exactly one --repo")
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if anything would change")
     ap.add_argument("--ssh", action="store_true",
-                    help="no https: resolve each branch with git ls-remote over ssh, and read files from the "
-                         "local clones given with --checkout, which you fetch over ssh before the run")
+                    help="no https: ls-remote over ssh, and files read from the --checkout clones, "
+                         "which you fetch over ssh before the run")
     ap.add_argument("--checkout", action="append", default=[], metavar="NAME=PATH",
                     help="with --ssh: the local clone of repository NAME, whose origin is its git@github.com URL")
     args = ap.parse_args(argv)
