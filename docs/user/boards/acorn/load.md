@@ -25,11 +25,11 @@ The host has it in `/usr/share/fpgas-online/acorn-pcie/images/`, so leave out st
 Start from [the UART design](https://github.com/fpgas-online/fpgas.online-test-designs/tree/main/designs/uart), which builds for the CLE-215+ with openXC7, an open-source toolchain.
 It drives none of the card's LEDs, so the camera shows no change: it answers on the card's serial port, `/dev/ttyAMA0` on the host.
 The card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
-Build it on your own computer, with the commands test-designs CI runs for this card, from [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/db577237e07f2eeb14d10daa9ce84212167f0edb/designs/README.md#building):
+Build it on your own computer, with the build test-designs CI runs for this card. [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) gives it, under Design Types and Building:
 
 1. Install `uv` and the tools CI installs before the build: the packages `yosys`, `gcc-riscv64-unknown-elf` and
    `picolibc-riscv64-unknown-elf`, and the openXC7 snap, version 0.8.2. The snap needs its aliases `nextpnr-xilinx`,
-   `fasm2frames`, `xc7frames2bit` and `bbasm`.
+   `fasm2frames`, `xc7frames2bit` and `bbasm`. Meson, which an SoC design such as this one needs, comes with step 3.
 2. Clone the test-designs repository and go into it:
 
    ```console
@@ -60,7 +60,7 @@ Build it on your own computer, with the commands test-designs CI runs for this c
 
 6. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
 
-CI ran this build for the CLE-215+ on 26 December 2026, with `CHIPDB` set in its environment, in [its job "Acorn CLE-215+"](https://github.com/fpgas-online/fpgas.online-test-designs/actions/runs/51900485065/job/160462547352). A build by hand outside CI has not been checked.
+CI ran this build for the CLE-215+ on 26 December 2026, with `CHIPDB` set in its environment: test-designs run 51900485065, job "Acorn CLE-215+". A build by hand outside CI has not been checked.
 
 ## Steps
 
@@ -118,7 +118,7 @@ STAT register printed under it says why. `done 1` and a line with `10ee:7021` in
 line there, and the card stays off the bus until a Reset loads its flash image again.
 
 The page's camera is no proof of the load. The ready design is the one that a
-converted card already runs from its flash, so the lit LEDs should look as they did before. In the walk of 24 December 2026 the frames before and after looked the same, but too blurred to count the LEDs.
+converted card already runs from its flash, so the lit LEDs should look as they did before. In [the walk of 24 December 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028427413) the frames before and after looked the same, but too blurred to count the LEDs.
 
 ## If it fails
 
