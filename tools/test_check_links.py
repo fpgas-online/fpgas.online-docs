@@ -383,7 +383,7 @@ class NotJudged(unittest.TestCase):
         ours, others, ask = c.broken([line(self.RAW, status="ignored", info=UNAVAILABLE)], counts)
         self.assertEqual((ours, others, [uri for _, uri in ask]), ([], [], [self.PAGE]))
         self.assertIn("not judged: ignored, service unavailable", ask[0][0])
-        self.assertEqual(counts, {"judged": 0, "not judged": 1, "others not judged": 0})
+        self.assertEqual(counts, {"judged": 0, "not judged": 1, "judged again": 0, "ours failing by name": 0, "others not judged": 0})
 
     def test_any_status_the_tool_does_not_know_is_not_judged(self):
         for status in ("rate-limited", "unknown", "", "Working"):
@@ -407,7 +407,7 @@ class NotJudged(unittest.TestCase):
     def test_the_configurations_own_ignores_are_judged(self):
         counts = {}
         self.assertEqual(c.broken([line(self.RAW, status="ignored", info="")], counts), ([], [], []))
-        self.assertEqual(counts, {"judged": 1, "not judged": 0, "others not judged": 0})
+        self.assertEqual(counts, {"judged": 1, "not judged": 0, "judged again": 0, "ours failing by name": 0, "others not judged": 0})
 
 
 class TreeVerdicts(unittest.TestCase):
@@ -417,7 +417,7 @@ class TreeVerdicts(unittest.TestCase):
         pages = [self.SITE + "a.py", self.SITE + "b/c.py", self.SITE + "gone.py", self.SITE + "a.py",
                  "https://github.com/fpgas-online/fpgas.online-site/tree/b2d0708/b"]
         t = Trees(tree("a.py", "b", "b/c.py"))
-        results, calls = c.tree_verdicts(pages, t.get_json, t.sleep)
+        results, calls, _ = c.tree_verdicts(pages, t.get_json, t.sleep)
         self.assertEqual(calls, 1)
         self.assertEqual(t.paths, ["repos/fpgas-online/fpgas.online-site/git/trees/b2d0708?recursive=1"])
         self.assertEqual([results[p] == "ok" for p in pages], [True, True, False, True, True])
@@ -427,7 +427,7 @@ class TreeVerdicts(unittest.TestCase):
         pages = ["https://github.com/fpgas-online/a/blob/main/x", "https://github.com/mithro/b/blob/main/y",
                  "https://github.com/fpgas-online/a/blob/v1/x", "https://github.com/fpgas-online/a/blob/main/z"]
         t = Trees(tree("x", "z"), tree("y"), tree("x"))
-        results, calls = c.tree_verdicts(pages, t.get_json, t.sleep)
+        results, calls, _ = c.tree_verdicts(pages, t.get_json, t.sleep)
         self.assertEqual((calls, set(results.values())), (3, {"ok"}))
 
     def test_a_repositorys_root_and_an_escaped_path_are_found(self):
@@ -438,7 +438,7 @@ class TreeVerdicts(unittest.TestCase):
     def test_a_branch_with_a_slash_in_its_name_is_found(self):
         page = "https://github.com/mithro/openFPGALoader/blob/fpgas-online/master/README.md"
         t = Trees(("404", None), tree("README.md"))
-        results, calls = c.tree_verdicts([page], t.get_json, t.sleep)
+        results, calls, _ = c.tree_verdicts([page], t.get_json, t.sleep)
         self.assertEqual((results[page], calls), ("ok", 2))
         self.assertEqual(t.paths[1], "repos/mithro/openFPGALoader/git/trees/fpgas-online%2Fmaster?recursive=1")
 
@@ -450,27 +450,41 @@ class TreeVerdicts(unittest.TestCase):
     def test_a_link_into_these_docs_at_main_is_judged_from_the_checkout_with_no_call(self):
         import tempfile
 
+        import subprocess
+
+        base = "https://github.com/fpgas-online/fpgas.online-docs/"
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as d:
             (Path(d) / "docs").mkdir()
             (Path(d) / "docs" / "index.md").write_text("x")
-            here = "https://github.com/fpgas-online/fpgas.online-docs/blob/main/docs/index.md"
-            gone = "https://github.com/fpgas-online/fpgas.online-docs/blob/main/docs/gone.md"
+            (Path(d) / "docs" / "untracked.md").write_text("x")
+            subprocess.run(["git", "init", "-q", d], check=True)
+            subprocess.run(["git", "-C", d, "add", "docs/index.md"], check=True)
+            pages = {
+                base + "blob/main/docs/index.md": "ok",
+                base + "tree/main/docs": "ok",
+                base + "tree/main": "ok",
+                base + "blob/main/docs/gone.md": "broken (not a tracked file or folder of this checkout: docs/gone.md)",
+                base + "blob/main/docs/untracked.md": "broken (not a tracked file or folder of this checkout:"
+                                                      " docs/untracked.md)",
+                base + "blob/main/docs/../docs/index.md": "broken (a path with a . or .. in it: docs/../docs/index.md)",
+                base + "blob/main/./docs/index.md": "broken (a path with a . or .. in it: ./docs/index.md)",
+            }
             t = Trees()
-            results, calls = c.tree_verdicts([here, gone], t.get_json, t.sleep, docs_root=Path(d))
-        self.assertEqual((results[here], calls, t.paths), ("ok", 0, []))
-        self.assertIn("not in this checkout: docs/gone.md", results[gone])
+            results, calls, silent = c.tree_verdicts(list(pages), t.get_json, t.sleep, docs_root=Path(d))
+        self.assertEqual((calls, t.paths, silent), (0, [], False))
+        self.assertEqual(results, pages)
 
     def test_no_answer_is_asked_again_after_growing_waits(self):
         t = Trees(("502", None), ("no answer (timed out)", None), tree("x"))
         page = "https://github.com/fpgas-online/a/blob/main/x"
-        results, calls = c.tree_verdicts([page], t.get_json, t.sleep)
+        results, calls, _ = c.tree_verdicts([page], t.get_json, t.sleep)
         self.assertEqual((results[page], calls, t.waits), ("ok", 3, [10, 30]))
 
     def test_once_a_listing_gets_no_answer_the_links_after_it_are_broken_unasked(self):
         t = Trees(*[("503", None)] * 4)
         pages = ["https://github.com/fpgas-online/a/blob/main/x", "https://github.com/fpgas-online/b/blob/main/y"]
-        results, calls = c.tree_verdicts(pages, t.get_json, t.sleep)
-        self.assertEqual(calls, 4)
+        results, calls, silent = c.tree_verdicts(pages, t.get_json, t.sleep)
+        self.assertEqual((calls, silent), (4, True))
         self.assertTrue(results[pages[0]].startswith(c.SILENT))
         self.assertEqual(results[pages[1]], "broken (not asked: the GitHub API gave no answer before)")
 
@@ -503,9 +517,9 @@ class MainNotJudged(unittest.TestCase):
                  line("https://example.org/", status="working", info="")]
         rc, out = self.run_main(lines, trees=[tree("x.py", "y.py")])
         self.assertEqual(rc, 0)
-        self.assertIn("link check: 1 judged by it; 2 not judged by it: 2 judged from repository trees, 0 asked of the"
-                      " GitHub API one by one, 0 of ours failing by name, 0 of other people's listed, not failing;"
-                      " 1 GitHub API call(s)", out)
+        self.assertIn("link check: 1 judged by it, 0 of them ours and judged again after a 5xx or a 429; 2 not judged"
+                      " by it; 2 judged from repository trees, 0 asked of the GitHub API one by one; 0 of ours failing"
+                      " by name, 0 of other people's not judged, listed, not failing; 1 GitHub API call(s)", out)
         rc, out = self.run_main(lines, trees=[tree("x.py")])
         self.assertEqual(rc, 1)
         self.assertIn("BROKEN, ours: setup/pi.md:7: https://raw.githubusercontent.com/fpgas-online/a/main/y.py"
@@ -516,7 +530,7 @@ class MainNotJudged(unittest.TestCase):
                                       status="ignored", info=UNAVAILABLE)])
         self.assertEqual(rc, 0)
         self.assertIn("warning: setup/pi.md:7: https://github.com/im-tomu/fomu-hardware/blob/evt2/LICENSE (not judged", out)
-        self.assertIn("1 of other people's listed, not failing; 0 GitHub API call(s)", out)
+        self.assertIn("1 of other people's not judged, listed, not failing; 0 GitHub API call(s)", out)
 
     def test_an_unjudged_site_page_of_ours_fails_the_run(self):
         rc, out = self.run_main([line("https://docs.fpgas.online/en/latest/", status="ignored", info=UNAVAILABLE)])
@@ -539,6 +553,29 @@ class MainNotJudged(unittest.TestCase):
         rc, out = self.run_main([line(here, status="ignored", info=UNAVAILABLE)])
         self.assertEqual(rc, 0)
         self.assertIn("0 GitHub API call(s)", out)
+
+    def test_the_count_line_adds_up_when_a_5xx_retry_and_an_unjudged_link_meet(self):
+        # the review of f759ad4 printed "-1 of ours failing by name" for exactly this pair
+        lines = [line("https://github.com/fpgas-online/a/blob/main/x.py", info="500 Server Error: Internal Server Error"),
+                 line("https://raw.githubusercontent.com/fpgas-online/a/main/y.py", status="ignored", info=UNAVAILABLE),
+                 line("https://docs.fpgas.online/en/latest/", status="ignored", info=UNAVAILABLE),
+                 line("https://github.com/fpgas-online/a/issues/9", info="502 Server Error: Bad Gateway"),
+                 line("https://digilent.com/x", status="ignored", info=UNAVAILABLE)]
+        rc, out = self.run_main(lines, trees=[tree("x.py", "y.py")], answers=["200"])
+        self.assertEqual(rc, 1)  # the docs.fpgas.online page, and only it
+        self.assertIn("link check: 2 judged by it, 2 of them ours and judged again after a 5xx or a 429; 3 not judged"
+                      " by it; 2 judged from repository trees, 1 asked of the GitHub API one by one; 1 of ours failing"
+                      " by name, 1 of other people's not judged, listed, not failing; 2 GitHub API call(s)", out)
+        self.assertEqual(out.count("BROKEN, ours:"), 1)
+
+    def test_an_api_silent_for_the_trees_is_not_asked_one_by_one(self):
+        lines = [line("https://raw.githubusercontent.com/fpgas-online/a/main/x", status="ignored", info=UNAVAILABLE),
+                 line("https://github.com/fpgas-online/a/issues/3", status="ignored", info=UNAVAILABLE)]
+        rc, out = self.run_main(lines, trees=[("503", None)] * 4, answers=["200"])
+        self.assertEqual(rc, 1)
+        self.assertIn("asked GitHub: https://github.com/fpgas-online/a/issues/3: broken (not asked: the GitHub API gave"
+                      " no answer before)", out)
+        self.assertIn("4 GitHub API call(s)", out)
 
 
 if __name__ == "__main__":

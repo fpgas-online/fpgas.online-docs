@@ -38,11 +38,14 @@ docs/ for its name to find the others.
 github.com answers the Actions runner's page requests with 500s and 429s that
 say nothing about the link (docs #216 lost 22 links of ours to 500s in one
 run). So a link into github.com/fpgas-online or github.com/mithro that the
-check marked broken with a 5xx or a 429 is asked again through GitHub's REST
-API, with GITHUB_TOKEN. It fails only when the API says 404 or 410, or gives no
-answer after spaced retries. After one link without an answer the API counts as down: the links after it are
-not asked, and fail too. Any other answer, or a link the API cannot be
-asked about, stops the run as a fault in this tool: it never counts as working.
+check marked broken with a 5xx or a 429 is judged again through GitHub's REST
+API, with GITHUB_TOKEN: a file or folder link from its repository's tree (below),
+any other link asked one by one. It fails only when the API says 404 or 410 (or
+the tree lacks the path), or gives no answer after spaced retries. After one
+request without an answer the API counts as down: the links after it are not
+asked, and fail too; the trees are listed first, so that holds for both. Any
+other answer, or a link the API cannot be asked about, stops the run as a fault
+in this tool: it never counts as working.
 
 A link the check did not judge never counts as working either. Sphinx writes a 503 as "ignored" ("service
 unavailable"); the raw files of our repositories came back so 96 times in one run (docs issue 445). Any status
@@ -51,17 +54,20 @@ own ignores have none), is not judged:
 
 * a file or folder link into a repository of ours is judged from the repository's tree: one listing per repository and
   ref covers every link into it (tree_verdicts()), so a run costs one API call per repository linked, not one per link.
-  A link into these docs at main is judged from this checkout, with no call at all;
+  A link into these docs at main is judged from this checkout's tracked files (`git ls-files`), with no call at all,
+  and a path with a `.` or `..` segment in it is broken;
 * any other github.com link of ours is asked of the API as above;
 * any other link of ours fails, by name;
 * somebody else's is listed as not judged and fails nothing: a later run judges it.
 
-The last line counts the links by how each was judged, and the API calls made.
+The last line counts the links by how each was judged, and the API calls made. Every number in it is counted where
+the thing it counts happens, never worked out from the others.
 """
 
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -213,7 +219,7 @@ def broken(lines, counts=None):
     """
     ours, others, ask, entries = [], [], [], 0
     tally = counts if counts is not None else {}
-    for key in ("judged", "not judged", "others not judged"):
+    for key in ("judged", "not judged", "judged again", "ours failing by name", "others not judged"):
         tally.setdefault(key, 0)
     for line in lines:
         if not line.strip():
@@ -229,6 +235,7 @@ def broken(lines, counts=None):
             if OUR_GITHUB.match(page):
                 ask.append((where, page))
             elif OURS.match(uri):
+                tally["ours failing by name"] += 1
                 ours.append(where)  # ours, and no way to judge it here: it fails by name
             else:
                 tally["others not judged"] += 1
@@ -239,6 +246,7 @@ def broken(lines, counts=None):
             continue
         where = f"{entry['filename']}:{entry['lineno']}: {entry['uri']} ({entry['info']})"
         if entry["status"] == "broken" and OUR_GITHUB.match(page) and NOT_JUDGED.search(entry["info"]):
+            tally["judged again"] += 1
             ask.append((where, page))
             continue
         fails = OURS.match(uri) and not RATE_LIMITED.search(entry["info"])
@@ -280,12 +288,26 @@ def in_docs_checkout(page):
     return bool(m) and (m[1].lower(), m[2].lower()) == DOCS_REPO and m[4].split("/")[0] == "main"
 
 
+def tracked(root, parts):
+    """"ok" when parts name a file or folder git tracks in the checkout at root (none: its top), else "broken (...)"."""
+    path = "/".join(parts)
+    if any(p in (".", "..") for p in parts):
+        return f"broken (a path with a . or .. in it: {path})"
+    if not parts:
+        return "ok"
+    listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--", path],
+                            capture_output=True, text=True, check=True).stdout
+    return "ok" if listed else f"broken (not a tracked file or folder of this checkout: {path})"
+
+
 def tree_verdicts(pages, get_json, sleep=time.sleep, docs_root=DOCS_ROOT):
-    """Judge file and folder links of ours from their repositories' trees: ({page: "ok" or "broken (...)"}, API calls).
+    """Judge file and folder links of ours from their repositories' trees: ({page: verdict}, API calls, API silent).
+
+    A verdict is "ok" or "broken (...)". "API silent" says a listing got no answer, so that main() asks nothing after it.
 
     get_json(path) returns (status, body). One listing (git/trees/<ref>?recursive=1) is fetched per repository and
     ref, and every link into it is judged from it. A ref with a / in it is tried a segment at a time, as longer_refs()
-    does. A link into these docs at main is judged from docs_root. A 5xx, a 429 or no answer is asked again after
+    does. A link into these docs at main is judged from docs_root's tracked files (tracked()). A 5xx, a 429 or no answer is asked again after
     each of WAITS; after a listing without an answer the links after it are not asked and are broken. A truncated
     listing, or any other status, stops the run: it never counts as working.
     """
@@ -299,8 +321,7 @@ def tree_verdicts(pages, get_json, sleep=time.sleep, docs_root=DOCS_ROOT):
         if not rest:
             raise SystemExit(f"check_links: no ref in {page}")
         if in_docs_checkout(page):
-            found = docs_root.joinpath(*rest[1:]).exists()
-            results[page] = "ok" if found else f"broken (not in this checkout: {'/'.join(rest[1:])})"
+            results[page] = tracked(docs_root, rest[1:])
             continue
         if silent:
             results[page] = "broken (not asked: the GitHub API gave no answer before)"
@@ -340,7 +361,7 @@ def tree_verdicts(pages, get_json, sleep=time.sleep, docs_root=DOCS_ROOT):
                 result = "ok"
                 break
         results[page] = result or f"broken (not in the tree of {owner}/{repo} under any reading of its ref)"
-    return results, calls
+    return results, calls, silent
 
 
 def main(argv, get=None, sleep=time.sleep, get_json=None):
@@ -358,13 +379,12 @@ def main(argv, get=None, sleep=time.sleep, get_json=None):
                              " and no GITHUB_TOKEN")
         get = get or (lambda path: fetch(path, token))  # noqa: E731
         get_json = get_json or (lambda path: fetch_json(path, token))  # noqa: E731
-    verdicts, calls = tree_verdicts([uri for _, uri in files], get_json, sleep) if files else ({}, 0)
+    verdicts, calls, silent = tree_verdicts([uri for _, uri in files], get_json, sleep) if files else ({}, 0, False)
     for where, uri in files:
         print(f"judged from its repository's tree: {uri}: {verdicts[uri]}")
         if verdicts[uri] != "ok":
             ours.append(f"{where}; {verdicts[uri]}")
-    silent = False
-    for where, uri in ask:
+    for where, uri in ask:  # after the trees: an API that was silent for them is not asked again
         if silent:
             result = "broken (not asked: the GitHub API gave no answer before)"
         else:
@@ -381,10 +401,10 @@ def main(argv, get=None, sleep=time.sleep, get_json=None):
         print(f"BROKEN, ours: {where}")
     print(f"{len(ours)} broken link(s) into our own repositories and sites; {len(others)} other(s), not failing;"
           f" {len(ask)} asked of the GitHub API")
-    ours_by_name = counts["not judged"] - len(files) - len(ask) - counts["others not judged"]
-    print(f"link check: {counts['judged']} judged by it; {counts['not judged']} not judged by it: {len(files)} judged"
-          f" from repository trees, {len(ask)} asked of the GitHub API one by one, {ours_by_name} of ours failing by"
-          f" name, {counts['others not judged']} of other people's listed, not failing; {calls} GitHub API call(s)")
+    print(f"link check: {counts['judged']} judged by it, {counts['judged again']} of them ours and judged again after a"
+          f" 5xx or a 429; {counts['not judged']} not judged by it; {len(files)} judged from repository trees,"
+          f" {len(ask)} asked of the GitHub API one by one; {counts['ours failing by name']} of ours failing by name,"
+          f" {counts['others not judged']} of other people's not judged, listed, not failing; {calls} GitHub API call(s)")
     return 1 if ours else 0
 
 
