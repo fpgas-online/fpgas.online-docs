@@ -13,8 +13,8 @@ An analyser sits inline between the Fomu and the Pi's USB port. The Fomu's nativ
 
 ## OpenVizsla
 
-The [OpenVizsla](https://github.com/openvizsla/ov_ftdi) is an open-source USB protocol analyser. It captures the USB traffic that passes through it. At welland the Fomu's host lists one on its USB, `1d50:607c`
-("OpenMoko, Inc. OpenVizsla USB sniffer/analyzer", [bench run of 22 December 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7925128469); the ID is also in test-designs `docs/hardware/fomu-evt.md`).
+The [OpenVizsla](https://github.com/openvizsla/ov_ftdi) is an open-source USB protocol analyser. It captures the USB traffic that passes through it. At welland the Fomu's host has one on its USB
+([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)). Its USB ID is `1d50:607c` (test-designs `docs/hardware/fomu-evt.md`).
 
 ## Cynthion with LUNA
 
