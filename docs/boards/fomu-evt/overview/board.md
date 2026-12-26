@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone with a Fomu EVT who wants to know what it is
-review: 2026-11-10
+review: 2027-06-27
 ---
 
 # The Fomu EVT board
@@ -49,4 +49,4 @@ The Fomu EVT connects to the Pi in two ways. The first is the GPIO header: the F
 
 The USB interface is live only when the DFU bootloader or a USB-enabled bitstream is loaded. The custom test bitstreams (UART echo, GPIO loopback) do not include USB, so the Fomu disappears from USB after programming. That is expected, not a fault. The board then has no USB serial device. It does have a serial port: two pins on the GPIO header, opened as `/dev/serial0` on the Pi.
 
-The Fomu project's documentation treats the serial port as a debugging extra, on the grounds that USB (CDC-ACM or DFU) is the Fomu's primary channel. That is not how fpgas.online uses it. The reasons are on [Programming a Fomu EVT](programming.md).
+The check's `uart` and `flash` tests talk to their designs over this serial port. USB is used only for the bootloader, foboot: the check waits for it there after each reset, and loads designs through it. The reasons are on [Programming a Fomu EVT](programming.md).

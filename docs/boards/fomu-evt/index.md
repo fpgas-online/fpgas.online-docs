@@ -10,7 +10,7 @@ review: 2027-06-20
 - Using this board on fpgas.online: [Fomu EVT](../../user/boards/fomu-evt/index.md), under User documentation.
 - [Fomu EVT overview](overview/index.md): what the board is, its pins, and how a design reaches it.
 - [Setting up a Fomu EVT](setup/index.md): the wiring to a Raspberry Pi, the packages, and loading a design.
-- [Fomu EVT checks](checks/index.md): the check that runs on the host, and each test by hand.
+- [Fomu EVT checks](checks/index.md): the check that runs on the host, and the UART test by hand; `fpgas-fomu-debug` runs the flash, pmod and pmod-pin-id tests.
 - [Fomu EVT troubleshooting](troubleshooting/index.md): a board that left USB, a test that cannot reach it.
 
 ```{toctree}
