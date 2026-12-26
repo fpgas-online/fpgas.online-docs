@@ -51,13 +51,13 @@ Board names the card, and the other columns are its FPGA, speed grade, DDR3 size
 | Acorn CLE-215  | XC7A200T-FBG484 | -2          | 1 GiB  | Gen2 x4 |
 | Acorn CLE-215+ | XC7A200T-FBG484 | -3          | 1 GiB  | Gen2 x4 |
 
-The CLE-215+ is the NiteFury with a faster FPGA: speed grade -3 against -2. Both have 1 GiB of DDR3.
+The CLE-215+ has a faster FPGA than the NiteFury: speed grade -3 against -2. Both have 1 GiB of DDR3.
 
 The package differs with the FPGA: FGG484 for the XC7A100T and FBG484 for the XC7A200T. One PCB takes either, because their
 footprints are the same ([7 Series overview, DS180](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview), table 5).
 `sqrl_acorn.py` names them the same way: `xc7a100t-fgg484-2` for the CLE-101.
 
-The LiteFury is the same board as the CLE-101, apart from its low-power FPGA, as the header of `sqrl_acorn.py` says. The LiteFury and NiteFury rows come from the [NiteFury and LiteFury repository](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury), and the Acorn rows from `sqrl_acorn.py` and the
+The header of `sqrl_acorn.py` calls the CLE-101 equivalent to the LiteFury; by the table, the LiteFury's FPGA is the low-power -L2 grade. The LiteFury and NiteFury rows come from the [NiteFury and LiteFury repository](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury), and the Acorn rows from `sqrl_acorn.py` and the
 [LiteX Acorn CLE-215 wiki](https://github.com/enjoy-digital/litex/wiki/Use-LiteX-on-the-Acorn-CLE-215).
 The CLE-101's and the CLE-215's memory come from test-designs `designs/acorn-pcie/gateware/acorn_pcie_soc.py`.
 
