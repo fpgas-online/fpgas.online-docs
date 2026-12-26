@@ -14,7 +14,7 @@ setting one up, which is [Kosagi NeTV2](../../../boards/netv2/index.md) under Ad
 
 On 23 December 2026 none of welland's five NeTV2s was on the list, so a visitor cannot open one's page. The list
 shows only boards whose boot check passed ([`is_offered`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/fleet/src/fleet/services.py#L368-L376)). Three of
-the five report, and each check failed only on Ethernet, which has no boot-check test yet
+the five report, and each check failed only on Ethernet, for which the boot check has no test
 ([`check_groups.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/management/src/management/check_groups.py#L50-L52), [test-designs issue #341](https://github.com/fpgas-online/fpgas.online-test-designs/issues/341)).
 The other two have not reported since about 12 December 2026. The rest of this page describes a board that is not offered.
 
@@ -28,7 +28,7 @@ DDR3 memory, a quad SPI flash and six user LEDs ([NeTV2 specifications](../../..
 
 At welland on 23 December 2026 each of the five NeTV2s sat on a Raspberry Pi 3B+ ([welland](../../../sites/welland.md)).
 A Pi 3B+ has no PCIe link, so it drives the board only over its GPIO header. The load page also has steps for a Pi 5,
-which has a PCIe link to the board. Those steps have not been run yet ([test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246)).
+which has a PCIe link to the board. No run of those steps is recorded: [test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246) asks for one.
 
 ## What the board page offers
 
