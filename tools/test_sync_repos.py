@@ -812,3 +812,151 @@ pinout:
         self.assertEqual(s.INFRA.full, "fpgas-online/fpgas.online-infra")
         self.assertIn("docs/user/boards/tt-fpga/generated/designs.md", s.TT_DEMOS.dests())
         self.assertIn("docs/user/boards/tt-fpga/generated", s.TT_DEMOS.owned_dirs())
+
+
+class Ssh(unittest.TestCase):
+    """--ssh: no https at all. A branch resolves over ssh, and files come from a local clone with git."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.clone = Path(folder.name) / "infra"
+        self.clone.mkdir()
+
+        def git(*args):
+            s.subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                              "-c", "commit.gpgsign=false", *args],
+                             cwd=self.clone, check=True, capture_output=True)
+        git("init", "-q", "-b", "main")
+        (self.clone / "docs").mkdir()
+        (self.clone / "docs/deploy.md").write_text("# Deploy\n")
+        git("add", "docs/deploy.md")
+        git("commit", "-q", "-m", "x")
+        git("remote", "add", "origin", "git@github.com:fpgas-online/fpgas.online-zz-ssh.git")
+        self.commit = s.subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.clone, check=True,
+                                       capture_output=True, text=True).stdout.strip()
+        self.addCleanup(setattr, s, "LOCAL", None)
+        # a regression that reaches for https fails here, with no request made
+        no_web = unittest.mock.patch.object(s.urllib.request, "urlopen",
+                                            side_effect=AssertionError("urlopen on the ssh path"))
+        no_web.start()
+        self.addCleanup(no_web.stop)
+
+    def run_main(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = s.main(argv)
+        return code, out.getvalue(), err.getvalue()
+
+    def ls_remote(self, calls):
+        """subprocess.run that answers git ls-remote with this clone's commit, recording every command."""
+        real = s.subprocess.run
+
+        def run(cmd, *a, **kw):
+            calls.append(list(cmd))
+            if cmd[:2] == ["git", "ls-remote"]:
+                return s.subprocess.CompletedProcess(cmd, 0, stdout=f"{self.commit}\t{cmd[3]}\n", stderr="")
+            return real(cmd, *a, **kw)
+        return run
+
+    def test_no_https_anywhere_on_the_ssh_path(self):
+        calls = []
+        with unittest.mock.patch.dict(s.REPOS, {"zz-ssh": s.Repo("zz-ssh", PAGES={"docs/deploy.md": "docs/zz-ssh/deploy.md"})}), \
+                unittest.mock.patch.object(s.subprocess, "run", side_effect=self.ls_remote(calls)), \
+                unittest.mock.patch.object(s.urllib.request, "urlopen",
+                                           side_effect=AssertionError("urlopen on the ssh path")):
+            code, out, err = self.run_main(["--repo", "zz-ssh", "--check", "--ssh",
+                                            "--checkout", f"zz-ssh={self.clone}"])
+        self.assertEqual(code, 1, err)
+        self.assertIn(f"fpgas-online/fpgas.online-zz-ssh main = {self.commit}", out)
+        self.assertIn(["git", "ls-remote", "git@github.com:fpgas-online/fpgas.online-zz-ssh.git",
+                       "refs/heads/main"], calls)
+        self.assertFalse([c for c in calls if any("https:" in str(a) or "http:" in str(a) for a in c)], calls)
+
+    def test_a_file_is_read_from_the_clone_at_the_commit(self):
+        s.LOCAL = {"fpgas-online/fpgas.online-zz-ssh": str(self.clone)}
+        self.assertEqual(s.fetch("fpgas-online/fpgas.online-zz-ssh", self.commit, "docs/deploy.md"), b"# Deploy\n")
+        with self.assertRaises(s.Missing):
+            s.fetch("fpgas-online/fpgas.online-zz-ssh", self.commit, "docs/gone.md")
+
+    def test_a_commit_the_clone_lacks_stops_the_run_and_writes_nothing(self):
+        s.LOCAL = {"fpgas-online/fpgas.online-zz-ssh": str(self.clone)}
+        with self.assertRaisesRegex(s.NoLocal, "fetch it over ssh first"):
+            s.fetch("fpgas-online/fpgas.online-zz-ssh", "0" * 40, "docs/deploy.md")
+        dest = s.DOCS / "docs/zz-ssh"
+        self.addCleanup(shutil.rmtree, dest, True)
+        self.commit = "0" * 40  # what ls-remote answers: a commit this clone does not have
+        with unittest.mock.patch.dict(s.REPOS, {"zz-ssh": s.Repo("zz-ssh", PAGES={"docs/deploy.md": "docs/zz-ssh/deploy.md"})}), \
+                unittest.mock.patch.object(s.subprocess, "run", side_effect=self.ls_remote([])):
+            code, _, err = self.run_main(["--repo", "zz-ssh", "--ssh", "--checkout", f"zz-ssh={self.clone}"])
+        self.assertEqual(code, 2)
+        self.assertIn("fetch it over ssh first. Nothing was written.", err)
+        self.assertFalse(dest.exists())
+
+    def test_each_run_starts_without_ssh(self):
+        s.LOCAL = {"fpgas-online/fpgas.online-zz-ssh": str(self.clone)}
+        with unittest.mock.patch.object(s, "resolve") as resolve:
+            self.run_main(["--repo", "tt", "--repo", "mechanical", "--check"])
+        resolve.assert_not_called()
+        self.assertIsNone(s.LOCAL)
+
+    def test_a_repository_with_no_checkout_stops_the_run_and_writes_nothing(self):
+        dest = s.DOCS / "docs/zz-ssh"
+        self.addCleanup(shutil.rmtree, dest, True)
+        calls = []
+        with unittest.mock.patch.dict(s.REPOS, {"zz-ssh": s.Repo("zz-ssh", PAGES={"docs/deploy.md": "docs/zz-ssh/deploy.md"})}), \
+                unittest.mock.patch.object(s.subprocess, "run", side_effect=self.ls_remote(calls)), \
+                unittest.mock.patch.object(s.urllib.request, "urlopen",
+                                           side_effect=AssertionError("urlopen on the ssh path")):
+            code, _, err = self.run_main(["--repo", "zz-ssh", "--ssh"])
+        self.assertEqual(code, 2)
+        self.assertIn("--ssh needs a --checkout for fpgas-online/fpgas.online-zz-ssh", err)
+        self.assertIn("Nothing was written.", err)
+        self.assertFalse(dest.exists())
+
+    def test_a_checkout_whose_origin_is_not_the_ssh_url_is_refused(self):
+        s.subprocess.run(["git", "remote", "set-url", "origin", "https://github.com/fpgas-online/fpgas.online-zz-ssh"],
+                         cwd=self.clone, check=True)
+        known = unittest.mock.patch.dict(s.REPOS, {"zz-ssh": s.Repo("zz-ssh")})
+        known.start()
+        self.addCleanup(known.stop)
+        for argv in (["--ssh", "--checkout", f"zz-ssh={self.clone}"],
+                     ["--ssh", "--checkout", f"nosuch={self.clone}"],
+                     ["--ssh", "--checkout", str(self.clone)],
+                     ["--checkout", f"zz-ssh={self.clone}"]):
+            with self.assertRaises(SystemExit) as e, unittest.mock.patch("sys.stderr"):
+                s.main(argv)
+            self.assertEqual(e.exception.code, 2, argv)
+
+    def test_a_second_checkout_for_the_same_name_is_refused(self):
+        with unittest.mock.patch.dict(s.REPOS, {"zz-ssh": s.Repo("zz-ssh")}):
+            self.assertEqual(s.checkouts([f"zz-ssh={self.clone}"]),
+                             {"fpgas-online/fpgas.online-zz-ssh": str(self.clone)})
+            with self.assertRaisesRegex(ValueError, "zz-ssh has a --checkout already"):
+                s.checkouts([f"zz-ssh={self.clone}", f"zz-ssh={self.clone}"])
+
+    def test_without_ssh_the_https_path_is_unchanged(self):
+        calls = []
+
+        def run(cmd, *a, **kw):
+            calls.append(list(cmd))
+            return s.subprocess.CompletedProcess(cmd, 0, stdout=f"{'c0ffee' * 6}c0ff\trefs/heads/main\n", stderr="")
+        with unittest.mock.patch.object(s.subprocess, "run", side_effect=run):
+            s.resolve("fpgas-online/fpgas.online-infra", "main")
+        self.assertEqual(calls, [["git", "ls-remote", "https://github.com/fpgas-online/fpgas.online-infra.git",
+                                  "refs/heads/main"]])
+        seen = []
+
+        class Reply(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def urlopen(url, timeout):
+            seen.append(url)
+            return Reply(b"x")
+        with unittest.mock.patch.object(s.urllib.request, "urlopen", side_effect=urlopen):
+            self.assertEqual(s.fetch("fpgas-online/fpgas.online-infra", "abc", "docs/a.md"), b"x")
+        self.assertEqual(seen, ["https://raw.githubusercontent.com/fpgas-online/fpgas.online-infra/abc/docs/a.md"])

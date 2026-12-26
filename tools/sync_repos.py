@@ -3,7 +3,7 @@
 """Copy the pages and files these docs take from the other fpgas.online repositories, so the docs build
 needs nothing else.
 
-Usage: sync_repos.py [--repo NAME ...] [--ref REF] [--check]
+Usage: sync_repos.py [--repo NAME ...] [--ref REF] [--check] [--ssh --checkout NAME=PATH ...]
 
 Docs content lives in the repository it is about; these docs import it and keep only what has no other
 home. REPOS below has one entry per repository (fpgas-online/fpgas.online-<name>, unless a
@@ -13,6 +13,13 @@ row gives its full name). For each one taken
 exact copy: changed files are rewritten, files no longer listed are removed, and SOURCE records the
 repository, ref and commit they came from. An entry with nothing listed makes no network call. --check
 writes nothing and exits 1 if anything would change.
+
+By default (and in CI) a branch is resolved with git ls-remote over https and files are read from
+raw.githubusercontent.com. --ssh uses no https at all. It resolves a branch with git ls-remote over ssh.
+It reads each file with git from the local clone given by --checkout NAME=PATH. That clone's origin must
+be the repository's git@github.com URL, and you fetch it over ssh before the run. A run stops before
+writing anything if it needs a repository with no --checkout. It also stops if the clone lacks the
+commit. It never falls back to https.
 
 Each entry has these tables:
 
@@ -1378,10 +1385,33 @@ def source_text(repo, ref, commit):
             f"ref: {ref}\ncommit: {commit}\n")
 
 
+# --ssh: {repository's full name: its local clone}. None (the default, and CI's) reads GitHub over https.
+LOCAL = None
+
+
+class NoLocal(Exception):
+    """--ssh cannot read what this run needs; the run stops (it never falls back to https)."""
+
+
+def ssh_url(full):
+    return f"git@github.com:{full}.git"
+
+
+def git(*args, cwd=None):
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=False)
+
+
+def local_clone(full):
+    if full not in LOCAL:
+        raise NoLocal(f"--ssh needs a --checkout for {full}: this run reads it")
+    return LOCAL[full]
+
+
 def resolve(full, ref):
     """The commit a branch of `full` points at; exactly that branch, not any ref ending in its name."""
     ref_name = f"refs/heads/{ref}"
-    lines = subprocess.run(["git", "ls-remote", f"https://github.com/{full}.git", ref_name],
+    url = ssh_url(full) if LOCAL is not None else f"https://github.com/{full}.git"
+    lines = subprocess.run(["git", "ls-remote", url, ref_name],
                            check=True, capture_output=True, text=True).stdout.splitlines()
     matches = [line.split()[0] for line in lines if line.split()[1] == ref_name]
     if len(matches) != 1:
@@ -1390,6 +1420,14 @@ def resolve(full, ref):
 
 
 def fetch(full, commit, path):
+    if LOCAL is not None:
+        clone = local_clone(full)
+        if git("cat-file", "-e", f"{commit}^{{commit}}", cwd=clone).returncode != 0:
+            raise NoLocal(f"{clone} does not have {full} {commit}: fetch it over ssh first")
+        r = git("cat-file", "blob", f"{commit}:{path}", cwd=clone)
+        if r.returncode != 0:
+            raise Missing(path)
+        return r.stdout
     url = f"https://raw.githubusercontent.com/{full}/{commit}/{path}"
     try:
         with urllib.request.urlopen(url, timeout=60) as r:
@@ -1398,6 +1436,24 @@ def fetch(full, commit, path):
         if e.code == 404:
             raise Missing(path) from e
         raise
+
+
+def checkouts(pairs):
+    """{full name: clone} from --checkout NAME=PATH; raises ValueError on a name, path or origin that is wrong."""
+    found = {}
+    for pair in pairs:
+        name, sep, path = pair.partition("=")
+        if not sep or name not in REPOS:
+            raise ValueError(f"--checkout {pair!r}: give NAME=PATH, NAME one of {', '.join(REPOS)}")
+        full = REPOS[name].full
+        if full in found:
+            raise ValueError(f"--checkout {pair!r}: {name} has a --checkout already")
+        origin = git("remote", "get-url", "origin", cwd=path) if Path(path).is_dir() else None
+        url = origin.stdout.decode().strip() if origin is not None and origin.returncode == 0 else None
+        if url != ssh_url(full):
+            raise ValueError(f"--checkout {pair!r}: its origin is {url!r}, not {ssh_url(full)!r}")
+        found[full] = path
+    return found
 
 
 class Titles:
@@ -1598,7 +1654,21 @@ def main(argv=None):
                     help=f"a repository to take (default: every one): {', '.join(REPOS)}")
     ap.add_argument("--ref", help="the branch to take (default main); only with exactly one --repo")
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if anything would change")
+    ap.add_argument("--ssh", action="store_true",
+                    help="no https: ls-remote over ssh, and files read from the --checkout clones, "
+                         "which you fetch over ssh before the run")
+    ap.add_argument("--checkout", action="append", default=[], metavar="NAME=PATH",
+                    help="with --ssh: the local clone of repository NAME, whose origin is its git@github.com URL")
     args = ap.parse_args(argv)
+    global LOCAL
+    LOCAL = None
+    if args.checkout and not args.ssh:
+        ap.error("--checkout needs --ssh")
+    if args.ssh:
+        try:
+            LOCAL = checkouts(args.checkout)
+        except ValueError as e:
+            ap.error(str(e))
     names = args.repo or list(REPOS)
     if args.ref and len(names) != 1:
         ap.error("--ref needs exactly one --repo")
@@ -1629,6 +1699,10 @@ def main(argv=None):
             results.append((repo, ref, commit, wanted, changes_for(repo, ref, wanted)))
         except Stop as e:
             failures[name] = [str(e.code)]
+        except NoLocal as e:
+            # before anything is written: --ssh never reads a repository by https instead
+            print(f"sync: FAILED. {e}. Nothing was written.", file=sys.stderr)
+            return 2
     for name, paths in stale_files().items():
         failures.setdefault(name, []).extend(
             f"{p} carries the sync's comment, but no row accounts for it: remove it, or give it its row back"
