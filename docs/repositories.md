@@ -22,7 +22,7 @@ makes, and Runs on is where that ends up. How the packages reach a host is on [P
 | [fpgas.online-infra](https://github.com/fpgas-online/fpgas.online-infra) | Ansible playbooks, inventory and roles for a whole site: the gateway (DHCP, TFTP, NFS, nginx, the web application, camera relay, web terminal) and the Pi NFS root, which its CI builds as an image and welland's gateway pulls ([Updating the NFS root](setup/netboot/update-root.md)). Its CI boots a virtual Pi from that image against a real gateway build. See [The gateway host](setup/gateway.md) and [Netboot](setup/netboot.md) | the NFS root image, `ghcr.io/fpgas-online/nfsroot` | the operator's machine, against the gateway |
 | [fpgas.online-site](https://github.com/fpgas-online/fpgas.online-site) | The Django web application: the board list, each board's page, bitstream upload, the web terminal, power buttons, and the Tiny Tapeout site. See [The web application](setup/webapp.md) | no package; `fpgas.online-infra` deploys it from the repository | the gateway |
 | [fpgas.online-poe](https://github.com/fpgas-online/fpgas.online-poe) | Switching PoE ports off and on over SNMP: a Python library, the Django views behind the power buttons, and command-line tools | no package; `fpgas.online-infra` deploys it from the repository | the gateway |
-| [fpgas.online-gw](https://github.com/fpgas-online/fpgas.online-gw) | The gateway's board-access service: board inventory, status, power, serial and events over HTTP, so a web front end never touches the Pi network, the switch credentials or redis | no package yet | written to run on the gateway |
+| [fpgas.online-gw](https://github.com/fpgas-online/fpgas.online-gw) | The HTTP service on a site's gateway, for the site's web server. It reads the switch ports, pings boards, gives their console lines, switches a port's power and sends files to boards. It keeps no list of boards: the site does | no package | written to run on the gateway |
 | [fpgas.online-e2e-tests](https://github.com/fpgas-online/fpgas.online-e2e-tests) | Browser tests that use the live sites as a visitor does: open board pages, press the buttons, type in the web terminal, watch the camera, upload a bitstream. Needs no secrets | nothing | CI, or any machine with a browser |
 | [fpgas.online-mcp](https://github.com/fpgas-online/fpgas.online-mcp) | A skill and an MCP server with which an AI agent uses the boards: it lists them, claims one, runs commands on its host and switches its power off and on | the Python package [`fpgas-online-mcp`](https://pypi.org/project/fpgas-online-mcp/) on PyPI | the computer of the person whose agent uses the boards |
 | [nfsroot-watchdog](https://github.com/fpgas-online/nfsroot-watchdog) | Rebooting NFS-root machines whose root changed underneath them, one at a time and only once the update is finished | Debian packages `nfsroot-watchdog` (client) and `nfsroot-watchdog-server`, in its own signed apt repository | the gateway (server) and the Pis (client) |
@@ -52,7 +52,7 @@ Infra's CI then [installs it in the NFS root image](setup/pi.md#packages). Last,
 |---|---|---|---|
 | [fpgas.online-setup-pi](https://github.com/fpgas-online/fpgas.online-setup-pi) | What makes a bare Pi an fpgas.online host: shell environment, board detection, status reporting, network interface naming. See [The Pi hosts](setup/pi.md) | Debian package `fpgas-online-setup-pi` | every Pi |
 | [fpgas.online-cam](https://github.com/fpgas-online/fpgas.online-cam) | Capturing the Pi's camera and streaming it to the gateway, so a visitor can watch the board | Debian package `fpgas-online-cam` | every Pi with a camera |
-| [fpgas.online-fpga-tools](https://github.com/fpgas-online/fpgas.online-fpga-tools) | A maintained patch series on openFPGALoader and OpenOCD for what is not upstream yet (JTAG through the Pi 5's RP1, NeTV2, the Tiny Tapeout FPGA board), built as packages and static binaries | its own signed apt repository, separate from `apt.fpgas.online`, and static binaries on GitHub Releases | Pis that program an FPGA board |
+| [fpgas.online-fpga-tools](https://github.com/fpgas-online/fpgas.online-fpga-tools) | Patched builds of openFPGALoader and OpenOCD, for what upstream lacks (JTAG through the Pi 5's RP1, NeTV2, the Tiny Tapeout FPGA board). openFPGALoader's changes are feature branches in [mithro/openFPGALoader](https://github.com/mithro/openFPGALoader); OpenOCD's are a patch series here | its own signed apt repository, separate from `apt.fpgas.online`, and static binaries on GitHub Releases | Pis that program an FPGA board |
 | [mithro/rp1-jtag](https://github.com/mithro/rp1-jtag) | The library and drivers for fast JTAG through the Raspberry Pi 5's RP1 chip. Development only: installable builds come from `fpgas.online-fpga-tools` | nothing | Pi 5 hosts, through the tools above |
 | [mithro/rpi-hwid](https://github.com/mithro/rpi-hwid) | Identifying a Pi and what is attached to it (model, serial, MAC addresses, HAT, power source), and printing the labels that go on the hardware | PyPI and Debian packages | a Pi, or an operator's machine over ssh |
 
@@ -61,7 +61,7 @@ Infra's CI then [installs it in the NFS root image](setup/pi.md#packages). Last,
 | Repository | Responsible for | Publishes | Runs on |
 |---|---|---|---|
 | [fpgas.online-test-designs](https://github.com/fpgas-online/fpgas.online-test-designs) | The test designs for every board and `fpgas-verify`, the check that proves a board is wired and working. Also the source of the wiring sheets on the board pages here. See [fpgas-verify](verify/fpgas-verify.md) | Debian packages (the check and its bitstreams) | CI builds; the Pis run the check |
-| [fpgas.online-vivado-runners](https://github.com/fpgas-online/fpgas.online-vivado-runners) | Sandboxed, one-job-each GitHub Actions runners with Vivado, for the designs the open toolchains cannot build. **Not deployed: the repository holds no code** | nothing yet | a KVM host |
+| [fpgas.online-vivado-runners](https://github.com/fpgas-online/fpgas.online-vivado-runners) | Sandboxed, one-job-each GitHub Actions runners with Vivado, for the designs the open toolchains cannot build. **Not deployed: the repository holds no code** | nothing | not deployed |
 | [migen](https://github.com/fpgas-online/migen) | A mirror of migen that builds it as the Debian package `python3-migen` | signed apt repository at <https://fpgas.online/migen/> | CI |
 
 ## Tiny Tapeout
@@ -83,6 +83,7 @@ Infra's CI then [installs it in the NFS root image](setup/pi.md#packages). Last,
 | [fpgas.online-docs](https://github.com/fpgas-online/fpgas.online-docs) | This site. See [How to change these docs](contributing.md) | <https://docs.fpgas.online> | Read the Docs |
 | [.github](https://github.com/fpgas-online/.github) | The organisation's profile page on GitHub | the profile | GitHub |
 | [todo](https://github.com/fpgas-online/todo) | An issue tracker for work that belongs to no single repository | issues | GitHub |
+| [fpgas.online-tools](https://github.com/fpgas-online/fpgas.online-tools) | Utility scripts an operator uses as needed: DHCP and log analysis, a netconsole client, and `fleet-sheet`, which compares board records with the FPGA Board Tracking sheet | nothing | an operator's machine; the netconsole client runs on a Pi |
 
 ## Older repositories
 
@@ -91,4 +92,3 @@ These predate the Ansible-built NFS root and are kept for reference.
 | Repository | What it was for |
 |---|---|
 | [fpgas.online-netboot-pi](https://github.com/fpgas-online/fpgas.online-netboot-pi) | Scripts that turned a Raspberry Pi OS card image into an NFS root by hand. `fpgas.online-infra` builds the root now |
-| [fpgas.online-tools](https://github.com/fpgas-online/fpgas.online-tools) | Stand-alone diagnostic scripts, mostly for reading DHCP traffic and logs |
