@@ -27,11 +27,12 @@ Each list gives one link per document, with a description of what it holds.
 
 ## What the LiteX target provides
 
-- A PCIe Gen2 x4 endpoint with DMA.
 - A DDR3 SDRAM controller (LiteDRAM).
-- SPI flash access (`S7SPIFlash`).
-- ICAP for warm-boot and multiboot.
-- Optional SATA, through a PCIe-to-SATA adapter (`with_sata`).
+- With `--with-pcie`: a PCIe Gen2 x4 endpoint with DMA, SPI flash access (`S7SPIFlash`) and ICAP for warm-boot and multiboot.
+  The build command above has no `--with-pcie`, so it builds none of the three.
+- With `--with-sata`, instead of `--with-pcie`: SATA, through a PCIe-to-SATA adapter.
+
+The options are the target's own (`litex_boards/targets/sqrl_acorn.py`, litex-boards dc89d11, as test-designs pins it). test-designs corrected its own copy of this list in 2a49976 (`docs/hardware/acorn.md`).
 
 ## The card and its documents
 

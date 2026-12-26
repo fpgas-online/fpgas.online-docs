@@ -38,12 +38,13 @@ JTAG SRAM load.
 On a x1 host the PCIe core in them never leaves Detect.
 :::
 
-Their I/O reports put the PCIe lane on package pins D9/D7 (GTP channel X0Y7, M.2 lane 3). It should be on B10/B6
+The fpgas.online Acorn design's first build failed the same way, and its I/O report shows why (test-designs `docs/plans/2026-09-03-acorn-pcie-design.md`).
+It put the PCIe lane on package pins D9/D7 (GTP channel X0Y7, M.2 lane 3). It should be on B10/B6
 (X0Y6, lane 0). The Xilinx PCIe IP's own XDC pins a x1 core's transceiver and overrides the port constraints. The fpgas.online
 Acorn design's build fails if any port is not on the pin it was constrained to.
 
 The release's `pmod-pin-id` Acorn build configures but never toggles a pin; build that design from `main` instead.
-The release's other designs are unaffected. For a CLE-215+ use the `*_acorn-cle-215p_*` files, whose `.bit` header
+For a CLE-215+ use the `*_acorn-cle-215p_*` files, whose `.bit` header
 reads `7a200tfbg484` (IDCODE `0x3636093`).
 
 ## What the flash holds
@@ -54,8 +55,9 @@ than the fpgas.online one are in service:
 - **SQRL factory firmware** (`1e24:021f`): a cryptocurrency mining design, not
   LiteX, so neither `spi_flash.py` nor `litepcie_util` can talk to it. Its BAR0
   (128 KB) is a repeating mining parameter pattern. It is itself a multiboot
-  pair. Its header at `0x0` sets `WBSTAR = 0x680000` and issues `IPROG`, so the mining design lives at `0x680000` ([the layout](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8007004421)),
-  clear of the fpgas.online operational slot.
+  pair. Its header at `0x0` sets `WBSTAR = 0x680000` and issues `IPROG`, so the mining design lives at `0x680000` ([the layout](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8007004421)).
+  It starts inside the fpgas.online operational slot, the 4 MB from `0x400000`, but clear of today's operational images.
+  The largest in the release `vivado-bitstreams-acorn-pcie-20261001-ge568a408e7bd` is the CLE-215's, 2,397,372 bytes, so it ends at `0x6494BB`.
 - **The vendor (RHS Research) XDMA sample image** (`10ee:7011`): x4-capable, two
   BARs, also not LiteX.
 
