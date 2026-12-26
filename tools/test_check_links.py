@@ -442,6 +442,13 @@ class TreeVerdicts(unittest.TestCase):
         self.assertEqual((results[page], calls), ("ok", 2))
         self.assertEqual(t.paths[1], "repos/mithro/openFPGALoader/git/trees/fpgas-online%2Fmaster?recursive=1")
 
+    def test_a_missing_file_at_a_whole_commit_hash_costs_one_call(self):
+        page = "https://github.com/fpgas-online/a/blob/" + "0" * 40 + "/dir/gone.md"
+        t = Trees(tree("dir/here.md"))
+        results, calls, _ = c.tree_verdicts([page], t.get_json, t.sleep)
+        self.assertEqual(calls, 1)
+        self.assertTrue(results[page].startswith("broken"))
+
     def test_a_ref_that_does_not_exist_is_broken(self):
         page = "https://github.com/fpgas-online/a/blob/nobranch/x.md"
         t = Trees(("404", None))
@@ -581,6 +588,27 @@ class MainNotJudged(unittest.TestCase):
         self.assertIn("asked GitHub: https://github.com/fpgas-online/a/issues/3: broken (not asked: the GitHub API gave"
                       " no answer before)", out)
         self.assertIn("4 GitHub API call(s)", out)
+
+
+class SelfTest(unittest.TestCase):
+    def run_it(self, *answers):
+        import contextlib
+
+        t, out = Trees(*answers), io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = c.main(["check_links.py", "--self-test"], sleep=t.sleep, get_json=t.get_json)
+        return rc, out.getvalue(), t
+
+    def test_it_passes_when_the_file_is_there_and_the_other_is_not(self):
+        rc, out, t = self.run_it(tree("fleet/src/fleet/services.py"))
+        self.assertEqual((rc, len(t.paths)), (0, 1))
+        self.assertIn("self-test: 4 of 4 as expected; 1 GitHub API call(s)", out)
+
+    def test_it_fails_when_a_verdict_is_not_the_one_expected(self):
+        rc, out, _ = self.run_it(tree("fleet/src/fleet/services.py", "fleet/src/fleet/no-such-file.py"))
+        self.assertEqual(rc, 1)
+        self.assertIn("WRONG: expected broken", out)
+        self.assertEqual(self.run_it(tree())[0], 1)  # the file that is there, judged broken
 
 
 if __name__ == "__main__":

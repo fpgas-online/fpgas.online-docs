@@ -329,6 +329,8 @@ def tree_verdicts(pages, get_json, sleep=time.sleep, docs_root=DOCS_ROOT):
             continue
         result = None
         last = len(rest) if kind == "tree" else len(rest) - 1  # a blob link names at least a file
+        if re.fullmatch(r"[0-9a-f]{40}", rest[0]):
+            last = 1  # a whole commit hash is the ref itself: no longer reading of it to try
         for n in range(1, max(last, 1) + 1):
             ref, path = "/".join(rest[:n]), "/".join(rest[n:])
             key = (owner.lower(), repo.lower(), ref)
@@ -365,9 +367,40 @@ def tree_verdicts(pages, get_json, sleep=time.sleep, docs_root=DOCS_ROOT):
     return results, calls, silent
 
 
+# The self-test's links, with the verdict each must get: one tree listing (one API call) and git ls-files.
+SELF_TEST_REF = "https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/"
+SELF_TEST = {
+    SELF_TEST_REF + "fleet/src/fleet/services.py": "ok",
+    SELF_TEST_REF + "fleet/src/fleet/no-such-file.py": "broken",
+    "https://github.com/fpgas-online/fpgas.online-docs/blob/main/tools/check_links.py": "ok",
+    "https://github.com/fpgas-online/fpgas.online-docs/blob/main/tools/no-such-file.py": "broken",
+}
+
+
+def self_test(get_json, sleep=time.sleep):
+    """Judge SELF_TEST's links the way an unjudged link is judged: 0 when every verdict is the one expected, else 1.
+
+    Run on every CI run, so that the token, the tree endpoint and git ls-files are seen working there, not only on
+    a day when links come back 503 (docs issue 445).
+    """
+    verdicts, calls, _ = tree_verdicts(list(SELF_TEST), get_json, sleep)
+    wrong = 0
+    for page, want in SELF_TEST.items():
+        right = verdicts[page] == "ok" if want == "ok" else verdicts[page].startswith("broken")
+        wrong += not right
+        print(f"self-test: {page}: {verdicts[page]} ({'as expected' if right else 'WRONG: expected ' + want})")
+    print(f"self-test: {len(SELF_TEST) - wrong} of {len(SELF_TEST)} as expected; {calls} GitHub API call(s)")
+    return 1 if wrong else 0
+
+
 def main(argv, get=None, sleep=time.sleep, get_json=None):
+    if argv[1:] == ["--self-test"]:
+        if get_json is None:
+            token = os.environ.get("GITHUB_TOKEN") or sys.exit("check_links: --self-test needs GITHUB_TOKEN")
+            get_json = lambda path: fetch_json(path, token)  # noqa: E731
+        return self_test(get_json, sleep)
     if len(argv) != 2:
-        raise SystemExit("usage: check_links.py docs/_build/linkcheck/output.json")
+        raise SystemExit("usage: check_links.py docs/_build/linkcheck/output.json | --self-test")
     counts = {}
     ours, others, ask = broken(Path(argv[1]).read_text(encoding="utf-8").splitlines(), counts)
     files = [(where, uri) for where, uri in ask if is_file_link(uri)]

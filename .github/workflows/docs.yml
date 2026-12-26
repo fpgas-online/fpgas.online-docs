@@ -59,6 +59,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/check_links.py docs/_build/linkcheck/output.json
 
+      - name: The link checker's tree path works here (self-test, one API call)
+        # judges a pinned file of ours that exists and one that does not, from the tree listing, and two docs paths
+        # from git ls-files: the path an unjudged link takes (docs issue 445), seen working on every run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/check_links.py --self-test
+
       - uses: actions/upload-artifact@v4
         with:
           name: html
