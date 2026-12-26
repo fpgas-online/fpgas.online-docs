@@ -54,24 +54,20 @@ Build it on your own computer, with the build that test-designs CI runs for this
    $ uv sync --extra build
    ```
 
-4. Give openXC7 a directory for its chip databases in `CHIPDB`, or the build stops before place and route. The
-   directory may start empty: the first build writes the card's database there.
-
-   ```console
-   $ export CHIPDB="$PWD/chipdb"
-   $ mkdir -p "$CHIPDB"
-   ```
-
-5. Build the design for the CLE-215+. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out of the design's BIOS. A
+4. Build the design for the CLE-215+. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out of the design's BIOS. A
    build without it works.
 
    ```console
    $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --variant cle-215+ --toolchain openxc7 --build
    ```
 
-6. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
+   The build keeps openXC7's chip databases in `chipdb/` at the repository's top, and creates it. The first build
+   writes the card's database there. To use another directory, set `CHIPDB` to its absolute path; that directory must
+   exist.
 
-CI ran this build for the CLE-215+ on 26 December 2026, with `CHIPDB` set in its environment: test-designs run 51900485065, job "Acorn CLE-215+". A build by hand outside CI has not been checked.
+5. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
+
+CI ran this build for the CLE-215+ on 26 December 2026, with `CHIPDB` set in its environment: test-designs run 51900485065, job "Acorn CLE-215+". The `chipdb/` default came after it, in test-designs PR 491 (b2165f5, 27 December 2026). A build by hand outside CI has not been checked.
 
 ## Steps
 
