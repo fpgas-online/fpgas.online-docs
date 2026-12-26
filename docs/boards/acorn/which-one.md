@@ -18,7 +18,7 @@ The five variants side by side, in the same orientation and at the same scale, w
 
 ## Compatible boards
 
-All five share one PCB layout and pin assignments. LiteX's platform file `litex_boards/platforms/sqrl_acorn.py` picks
+All five share pin assignments: test-designs `docs/hardware/acorn.md` calls them pin-compatible, and LiteX gives every variant one pin list. LiteX's platform file `litex_boards/platforms/sqrl_acorn.py` picks
 the FPGA from its variant: `cle-101`, `cle-215` or `cle-215+`. Its header calls the LiteFury the `cle-101` and the
 NiteFury the `cle-215`. LiteX's target `litex_boards/targets/sqrl_acorn.py` builds any DDR3 controller for an
 MT41K512M16, the 1 GiB chip. A CLE-101 or a LiteFury has the 512 MiB MT41K256M16 instead.
@@ -59,6 +59,7 @@ footprints are the same ([7 Series overview, DS180](https://docs.amd.com/v/u/en-
 
 The LiteFury is the same board as the CLE-101, apart from its low-power FPGA, as the header of `sqrl_acorn.py` says. The LiteFury and NiteFury rows come from the [NiteFury and LiteFury repository](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury), and the Acorn rows from `sqrl_acorn.py` and the
 [LiteX Acorn CLE-215 wiki](https://github.com/enjoy-digital/litex/wiki/Use-LiteX-on-the-Acorn-CLE-215).
+The CLE-101's and the CLE-215's memory come from test-designs `designs/acorn-pcie/gateware/acorn_pcie_soc.py`.
 
 ## Telling the variants apart
 
@@ -69,7 +70,7 @@ Tell names what is read, Reads is the value it shows, and Identifies is the card
 | PCI ID as sold, with SQRL's factory firmware in flash          | `1e24:021f`   | Acorn CLE-215+                     |
 | PCI ID as sold, with SQRL's factory firmware in flash          | `1e24:0101`   | Acorn CLE-101                      |
 | PCI ID on the maker's XDMA sample image                        | `10ee:7011`   | a card running RHS's XDMA sample design, or test-designs' open-source PCIe test build, LiteFury, NiteFury or another: read the IDCODE |
-| PCI ID on the fpgas.online design                              | `10ee:7021`   | the same card as its PCI subsystem ID (`1e24:021f` or `1e24:0101`) |
+| PCI ID on the fpgas.online design                              | `10ee:7021`   | the variant the image was built for, by its PCI subsystem ID (`1e24:021f` or `1e24:0101`) |
 | JTAG IDCODE                                                    | `0x3636093`   | XC7A200T: CLE-215+, CLE-215, NiteFury |
 | JTAG IDCODE                                                    | `0x3631093`   | XC7A100T: CLE-101, LiteFury        |
 

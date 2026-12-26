@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: someone with an Acorn-family card who wants to know what is on it
-review: 2026-11-10
+review: 2027-06-27
 ---
 
 # The Acorn card
