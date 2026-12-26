@@ -2,7 +2,7 @@
 type: explanation
 owner: documentation maintainers
 reader: a visitor choosing a board on welland.fpgas.online
-review: 2026-11-10
+review: 2027-06-27
 ---
 
 # A Fomu EVT on fpgas.online
@@ -59,6 +59,7 @@ them ([test-designs issue #135](https://github.com/fpgas-online/fpgas.online-tes
 the bootloader was on USB 60 s after a Reset (the same bench run; the off: docs issue 254, comment 8007315686). The check took it off USB and back until it passed, 97 s after the press, both before the off grew by about 10 s.
 
 On 24 December 2026, with the longer off, two Resets from the board page were timed (docs issue 254, comment 8028633589). Each took 105 s to `piview: fpga-verified`.
+A third, on 26 December 2026, also took 105 s (docs issue 254, comment 8102587884).
 So a visitor waits for
 `piview: fpga-verified` in the status log before loading. A design you
 loaded kept running until the page's Reset, which brought the bootloader back.
