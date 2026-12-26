@@ -36,7 +36,7 @@ DS180 is AMD's [7 Series overview](https://docs.amd.com/v/u/en-US/ds180_7Series_
 | DDR3 SDRAM       | 1 GiB (one MT41K512M16, 16-bit) | SoC lines 117-118; LiteDRAM's geometry for the part, 8 banks of 65,536 rows of 1,024 columns |
 | SPI Flash        | Spansion S25FL256S (256 Mbit, quad SPI) | read from the card at welland: JEDEC ID `0x010219`, family `0x80`; 32 MiB factory images |
 | Flash layout     | multiboot: a fallback image at `0x0` that loads the operational one at `0x400000` | platform file, lines 197-209 |
-| PCIe             | Gen2 x4 (M.2 M-key) | README line 11 for Gen2 x4; M-key not sourced |
+| PCIe             | Gen2 x4 (M.2 M-key) | README line 11 for Gen2 x4; M-key: test-designs `docs/wiring/acorn/wiring.toml`, line 70 |
 | Form factor      | M.2 2280 | README line 17: 22 x 80 mm |
 | Power            | Via the M.2 slot (3.3 V) | the NiteFury schematic, pages 2 and 8, as [Power for an Acorn](../setup/power.md) says |
 | Process          | 28 nm HPL | DS180, the first paragraph |
@@ -48,7 +48,7 @@ Parameter names a property, Value is what the card or the host shows for it, and
 | Parameter | Value | Source |
 | --------- | ----- | ------ |
 | Link | Gen2 x4 (4-lane GTP transceivers) | README line 11 |
-| Connector | M.2 M-key | not sourced |
+| Connector | M.2 M-key | test-designs `docs/wiring/acorn/wiring.toml`, line 70 |
 | Reference clock | Differential (FPGA pins F6/E6) | SoC lines 107-108 |
 | Reset | LVCMOS33 (FPGA pin J1, internal pull-up) | SoC line 106 |
 | Vendor:Device, CLE-215+ factory (mining) firmware | `1e24:021f` (Squirrels Research Labs "Acorn CLE-215+") | seen at welland, SoC lines 93-99; the name from `pci.ids` |
