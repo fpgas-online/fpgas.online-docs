@@ -19,8 +19,8 @@ The whole Acorn, top and bottom, with numbered callouts that match the sections 
 
 ## The card and its hosts
 
-The SQRL Acorn CLE-215+ is an M.2 PCIe FPGA accelerator card. It is pin-compatible with the
-[NiteFury and LiteFury](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury) boards. On fpgas.online it sits in an
+The SQRL Acorn CLE-215+ is an M.2 PCIe FPGA accelerator card. LiteX's platform file for it, `sqrl_acorn.py` (lines 11-12), calls its 101 variant equivalent to the LiteFury and its 215 variant
+equivalent to the NiteFury. Those two are RHS Research's [NiteFury and LiteFury](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury) boards. On fpgas.online it sits in an
 M.2 HAT on a Raspberry Pi 5, or in a Compute Blade's own M.2 slot.
 
 ## The connector end

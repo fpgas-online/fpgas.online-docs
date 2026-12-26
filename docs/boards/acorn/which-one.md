@@ -18,9 +18,9 @@ The five variants side by side, in the same orientation and at the same scale, w
 
 ## Compatible boards
 
-All five share pin assignments: test-designs `docs/hardware/acorn.md` calls them pin-compatible, and LiteX gives every variant one pin list. LiteX's platform file `litex_boards/platforms/sqrl_acorn.py` picks
-the FPGA from its variant: `cle-101`, `cle-215` or `cle-215+`. Its header calls the LiteFury the `cle-101` and the
-NiteFury the `cle-215`. LiteX's target `litex_boards/targets/sqrl_acorn.py` builds any DDR3 controller for an
+LiteX's platform file `litex_boards/platforms/sqrl_acorn.py` (litex-boards dc89d11, as test-designs pins it) has one pin list for its three variants.
+It picks the FPGA from the variant: `cle-101`, `cle-215` or `cle-215+`. Its header (lines 11-12) calls the 101 variant
+equivalent to the LiteFury, and the 215 variant equivalent to the NiteFury. LiteX's target `litex_boards/targets/sqrl_acorn.py` builds any DDR3 controller for an
 MT41K512M16, the 1 GiB chip. A CLE-101 or a LiteFury has the 512 MiB MT41K256M16 instead.
 
 To build for a CLE-101 or a LiteFury, use a test design that picks the chip from the variant. One is
