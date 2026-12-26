@@ -120,7 +120,11 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
 
 ## Check
 
-The load's last line ends with `done 1`. With `done 0` the FPGA is not configured, whatever the exit status; the
+The load's last line ends with `done 1`. Note the whole line, to compare it with these. A good load on acorn-willow on 26 December 2026 ended `ir: 1 isc_done 1 isc_ena 0 init 1 done 1`
+(the walk's record, linked in step 5).
+Of five loads on acorn-olive on 26 and 27 December 2026, four ended the same way and the card came back.
+One ended `ir: 1 isc_done 0 isc_ena 0 init 1 done 1`, and step 7 then listed no card (e2e-tests issue 124, comment 8105512713).
+With `done 0` the FPGA is not configured, whatever the exit status; the
 STAT register printed under it says why. `done 1` and a line with `10ee:7021` in step 7 are the proof. A design without PCIe shows no
 line there, and the card stays off the bus until a Reset loads its flash image again.
 
@@ -134,6 +138,7 @@ converted card already runs from its flash, so the lit LEDs should look as they 
 | The terminal drops during the load, and the host reboots | the card was still on the PCIe bus | wait for the host to come back (press Reset, as on [How to reset a board](../reset.md), if it does not), then follow the steps again from step 1: the reboot emptied `Uploads` |
 | your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
 | the page shows no picture | the host sends none | the page asks again every 15 seconds; press **Restart the video** to ask at once. You can load a design without the picture: the terminal shows the load's result |
+| `done 1`, but step 7 lists no `10ee:7021` line, with a design that has PCIe | the card is off the PCIe bus | press Reset on the board's page, as in the first row: it restarts the Pi, and the reboot empties `Uploads`. When the board is back, follow the steps again from step 1 |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for the card the page names |
 
 More causes are on [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](../../../boards/acorn/checks/pcie-by-hand.md#if-it-fails).
