@@ -83,7 +83,7 @@ Infra's CI then [installs it in the NFS root image](setup/pi.md#packages). Last,
 | [fpgas.online-docs](https://github.com/fpgas-online/fpgas.online-docs) | This site. See [How to change these docs](contributing.md) | <https://docs.fpgas.online> | Read the Docs |
 | [.github](https://github.com/fpgas-online/.github) | The organisation's profile page on GitHub | the profile | GitHub |
 | [todo](https://github.com/fpgas-online/todo) | An issue tracker for work that belongs to no single repository | issues | GitHub |
-| [fpgas.online-tools](https://github.com/fpgas-online/fpgas.online-tools) | Utility scripts an operator uses as needed: DHCP and log analysis, a netconsole client, and `fleet-sheet`, which compares board records with the FPGA Board Tracking sheet | nothing | an operator's machine; the netconsole client runs on a Pi |
+| [fpgas.online-tools](https://github.com/fpgas-online/fpgas.online-tools) | Utility scripts for operators: DHCP and log analysis, a netconsole client, and `fleet-sheet`. `fleet-sheet` diffs board records against the FPGA Board Tracking sheet and applies what a person accepts | nothing | an operator's machine; the netconsole client runs on a Pi |
 
 ## Older repositories
 
