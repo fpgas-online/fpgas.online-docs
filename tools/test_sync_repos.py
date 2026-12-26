@@ -824,7 +824,8 @@ class Ssh(unittest.TestCase):
         self.clone.mkdir()
 
         def git(*args):
-            s.subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+            s.subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                              "-c", "commit.gpgsign=false", *args],
                              cwd=self.clone, check=True, capture_output=True)
         git("init", "-q", "-b", "main")
         (self.clone / "docs").mkdir()
@@ -835,6 +836,11 @@ class Ssh(unittest.TestCase):
         self.commit = s.subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.clone, check=True,
                                        capture_output=True, text=True).stdout.strip()
         self.addCleanup(setattr, s, "LOCAL", None)
+        # a regression that reaches for https fails here, with no request made
+        no_web = unittest.mock.patch.object(s.urllib.request, "urlopen",
+                                            side_effect=AssertionError("urlopen on the ssh path"))
+        no_web.start()
+        self.addCleanup(no_web.stop)
 
     def run_main(self, argv):
         out, err = io.StringIO(), io.StringIO()
@@ -877,6 +883,22 @@ class Ssh(unittest.TestCase):
         s.LOCAL = {"fpgas-online/fpgas.online-zz-ssh": str(self.clone)}
         with self.assertRaisesRegex(s.NoLocal, "fetch it over ssh first"):
             s.fetch("fpgas-online/fpgas.online-zz-ssh", "0" * 40, "docs/deploy.md")
+        dest = s.DOCS / "docs/zz-ssh"
+        self.addCleanup(shutil.rmtree, dest, True)
+        self.commit = "0" * 40  # what ls-remote answers: a commit this clone does not have
+        with unittest.mock.patch.dict(s.REPOS, {"zz-ssh": s.Repo("zz-ssh", PAGES={"docs/deploy.md": "docs/zz-ssh/deploy.md"})}), \
+                unittest.mock.patch.object(s.subprocess, "run", side_effect=self.ls_remote([])):
+            code, _, err = self.run_main(["--repo", "zz-ssh", "--ssh", "--checkout", f"zz-ssh={self.clone}"])
+        self.assertEqual(code, 2)
+        self.assertIn("fetch it over ssh first. Nothing was written.", err)
+        self.assertFalse(dest.exists())
+
+    def test_each_run_starts_without_ssh(self):
+        s.LOCAL = {"fpgas-online/fpgas.online-zz-ssh": str(self.clone)}
+        with unittest.mock.patch.object(s, "resolve") as resolve:
+            self.run_main(["--repo", "tt", "--repo", "mechanical", "--check"])
+        resolve.assert_not_called()
+        self.assertIsNone(s.LOCAL)
 
     def test_a_repository_with_no_checkout_stops_the_run_and_writes_nothing(self):
         dest = s.DOCS / "docs/zz-ssh"
@@ -901,6 +923,7 @@ class Ssh(unittest.TestCase):
         for argv in (["--ssh", "--checkout", f"zz-ssh={self.clone}"],
                      ["--ssh", "--checkout", f"nosuch={self.clone}"],
                      ["--ssh", "--checkout", str(self.clone)],
+                     ["--ssh", "--checkout", f"zz-ssh={self.clone}", "--checkout", f"zz-ssh={self.clone}"],
                      ["--checkout", f"zz-ssh={self.clone}"]):
             with self.assertRaises(SystemExit) as e, unittest.mock.patch("sys.stderr"):
                 s.main(argv)

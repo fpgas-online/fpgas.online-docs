@@ -15,10 +15,11 @@ repository, ref and commit they came from. An entry with nothing listed makes no
 writes nothing and exits 1 if anything would change.
 
 By default (and in CI) a branch is resolved with git ls-remote over https and files are read from
-raw.githubusercontent.com. --ssh uses no https at all: git ls-remote over ssh, and each file read with git
-from the local clone given by --checkout NAME=PATH (whose origin must be the repository's git@github.com
-URL), fetched over ssh before the run. A run that needs a repository with no --checkout, or a commit its
-clone does not have, stops before writing anything; it never falls back to https.
+raw.githubusercontent.com. --ssh uses no https at all. It resolves a branch with git ls-remote over ssh.
+It reads each file with git from the local clone given by --checkout NAME=PATH. That clone's origin must
+be the repository's git@github.com URL, and you fetch it over ssh before the run. A run stops before
+writing anything if it needs a repository with no --checkout. It also stops if the clone lacks the
+commit. It never falls back to https.
 
 Each entry has these tables:
 
@@ -1445,6 +1446,8 @@ def checkouts(pairs):
         if not sep or name not in REPOS:
             raise ValueError(f"--checkout {pair!r}: give NAME=PATH, NAME one of {', '.join(REPOS)}")
         full = REPOS[name].full
+        if full in found:
+            raise ValueError(f"--checkout {pair!r}: {name} has a --checkout already")
         origin = git("remote", "get-url", "origin", cwd=path) if Path(path).is_dir() else None
         url = origin.stdout.decode().strip() if origin is not None and origin.returncode == 0 else None
         if url != ssh_url(full):
@@ -1653,7 +1656,7 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if anything would change")
     ap.add_argument("--ssh", action="store_true",
                     help="no https: resolve each branch with git ls-remote over ssh, and read files from the "
-                         "local clones given with --checkout (fetched over ssh first)")
+                         "local clones given with --checkout, which you fetch over ssh before the run")
     ap.add_argument("--checkout", action="append", default=[], metavar="NAME=PATH",
                     help="with --ssh: the local clone of repository NAME, whose origin is its git@github.com URL")
     args = ap.parse_args(argv)
