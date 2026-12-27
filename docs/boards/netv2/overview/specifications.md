@@ -9,11 +9,11 @@ review: 2027-06-23
 
 **You want to look up a figure or a pin of a NeTV2.**
 
-The board as a whole is on [The NeTV2 board](board.md). The pins that go to the Raspberry Pi are on [NeTV2 wiring to a Raspberry Pi](../setup/wiring.md). Every FPGA pin here is a ball of the FGG484 package. Every pin table below matches LiteX's NeTV2 platform at commit a32bc4d.
+The board as a whole is on [The NeTV2 board](board.md). The pins that go to the Raspberry Pi are on [NeTV2 wiring to a Raspberry Pi](../setup/wiring.md). Every FPGA pin here is a ball of the FGG484 package. Every pin table below matches LiteX's NeTV2 platform at commit dc89d11, the one test-designs' `uv.lock` pins.
 
 ## Key specifications
 
-Parameter names a property of the board, Value gives it, and Source says where it is written. Sheet means a sheet of the maker's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/3ec104df3c818e4047db3680e910a49be251559d/netv2mvp-pvt1.pdf), and LiteX means its [NeTV2 platform](https://github.com/litex-hub/litex-boards/blob/a32bc4d/litex_boards/platforms/kosagi_netv2.py) at commit a32bc4d.
+Parameter names a property of the board, Value gives it, and Source says where it is written. Sheet means a sheet of the maker's [schematic](https://github.com/AlphamaxMedia/netv2-mainboard/blob/3ec104df3c818e4047db3680e910a49be251559d/netv2mvp-pvt1.pdf), and LiteX means its [NeTV2 platform](https://github.com/litex-hub/litex-boards/blob/dc89d1177ca63d220e253d0c2f9970221e21378e/litex_boards/platforms/kosagi_netv2.py) at commit dc89d11.
 
 | Parameter            | Value                                             | Source |
 | -------------------- | ------------------------------------------------- | ------ |
