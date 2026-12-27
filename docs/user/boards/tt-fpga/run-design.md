@@ -14,6 +14,10 @@ and to drive it**.
 
 - A board's page: on [the Tiny Tapeout site](https://tinytapeout.fpgas.online/), under "FPGA emulation boards", press **Use this board**.
 
+At welland, the Tiny Tapeout site's FPGA boards are also on [the welland list](https://welland.fpgas.online/fpgas/), as TT FPGA.
+Their page there has no upload form. It links the board's page on the Tiny Tapeout site: run designs there
+(fpgas.online-site `pibfpgas/src/pibfpgas/templates/fpga.html`).
+
 Everyone on the page drives the same board, so a design you run replaces the one another visitor was using.
 
 ```{figure} ../screenshots/tt-board-page.png
@@ -51,10 +55,14 @@ outputs change as you set the inputs.
 |---|---|---|
 | `another task is running` | the board was busy with another load | wait a moment, then press Run again |
 | `board not present` | the board is not on its Pi's USB | press **Power-cycle board** and confirm ([How to reset a board](../reset.md)). The power comes back on by itself, and the page loads itself again about five minutes later. If you opened the **Linux shell** tab or chose a file to upload, it does not reload: it says "The board should be ready. Load this page again when you have finished here." Then try again |
-| a line that starts `Pi unreachable`, or `HTTP 502` | the board's service does not answer: it is stopped, or the Pi went down less than 3 minutes ago (fpgas.online-site `ttsite/src/ttsite/daemon.py`, `views.py`). The status pill then says "board service not answering" | wait five minutes, then reload the page: the Pi takes about two to start, and the board's check about three more. Those are the site's own words ([`boards.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/ttsite/src/ttsite/boards.py#L146)): no Reset of a Tiny Tapeout host has been timed since its power-off became about 10 s. If the line stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
+| a line that starts `Pi unreachable`, or `HTTP 502` | the board's service does not answer: it is stopped, or the Pi went down less than 3 minutes ago. The status pill then says "board service not answering" | wait five minutes, then reload the page: the Pi takes about two to start, and the board's check about three more. If the line stays, press **Power-cycle board** and confirm ([How to reset a board](../reset.md)) |
 | no Commander and no designs, and "This board is not ready" or "This board is not offered" | the board's boot check is still running, or it did not pass | do what the page says, or choose another board ([When a board cannot be used](../tt-asic/about.md#when-a-board-cannot-be-used)) |
 | no picture from the camera | the board's Pi sends none | you can go on without it: the **uo_out** row shows the outputs. Or [see what the camera does](../camera.md) |
 | a line that starts `Could not reach the Pi` | your browser's connection to the site failed | check your connection, then reload the page |
+
+The `Pi unreachable` row comes from fpgas.online-site `ttsite/src/ttsite/daemon.py` and `views.py`. Its times, two minutes and three more, are the
+site's own words ([`boards.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/ttsite/src/ttsite/boards.py#L146)).
+No Reset of a Tiny Tapeout host has been timed since its power-off became about 10 s.
 
 ## Next
 

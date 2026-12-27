@@ -19,6 +19,10 @@ You want your design to run on that board**.
   [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build). On Debian and Ubuntu:
   `sudo apt install yosys nextpnr-ice40 fpga-icestorm curl`.
 
+At welland, the Tiny Tapeout site's FPGA boards are also on [the welland list](https://welland.fpgas.online/fpgas/), as TT FPGA.
+Their page there has no upload form. It links the board's page on the Tiny Tapeout site: load your design there
+(fpgas.online-site `pibfpgas/src/pibfpgas/templates/fpga.html`).
+
 Do you have a `.bin` for this board already? Go to [Load it](#load-it).
 
 **No design yet?** Take the counter that comes with the boards, and change it. Fetch it into an empty directory:
@@ -80,7 +84,7 @@ module to the FPGA's pins, and a pin list, which says which pin is which.
 
 ## Check
 
-The page shows `<name> is running`, and `, with a clock of <N> Hz` after it when you gave one. Your design is in **Designs on this board**, marked "upload", with its button
+The page shows `<name> is running`. If you typed a clock in step 3, it shows `<name> is running, with a clock of <N> Hz`. Your design is in **Designs on this board**, marked "upload", with its button
 reading **Running**. Drive it from the Commander's **Interact** tab.
 
 ## If it fails
