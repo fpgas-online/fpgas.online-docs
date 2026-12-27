@@ -35,6 +35,7 @@ This procedure is waiting for its run: [test-designs issue #262](https://github.
    IOStandard("LVCMOS33")                                   # in build_io_extensions, if your board differs
    parser = argparse.ArgumentParser(description="PMOD Pin Identification for your board")
    parser.add_argument("--variant", default="v1", choices=["v1"])  # your board's variants
+   def design(variant="a7-35", toolchain="openxc7"):            # your board's default variant and toolchain
    platform = Platform(variant=variant, toolchain=toolchain)   # in design(); drop variant= if the platform has none
    f"{board_dir('yourboard', args.variant)}{flow_suffix(args.toolchain, args.synth_mode)}"  # in the build path
    ```
