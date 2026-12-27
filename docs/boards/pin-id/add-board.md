@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone who wants the pin-id design built for an FPGA board that has no build target yet
-review: 2026-11-10
+review: 2027-06-28
 ---
 
 # How to add a board to the pin-id design
@@ -35,7 +35,7 @@ This procedure is waiting for its run: [test-designs issue #262](https://github.
    IOStandard("LVCMOS33")                                   # in build_io_extensions, if your board differs
    parser = argparse.ArgumentParser(description="PMOD Pin Identification for your board")
    parser.add_argument("--variant", default="v1", choices=["v1"])  # your board's variants
-   platform = Platform(variant=args.variant, toolchain=args.toolchain)   # drop variant= if the platform has none
+   platform = Platform(variant=variant, toolchain=toolchain)   # in design(); drop variant= if the platform has none
    f"{board_dir('yourboard', args.variant)}{flow_suffix(args.toolchain, args.synth_mode)}"  # in the build path
    ```
 
