@@ -66,8 +66,8 @@ then no longer lists `1209:5bf0`, and the Fomu stays off USB while the design ru
 cyan light goes dark and a red light stays lit. This was measured on welland's Fomu on 23 December 2026 with
 `uart-test-fomu-evt.bin`, a build of the UART echo from test-designs' releases
 ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)).
-The host's copy, loaded as `pi` with step 4's second command, did the same on 27 December 2026
-([walk](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8113840230)).
+On 27 December 2026 the host's copy, loaded as `pi` with step 4's second command, printed the three lines above,
+then was off USB ([walk](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8113840230)).
 
 Two things have not been measured. How to see the UART echo's output on the Pi's header is not, so this page gives no
 steps for it. Whether the bootloader also writes the design into the Fomu's flash, or only configures the FPGA,
