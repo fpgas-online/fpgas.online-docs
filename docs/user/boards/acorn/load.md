@@ -166,7 +166,7 @@ bridge there, UARTBone, and no console, so it gives no prompt.
 4. Leave picocom with Ctrl-G, then Ctrl-X. Then `Thanks for using picocom` appears, and the terminal's prompt comes back.
 
 On 27 December 2026 these steps gave that answer on acorn-willow and on acorn-sycamore. The exit was run on
-acorn-sycamore, with the keys sent by a test tool to headless Chrome (docs issue 254, comments 8110293681 and 8110551514).
+acorn-sycamore, in headless Chrome (docs issue 254, comments 8110293681 and 8110551514).
 
 ## If it fails
 
