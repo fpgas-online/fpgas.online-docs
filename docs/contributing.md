@@ -95,8 +95,9 @@ What happens after you open a pull request in fpgas.online-docs:
 A pull request for a copied page is reviewed and merged in the repository you changed. A daily workflow then copies
 the page and opens a pull request here. Your change is published when a maintainer merges that one.
 
-A maintainer who copies pages by hand runs the sync with `--ssh`. Without it, the tool reads GitHub over https, and our
-own git runs over ssh only. Fetch the source clone first; its origin must be its `git@github.com:` address:
+A contributor can skip this paragraph. A maintainer may copy pages by hand instead, from a machine that reaches GitHub
+by ssh only. Without `--ssh`, the tool reads GitHub over https. Run it in the docs checkout, with the source clone
+beside it, fetched first; its origin must be its `git@github.com:` address. It ends with `up to date` or the files it changed:
 
 ```console
 $ git -C ../fpgas.online-test-designs fetch origin
