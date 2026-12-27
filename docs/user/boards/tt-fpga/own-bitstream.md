@@ -103,7 +103,7 @@ reading **Running**. Drive it from the Commander's **Interact** tab.
 | `… is the daemon's own name` | the name is the one the Pi uses for its idle design | choose another name |
 | your upload is gone from the list | the Pi keeps 16 uploads, and it drops the oldest. A **Power-cycle board** drops them all, as its confirm says ("uploads included, will be lost") | upload it again |
 
-Runs of `nextpnr-ice40` 0.9-3 on 27 December 2026 are behind that row ([the runs](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118428803), [the probe](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118834491)). With no `--freq`, the page's own build printed `(PASS at 12.00 MHz)`. With `--freq 500` added to the page's command, it printed `ERROR: Max frequency` after routing, and exited with status 1. It still wrote `design.asc`, and `icepack` made a `.bin` of it. No run has shown `(FAIL at 12.00 MHz)`: the row joins the default target to the failing line.
+Runs of `nextpnr-ice40` 0.9-3 on 27 December 2026 are behind that row ([the runs](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118428803), [the probe](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118834491)). With no `--freq`, the page's own build printed `(PASS at 12.00 MHz)`. A probe that typed the page's commands with `--freq 500` added saw `ERROR: Max frequency` after routing, and exit status 1. It still wrote `design.asc`, and `icepack` made a `.bin` of it. No run has shown `(FAIL at 12.00 MHz)`: the row joins the default target to the failing line.
 
 ## Next
 
