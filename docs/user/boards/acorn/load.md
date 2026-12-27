@@ -103,9 +103,10 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
 
    On 26 December 2026 a walk through these steps uploaded the ready design's file and loaded it from `Uploads`. The load
    took about 24 s, from the command to the prompt ([the walk's record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8092027092)).
-   That file is 2.2 MB. On 27 December 2026 the UART design's file, 9.3 MB, took 92 s on acorn-willow. It took 92 s
-   again on acorn-sycamore (docs issue 254, comments 8110293681 and 8110551514). Allow about a minute and a half for a
-   full-size file.
+   That file is 2.2 MB.
+
+   On 27 December 2026 the UART design's file, 9.3 MB, took 92 s on acorn-willow. It took 92 s again on acorn-sycamore
+   (docs issue 254, comments 8110293681 and 8110551514). Allow about a minute and a half for a file of that size.
 
 6. Put the JTAG pins back to inputs, because openFPGALoader leaves three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
 
@@ -141,7 +142,8 @@ converted card already runs from its flash, so the lit LEDs should look as they 
 This is for a design with a UART on the card's serial pins, K2 and J2, such as the UART design. The ready design has a
 bridge there, UARTBone, and no console, so it gives no prompt.
 
-1. Check that no program holds the port. `fuser` prints nothing when the port is free.
+1. Check that no program holds the port. `fuser` prints nothing when the port is free. If it names a program, someone
+   is using the port: wait until they have finished.
 
    ```console
    $ fuser -v /dev/ttyAMA0
@@ -161,7 +163,7 @@ bridge there, UARTBone, and no console, so it gives no prompt.
    Ident: fpgas-online UART Test SoC -- Acorn/LiteFury
    ```
 
-4. Leave picocom with Ctrl-G, then Ctrl-X. picocom prints `Thanks for using picocom`, and the terminal's prompt comes back.
+4. Leave picocom with Ctrl-G, then Ctrl-X. Then `Thanks for using picocom` appears, and the terminal's prompt comes back.
 
 On 27 December 2026 these steps gave that answer on acorn-willow and on acorn-sycamore. The exit was run on
 acorn-sycamore (docs issue 254, comments 8110293681 and 8110551514).
