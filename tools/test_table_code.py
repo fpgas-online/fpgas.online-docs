@@ -183,6 +183,14 @@ class SwitchedOn(unittest.TestCase):
         self.assertNotRegex(css, r"code\.long-whole(:not\(\.path\))? \{")
         self.assertIn("code.classList.add(SQUEEZED)", script)
 
+    def test_the_script_keeps_a_column_of_words_at_least_20_characters_wide(self):
+        # PR 474 review: keeping codes whole narrowed a column of words to 9 characters; the script stops
+        # squeezing only when the table fits and every column with no long code is at its floor
+        script = (DOCS / "_static/table_fit.js").read_text(encoding="utf-8")
+        self.assertRegex(script, r"\n  const PROSE = 20;")
+        self.assertIn("function columnsOfWords(table)", script)
+        self.assertRegex(script, r"if \(table\.scrollWidth <= table\.clientWidth && words\.every\(")
+
 
 if __name__ == "__main__":
     unittest.main()

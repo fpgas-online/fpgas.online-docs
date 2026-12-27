@@ -118,7 +118,8 @@ article[role=main] table.docutils td code.message-code span.pre {
    "tweed", a command beside a message) holds its words off the page. In such
    a table (table_fit.js marks it squeezed, and only if that makes it fit)
    its long whole codes (long-whole, more than 20 characters) are marked
-   squeezed too, the widest first, only as many as the table needs. Each
+   squeezed too, the widest first, only as many as the table needs to fit
+   with no column of words under 20 characters wide. Each
    scrolls on one line in a box of its own, never narrower than 20
    characters, and the table fits. A shadow at the box's edge shows there
    is more of it. A table that fits the page is left as it is. */
