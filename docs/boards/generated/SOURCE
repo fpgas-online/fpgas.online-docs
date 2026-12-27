@@ -2,4 +2,4 @@ These files are copied from https://github.com/fpgas-online/fpgas.online-test-de
 by tools/sync_repos.py. Do not edit them here: change them in test-designs.
 
 ref: main
-commit: 68b1892c0bd85baad6275c43a984007eef5cb415
+commit: 78033f696fdf7c60b13449fb712ebeab982cc641
