@@ -63,8 +63,8 @@ send zero sized download request: DONE
 
 A design with no USB core, such as the UART echo, takes the Fomu off USB within about a second. `lsusb`
 then no longer lists `1209:5bf0`, and the Fomu stays off USB while the design runs. On the camera, the bootloader's
-cyan light goes dark and a red light stays lit. This was measured on welland's Fomu on 23 December 2026, with a
-build of the UART echo from test-designs' releases, `uart-test-fomu-evt.bin`, loaded from `Uploads`
+cyan light goes dark and a red light stays lit. This was measured on welland's Fomu on 23 December 2026 with
+`uart-test-fomu-evt.bin`, a build of the UART echo from test-designs' releases
 ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)).
 
 Two things have not been measured. How to see the UART echo's output on the Pi's header is not, so this page gives no
