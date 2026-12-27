@@ -308,11 +308,10 @@ More boards are listed in [awesome-tinytapeout-pmods](https://github.com/TinyTap
 
 ## Design guidelines
 
-These are recommendations, not requirements.
+fpgas.online-test-designs' notes list these as recommendations, not requirements. They give no source for them: not sourced.
 
 - **Common pinouts**: use them where possible, because shared pinouts make it easier to swap peripheral boards between designs.
 - **Top row**: for protocols that use one row (SPI, UART, I2C), use pins 1-4 (signals [0:3]).
 - **Bidir for protocols**: the bidir PMOD is the natural choice for bidirectional protocols.
 - **3.3V I/O**: all signals use 3.3V logic levels.
 - **Proposals**: a protocol not listed here is proposed on the Tiny Tapeout Discord (`discord.gg/tinytapeout`).
-- **Footprints**: `github.com/TinyTapeout/kicad-tinytapeout-pmod-lib` has KiCad footprints for PMOD boards.
