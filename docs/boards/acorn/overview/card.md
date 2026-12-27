@@ -20,8 +20,9 @@ The whole Acorn, top and bottom, with numbered callouts that match the sections 
 ## The card and its hosts
 
 At welland, the card in front of a board page's camera is an SQRL Acorn. On 27 December 2026 the boot check of every
-Acorn on welland's list named its variant `cle-215+`. It reads that from the PCI subsystem ID `1e24:021f`, which names
-the variant an image was built for, not the card. No read tells a CLE-215+ from a CLE-215, as Acorn variants says.
+Acorn on welland's list named its variant `cle-215+`. It reads that from the PCI ID `1e24:021f`, which names the
+variant an image was built for, not the card. Neither the PCI ID nor the JTAG IDCODE tells a CLE-215+ from a CLE-215, as
+Acorn variants says.
 The card is an M.2 PCIe FPGA accelerator. On fpgas.online it sits in an
 M.2 HAT on a Raspberry Pi 5, or in a Compute Blade's own M.2 slot.
 

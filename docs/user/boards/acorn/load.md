@@ -140,7 +140,7 @@ converted card already runs from its flash, so the lit LEDs should look as they 
 | The terminal drops during the load, and the host reboots | the card was still on the PCIe bus | wait for the host to come back (press Reset, as on [How to reset a board](../reset.md), if it does not), then follow the steps again from step 1: the reboot emptied `Uploads` |
 | your upload is gone | the host was restarted, by you or by another visitor | upload it again, and keep your files on your own computer |
 | the page shows no picture | the host sends none | the page asks again every 15 seconds; press **Restart the video** to ask at once. You can load a design without the picture: the terminal shows the load's result |
-| `done 1`, but step 7 lists no line for the card, with a design that has PCIe | the card did not come back on the PCIe bus after the load | press Reset on the board's page, as on How to reset a board. It restarts the Pi, and the reboot empties `Uploads`. When the board is back, follow the steps again from step 1, which uploads it, or from step 2 for the ready design |
+| `done 1`, but step 7 lists no line for the card, with a design that has PCIe | the card did not come back on the PCIe bus after the load | press Reset on the board's page, as on How to reset a board. It restarts the Pi, and the reboot empties `Uploads`. When the board is back, follow the steps again from step 1, which uploads your file, or from step 2 for the ready design |
 | `done 0` | the FPGA did not configure | read the STAT register printed under it, and check that the file was built for the card the page names |
 
 More causes are on [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](../../../boards/acorn/checks/pcie-by-hand.md#if-it-fails).
