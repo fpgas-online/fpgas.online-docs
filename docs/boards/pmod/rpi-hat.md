@@ -83,7 +83,7 @@ The top row (pins 1-4) exactly matches the [Type 3 (UART)](index.md#type-3--uart
 | JC9      | I/O 7  | GPIO5    | Pin 29         | GPCLK1       | —               |
 | JC10     | I/O 8  | GPIO6    | Pin 31         | GPCLK2       | —               |
 
-GPIO14 and GPIO15 (JC2 and JC3) are the default UART TX and RX pins. If the GPIO UART is used for anything else, these pins are not available for PMOD. The port tables follow the [DesignSpark.Pmod HAT.py driver](https://github.com/DesignSparkRS/DesignSpark.Pmod/blob/master/DesignSpark/Pmod/HAT.py) and the Digilent PMOD HAT schematic.
+Our Pis put their header serial port, `ttyAMA0`, on GPIO14 (TXD0) and GPIO15 (RXD0), which are JC2 and JC3. While that serial port is on, JC2 and JC3 are not free for PMOD use. fpgas.online-infra's `docs/pi/models.md` lists how each Pi model enables it. The port tables follow the [DesignSpark.Pmod HAT.py driver](https://github.com/DesignSparkRS/DesignSpark.Pmod/blob/master/DesignSpark/Pmod/HAT.py) and the Digilent PMOD HAT schematic.
 
 ## Unused GPIO Pins
 
@@ -118,7 +118,7 @@ The PMOD HAT has no level shifters or buffers. Each PMOD signal reaches its Rasp
 
 ## Boards that use the HAT
 
-The HAT is fitted to hosts with an Arty A7, a Tiny Tapeout FPGA demo board or a [Tiny Tapeout chip demo board](../tt-asic/index.md) attached. It connects the Raspberry Pi's GPIO pins to the PMOD connectors on these boards. The Raspberry Pi can then drive and read their I/O pins for GPIO loopback, SPI and UART tests.
+On 27 December 2026 the fleet registry showed a wiring check through the HAT on 10 hosts. They carry 2 Arty A7s, 4 Tiny Tapeout FPGA demo boards and 4 [Tiny Tapeout chip demo boards](../tt-asic/index.md). It connects the Raspberry Pi's GPIO pins to the PMOD connectors on these boards. The Raspberry Pi can then drive and read their I/O pins for GPIO loopback, SPI and UART tests.
 
 ### Wiring
 
@@ -130,7 +130,7 @@ Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same
 | JB       | JB      | **BIDIR** (`uio`)       |
 | JC       | JC      | **OUTPUT** (`uo_out`)   |
 
-The ribbons leave pins 6 and 12 free, so that they do not join the 3.3 V supplies of the two boards. Pin 1 to pin 1 is the design, not a guarantee for any individual cable. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
+Our ribbons are meant to leave pins 6 and 12 free, so that they do not join the two boards' 3.3 V supplies. Whether they have 10 wires or 12 has not been checked; fpgas.online-test-designs' Tiny Tapeout FPGA cabling notes record this. Pin 1 to pin 1 is the design, not a guarantee for any individual cable. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
 The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. On Arty JC, Digilent's manual and constraints put U12 on pin 1, but every scan reads V12 there. The cause is not known. It is not one faulty cable: five Artys at two sites read the same.
 

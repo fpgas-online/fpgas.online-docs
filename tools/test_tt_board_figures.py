@@ -167,7 +167,7 @@ class TinyTapeoutBoardFigures(unittest.TestCase):
                     self.assertIn("+3V3", through(board["circuit"], dip, str(17 - int(pad))), f"{name} {net}")
             words = {text: (x, y) for text, x, y, *_ in board["printed words"] if text in ("ON", "OFF")}
             if not words:
-                self.assertIn("On is the lever pushed down, towards the board", row, name)
+                self.assertIn("which lever position is on is not sourced", row, name)
                 continue
             (left, top), (right, _) = low(*board["parts"][dip]["body"]), high(*board["parts"][dip]["body"])
             for x, y in words.values():  # printed above the switches

@@ -27,7 +27,9 @@ The drawing is demo board revision **v2.1.0**, seen from above, with revision **
 To match the drawing, turn the board until the USB-C connector is at the top edge and the PMOD sockets are at the bottom edge.
 The upper view is the board as it is used.
 The lower view is the same demo board without the breakout, which covers the microcontroller.
-Pin 1 of each PMOD socket is the ringed one, at the right end of the upper row.
+
+In the drawing, pin 1 of each PMOD socket is ringed: the right end of the upper row.
+The ring is on pad 1 of Tiny Tapeout's layout; the board itself prints no 1 there.
 
 Each row gives a letter of the drawing, the part it marks and what the part is for. The words in bold are printed on the board.
 
@@ -35,7 +37,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | ------ | ---- | -------------- |
 | A      | USB-C connector | Powers the board and connects the controller to the Pi. |
 | B      | 7-segment display | Shows `uo_out`: one output for each segment and one for the point. |
-| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. On is the lever pushed down, towards the board. |
+| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. The board prints no ON; which lever position is on is not sourced. |
 | D      | Button **CLOCK** | Gives the design a clock edge by hand, when the controller is not driving the clock. |
 | E      | Button **RESET** | Pulls the reset of the design low while it is pressed. |
 | F      | Button **BOOT** | Held while the board gets power, it starts the controller in its USB boot loader. |
@@ -75,7 +77,9 @@ They were changed on 12 December 2026: redrawn in flat colours with the tracks l
 The drawing is demo board revision **v1.2.1**, seen from above, with revision **v3.3** of the breakout that carries the TT04 chip.
 To match the drawing, turn the board until the USB-C connector is at the upper left and the PMOD sockets are at the bottom edge.
 The breakout covers no part that you need to find, so there is one view.
-Pin 1 of each PMOD socket is the ringed one, at the right end of the upper row.
+
+In the drawing, pin 1 of each PMOD socket is ringed: the right end of the upper row.
+The ring is on pad 1 of Tiny Tapeout's layout; the board itself prints no 1 there.
 
 Each row gives a letter of the drawing, the part it marks and what the part is for. The words in bold are printed on the board.
 
@@ -83,7 +87,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | ------ | ---- | -------------- |
 | A      | USB-C connector | Powers the board and connects the controller to the Pi. |
 | B      | 7-segment display | Shows `uo_out`: one output for each segment and one for the point. |
-| C      | DIP switches **Input**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. On is the lever slid to the right, towards **ON**. |
+| C      | DIP switches **Input**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. On is the lever slid to the right, towards **ON**: Tiny Tapeout's v1.2.1 layout prints OFF and ON above the switches. |
 | D      | Button **CLOCK** | Gives the design a clock edge by hand, when the controller is not driving the clock. |
 | E      | Button **RESET** | Pulls the reset of the design low while it is pressed. |
 | F      | Button **BOOT** | Held while the board gets power, it starts the controller in its USB boot loader. |
