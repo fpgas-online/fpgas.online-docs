@@ -27,7 +27,7 @@ $ ls -R /usr/share/fpgas-online/fomu/bitstreams/
 The UART echo is `uart-test-fomu/kosagi_fomu_evt.bin` in that folder.
 To load it, skip step 1, and give its whole path in step 4 in place of the upload's.
 
-Sources: the designs come from the package `fpgas-online-fomu-bitstreams` (test-designs `packaging/debs/build_debs.py`), which welland's
+The designs come from the package `fpgas-online-fomu-bitstreams` (test-designs `packaging/debs/build_debs.py`), which welland's
 root installs (infra `ansible/roles/onpi/defaults/main.yml`). The UART echo's name is in test-designs `verify/src/fpgas_online_verify/boards/fomu.py`.
 
 ## Steps
