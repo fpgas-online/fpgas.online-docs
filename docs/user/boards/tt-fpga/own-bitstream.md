@@ -67,6 +67,8 @@ module to the FPGA's pins, and a pin list, which says which pin is which.
 
 `design.bin` is the file to load.
 
+A job runs these commands, read from this page, on the counter on GitHub's Ubuntu runner, weekly and when the page changes ([the job](https://github.com/fpgas-online/fpgas.online-docs/blob/main/.github/workflows/own-bitstream.yml)). On 27 December 2026 it built with the Ubuntu packages `yosys` 0.52-2, `nextpnr-ice40` 0.9-3, and `fpga-icestorm` of 7 February 2025. The OSS CAD Suite and WSL are not run.
+
 ## Load it
 
 1. Under **Upload your own bitstream**, type a name in **Name**: lower-case letters, digits and `_`, up to 40, such as
@@ -93,13 +95,15 @@ reading **Running**. Drive it from the Commander's **Interact** tab.
 |---|---|---|
 | `yosys` stops with `… is not part of the design` | the name in `tt_fpga_top.v` is not your top module's, or a Verilog file is missing from the command | fetch `tt_fpga_top.v` again, put the right name in, and name every file |
 | your design is running, and nothing on the board changes, or it does something odd | its clock is still 100 Hz, or it was not reset; or it was built without `--pcf tt_fpga_fabricfox.pcf`: that build ends without an error, and its signals are on the wrong pins | set the clock and reset it (steps 5 and 6 of [Load it](#load-it)); build again with the commands above |
-| `nextpnr-ice40` stops with a `Max frequency` line that ends `(FAIL at 12.00 MHz)` | it aims at 12 MHz unless told otherwise, and your design is slower | add `--freq` and the clock you need, in MHz, to the `nextpnr-ice40` command, and set no faster clock on the board |
+| `nextpnr-ice40` stops with a line that starts `ERROR: Max frequency` and, with no `--freq`, ends `(FAIL at 12.00 MHz)` | it aims at 12 MHz unless told otherwise, and your design is slower | add `--freq` and the clock you need, in MHz, to the `nextpnr-ice40` command, and set no faster clock on the board |
 | `Bitstream too large` | the file is over 256 KiB | build it again for the iCE40UP5K; check it is the `.bin`, not another file |
 | `not an iCE40 bitstream` | the file is not an iCE40 bitstream | upload the `.bin` that `icepack` wrote |
 | `… is a demo name` | the name is a bundled design's | choose another name |
 | `… is a VGA library design` | the name is one of the page's VGA library | choose another name |
 | `… is the daemon's own name` | the name is the one the Pi uses for its idle design | choose another name |
 | your upload is gone from the list | the Pi keeps 16 uploads, and it drops the oldest. A **Power-cycle board** drops them all, as its confirm says ("uploads included, will be lost") | upload it again |
+
+Two runs of `nextpnr-ice40` 0.9-3 on 27 December 2026 show the `Max frequency` row in two halves ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118428803)). With no `--freq`, the page's own build printed `(PASS at 12.00 MHz)`. A build that aimed at 500 MHz printed `ERROR: Max frequency` after routing, and stopped. No single run has shown both together.
 
 ## Next
 
