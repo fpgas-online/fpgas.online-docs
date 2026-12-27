@@ -65,8 +65,20 @@
     pending = requestAnimationFrame(fit);
   }
 
+  // every body cell carries its column's header, shown above it when the table is stacked; a table whose rows do
+  // not line up with its header (a span, a missing header) gets none
+  function label(table) {
+    const heads = [...table.querySelectorAll(":scope > thead > tr:last-child > th")].map((h) => h.textContent.trim());
+    const rows = [...table.querySelectorAll(":scope > tbody > tr")];
+    if (!heads.length || heads.some((h) => !h)) return;
+    if (rows.some((r) => r.children.length !== heads.length || [...r.children].some((c) => c.colSpan > 1))) return;
+    rows.forEach((r) => [...r.children].forEach((c, i) => c.setAttribute("data-label", heads[i])));
+    table.classList.add("labelled");
+  }
+
   function start() {
     document.querySelectorAll("article[role=main] table.docutils").forEach(roles);
+    document.querySelectorAll("article[role=main] table.docutils").forEach(label);
     document.querySelectorAll("article[role=main] table.docutils:not(.nowrap) code.long-whole").forEach(splitPath);
     fit();
     const main = document.querySelector("article[role=main]");
