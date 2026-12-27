@@ -117,7 +117,7 @@ Item names the property and Value gives it.
 |------|-------|
 | Connected to | the `ui_in` pins, switch 1 to `ui_in[0]` through switch 8 to `ui_in[7]` (`tt-fpga-sources.md:29`) |
 | Use | manual input to the FPGA design during development and testing |
-| On | it pulls the input up to 3.3 V through 1 kΩ (`tt-fpga-sources.md:29`). Which lever position is on is not sourced: the board prints no ON |
+| On | lever down, towards the board, by the maker's drawing of the switch. The board prints no ON, and we have not checked it on a board. On, it pulls the input up to 3.3 V through 1 kΩ (`tt-fpga-sources.md:29`) |
 
 ## Programming interface
 

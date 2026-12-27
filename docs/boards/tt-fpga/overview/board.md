@@ -31,7 +31,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | ------ | ---- | -------------- |
 | A      | USB-C connector | Powers the board and connects the controller to the Pi. |
 | B      | 7-segment display | Shows `uo_out`: one output for each segment and one for the point. |
-| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. The board prints no ON; which lever position is on is not sourced. |
+| C      | DIP switches **INPUT**, **0** to **7** | Each one drives the input of its number, `ui_in[0]` to `ui_in[7]`, high while it is on. On is the lever pushed down, towards the board, by the maker's drawing of the switch. The board prints no ON, and we have not checked it on a board. |
 | D      | Button **CLOCK** | Gives the design a clock edge by hand, when the controller is not driving the clock. |
 | E      | Button **RESET** | Pulls the reset of the design low while it is pressed. |
 | F      | Button **BOOT** | Held while the board gets power, it starts the controller in its USB boot loader. |
