@@ -36,19 +36,19 @@ These are the site's rules for what a visitor's program may reach. The gateway t
 The gateway answers at once, and the answer says that nobody is listening. The program fails in a fraction of a second, with the usual message for a refused connection:
 
 ```console
-$ curl smtp.example.net:25
-curl: (7) Failed to connect to smtp.example.net port 25 after 3 ms: Could not connect to server
+$ curl example.net:25
+curl: (7) Failed to connect to example.net port 25 after 60 ms: Couldn't connect to server
 
-$ ssh -p 25 user@smtp.example.net
-ssh: connect to host smtp.example.net port 25: Connection refused
+$ ssh -p 25 user@example.net
+ssh: connect to host example.net port 25: Connection refused
 ```
 
 ```pycon
->>> socket.create_connection(("smtp.example.net", 25))
+>>> socket.create_connection(("example.net", 25))
 ConnectionRefusedError: [Errno 111] Connection refused
 ```
 
-The wording of `curl` differs between versions; the number `(7)` and the quick failure are the same.
+The wording of `curl` differs between versions; the number `(7)` and the quick failure are the same. The lines above are from a welland board on 27 Dec 2026, with curl 7.88.1 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8117893132)). Its "after 60 ms" is one example, from that run.
 
 `ping` to a refused address gets an answer from the gateway at once:
 
