@@ -95,6 +95,14 @@ What happens after you open a pull request in fpgas.online-docs:
 A pull request for a copied page is reviewed and merged in the repository you changed. A daily workflow then copies
 the page and opens a pull request here. Your change is published when a maintainer merges that one.
 
+A maintainer who copies pages by hand runs the sync with `--ssh`. Without it, the tool reads GitHub over https, and our
+own git runs over ssh only. Fetch the source clone first; its origin must be its `git@github.com:` address:
+
+```console
+$ git -C ../fpgas.online-test-designs fetch origin
+$ python tools/sync_repos.py --ssh --repo test-designs --checkout test-designs=../fpgas.online-test-designs
+```
+
 ## If it fails
 
 - `document isn't included in any toctree`: a new page has no entry on the page above it. See

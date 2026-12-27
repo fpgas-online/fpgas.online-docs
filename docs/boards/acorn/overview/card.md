@@ -25,9 +25,9 @@ M.2 HAT on a Raspberry Pi 5, or in a Compute Blade's own M.2 slot.
 
 ## The connector end
 
-![The connector end of a LiteFury (the Acorn PCB), underside: sockets P1 and P2, pin 1 marked, and the half-round pad.](../generated/acorn-card-underside.png){.only-light}
+![The connector end of a LiteFury, underside, in RHS Research's photograph: sockets P1 and P2, pin 1 marked, and the half-round pad.](../generated/acorn-card-underside.png){.only-light}
 
-![The connector end of a LiteFury (the Acorn PCB), underside: sockets P1 and P2, pin 1 marked, and the half-round pad.](../generated/acorn-card-underside-dark.png){.only-dark}
+![The connector end of a LiteFury, underside, in RHS Research's photograph: sockets P1 and P2, pin 1 marked, and the half-round pad.](../generated/acorn-card-underside-dark.png){.only-dark}
 
 The two 6-pin sockets P1 and P2 sit at the end of the card that the two cables plug into. P1 carries JTAG and P2 carries
 the serial pair and spare pins. The card has no USB serial adapter of its own. P2 is therefore wired to the host's own

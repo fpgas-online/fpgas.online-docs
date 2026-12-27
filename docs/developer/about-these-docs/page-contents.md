@@ -76,6 +76,9 @@ rule by that number. Later rules take the next free number in their section, so 
 | **5.9** Entries under one sidebar heading | 7 |
 | **5.10** Alt text | 150 characters |
 
+In 5.2 a code span counts as one word, however many words are inside it. "A good load ended
+`ir: 1 isc_done 1 isc_ena 0 init 1 done 1`." is four words.
+
 ## 6. Words
 
 | Class | Words |
