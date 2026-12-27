@@ -32,7 +32,7 @@ Each ribbon has to meet four conditions.
 - **Pin 1 goes to pin 1.** On the demo board, pin 1 is at the right end of the socket's upper row, with the PMOD edge towards you. On the HAT a **1** is printed beside it.
 - **Pins 6 and 12 stay free at both ends.** They are the 3.3 V pins, at the end marked **3V3** on the HAT. A ribbon of ten wires on pins 1 to 5 and 7 to 11 leaves them free. A straight ribbon of twelve wires would join the 3.3 V supplies of the two boards.
 - **A strip of pin header joins each end to its socket.** The ends of the ribbons and the sockets are both female. The strip has two rows of five pins.
-- **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. That is for an ordinary ribbon, with both plugs on the same face. If it lies flat all the way between two boards that are face up, one of its plugs is the wrong way round, as in the warning.
+- **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. Both sockets have pin 1 at the upper right as you look into them. So an ordinary ribbon, with both plugs on the same face, must turn over. If it lies flat all the way between two boards that are face up, one of its plugs is the wrong way round. The warning shows this.
 
 A coloured wire at the edge of a ribbon does not say which pin is pin 1.
 It has to be at the pin 1 end of both sockets, or at the **3V3** end of both.

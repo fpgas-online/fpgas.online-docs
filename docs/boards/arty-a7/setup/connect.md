@@ -61,7 +61,7 @@ Each ribbon has to meet three conditions.
 
 - **Pin 1 goes to pin 1.** On the Arty, pins 5 and 6 of each connector have **GND** and **VCC** printed at them, and pin 1 is at the other end of that row. On the HAT a **1** is printed beside it. Neither printing is sourced: the 2018 manual's photograph is too small to read.
 - **Pins 6 and 12 stay free at both ends**, the two pins at the **VCC** end. A ribbon of ten wires on pins 1 to 5 and 7 to 11 leaves them free. The reason is under [Power](#power).
-- **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. That is for an ordinary ribbon, with both plugs on the same face.
+- **The ribbon turns over on its way**, by half a twist or a fold, as the figure shows. The figure puts pin 1 at the upper right of both sockets as you look into them, so an ordinary ribbon must turn over. On the Arty, that place rests on the PMOD numbering, not on a photo.
 
 The colour at the edge of a ribbon does not say which pin is pin 1. To be sure, use a multimeter set to continuity, before you plug the ribbon in. Hold one plug against its socket on the Arty, the way round you will plug it, and mark the hole that faces pin 1. The hole at the other end that buzzes with it belongs on pin 1 of the HAT's port: mark it too.
 
