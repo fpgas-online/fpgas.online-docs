@@ -17,6 +17,17 @@ ends a design you loaded.
 - A Fomu EVT's page, from [the welland list](https://welland.fpgas.online/fpgas/): a board whose label says Fomu.
 - A `.bin` file for the Fomu, here `design.bin`.
 
+No design of your own? The host carries the boot check's test designs in `/usr/share/fpgas-online/fomu/bitstreams/`.
+They come from the package `fpgas-online-fomu-bitstreams` (test-designs `packaging/debs/build_debs.py`), which welland's
+root installs (infra `ansible/roles/onpi/defaults/main.yml`). List them first:
+
+```console
+$ ls -R /usr/share/fpgas-online/fomu/bitstreams/
+```
+
+The UART echo is `uart-test-fomu/kosagi_fomu_evt.bin` in that folder (test-designs `verify/src/fpgas_online_verify/boards/fomu.py`).
+To load it, skip step 1, and give its whole path in step 4 in place of the upload's.
+
 ## Steps
 
 1. Upload the file with the page's **upload** button, and it goes into `/home/pi/Uploads/` on the host.
@@ -31,8 +42,10 @@ ends a design you loaded.
 4. Load the design, and the bootloader starts it.
 
    ```console
-   $ openFPGALoader -b fomu Uploads/design.bin
+   $ openFPGALoader -b fomu /home/pi/Uploads/design.bin
    ```
+
+   For the host's UART echo, the path is `/usr/share/fpgas-online/fomu/bitstreams/uart-test-fomu/kosagi_fomu_evt.bin`.
 
 ## Check
 
@@ -44,7 +57,7 @@ Done
 send zero sized download request: DONE
 ```
 
-A design with no USB core, such as the release's UART echo, takes the Fomu off USB within about a second. `lsusb`
+A design with no USB core, such as the UART echo, takes the Fomu off USB within about a second. `lsusb`
 then no longer lists `1209:5bf0`, and the Fomu stays off USB while the design runs. On the camera, the bootloader's
 cyan light goes dark and a red light stays lit. This was measured on welland's Fomu on 23 December 2026
 ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)).
@@ -57,7 +70,7 @@ is not either ([test-designs issue 260](https://github.com/fpgas-online/fpgas.on
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| `1209:5bf0` is not in `lsusb` before the load | a design is running, your own or an earlier one | press Reset, as on [How to reset a board](../reset.md). The bootloader is on USB again after about 60 s, but wait for `piview: fpga-verified` in the status log, about 100 s after the press. Then reload the page for a working terminal, and upload the file again, because the reset emptied `Uploads` |
+| `1209:5bf0` is not in `lsusb` before the load | a design is running, your own or an earlier one | press Reset, as on [How to reset a board](../reset.md). Wait for `piview: fpga-verified` in the status log. In three Resets on 24 and 26 December 2026 it came 105 s after the press (docs issue 254, comments 8028633589 and 8102587884). The terminal connects again by itself ([the 26 December record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8102587884)). Upload the file again, because the reset emptied `Uploads` |
 | `1209:5bf0` comes and goes in `lsusb` | the boot check is running: it takes the Fomu off USB and back between its tests | wait for `piview: fpga-verified`. Whether a load during the check works has not been measured ([test-designs issue 135](https://github.com/fpgas-online/fpgas.online-test-designs/issues/135)) |
 
 More faults are on [Fomu EVT programming faults](../../../boards/fomu-evt/troubleshooting/programming-faults.md).
