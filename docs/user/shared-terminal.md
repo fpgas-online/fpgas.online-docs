@@ -54,7 +54,7 @@ To leave, press Ctrl-b, then d, or close your terminal. In the web terminal, clo
 
 A window with nothing running in it closes when you leave. A program you leave running keeps its window, for everybody, until the Pi restarts. Once the program has ended, the window closes the next time somebody leaves or logs in.
 
-A window that somebody else is looking at when you leave stays while they look. Once nobody looks at it and nothing runs in it, it closes the next time somebody leaves or logs in. Window `h` stays too: it keeps the session there for the next login. A Reset on the board's page restarts the Pi, and everything in the session is gone.
+A window that somebody else is looking at when you leave stays while they look. Once nobody looks at it and nothing runs in it, it closes the next time somebody leaves or logs in. Window `h` always stays: it keeps the session there for the next login. A Reset on the board's page restarts the Pi, and everything in the session is gone.
 
 ## A shell of your own
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Lets the code in a table's message column wrap at its spaces: a column whose header is one of
-MESSAGE_HEADERS holds what a check prints (a failure message, a log line), and every code span in its cells
-with a space in it gets the class `message-code` (docs/_static/custom.css, "Tables").
+MESSAGE_HEADERS holds what a check prints or what the reader sees (a failure message, a log line), and every
+code span in its cells with a space in it gets the class `message-code` (docs/_static/custom.css, "Tables").
 
 Every other code span in a table (a command, an address, a DNA, a pin list, a label) is kept on one line, so
 wrapping is opt-in by column, never guessed from the code. A failing line on "verifying 2" is a whole message
