@@ -20,11 +20,12 @@ Their page there has no upload form. It links the board's page on the Tiny Tapeo
 Everyone on the page drives the same board, so a design you run replaces the one another visitor was using.
 
 ```{figure} ../screenshots/tt-board-page.png
-:alt: The top of a board's page: the camera on the left, the Tiny Tapeout Commander on the right, and the Power-cycle board button above them
+:alt: The top of a board's page: three buttons under its name, the camera on the left, and the Commander and Linux shell tabs on the right
 
-The top of a Tiny Tapeout FPGA board's page, 11 Oct 2026. **Designs on this board** and its **Run** buttons are
-below this part of the page. The page now also has a **Ping** button beside **Reset video**, and a **Linux shell** tab
-beside the **Commander** tab. The banner at the top no longer reads as it did on 11 Oct 2026.
+The top of the page "TT FPGA emulation board 1", 28 Dec 2026, running the bundled Tiny Tapeout Factory Test. Under
+the board's name are **Power-cycle board**, **Reset video** and **Ping**. The camera is on the left, and the
+**Commander** and **Linux shell** tabs are on the right. **Designs on this board** and its **Run** buttons are below
+this part of the page.
 ```
 
 ## Steps
