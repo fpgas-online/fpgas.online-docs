@@ -1,0 +1,42 @@
+name: "Own design: the page's build"
+
+# Runs the build of docs/user/boards/tt-fpga/own-bitstream.md on the page's own counter example, with the commands
+# read from the page (tools/own_bitstream_build.py), and keeps the log. It fails if a command fails or no design.bin
+# is written. It proves the page's Debian/Ubuntu path on GitHub's ubuntu-latest image only: the OSS CAD Suite and
+# WSL are not run.
+#
+# Weekly as well as on a change, because the page fetches its files from the main branch of
+# fpgas-online/tinytapeout-fpga-demos, which can change under it, and Ubuntu's packages change too.
+
+on:
+  pull_request:
+    paths:
+      - "docs/user/boards/tt-fpga/own-bitstream.md"
+      - "tools/own_bitstream_build.py"
+      - "tools/test_own_bitstream_build.py"
+      - ".github/workflows/own-bitstream.yml"
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The page's commands, as written
+        run: python3 tools/own_bitstream_build.py docs/user/boards/tt-fpga/own-bitstream.md work
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: own-bitstream-build
+          path: |
+            work/build.log
+            work/design.bin
+          if-no-files-found: warn
