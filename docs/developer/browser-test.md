@@ -29,10 +29,14 @@ On the picked board the scheduled run does six things at welland, and the first 
   on a line of its own. Each answer is read three ways: the bytes the terminal's WebSocket carried, a copy through the
   clipboard, and OCR of the screen. The first two must show it, and the screen must show it or read like the first.
 - It logs in with the ssh command the page prints, using the password from the login banner, and runs `hostname`.
-  The answer must name the same board. Its ssh sends the terminal type an ordinary terminal sends, `xterm-256color`,
-  so the login gets a window of its own in the shared tmux session, as a visitor's does. Before that change the
-  login sent none and got a plain shell (fpgas.online-e2e-tests issue 122). The log shows the lines the Pi printed
-  before tmux started, and the version of setup-pi on the board, which the same login reads with `dpkg-query`.
+  The answer must name the same board. Its ssh sends `xterm-256color`, the terminal type an ordinary terminal sends.
+  So the login gets a window of its own in the shared tmux session, as a visitor's does. Until fpgas.online-e2e-tests
+  PR 123 (26 Dec 2026), it sent no terminal type and got a plain shell (issue 122 there). The run's log shows the lines
+  the Pi printed before tmux started. It also shows the version of setup-pi on the board, which the same login reads
+  with `dpkg-query`. At welland it then logs in once more with `TERM=xterm-kitty`, kitty's terminal type, which the Pi
+  has no description of; at ps1 that login is skipped, as ps1's setup-pi version is not known. setup-pi must print
+  "This machine does not know the terminal 'xterm-kitty', so you are not in the shared tmux session." and give the
+  login a plain bash outside tmux, the fallback for such a terminal.
 - At welland, it reads the line under the board page's title. That line must be the one the site writes for an offered board whose
   boot check passed: "Passed its boot check …, and has been running since." The line could instead say the board is
   restarting, is offline, or is not offered, that the site could not read the board's state, or that its boot check has
@@ -69,9 +73,12 @@ observed", which the site's status page can tell apart from a board fault
 
 ## How often it runs
 
-The schedule asks for a run four times an hour, at minutes 7, 22, 37 and 52. A scheduled run tests only if no scheduled
-run that tested started in the last 4 hours 30 minutes; a run dispatched by hand always tests, and does not count for
-that rule. One scheduled run goes at a time, so two slots that start together cannot both test. A slot that starts while
+The schedule asks for a run four times an hour, at minutes 7, 22, 37 and 52. A scheduled run tests a site only if no
+scheduled run that tested that site started in the last 4 hours 30 minutes; a run dispatched by hand always tests, and
+does not count for that rule. Each site has its own clock: a site counts as tested when its own job ran, whether it
+passed or failed. A site that a deploy held, or whose job was cancelled while it waited, was not tested, so the next
+scheduled run tests it, and the other site's test does not reset it. A site that fails every time is still tested once
+in 4 hours 30 minutes, no more (fpgas.online-e2e-tests issue 121). One scheduled run goes at a time, so two slots that start together cannot both test. A slot that starts while
 another scheduled run is under way waits. GitHub keeps one waiting run and cancels an older one, which shows as
 cancelled in the run list and tested nothing. A run that does not test still ends as success in the run list. Its job
 "When not due: nothing tested" runs, and its summary says why. A scheduled run's name says that it tests only when due
@@ -84,7 +91,8 @@ start soon after the window ends likelier (fpgas.online-e2e-tests issue 87).
 A site where a deploy is in progress is not tested: the plan job reads the site's `/fleet/deploy-hold.json` and drops a
 held site, and its job `When a deploy holds a site: not tested (<site>)` says why, where `<site>` is the site's name. A
 hold that cannot be read is never "not held": that site is not tested, and its own job `When a site's deploy hold cannot
-be read: not tested (<site>)` fails, while the other site is tested. The alarm counts it at that site only, and its
+be read: not tested (<site>)` fails, while the other site is tested. That failure is the site's result, as a failed
+test is, so the hold is read again at the next due run, not at every slot. The alarm counts it at that site only, and its
 issue says the hold could not be read
 ([fpgas.online-e2e-tests issue 68](https://github.com/fpgas-online/fpgas.online-e2e-tests/issues/68)). A site without
 the hold (404, ps1 today) is tested. A test that fails after a deploy has begun is a skip with the hold's text; when
@@ -197,7 +205,9 @@ An example of an open alarm is
 
 The alarm opens an issue and sets nothing else: no assignee, no label, no mention. Whoever watches the repository
 fpgas-online/fpgas.online-e2e-tests on GitHub gets GitHub's usual notification for a new issue or comment. Each
-site's `/management/` page also shows "Browser test: stopped" when the newest result it reads is older than 6 hours, which, with the gaps above, is often.
+site's `/management/` page also shows "Browser test: stopped" when the newest result it reads is older than 24 hours.
+That is the threshold of the three 24-hour alarms in the table above. Of the gaps above, only the longest two (25.3 and
+34.8 hours) were that long.
 
 ## Running it by hand
 
