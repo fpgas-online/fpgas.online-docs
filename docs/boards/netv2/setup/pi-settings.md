@@ -21,7 +21,7 @@ The NeTV2's serial lines are the Pi's GPIO14 and GPIO15. A design that drives th
 ## Steps
 
 1. On a Raspberry Pi 3B+, add the line `dtoverlay=disable-bt` to `config.txt`. On Pis before the Pi 5 it "restores UART0/ttyAMA0 over GPIOs 14 & 15" ([the overlays README](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/overlays/README)), so `/dev/ttyAMA0` exists.
-2. On a Raspberry Pi 5, add two lines at the end of `config.txt`: `[pi5]`, and under it `dtoverlay=uart0-pi5`. The overlay will "Enable uart 0 on GPIOs 14-15. Pi 5 only", and `disable-bt` does not give a Pi 5 this port ([the overlay](../../acorn/setup/rpi-5/serial-and-console.md#the-overlay)).
+2. On a Raspberry Pi 5, add two lines at the end of `config.txt`: `[pi5]`, and under it `dtoverlay=uart0-pi5`. The overlay will "Enable uart 0 on GPIOs 14-15. Pi 5 only" ([the overlays README](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/overlays/README)). `disable-bt` does not give a Pi 5 this port ([the overlay](../../acorn/setup/rpi-5/serial-and-console.md#the-overlay)).
 3. In `cmdline.txt`, which is one line, replace every item that starts with `console=serial0` or `console=ttyAMA0`, and leave one item in their place. Use `console=tty1` on a Raspberry Pi 3B+ and `console=ttyAMA10,115200` on a Raspberry Pi 5, the consoles of welland's root ([Pi models and serial consoles](../../../setup/pi/models.md)).
 4. Switch SysRq off for every boot: run `echo 'kernel.sysrq=0' | sudo tee /etc/sysctl.d/99-netv2.conf`.
 5. Reboot the Pi.
