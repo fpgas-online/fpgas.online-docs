@@ -36,7 +36,7 @@ Nothing has been written, so stopping is safe. A cut of the power, as in step 7,
 | A write or a `verify` ends in `RESULT: FAIL` | The slot does not hold the image | Run the whole of step 6 again. The design of step 3 is still running |
 | The Pi restarted, and the power stayed on | The design of step 3 may still run | If `lspci -nn -s 0001:01:00.0` shows `10ee:7021`, run the whole of step 6 again. On a Pi that starts from the network, first copy your saved file back to it as `factory.bin` |
 | The power went during the operational write | The golden slot still holds the factory image, which starts the card | Start again at step 1. Keep the copy you saved, and give the one you make in step 5 another name: the flash has changed |
-| The power went during the golden write | The card may not start | If `lspci -nn -s 0001:01:00.0` shows `10ee:7021`, run the Check of the install page first. If it shows no card, follow [How to recover an Acorn with a bad image](recovery.md) |
+| The power went during the golden write | The card may not start | If `lspci -nn -s 0001:01:00.0` shows `10ee:7021`, run the Check of the install page first. If it shows no card, follow [How to recover an Acorn with a bad golden image](recovery.md) |
 
 ## Step 7 and the check
 
@@ -46,4 +46,4 @@ Do not write the golden slot again unless the card is gone from `lspci`.
 |---|---|---|
 | `changed:` lines, and every test `pass` | The Pi had recorded the card with its factory image | The card is right. Run the check with `--update` |
 | The check says the card runs the golden image, or `flash 0x400000` does not match | The golden image works, and the operational one is bad | [Write the operational image again](../setup/update-operational-image.md), and leave `0x0` alone |
-| No card in `lspci` | The golden image is bad | Follow [How to recover an Acorn with a bad image](recovery.md) |
+| No card in `lspci` | The golden image is bad | Follow [How to recover an Acorn with a bad golden image](recovery.md) |

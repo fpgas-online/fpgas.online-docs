@@ -86,7 +86,7 @@ The Acorn has a Spansion S25FL256S (256 Mbit = 32 MB) quad-SPI NOR flash.
 └──────────────────────────────────────────────────┘
 ```
 
-The safety rules are on [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
+The safety rules are on [How to recover an Acorn with a bad golden image](../troubleshooting/recovery.md).
 
 ## Multiboot
 

@@ -106,4 +106,4 @@ $ lspci -nn -s 0001:01:00.0
 
 - [How to run JTAG by hand on an Acorn on a Raspberry Pi 5](jtag-by-hand.md)
 - [JTAG loads and the PCIe endpoint](jtag-and-the-pcie-endpoint.md)
-- [How to recover an Acorn with a bad image](../troubleshooting/recovery.md)
+- [How to recover an Acorn with a bad golden image](../troubleshooting/recovery.md)

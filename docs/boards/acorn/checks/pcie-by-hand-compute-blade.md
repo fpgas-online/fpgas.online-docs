@@ -111,4 +111,4 @@ Xilinx Corporation Device [10ee:7021]
 
 - [How to run JTAG by hand on an Acorn on a Compute Blade](compute-blade-jtag-by-hand.md)
 - [JTAG loads and the PCIe endpoint](jtag-and-the-pcie-endpoint.md)
-- [How to recover an Acorn with a bad image](../troubleshooting/recovery.md)
+- [How to recover an Acorn with a bad golden image](../troubleshooting/recovery.md)
