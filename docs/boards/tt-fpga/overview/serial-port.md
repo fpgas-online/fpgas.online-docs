@@ -34,4 +34,4 @@ Two reasons make the bridge the recommended access:
 - Raspberry Pi GPIO11 (to the FPGA's RX) and GPIO4 (from its TX) are **not a hardware UART pair**. The BCM2711 has no UART assignable to them in these directions.
 - The RP2350 has hardware UART peripherals that can be configured for these pins.
 
-No hardware UART of the Raspberry Pi can serve these pins. The Raspberry Pi would have to transmit on GPIO11 and receive on GPIO4. On the BCM2711, UART3 has its TX, not its RX, on GPIO4, and no UART has its TX on GPIO11.
+On a Raspberry Pi 4 (BCM2711), as the hosts of the boards at welland are, no hardware UART can serve GPIO11 and GPIO4 this way. The Raspberry Pi would have to transmit on GPIO11 and receive on GPIO4. On the BCM2711, UART3 has its TX, not its RX, on GPIO4, and no UART has its TX on GPIO11.
