@@ -28,7 +28,7 @@ This page has been split by task. Each part of it is now on the page named here;
 
 (recovery)=
 (safety-rules)=
-**Recovery and the safety rules**: [How to recover an Acorn with a bad image](troubleshooting/recovery.md).
+**Recovery and the safety rules**: [How to recover an Acorn with a bad golden image](troubleshooting/recovery.md).
 
 (programming-paths)=
 (future-flash-over-jtag)=

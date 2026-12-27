@@ -53,7 +53,7 @@ From then on the Acorn check fails `pcie-bar0` with `runs '<id>', which is not i
 ## If it fails
 
 - **The check says the card runs the golden image.** The new image is bad, and the golden one works. Write a good operational image to `0x400000` as in step 5, and leave `0x0` alone ([Acorn image install faults](../troubleshooting/install-images.md)).
-- **No card in `lspci`.** The new image configured but brought no PCIe up, so there was no fallback. Load a good `.bit` into SRAM as in step 1, then write a good image to `0x400000` as in step 5 (not run). If the card does not come up even then, follow [How to recover an Acorn with a bad image](../troubleshooting/recovery.md).
+- **No card in `lspci`.** The new image configured but brought no PCIe up, so there was no fallback. Load a good `.bit` into SRAM as in step 1, then write a good image to `0x400000` as in step 5 (not run). If the card does not come up even then, follow [How to recover an Acorn with a bad golden image](../troubleshooting/recovery.md).
 - **`fpgas-acorn-flash` refuses to start, because the `litepcie` module is loaded.** Unload it with `sudo rmmod litepcie`, then run the step again.
 - **`fpgas-acorn-flash` refuses the write.** The image does not match the slot. The operational slot wants the flavour with the watchdog, and the IDCODE given with `--idcode`.
 
