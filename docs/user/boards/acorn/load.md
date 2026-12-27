@@ -119,9 +119,12 @@ The load's last line ends with `done 1`. Note the whole line, to compare it with
 (the walk's record, linked in step 5).
 Of five loads on acorn-olive on 26 and 27 December 2026, four ended the same way and the card came back.
 One ended `ir: 1 isc_done 0 isc_ena 0 init 1 done 1`, and step 7 then listed no card (e2e-tests issue 124, comment 8105512713).
+
 With `done 0` the FPGA is not configured, whatever the exit status; the
 STAT register printed under it says why. `done 1` and a line for the card in step 7 are the proof. That line has `10ee:7021`
-for the ready design, and your own design's PCI ID otherwise. A design without PCIe, such as the UART design, shows no line
+for the ready design, and your own design's PCI ID otherwise.
+
+A design without PCIe, such as the UART design, shows no line
 there, and none is expected. Then `done 1` is the only proof from the steps. The card stays off the bus until a Reset
 loads its flash image again. The UART design also answers on its serial port, as below.
 
