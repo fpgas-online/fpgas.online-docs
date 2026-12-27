@@ -27,47 +27,38 @@ It drives none of the card's LEDs, so the camera shows no change: it answers on 
 The card's clock, LEDs and other pins are on [Acorn specifications](../../../boards/acorn/overview/specifications.md#clock).
 Build it on your own computer, with the build that test-designs CI runs for this card. [`designs/README.md`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/main/designs/README.md#design-types) gives it, under Design Types and Building:
 
-1. Install `uv`, then the tools CI installs before the build, here as CI installs them on its Ubuntu runner. Meson, which
-   an SoC design such as this one needs, comes with step 3.
-
-   ```console
-   $ sudo apt-get update
-   $ sudo apt-get install -y yosys gcc-riscv64-unknown-elf picolibc-riscv64-unknown-elf
-   $ wget -q https://github.com/openXC7/openXC7-snap/releases/download/0.8.2/openxc7_0.8.2_amd64.snap
-   $ sudo snap install --classic --dangerous ./openxc7_0.8.2_amd64.snap
-   $ sudo snap alias openxc7.nextpnr-xilinx nextpnr-xilinx
-   $ sudo snap alias openxc7.fasm2frames fasm2frames
-   $ sudo snap alias openxc7.xc7frames2bit xc7frames2bit
-   $ sudo snap alias openxc7.bbasm bbasm
-   ```
-
-2. Clone the test-designs repository and go into it:
+1. Install `uv`. Then clone the test-designs repository and go into it:
 
    ```console
    $ git clone https://github.com/fpgas-online/fpgas.online-test-designs.git
    $ cd fpgas.online-test-designs
    ```
 
-3. Install its build dependencies:
+2. Install the tools that CI's job for this card installs, with the script that job runs. The script installs packages with
+   `apt` and the openXC7 snap with `snap`, so it asks for `sudo` unless you are root. Meson, which an SoC design such as
+   this one needs, comes with `uv sync`.
 
    ```console
+   $ python3 scripts/install_toolchains.py openxc7 riscv
    $ uv sync --extra build
    ```
 
-4. Build the design for the CLE-215+. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out of the design's BIOS. A
-   build without it works.
+3. Build the design for the CLE-215+, with CI's build command. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out
+   of the design's BIOS. A build without it works. `--no-ident-version` keeps the build's date and time out of the
+   design's identifier, so `ident` answers as under Check.
 
    ```console
-   $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --variant cle-215+ --toolchain openxc7 --build
+   $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --no-ident-version --variant cle-215+ --toolchain openxc7 --build
    ```
 
    The build keeps openXC7's chip databases in `chipdb/` at the repository's top, and creates it. The first build
    writes the card's database there. To use another directory, set `CHIPDB` to its absolute path; that directory must
    exist.
 
-5. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
+4. Take the `.bit` from `designs/uart/build/acorn-cle-215p-yosys-nextpnr/gateware/`.
 
-CI ran this build for the CLE-215+ on 26 December 2026, with `CHIPDB` set in its environment: test-designs run 51900485065, job "Acorn CLE-215+". The `chipdb/` default came after it, in test-designs PR 491 (b2165f5, 27 December 2026). A build by hand outside CI has not been checked.
+CI ran this install and build for the CLE-215+ on GitHub's Ubuntu runner on 27 December 2026, with `CHIPDB` unset. That
+was test-designs run 52050719276, job "Acorn CLE-215+", at commit 499d5bf. A build by hand outside CI has not been checked.
 
 ## Steps
 
