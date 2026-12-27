@@ -22,7 +22,7 @@ review: 2027-06-20
 ## The images in the flash
 
 - [Acorn image install faults](install-images.md): an install of the fpgas.online images that stopped.
-- [How to recover an Acorn with a bad image](recovery.md): the card boots the wrong image, or none.
+- [How to recover an Acorn with a bad golden image](recovery.md): the card boots the wrong image, or none.
 
 ```{toctree}
 :hidden:

@@ -133,4 +133,4 @@ Before step 6 nothing in the flash has changed: stop, and start again when the c
 
 - [How to update the operational image of an Acorn](update-operational-image.md)
 - [Reaching an Acorn's flash through PCIe](flash-access.md)
-- [How to recover an Acorn with a bad image](../troubleshooting/recovery.md)
+- [How to recover an Acorn with a bad golden image](../troubleshooting/recovery.md)
