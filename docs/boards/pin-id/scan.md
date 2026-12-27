@@ -15,6 +15,7 @@ review: 2026-11-10
 - A checkout of the [test-designs repository](https://github.com/fpgas-online/fpgas.online-test-designs) with the `designs/pmod-pin-id` directory.
 - `uv` on both machines: the design's `make` targets run Python through `uv run`.
 - The `python3-libgpiod` package on the Raspberry Pi: the scanner needs its `gpiod` module.
+- `openFPGALoader` on the machine with the Arty's USB cable: `make program-arty` runs it (`designs/pmod-pin-id/Makefile`, line 34).
 - A machine that builds the bitstream and has the Arty's USB cable, for steps 1 and 2. The scanner of step 3 runs on the Raspberry Pi, from the same directory of a checkout there.
 
 ## Steps
