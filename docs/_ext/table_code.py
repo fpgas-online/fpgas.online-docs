@@ -15,9 +15,12 @@ from docutils import nodes
 
 # A column with one of these headers holds messages that a check prints, and nothing else in code that must
 # stay whole. "The failing line": verifying 2 (generated in fpgas.online-test-designs). "It says": verifying 2b
-# and the common failures page. An action column ("What the check does") is not one: a command could be put
-# in it, and a command must not wrap.
-MESSAGE_HEADERS = frozenset({"The failing line", "It says"})
+# and the common failures page. "What you see": the "If it fails" tables, whose first column quotes what the
+# reader sees (fo-visitor's third read, 27 Dec 2026: at 390 px the reset page's table hid its Fix column).
+# A cell there may name the short command that showed it (`pinctrl get 17` on the Fomu's put-on-pi page),
+# which can then break at its space in a narrow column. An action column ("What the check does") is not
+# one: a command could be put in it, and a command must not wrap.
+MESSAGE_HEADERS = frozenset({"The failing line", "It says", "What you see"})
 
 
 def message_columns(table: nodes.table) -> set[int]:
