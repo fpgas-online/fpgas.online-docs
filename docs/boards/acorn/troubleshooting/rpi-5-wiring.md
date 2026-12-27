@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone whose Acorn on a Raspberry Pi 5 does not answer on its wires
-review: 2026-11-10
+review: 2027-06-28
 ---
 
 # Acorn wiring faults on a Raspberry Pi 5

@@ -2,7 +2,7 @@
 type: how-to
 owner: documentation maintainers
 reader: someone building the golden and operational flavours of a design by hand
-review: 2026-11-10
+review: 2027-06-28
 ---
 
 # How to generate multiboot bitstreams by hand
@@ -15,7 +15,7 @@ This procedure is waiting for its run: [test-designs issue #226](https://github.
 
 - Vivado, with the design open as `current_design`.
 - Vivado for the golden image: openXC7 does not support `NEXT_CONFIG_ADDR`.
-- LiteX's Acorn bitstream settings in the design: `SPI_BUSWIDTH 4`, `CONFIGRATE 16`, `COMPRESS TRUE`, `CFGBVS VCCO`, `CONFIG_VOLTAGE 3.3` ([`sqrl_acorn.py:185-191`](https://github.com/litex-hub/litex-boards/blob/51a4f958a7c8e8504650624b6c0426128de584a8/litex_boards/platforms/sqrl_acorn.py#L185-L191)).
+- LiteX's Acorn bitstream settings in the design: `SPI_BUSWIDTH 4`, `CONFIGRATE 16`, `COMPRESS TRUE`, `CFGBVS VCCO`, `CONFIG_VOLTAGE 3.3` ([`sqrl_acorn.py:179-183`](https://github.com/litex-hub/litex-boards/blob/dc89d1177ca63d220e253d0c2f9970221e21378e/litex_boards/platforms/sqrl_acorn.py#L179-L183), at the commit fpgas.online-test-designs pins).
 - An image built for x4 mode (`SPI_BUSWIDTH 4`): `fpgas-acorn-flash` writes only to a flash whose QUAD bit is set ([`spi_flash.py:541`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783c2c222bbba09252c6addbb1fa0a82f640/verify/src/fpgas_online_verify/boards/acorn/spi_flash.py#L541)).
 
 ## Steps
