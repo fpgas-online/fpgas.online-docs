@@ -117,11 +117,12 @@ article[role=main] table.docutils td code.message-code span.pre {
 /* A table too wide for the page because of its whole code (the SSH key on
    "tweed", a command beside a message) holds its words off the page. In such
    a table (table_fit.js marks it squeezed, and only if that makes it fit)
-   each long whole code (long-whole, more than 20 characters) scrolls on one
-   line in a box of its own, never narrower than 20 characters, and the
-   table fits. A shadow at the box's edge shows there is more of it. A table
+   its long whole codes (long-whole, more than 20 characters) are marked
+   squeezed too, the widest first, only as many as the table needs. Each
+   scrolls on one line in a box of its own, never narrower than 20
+   characters, and the table fits. A shadow at the box's edge shows there is more of it. A table
    that fits the page is left as it is. */
-article[role=main] table.docutils.squeezed td code.long-whole {
+article[role=main] table.docutils.squeezed td code.long-whole.squeezed {
   display: inline-grid;
   grid-template-columns: minmax(20ch, max-content);
   vertical-align: bottom;
@@ -142,20 +143,20 @@ article[role=main] table.docutils.squeezed td code.long-whole {
    12 Dec 2026, until this fix): an error message in a fail table read as a
    column of words. display: contents leaves the words as text in one grid
    item, and nowrap keeps it on one line, also for a message-code. */
-article[role=main] table.docutils.squeezed td code.long-whole:not(.path) {
+article[role=main] table.docutils.squeezed td code.long-whole.squeezed:not(.path) {
   white-space: nowrap;
 }
-article[role=main] table.docutils.squeezed td code.long-whole:not(.path) > span.pre {
+article[role=main] table.docutils.squeezed td code.long-whole.squeezed:not(.path) > span.pre {
   display: contents;
 }
 /* A path or an address in such a table is not cut: it breaks after its
    slashes (table_fit.js wraps each part), so all of it can be read. */
-article[role=main] table.docutils.squeezed td code.long-whole.path {
+article[role=main] table.docutils.squeezed td code.long-whole.squeezed.path {
   display: inline;
   white-space: normal;
   background: var(--color-inline-code-background);
 }
-article[role=main] table.docutils:not(.squeezed) td code.path wbr {
+article[role=main] table.docutils td code.path:not(.squeezed) wbr {
   display: none;
 }
 article[role=main] table.docutils td code.path span.part {

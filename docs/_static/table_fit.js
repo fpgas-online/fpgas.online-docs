@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // A table that is wider than the page because of its whole code (a command, a key, a path: code that must
-// not break) is marked "squeezed", and its long code (long-whole, docs/_ext/table_code.py) then scrolls in a
-// box of its own (docs/_static/custom.css, "Tables"), so that the table's words fit the page. Only when that
-// makes the table fit: otherwise the table keeps its code whole and scrolls sideways in its own box as before.
+// not break) is marked "squeezed", and so are its long codes (long-whole, docs/_ext/table_code.py), one at a
+// time, the widest first, until the table fits. A squeezed code scrolls in a box of its own
+// (docs/_static/custom.css, "Tables"); every other code keeps its whole width. Only when that makes the table
+// fit: otherwise the table keeps its code whole and scrolls sideways in its own box as before.
 // A table that fits the page is never touched. Without this script every table keeps its code whole.
 // Long code with a slash and no space (a path, an address) breaks after its slashes instead of scrolling.
 //
@@ -50,11 +51,21 @@
 
   function fit() {
     for (const table of document.querySelectorAll("article[role=main] table.docutils:not(.nowrap)")) {
-      if (!table.querySelector("code.long-whole")) continue;
-      table.classList.remove(SQUEEZED);
+      const codes = [...table.querySelectorAll("code.long-whole")];
+      if (!codes.length) continue;
+      const unsqueeze = () => [table, ...codes].forEach((part) => part.classList.remove(SQUEEZED));
+      unsqueeze();  // from scratch each time: after a change of width, or a font that loaded late
       if (table.scrollWidth <= table.clientWidth) continue;
+      // the widest first, each measured whole; stop as soon as the table fits, so the rest keep their width
+      const widest = codes.map((code) => [code.getBoundingClientRect().width, code]).sort((a, b) => b[0] - a[0]);
       table.classList.add(SQUEEZED);
-      if (table.scrollWidth > table.clientWidth) table.classList.remove(SQUEEZED);
+      let fits = false;
+      for (const [, code] of widest) {
+        code.classList.add(SQUEEZED);
+        fits = table.scrollWidth <= table.clientWidth;
+        if (fits) break;
+      }
+      if (!fits) unsqueeze();
     }
     keyboard();
   }
