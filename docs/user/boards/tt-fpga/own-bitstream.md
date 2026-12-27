@@ -95,7 +95,7 @@ reading **Running**. Drive it from the Commander's **Interact** tab.
 |---|---|---|
 | `yosys` stops with `… is not part of the design` | the name in `tt_fpga_top.v` is not your top module's, or a Verilog file is missing from the command | fetch `tt_fpga_top.v` again, put the right name in, and name every file |
 | your design is running, and nothing on the board changes, or it does something odd | its clock is still 100 Hz, or it was not reset; or it was built without `--pcf tt_fpga_fabricfox.pcf`: that build ends without an error, and its signals are on the wrong pins | set the clock and reset it (steps 5 and 6 of [Load it](#load-it)); build again with the commands above |
-| `nextpnr-ice40` prints a line that starts `ERROR: Max frequency` and, with no `--freq`, ends `(FAIL at 12.00 MHz)`, and the build stops | it aims at 12 MHz unless told otherwise, and your design is slower | add `--freq` and the clock you need, in MHz, to the `nextpnr-ice40` command, and set no faster clock on the board |
+| `nextpnr-ice40` prints a line that starts `ERROR: Max frequency` and, with no `--freq`, ends `(FAIL at 12.00 MHz)`. It still writes `design.asc`, and `icepack` makes a `.bin` of it | it aims at 12 MHz unless told otherwise, and your design is slower | do not load that `.bin`. Add `--freq` and the clock you need, in MHz, to the `nextpnr-ice40` command, build again, and set no faster clock on the board |
 | `Bitstream too large` | the file is over 256 KiB | build it again for the iCE40UP5K; check it is the `.bin`, not another file |
 | `not an iCE40 bitstream` | the file is not an iCE40 bitstream | upload the `.bin` that `icepack` wrote |
 | `… is a demo name` | the name is a bundled design's | choose another name |
@@ -103,7 +103,7 @@ reading **Running**. Drive it from the Commander's **Interact** tab.
 | `… is the daemon's own name` | the name is the one the Pi uses for its idle design | choose another name |
 | your upload is gone from the list | the Pi keeps 16 uploads, and it drops the oldest. A **Power-cycle board** drops them all, as its confirm says ("uploads included, will be lost") | upload it again |
 
-Two runs of `nextpnr-ice40` 0.9-3 on 27 December 2026 show the `Max frequency` row in two halves ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118428803)). With no `--freq`, the page's own build printed `(PASS at 12.00 MHz)`. A build that aimed at 500 MHz printed `ERROR: Max frequency` after routing, and stopped. No single run has shown both together.
+Runs of `nextpnr-ice40` 0.9-3 on 27 December 2026 are behind that row ([the runs](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118428803), [the probe](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8118834491)). With no `--freq`, the page's own build printed `(PASS at 12.00 MHz)`. With `--freq 500` added to the page's command, it printed `ERROR: Max frequency` after routing, and exited with status 1. It still wrote `design.asc`, and `icepack` made a `.bin` of it. No run has shown `(FAIL at 12.00 MHz)`: the row joins the default target to the failing line.
 
 ## Next
 
