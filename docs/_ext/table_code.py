@@ -18,9 +18,12 @@ from docutils import nodes
 # and the common failures page. "What you see": the "If it fails" tables, whose first column quotes what the
 # reader sees (fo-visitor's third read, 27 Dec 2026: at 390 px the reset page's table hid its Fix column).
 # A cell there may name the short command that showed it (`pinctrl get 17` on the Fomu's put-on-pi page),
-# which can then break at its space in a narrow column. An action column ("What the check does") is not
-# one: a command could be put in it, and a command must not wrap.
-MESSAGE_HEADERS = frozenset({"The failing line", "It says", "What you see"})
+# which can then break at its space in a narrow column. "The reason says": the Arty's wiring page, the reason
+# line of its PMOD wiring test. "Problem": the symptom column of four troubleshooting tables (Acorn on a Pi 5
+# and on a compute blade, the Fomu's programming and test faults); its one spaced code is a message,
+# `JTAG init failed with: …` on the Pi 5 page. An action column ("What the check does") is not one: a
+# command could be put in it, and a command must not wrap.
+MESSAGE_HEADERS = frozenset({"The failing line", "It says", "What you see", "The reason says", "Problem"})
 
 
 def message_columns(table: nodes.table) -> set[int]:
