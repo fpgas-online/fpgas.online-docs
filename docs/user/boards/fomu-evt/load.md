@@ -45,7 +45,11 @@ To load it, skip step 1, and give its whole path in step 4 in place of the uploa
    $ openFPGALoader -b fomu /home/pi/Uploads/design.bin
    ```
 
-   For the host's UART echo, the path is `/usr/share/fpgas-online/fomu/bitstreams/uart-test-fomu/kosagi_fomu_evt.bin`.
+   For the host's UART echo, give its path:
+
+   ```console
+   $ openFPGALoader -b fomu /usr/share/fpgas-online/fomu/bitstreams/uart-test-fomu/kosagi_fomu_evt.bin
+   ```
 
 ## Check
 
@@ -59,7 +63,8 @@ send zero sized download request: DONE
 
 A design with no USB core, such as the UART echo, takes the Fomu off USB within about a second. `lsusb`
 then no longer lists `1209:5bf0`, and the Fomu stays off USB while the design runs. On the camera, the bootloader's
-cyan light goes dark and a red light stays lit. This was measured on welland's Fomu on 23 December 2026
+cyan light goes dark and a red light stays lit. This was measured on welland's Fomu on 23 December 2026, with a
+build of the UART echo from test-designs' releases, `uart-test-fomu-evt.bin`, loaded from `Uploads`
 ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)).
 
 Two things have not been measured. How to see the UART echo's output on the Pi's header is not, so this page gives no

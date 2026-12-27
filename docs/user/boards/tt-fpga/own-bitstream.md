@@ -20,7 +20,7 @@ You want your design to run on that board**.
   `sudo apt install yosys nextpnr-ice40 fpga-icestorm curl`.
 
 At welland, the Tiny Tapeout site's FPGA boards are also on [the welland list](https://welland.fpgas.online/fpgas/), as TT FPGA.
-Their page there has no upload. It links the board's page on the Tiny Tapeout site: load your design there
+Their page there has no upload form. It links the board's page on the Tiny Tapeout site: load your design there
 (fpgas.online-site `pibfpgas/src/pibfpgas/templates/fpga.html`).
 
 Do you have a `.bin` for this board already? Go to [Load it](#load-it).
