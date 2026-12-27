@@ -49,7 +49,7 @@ Pins 1, 17 and 19 have no connection on the NeTV2. Pins 21 to 40 are beyond its 
 
 These are the Pi's pin numbers. **The numbers printed on the NeTV2 beside its socket are others.** In each pair the two change places: its 1 is the Pi's 2, and its 2 is the Pi's 1. Sheet 2 numbers P11C the same way, with the note "mirrored pinout because connector faces \*down\* on FPGA board". [The NeTV2 board](../overview/board.md) shows where the Pi lies under it.
 
-The Pi's 5 V pins, 2 and 4, are on the NeTV2's 5 V net, P5.0V, through P11C's pins 1 and 3. Where the NeTV2 makes P5.0V is not sourced. A NeTV2 with power therefore feeds the Pi, and a Pi with power feeds the NeTV2's 5 V. Only one of them may have a supply connected ([Power: one supply, never two](put-on-pi.md#power-one-supply-never-two)).
+The Pi's 5 V pins, 2 and 4, are on the NeTV2's 5 V net, P5.0V, through P11C's pins 1 and 3. A NeTV2 with power therefore feeds the Pi, and a Pi with power feeds the NeTV2's 5 V. Only one of them may have a supply connected ([Power: one supply, never two](put-on-pi.md#power-one-supply-never-two)).
 
 ## Secondary UART on the PCIe hax pins
 

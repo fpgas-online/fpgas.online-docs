@@ -118,7 +118,7 @@ The PMOD HAT has no level shifters or buffers. Each PMOD signal reaches its Rasp
 
 ## Boards that use the HAT
 
-On 27 December 2026 the fleet registry showed a wiring check through the HAT on 10 hosts. They carry 2 Arty A7s, 4 Tiny Tapeout FPGA demo boards and 4 [Tiny Tapeout chip demo boards](../tt-asic/index.md). It connects the Raspberry Pi's GPIO pins to the PMOD connectors on these boards. The Raspberry Pi can then drive and read their I/O pins for GPIO loopback, SPI and UART tests.
+On 27 December 2026 the fleet registry showed a wiring check through the HAT on 10 hosts. They carry 2 Arty A7s, 4 Tiny Tapeout FPGA demo boards and 4 [Tiny Tapeout chip demo boards](../tt-asic/index.md). The HAT connects the Raspberry Pi's GPIO pins to the PMOD connectors on these boards. The Raspberry Pi can then drive and read their I/O pins for GPIO loopback, SPI and UART tests.
 
 ### Wiring
 
@@ -130,7 +130,7 @@ Ribbon cables connect pin 1 to pin 1. On the Arty A7 they join ports of the same
 | JB       | JB      | **BIDIR** (`uio`)       |
 | JC       | JC      | **OUTPUT** (`uo_out`)   |
 
-Our ribbons are meant to leave pins 6 and 12 free, so that they do not join the two boards' 3.3 V supplies. Whether they have 10 wires or 12 has not been checked; fpgas.online-test-designs' Tiny Tapeout FPGA cabling notes record this. Pin 1 to pin 1 is the design, not a guarantee for any individual cable. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
+The Tiny Tapeout FPGA boards' ribbons are meant to leave pins 6 and 12 free, keeping the two 3.3 V supplies apart. Whether they have 10 wires or 12 has not been checked; fpgas.online-test-designs' Tiny Tapeout FPGA cabling notes record this. Pin 1 to pin 1 is the design, not a guarantee for any individual cable. Figures of the HAT's ports, with pin 1 of each, are on [How to connect an Arty A7](../arty-a7/setup/connect.md) and [PMOD HAT cabling](../tt-fpga/setup/wiring.md#pmod-hat-cabling).
 
 The [PMOD cable routing tables of the Arty A7](../arty-a7/setup/wiring.md#pmod-cables) show what a scan reads on each HAT pin. On Arty JC, Digilent's manual and constraints put U12 on pin 1, but every scan reads V12 there. The cause is not known. It is not one faulty cable: five Artys at two sites read the same.
 

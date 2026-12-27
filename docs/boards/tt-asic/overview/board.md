@@ -91,7 +91,7 @@ The connectors, the standard PMOD layouts built on them and the controller GPIO 
 
 ## How the board reaches its Raspberry Pi
 
-Each board is wired to its Raspberry Pi two ways: USB to the controller, and three ribbons to a Digilent Pmod HAT for GPIO-level access.
+Each board reaches its Raspberry Pi by USB to the controller, and some also by three ribbons to a Digilent Pmod HAT for GPIO-level access.
 The USB link carries the controller's serial console, the MicroPython REPL.
 A daemon on the Raspberry Pi, `fpgas-tt`, holds that serial port open and republishes it as a WebSocket for the web Commander.
 Anything else that needs the port must stop the daemon first.
