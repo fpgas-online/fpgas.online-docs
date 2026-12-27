@@ -15,7 +15,7 @@ A Compute Blade is recovered only once the site operator has taken it out of ser
 
 **This procedure is for a CLE-215+.** On a CLE-101 in a Pi 5 it stops at step 3: the design loaded into SRAM does not come up on PCIe ([test-designs issue #329](https://github.com/fpgas-online/fpgas.online-test-designs/issues/329)), so step 4 cannot reach the flash through PCIe. A CLE-101's flash has been written over JTAG instead, once; there are no steps for it. Do not start: say on the issue that you have such a card ([test-designs issue #206](https://github.com/fpgas-online/fpgas.online-test-designs/issues/206)).
 
-Nobody has carried out this procedure from a bad golden image to a good one ([test-designs issue #228](https://github.com/fpgas-online/fpgas.online-test-designs/issues/228)). The nearest run, during an install, loaded a design into SRAM over JTAG and wrote the golden slot through it.
+Nobody has carried out this procedure from a bad golden image to a good one ([test-designs issue #228](https://github.com/fpgas-online/fpgas.online-test-designs/issues/228)).
 
 :::{danger}
 **Never write flash address 0x0 during normal operation.** The golden image there is the recovery mechanism. Overwrite it badly and the way back is the procedure below. On a board whose JTAG does not answer, there is no way back at all. `fpgas-acorn-flash` refuses 0x0 without `--i-know-this-writes-golden`; `litepcie_util` does not check. Use 0x400000 for operational updates.
@@ -61,7 +61,7 @@ Nobody has carried out this procedure from a bad golden image to a good one ([te
    $ lspci -nn -s 0001:01:00.0
    ```
 
-   If the detach reported `No such file or directory`, the PCIe host bridge removed itself at boot, with no link to the card. Bind it again, with no unbind first. This command has not been run on a Pi 5; it was checked against the kernel's source (test-designs issue #228):
+   If the detach reported `No such file or directory`, the PCIe host bridge removed itself at boot, with no link to the card. Bind it again, with no unbind first. This command has not been run on a Pi 5 (test-designs issue #228):
 
    ```console
    $ echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind
