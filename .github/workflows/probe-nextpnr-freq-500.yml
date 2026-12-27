@@ -1,0 +1,41 @@
+# DO NOT MERGE: a one-off probe (docs PR 482). The own-design page's commands on its counter, with --freq 500
+# added to nextpnr-ice40: what nextpnr-ice40's own exit status is after "ERROR: Max frequency", whether it leaves
+# design.asc, and whether icepack then writes design.bin.
+name: "PROBE (do not merge): nextpnr-ice40 --freq 500"
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/probe-nextpnr-freq-500.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install, as the page says
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt install -y yosys nextpnr-ice40 fpga-icestorm curl
+          dpkg-query -W yosys nextpnr-ice40 fpga-icestorm curl
+
+      - name: The page's commands, nextpnr-ice40 with --freq 500
+        shell: bash {0}
+        run: |
+          mkdir work && cd work || exit 1
+          curl -fLO https://raw.githubusercontent.com/fpgas-online/tinytapeout-fpga-demos/main/demos/tt_um_counter_7seg/src/project.v || exit 1
+          curl -fLO https://raw.githubusercontent.com/fpgas-online/tinytapeout-fpga-demos/main/harness/tt_fpga_top.v || exit 1
+          curl -fLO https://raw.githubusercontent.com/fpgas-online/tinytapeout-fpga-demos/main/harness/tt_fpga_fabricfox.pcf || exit 1
+          sed -i 's/__tt_um_placeholder/tt_um_counter_7seg/' tt_fpga_top.v || exit 1
+          yosys -q -p "synth_ice40 -top tt_fpga_top -json design.json" tt_fpga_top.v project.v || exit 1
+          echo "PROBE: design.asc before nextpnr-ice40:"; ls -l design.asc
+          nextpnr-ice40 --up5k --package sg48 --pcf tt_fpga_fabricfox.pcf --pcf-allow-unconstrained --json design.json --asc design.asc --freq 500
+          echo "PROBE: nextpnr-ice40 exit status: $?"
+          echo "PROBE: design.asc after nextpnr-ice40:"; ls -l design.asc
+          icepack design.asc design.bin
+          echo "PROBE: icepack exit status: $?"
+          echo "PROBE: design.bin:"; ls -l design.bin
+          exit 0
