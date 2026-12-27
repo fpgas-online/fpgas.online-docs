@@ -33,7 +33,7 @@ $ systemctl is-active fpgas-tt
 active
 ```
 
-The board's `https://tinytapeout.fpgas.online/board/<slug>/status.json` says `"reachable": true` beside the daemon's own fields. While the daemon is stopped it says `{"reachable": false, "error": "the connection failed"}`. On a chip board the daemon's fields include `"kind": "other"` and a `safe_start` state. This was walked on a Tiny Tapeout 7 chip demo board at welland on 24 December 2026 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028682390)). Step 2's program there was `stty -F /dev/ttboard -a`, which only reads the port's settings.
+The board's `https://tinytapeout.fpgas.online/board/<slug>/status.json` says `"reachable": true` beside the daemon's own fields. While the daemon is stopped it says `"reachable": false` and `"error": "the connection failed"`, with a `"pi"` field: whether the board's Raspberry Pi still checks in, and when it was last seen. On a chip board the daemon's fields include `"kind": "other"` and a `safe_start` state. This was walked on a Tiny Tapeout 7 chip demo board at welland on 24 December 2026 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028682390)). Step 2's program there was `stty -F /dev/ttboard -a`, which only reads the port's settings.
 
 ## If it fails
 
