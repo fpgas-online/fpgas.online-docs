@@ -8,9 +8,9 @@ The commands are read from the page, not copied here, so the page and the run ca
   wrapper and the pin list, the name in the wrapper, the build);
 - the counter's top module: the sentence "In step 2 below, write `X` in place of `Y`", applied to every command.
 
-Two things are added to the install line, because a runner has no terminal: `-y`, and an `apt-get update` before
-it. Each command runs in bash in an empty directory, its output to the terminal and to build.log there; at the end
-the run prints the versions of the packages it used and nextpnr-ice40's `Max frequency` lines.
+Three things are added to the install line, because a runner has no terminal: `-y`, `DEBIAN_FRONTEND=noninteractive`,
+and an `apt-get update` before it. Each command runs in bash in an empty directory, its output to the terminal and
+to build.log there; at the end the run prints the versions of the packages it used and nextpnr-ice40's `Max frequency` lines.
 
 Usage: python3 tools/own_bitstream_build.py <page> <empty work directory>
 """
