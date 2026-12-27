@@ -15,8 +15,7 @@ and to drive it**.
 - A board's page: on [the Tiny Tapeout site](https://tinytapeout.fpgas.online/), under "FPGA emulation boards", press **Use this board**.
 
 At welland, the Tiny Tapeout site's FPGA boards are also on [the welland list](https://welland.fpgas.online/fpgas/), as TT FPGA.
-Their page there has no upload form. It links the board's page on the Tiny Tapeout site: run designs there
-(fpgas.online-site `pibfpgas/src/pibfpgas/templates/fpga.html`).
+Their page there has no upload form. It links the board's page on the Tiny Tapeout site: run designs there.
 
 Everyone on the page drives the same board, so a design you run replaces the one another visitor was using.
 
@@ -63,6 +62,7 @@ outputs change as you set the inputs.
 
 The `Pi unreachable` row comes from fpgas.online-site `ttsite/src/ttsite/daemon.py` and `views.py`. Its times, two minutes and three more, are the
 site's own words ([`boards.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/ttsite/src/ttsite/boards.py#L146)).
+The welland page's link comes from fpgas.online-site `pibfpgas/src/pibfpgas/templates/fpga.html`.
 No Reset of a Tiny Tapeout host has been timed since its power-off became about 10 s.
 
 ## Next

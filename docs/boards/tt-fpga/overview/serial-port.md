@@ -9,7 +9,7 @@ review: 2027-06-20
 
 **You want to use a demo board's serial port from a tool of your own, and want to know who holds it.**
 
-The steps to stop and start the owner are on [How to stop the fpgas-tt daemon and start it again](../setup/stop-daemon.md). How the daemon fits into the site is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), and its options are in its [README](https://github.com/fpgas-online/fpgas.online-tt/blob/main/README.md).
+The steps to stop and start the owner are on [How to stop the fpgas-tt daemon and start it again](../setup/stop-daemon.md). How the daemon fits into the site is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), and `fpgas-tt --help` lists its options. Its [README](https://github.com/fpgas-online/fpgas.online-tt/blob/main/README.md) explains some of them.
 
 ## The port and its owner
 
@@ -29,11 +29,9 @@ The recommended access is through the RP2350 USB bridge. The RP2350 connects to 
 
 A test uses `--port /dev/ttyACM0 --board tt --skip-banner` at 115200 baud. It needs RP2350 firmware configured to bridge its UART1 on GPIO20/37 (the signals Tiny Tapeout calls UART0). The UART pins are in [the pin mapping](pin-mapping.md#uart-interface).
 
-Four reasons make the bridge the recommended access:
+Two reasons make the bridge the recommended access:
 
-- Raspberry Pi GPIO11 (to the FPGA's RX) and GPIO4 (from its TX) are **not a hardware UART pair**. The BCM2711 has no UART assignable to them in these directions.
-- The NFS boot image has no device tree overlay files, and the root filesystem is read-only.
-- Software bit-bang UART at 115200 baud is unreliable under a non-RT Linux kernel.
+- On a Raspberry Pi 4, GPIO11 (to the FPGA's RX) and GPIO4 (from its TX) are **not a hardware UART pair**. The BCM2711 has no UART assignable to them in these directions.
 - The RP2350 has hardware UART peripherals that can be configured for these pins.
 
-Access through the Raspberry Pi GPIO is not feasible. The Raspberry Pi would have to transmit on GPIO11 and receive on GPIO4. On the BCM2711, UART3 has its TX, not its RX, on GPIO4, and no UART has its TX on GPIO11. Without hardware UART support, these pins cannot reliably serve as a serial port at 115200 baud.
+On a Raspberry Pi 4 (BCM2711), as the hosts of the boards at welland are, no hardware UART can serve GPIO11 and GPIO4 this way. The Raspberry Pi would have to transmit on GPIO11 and receive on GPIO4. On the BCM2711, UART3 has its TX, not its RX, on GPIO4, and no UART has its TX on GPIO11.

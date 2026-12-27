@@ -85,4 +85,4 @@ The board carries these parts, each with its pins on [NeTV2 specifications](spec
 
 The NeTV2 connects to the Raspberry Pi through the 40-pin GPIO header, and optionally through a PCIe link. JTAG and the serial port are direct GPIO connections, with no USB serial adapter anywhere in the path.
 
-A Raspberry Pi 3B+ has no PCIe interface, so a NeTV2 on one is driven entirely over GPIO JTAG and a GPIO UART. A Raspberry Pi 5 adds a PCIe Gen2 x1 link through its PCIe connector, and a second UART on the PCIe "hax" pins. The board's Ethernet PHY has its own network connection, independent of the Raspberry Pi's network.
+A Raspberry Pi 3B+ has no PCIe interface, so a NeTV2 on one is driven entirely over GPIO JTAG and a GPIO UART. A Raspberry Pi 5 adds a PCIe Gen2 x1 link through its PCIe connector, and a second UART on the PCIe "hax" pins (not sourced). The board's Ethernet PHY has its own network connection, independent of the Raspberry Pi's network.

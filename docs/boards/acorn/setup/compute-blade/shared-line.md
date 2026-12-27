@@ -11,7 +11,7 @@ This page explains why the Acorn's JTAG and serial pair share one line on a Comp
 
 ## Why one line is shared
 
-UART pin 3 *is* GPIO14, which is also Extension Port pin 9, where P1 puts TMS. The blade brings out five GPIOs, and JTAG needs four. So one JTAG signal has to share a line with the serial pair: J2 and TMS share GPIO14. K2 needs no resistor, because GPIO15 is not a JTAG pin on this carrier.
+UART pin 3 *is* GPIO14, which is also Extension Port pin 9, where P1 puts TMS. The Extension Port and the UART header bring out five GPIOs, and JTAG needs four. So one JTAG signal has to share a line with the serial pair: J2 and TMS share GPIO14. K2 needs no resistor, because GPIO15 is not a JTAG pin on this carrier.
 
 The five GPIOs are JTAG's four plus the serial pair's second line, so none is left for J5 and H5. Their wires are cut back and insulated like VCC. The fpgas.online Acorn design resets J5 and H5 to inputs, so the open ends do no harm.
 
@@ -35,7 +35,9 @@ The serial port and JTAG cannot both have GPIO14 in one boot of a host on kernel
 
 The serial pair is a null-modem crossover, the Raspberry Pi header convention that `/dev/ttyAMA0` uses. It is also the one the NeTV2 boards use ([NeTV2 primary UART](/boards/netv2/setup/wiring.md#primary-uart)).
 
-On a BCM2711 host (a CM4) GPIO14 offers only the UART data outputs `TXD0` and `TXD1`, and GPIO15 only the data inputs `RXD0` and `RXD1`. Their other UART functions are UART5's flow control, `CTS5` and `RTS5`. That is the alternative function table, section 5.3 of the [BCM2711 peripherals datasheet](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf). So the crossover is the one wiring that works. On an RP1 host (a CM5) the hardware UART0 is offered only as GPIO14 = `TXD0` and GPIO15 = `RXD0`. `pinctrl funcs 14,15` lists no alternative where they swap.
+On a BCM2711 host (a CM4) GPIO14 offers only the UART data outputs `TXD0` and `TXD1`, and GPIO15 only the data inputs `RXD0` and `RXD1`. Their other UART functions are UART5's flow control, `CTS5` and `RTS5`. That is the alternative function table, section 5.3 of the [BCM2711 peripherals datasheet](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf). So the crossover is the one wiring that works.
+
+On an RP1 host (a CM5), GPIO14 and GPIO15 offer UART0 only as `TXD0` on 14 and `RXD0` on 15. `pinctrl funcs 14,15` lists no alternative where they swap.
 
 The RP1's PIO block (`/dev/pio0`, the `rp1_pio` module) could run a UART on any pin, but no driver for that exists in the test scripts. So the fleet uses the crossover everywhere, and one cable design works on every host. A CM5 on a Compute Blade needs no `uart0-pi5` overlay: `enable_uart=1` gives it `/dev/ttyAMA0`.
 

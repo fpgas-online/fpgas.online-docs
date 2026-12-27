@@ -66,7 +66,9 @@ Signal names the clock, FPGA Pins are its balls, Standard is its I/O standard, F
 | Signal         | FPGA Pins | Standard    | Frequency |
 | -------------- | --------- | ----------- | --------- |
 | System clock   | J19 / H19 | DIFF_SSTL15 | 200 MHz   |
-| PCIe ref clock | F6 / E6   | —           | 100 MHz   |
+| PCIe ref clock | F6 / E6   | —           | 100 MHz, the rate LiteX's PCIe PHY is built for |
+
+The balls are from litex-boards' `sqrl_acorn.py`, and the rate is the default of litepcie's `S7PCIEPHY`, at the commits fpgas.online-test-designs pins.
 
 ## User LEDs
 
