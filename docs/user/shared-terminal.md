@@ -86,7 +86,7 @@ $ TERM=xterm-256color ssh -p <port> pi@<site>
 
 ## No other way in
 
-The Pi has no login on its serial port or on a screen: ssh and the web terminal are the only ways to log in.
+A visitor can log in only over ssh or the web terminal.
 
 ## For whoever runs a site
 

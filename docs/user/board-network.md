@@ -48,7 +48,7 @@ ssh: connect to host example.net port 25: Connection refused
 ConnectionRefusedError: [Errno 111] Connection refused
 ```
 
-The wording of `curl` differs between versions; the number `(7)` and the quick failure are the same. The lines above are from a welland board on 27 Dec 2026, with curl 7.88.1 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8117893132)). Its "after 60 ms" is one example, from that run.
+The wording of `curl` differs between versions; the number `(7)` and the quick failure are the same. The lines above are from a welland board on 27 Dec 2026, with curl 7.88.1 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8117893132)). curl's "after 60 ms" is one example, from that run.
 
 `ping` to a refused address gets an answer from the gateway at once:
 
@@ -59,7 +59,7 @@ From 10.0.0.1 icmp_seq=1 Destination Port Unreachable
 
 The address after `From` is your board's gateway; yours will differ.
 
-A timeout is something else. A program that waits for tens of seconds and then gives up has not been refused by the gateway. The other end is down, its network drops your packets, or the name does not resolve. Try the same address from your own machine to tell which.
+A timeout is something else. A program that waits for tens of seconds and then gives up has not been refused by the gateway. The other end is down, its network drops your packets, or the name does not resolve. Try the same address from your own machine to tell which. On a site whose switch gives each port its own VLAN, a connection to another board's Pi times out too: it cannot be reached.
 
 ## The block list goes by port
 
