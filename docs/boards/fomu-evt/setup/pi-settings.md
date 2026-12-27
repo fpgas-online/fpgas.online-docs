@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # How to set up a Raspberry Pi's serial port for a Fomu EVT
 
-**You want the Pi's header serial port free for a Fomu EVT.** Do this before the board is on the Pi, because a Fomu with power starts the design in its flash.
+**You want the Pi's header serial port free for a Fomu EVT.** Do this before the board is on the Pi, because a Fomu with power starts the bootloader in its flash, which can start the design there.
 
 The page covers a Raspberry Pi 3B+ that starts from an SD card. On a Raspberry Pi 5, step 1 does not give the header its serial port. A Pi that starts from a site's network has these settings already.
 
@@ -43,7 +43,7 @@ The Fomu's serial lines are the Pi's GPIO 14 and GPIO 15. A design that drives t
 | A `serial-getty@` unit is still listed | The console is still on the port, or the login was enabled by hand | Do steps 2 and 3. Then run `sudo systemctl disable --now` with the name of the unit |
 | The Pi reboots when a serial design loads | The kernel console is on the Fomu's serial port, with SysRq on | Do steps 2 to 4, then reboot |
 
-To have the login back later, put `console=serial0,115200` into `cmdline.txt` again, as [Raspberry Pi's documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/configuration/boot-behaviour.adoc) give it, and reboot. A login that somebody masked needs `sudo systemctl unmask` with its unit name first, such as `serial-getty@ttyAMA0.service`. SysRq stays off until you delete step 4's file, `/etc/sysctl.d/99-fomu.conf`.
+To have the login back later, put `console=serial0,115200` into `cmdline.txt` again, as [Raspberry Pi's documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/configuration/boot-behaviour.adoc) gives it, and reboot. A login that somebody masked needs `sudo systemctl unmask` with its unit name first, such as `serial-getty@ttyAMA0.service`. SysRq stays off until you delete step 4's file, `/etc/sysctl.d/99-fomu.conf`.
 
 ## Next
 
