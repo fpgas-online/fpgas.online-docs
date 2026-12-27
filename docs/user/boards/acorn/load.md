@@ -103,6 +103,10 @@ Steps 2 to 7 run in the page's terminal. It is [shared](../../shared-terminal.md
 
    On 26 December 2026 a walk through these steps uploaded the ready design's file and loaded it from `Uploads`. The load
    took about 24 s, from the command to the prompt ([the walk's record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8092027092)).
+   That file is 2.2 MB.
+
+   On 27 December 2026 the UART design's file, 9.3 MB, took 92 s on acorn-willow. It took 92 s again on acorn-sycamore
+   (docs issue 254, comments 8110293681 and 8110551514). Allow about a minute and a half for a file of that size.
 
 6. Put the JTAG pins back to inputs, because openFPGALoader leaves three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)).
 
@@ -127,11 +131,42 @@ One ended `ir: 1 isc_done 0 isc_ena 0 init 1 done 1`, and step 7 then listed no 
 With `done 0` the FPGA is not configured, whatever the exit status; the
 STAT register printed under it says why. `done 1` and a line for the card in step 7 are the proof. That line has `10ee:7021`
 for the ready design, and your own design's PCI ID otherwise. A design without PCIe, such as the UART design, shows no line
-there, and none is expected. Then `done 1` is the only proof this page gives. The card stays off the bus until a Reset
-loads its flash image again.
+there, and none is expected. Then `done 1` is the only proof from the steps. The card stays off the bus until a Reset
+loads its flash image again. The UART design also answers on its serial port, as below.
 
 The page's camera is no proof of the load. The ready design is the one that a
 converted card already runs from its flash, so the lit LEDs should look as they did before. In [the walk of 24 December 2026](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8028427413) the frames before and after looked the same, but too blurred to count the LEDs.
+
+### The UART design's serial port
+
+This is for a design with a UART on the card's serial pins, K2 and J2, such as the UART design. The ready design has a
+bridge there, UARTBone, and no console, so it gives no prompt.
+
+1. Check that no program holds the port. `fuser` prints nothing when the port is free. If it names a program, someone
+   is using the port: wait until they have finished.
+
+   ```console
+   $ fuser -v /dev/ttyAMA0
+   ```
+
+2. Open the port at 115200 baud. The page's terminal takes Ctrl-A, picocom's usual command key (setup-pi issue 44), so
+   `--escape g` makes it Ctrl-G.
+
+   ```console
+   $ picocom -b 115200 --escape g /dev/ttyAMA0
+   ```
+
+3. Press Enter. The UART design answers with its prompt, `litex>`. Type `ident` and press Enter. It answers with its name:
+
+   ```text
+   litex> ident
+   Ident: fpgas-online UART Test SoC -- Acorn/LiteFury
+   ```
+
+4. Leave picocom with Ctrl-G, then Ctrl-X. Then `Thanks for using picocom` appears, and the terminal's prompt comes back.
+
+On 27 December 2026 these steps gave that answer on acorn-willow and on acorn-sycamore. The exit was run on
+acorn-sycamore, in headless Chrome (docs issue 254, comments 8110293681 and 8110551514).
 
 ## If it fails
 
