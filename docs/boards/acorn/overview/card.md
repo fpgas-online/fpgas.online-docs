@@ -19,8 +19,11 @@ The whole Acorn, top and bottom, with numbered callouts that match the sections 
 
 ## The card and its hosts
 
-The SQRL Acorn CLE-215+ is an M.2 PCIe FPGA accelerator card. LiteX's Acorn platform file, `sqrl_acorn.py` (lines 11-12), calls its 101 variant equivalent to the LiteFury and its 215 variant
-equivalent to the NiteFury. Those two are RHS Research's [NiteFury and LiteFury](https://github.com/RHSResearchLLC/NiteFury-and-LiteFury) boards. The file does not say whether its 215 variant includes the CLE-215+. On fpgas.online it sits in an
+At welland, the card in front of a board page's camera is an SQRL Acorn. On 27 December 2026 the boot check of every
+Acorn on welland's list named its variant `cle-215+`. It reads that from the PCI ID `1e24:021f`, which names the
+variant an image was built for, not the card. Neither the PCI ID nor the JTAG IDCODE tells a CLE-215+ from a CLE-215, as
+Acorn variants says.
+The card is an M.2 PCIe FPGA accelerator. On fpgas.online it sits in an
 M.2 HAT on a Raspberry Pi 5, or in a Compute Blade's own M.2 slot.
 
 ## The connector end
