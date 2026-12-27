@@ -28,7 +28,7 @@ host](../pi.md).
 | `lldpd.service` | the Debian package | Names the Pi and its interface (`eth-uplink`) to its switch over LLDP; `onpi`, `lldpd.yml`, makes the port id the interface name | every Pi |
 
 `fixpi` also masks the first-boot wizard (`userconfig.service`), which would block the boot because it cannot
-see `/boot/firmware`, and the root-resize and swap services, which make no sense on a read-only NFS root. It masks
+see `/boot/firmware`. `fixpi` also masks the root-resize and swap services, which make no sense on a read-only NFS root. It masks
 `rpi-eeprom-update.service` too, which would update the bootloader by itself at every boot; `rpi-eeprom-update` run
 by hand is not affected.
 
@@ -37,7 +37,7 @@ by hand is not affected.
 (units-shipped-by-fpgas-online-setup-pi)=
 (the-pistat-and-arty-units)=
 The units shipped by `fpgas-online-setup-pi`, and why the pistat and Arty units do not run, are on [Units shipped by
-fpgas-online-setup-pi](setup-pi-units.md); how to use the USB console is under [When a Pi does not
+fpgas-online-setup-pi](setup-pi-units.md). How to use the USB console is under [When a Pi does not
 boot](../netboot/not-booting.md).
 
 <a id="boot-time-configuration"></a>
