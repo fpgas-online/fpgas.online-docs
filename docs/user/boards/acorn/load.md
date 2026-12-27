@@ -34,7 +34,7 @@ Build it on your own computer, with the build that test-designs CI runs for this
    $ cd fpgas.online-test-designs
    ```
 
-2. Install the tools that CI's job for this card installs, with the job's own commands. The script installs packages with
+2. Install the tools that CI's job for this card installs, with the script that job runs. The script installs packages with
    `apt` and the openXC7 snap with `snap`, so it asks for `sudo` unless you are root. Meson, which an SoC design such as
    this one needs, comes with `uv sync`.
 
@@ -43,11 +43,12 @@ Build it on your own computer, with the build that test-designs CI runs for this
    $ uv sync --extra build
    ```
 
-3. Build the design for the CLE-215+. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out of the design's BIOS. A
-   build without it works.
+3. Build the design for the CLE-215+, with CI's build command. `GIT_CEILING_DIRECTORIES` keeps the repository's commit out
+   of the design's BIOS. A build without it works. `--no-ident-version` keeps the build's date and time out of the
+   design's identifier, so `ident` answers as under Check.
 
    ```console
-   $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --variant cle-215+ --toolchain openxc7 --build
+   $ GIT_CEILING_DIRECTORIES="$PWD" uv run python designs/uart/gateware/uart_soc_acorn.py --no-ident-version --variant cle-215+ --toolchain openxc7 --build
    ```
 
    The build keeps openXC7's chip databases in `chipdb/` at the repository's top, and creates it. The first build
