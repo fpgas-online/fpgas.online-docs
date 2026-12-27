@@ -29,7 +29,7 @@ Why the daemon owns the port is on [Serial port ownership on a Tiny Tapeout FPGA
 
 After step 3, `sudo fuser -v /dev/ttboard` shows the daemon's process again: user `pi`, command `python3`, with a new PID. Without `-v`, `fuser` prints only the PID.
 
-The board's `status.json`, whose address is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), says `"reachable": true` again, beside the daemon's own fields. While the daemon was stopped it said `{"reachable": false, "error": "the connection failed"}`. For a minute or more after the start, its `idle_display` state is `waiting`; it then goes back to `loaded`.
+The board's `status.json`, whose address is on [The Tiny Tapeout stack](../../../setup/tinytapeout.md), says `"reachable": true` again, beside the daemon's own fields. While the daemon is stopped it says `"reachable": false` and `"error": "the connection failed"`. Its `"pi"` field then says whether the board's Raspberry Pi still checks in, and when it was last seen. For a minute or more after the start, its `idle_display` state is `waiting`; it then goes back to `loaded`.
 
 This was walked on a Tiny Tapeout FPGA demo board at welland on 24 December 2026 ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8027710505)).
 
