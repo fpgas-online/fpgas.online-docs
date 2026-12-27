@@ -135,6 +135,19 @@ article[role=main] table.docutils.squeezed td code.long-whole {
     radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / 0.6em 100% no-repeat scroll,
     var(--edge);
 }
+/* ...as ONE line. A grid makes each child of the code a grid item, and
+   Sphinx puts each word of a code in a span.pre of its own (the spaces
+   between them are dropped), so without these two rules a code of several
+   words is drawn one word a line, as tall as it has words (since b880757,
+   12 Dec 2026, until this fix): an error message in a fail table read as a
+   column of words. display: contents leaves the words as text in one grid
+   item, and nowrap keeps it on one line, also for a message-code. */
+article[role=main] table.docutils.squeezed td code.long-whole:not(.path) {
+  white-space: nowrap;
+}
+article[role=main] table.docutils.squeezed td code.long-whole:not(.path) > span.pre {
+  display: contents;
+}
 /* A path or an address in such a table is not cut: it breaks after its
    slashes (table_fit.js wraps each part), so all of it can be read. */
 article[role=main] table.docutils.squeezed td code.long-whole.path {
