@@ -19,9 +19,9 @@ The five variants side by side, in the same orientation and at the same scale, w
 ## Compatible boards
 
 LiteX's platform file `litex_boards/platforms/sqrl_acorn.py` (litex-boards dc89d11, as test-designs pins it) has one pin list for three variants:
-`cle-101`, `cle-215` and `cle-215+`. It picks the FPGA from the variant. Its header (lines 11-12) calls the LiteFury
-equivalent to its 101 variant, and RHS Research's NiteFury equivalent to its 215 variant. The header does not say whether that 215 includes the
-`cle-215+` key. The pairs are not exact: the table below gives their speed grades. LiteX's target `litex_boards/targets/sqrl_acorn.py` builds any DDR3 controller for an
+`cle-101`, `cle-215` and `cle-215+`. It picks the FPGA from the variant. Its header (lines 11-12) calls RHS Research's
+LiteFury equivalent to its 101 variant, and their NiteFury equivalent to its 215 variant. The header does not say whether that 215 includes the
+`cle-215+` key. The table below gives each card's speed grade. LiteX's target `litex_boards/targets/sqrl_acorn.py` builds any DDR3 controller for an
 MT41K512M16, the 1 GiB chip. A CLE-101 or a LiteFury has the 512 MiB MT41K256M16 instead.
 
 To build for a CLE-101 or a LiteFury, use a test design that picks the chip from the variant. One is
@@ -52,7 +52,7 @@ Board names the card, and the other columns are its FPGA, speed grade, DDR3 size
 | Acorn CLE-215  | XC7A200T-FBG484 | -2          | 1 GiB  | Gen2 x4 |
 | Acorn CLE-215+ | XC7A200T-FBG484 | -3          | 1 GiB  | Gen2 x4 |
 
-The speed grade is where the pairs differ. A CLE-101 is -2 and a LiteFury -L2. A CLE-215+ is -3 and a NiteFury -2, the grade of a CLE-215.
+A CLE-101 is -2 and a LiteFury -L2. A NiteFury is -2, as a CLE-215 is; a CLE-215+ is -3.
 
 The package differs with the FPGA: FGG484 for the XC7A100T and FBG484 for the XC7A200T. One PCB takes either, because their
 footprints are the same ([7 Series overview, DS180](https://docs.amd.com/v/u/en-US/ds180_7Series_Overview), table 5).
