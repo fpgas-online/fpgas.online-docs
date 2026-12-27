@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone who needs to know which controller and firmware a Tiny Tapeout shuttle's demo board has
-review: 2026-11-10
+review: 2027-06-27
 ---
 
 # Tiny Tapeout shuttles and their demo boards

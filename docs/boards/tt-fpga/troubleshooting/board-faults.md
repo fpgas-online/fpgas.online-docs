@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone whose Tiny Tapeout FPGA demo board hangs, has no clock, or does not answer
-review: 2026-11-10
+review: 2027-06-27
 ---
 
 # Tiny Tapeout FPGA demo board faults
