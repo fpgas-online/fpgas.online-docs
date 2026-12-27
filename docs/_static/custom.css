@@ -120,8 +120,8 @@ article[role=main] table.docutils td code.message-code span.pre {
    its long whole codes (long-whole, more than 20 characters) are marked
    squeezed too, the widest first, only as many as the table needs. Each
    scrolls on one line in a box of its own, never narrower than 20
-   characters, and the table fits. A shadow at the box's edge shows there is more of it. A table
-   that fits the page is left as it is. */
+   characters, and the table fits. A shadow at the box's edge shows there
+   is more of it. A table that fits the page is left as it is. */
 article[role=main] table.docutils.squeezed td code.long-whole.squeezed {
   display: inline-grid;
   grid-template-columns: minmax(20ch, max-content);

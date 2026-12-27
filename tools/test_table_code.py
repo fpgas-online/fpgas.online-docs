@@ -175,6 +175,14 @@ class SwitchedOn(unittest.TestCase):
         self.assertIn('"code.long-whole"', script)
         self.assertIn('"squeezed"', script)
 
+    def test_a_code_is_boxed_only_when_the_script_squeezes_that_code(self):
+        # table_fit.js squeezes a too-wide table's long codes one at a time, so the box needs the code's own mark
+        css = (DOCS / "_static/custom.css").read_text(encoding="utf-8")
+        script = (DOCS / "_static/table_fit.js").read_text(encoding="utf-8")
+        self.assertIn("table.docutils.squeezed td code.long-whole.squeezed {", css)
+        self.assertNotRegex(css, r"code\.long-whole(:not\(\.path\))? \{")
+        self.assertIn("code.classList.add(SQUEEZED)", script)
+
 
 if __name__ == "__main__":
     unittest.main()
