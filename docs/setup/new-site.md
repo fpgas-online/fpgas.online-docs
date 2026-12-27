@@ -30,7 +30,7 @@ Each row is a thing to buy or borrow, and how many a site takes. The sections be
 | Thing | How many |
 |---|---|
 | PC for the gateway, with two network ports | 1 |
-| Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3 (not sourced) |
+| Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3, the aim of infra's draft design for this network |
 | Raspberry Pi | 1 for each board |
 | PoE HAT that fits that Pi, or a [PoE splitter](#power-for-each-pi) | 1 for each Pi |
 | Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi), if you do not use a splitter |
@@ -69,7 +69,7 @@ Two models are known to work, and both have 48 PoE ports. The power is the total
 | Netgear GSM7252PS | all 48: the switch reports a maximum of 32 W on each port. At welland ports 9 to 48 have a configured limit of 15.4 W. Ports 1 to 8 have no limit set (the switch read of 22 Dec 2026) | [384 W](https://github.com/fpgas-online/fpgas.online-poe/blob/main/tests/fixtures/welland-switch1.walk#L1848) |
 | [Netgear S3300-52X-PoE+](https://www.downloads.netgear.com/files/GDC/datasheet/en/S3300_GS728TX_GS728TXP_GS752TX_GS752TXP.pdf) | all 48, "48 PoE+-capable Gigabit copper ports" (data sheet page 3) | 390 W (data sheet page 3) |
 
-On a GSM7252PS the limit is a setting of each port, not of the hardware. Raise it on the port of each Pi 5 and each Pi with an Arty A7. The GSM7252PS figures were read from the welland switches on 22 Dec 2026 ([recorded on docs issue 254](https://github.com/fpgas-online/fpgas.online-docs/issues/254), in the comment that records that read). The software speaks to Netgear switches only, and the small Netgear "Plus" models have no SNMP (not sourced).
+On a GSM7252PS the limit is a setting of each port, not of the hardware. Raise it on the port of each Pi 5 and each Pi with an Arty A7. The GSM7252PS figures were read from the welland switches on 22 Dec 2026 ([in a comment on docs issue 254](https://github.com/fpgas-online/fpgas.online-docs/issues/254) that records it). The software speaks to Netgear switches only, and the small Netgear "Plus" models have no SNMP (not sourced).
 
 **Ports.** Count one for each Pi, one for the gateway, and one for the switch's own management. One more switch takes one more port on the switch before it.
 
@@ -77,13 +77,13 @@ On a GSM7252PS the limit is a setting of each port, not of the hardware. Raise i
 
 ## The Raspberry Pis
 
-Each row is a Pi model. Boards names the boards that the project runs on it, as each board's pages give it. [The Pi models](pi/models.md) gives each model's serial ports and consoles. PoE is [what its network jack takes](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc), as Raspberry Pi's documentation gives it.
+Each row is a Pi model. Boards names boards that the project runs on it, from each board's pages; the Tiny Tapeout chip board's are from test-designs' `docs/hardware/site-welland.md`. [The Pi models](pi/models.md) gives each model's serial ports and consoles. PoE is [what its network jack takes](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc), as Raspberry Pi's documentation gives it.
 
 | Model | Boards | PoE |
 |---|---|---|
-| Pi 3B+ | NeTV2, Fomu EVT; Arty A7 and Tiny Tapeout chip board (both not sourced) | 802.3af |
-| Pi 4 | Tiny Tapeout FPGA board; Arty A7 and Tiny Tapeout chip board (both not sourced) | 802.3af |
-| Pi 5 | Acorn | 802.3at |
+| Pi 3B+ | NeTV2, Fomu EVT, Arty A7, Tiny Tapeout chip board | 802.3af |
+| Pi 4 | Arty A7, both Tiny Tapeout boards | 802.3af |
+| Pi 5 | Acorn, NeTV2 | 802.3at |
 
 **Start from the network.** The Pis have no SD card, so each must look for its system on the network:
 
