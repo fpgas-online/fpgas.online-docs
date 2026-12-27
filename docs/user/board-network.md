@@ -59,7 +59,9 @@ From 10.0.0.1 icmp_seq=1 Destination Port Unreachable
 
 The address after `From` is your board's gateway; yours will differ.
 
-A timeout is something else. A program that waits for tens of seconds and then gives up has not been refused by the gateway. The other end is down, its network drops your packets, or the name does not resolve. Try the same address from your own machine to tell which. On a site whose switch gives each port its own VLAN, a connection to another board's Pi times out too: it cannot be reached.
+A timeout is something else. A program that waits for tens of seconds and then gives up has not been refused by the gateway. The other end is down, or its network drops your packets. Try the same address from your own machine to tell which. If the address is another board's Pi, a timeout can also mean the site does not let one board's Pi reach another's.
+
+A name that does not resolve fails at once instead, with its own message: curl says `(6) Could not resolve host`, and ssh `Could not resolve hostname` ([the record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8117893132)).
 
 ## The block list goes by port
 
