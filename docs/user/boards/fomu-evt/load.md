@@ -18,15 +18,17 @@ ends a design you loaded.
 - A `.bin` file for the Fomu, here `design.bin`.
 
 No design of your own? The host carries the boot check's test designs in `/usr/share/fpgas-online/fomu/bitstreams/`.
-They come from the package `fpgas-online-fomu-bitstreams` (test-designs `packaging/debs/build_debs.py`), which welland's
-root installs (infra `ansible/roles/onpi/defaults/main.yml`). List them first:
+List them first:
 
 ```console
 $ ls -R /usr/share/fpgas-online/fomu/bitstreams/
 ```
 
-The UART echo is `uart-test-fomu/kosagi_fomu_evt.bin` in that folder (test-designs `verify/src/fpgas_online_verify/boards/fomu.py`).
+The UART echo is `uart-test-fomu/kosagi_fomu_evt.bin` in that folder.
 To load it, skip step 1, and give its whole path in step 4 in place of the upload's.
+
+Sources: the designs come from the package `fpgas-online-fomu-bitstreams` (test-designs `packaging/debs/build_debs.py`), which welland's
+root installs (infra `ansible/roles/onpi/defaults/main.yml`). The UART echo's name is in test-designs `verify/src/fpgas_online_verify/boards/fomu.py`.
 
 ## Steps
 
@@ -67,7 +69,7 @@ cyan light goes dark and a red light stays lit. This was measured on welland's F
 `uart-test-fomu-evt.bin`, a build of the UART echo from test-designs' releases
 ([bench run](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-7955643324)).
 On 27 December 2026 the host's copy, loaded as `pi` with step 4's second command, printed the three lines above,
-then was off USB ([walk](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8113840230)).
+then was off USB ([record](https://github.com/fpgas-online/fpgas.online-docs/issues/254#issuecomment-8113840230)).
 
 Two things have not been measured. How to see the UART echo's output on the Pi's header is not, so this page gives no
 steps for it. Whether the bootloader also writes the design into the Fomu's flash, or only configures the FPGA,
