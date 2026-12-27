@@ -30,7 +30,7 @@ Each row is a thing to buy or borrow, and how many a site takes. The sections be
 | Thing | How many |
 |---|---|
 | PC for the gateway, with two network ports | 1 |
-| Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3, the aim of infra's draft design for this network |
+| Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3, the aim of infra's draft design of welland's network |
 | Raspberry Pi | 1 for each board |
 | PoE HAT that fits that Pi, or a [PoE splitter](#power-for-each-pi) | 1 for each Pi |
 | Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi), if you do not use a splitter |
