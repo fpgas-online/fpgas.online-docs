@@ -10,7 +10,8 @@ The commands are read from the page, not copied here, so the page and the run ca
 
 Three things are added to the install line, because a runner has no terminal: `-y`, `DEBIAN_FRONTEND=noninteractive`,
 and an `apt-get update` before it. Each command runs in bash in an empty directory, its output to the terminal and
-to build.log there; at the end the run prints the versions of the packages it used and nextpnr-ice40's `Max frequency` lines.
+to build.log there; at the end the run prints the versions of the packages it used and nextpnr-ice40's
+`Max frequency` lines.
 
 Usage: python3 tools/own_bitstream_build.py <page> <empty work directory>
 """
