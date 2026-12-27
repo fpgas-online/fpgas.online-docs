@@ -68,7 +68,7 @@ These statements are read from the EVT2 board layout, which the drawing above is
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| **Pwr** stays dark | No 5 V reaches the Fomu: the Pi has no power, or the socket is turned round (the warning above the steps) | Switch the Pi off at once, and do steps 1 to 5 again |
+| **Pwr** stays dark | No 5 V the right way round: the Pi has no power, or the socket is turned round (the warning above the steps) | Switch the Pi off at once, and do steps 1 to 5 again |
 | `lsusb` does not list `1209:5bf0`, and **Pwr** is lit | The user image's header told the bootloader to start it, or the USB contacts do not touch | Press **Reset** and run `lsusb` again. If it is still missing, switch the Pi off and do step 6 again |
 | `pinctrl get 17` shows `lo` | The socket is not seated, or the FPGA found no design in its flash | Switch the Pi off and do steps 1 to 5 again. If it stays `lo`, the flash has no bootloader: a Fomu needs [foboot](https://github.com/im-tomu/foboot) in it |
 
