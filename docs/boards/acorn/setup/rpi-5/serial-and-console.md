@@ -13,7 +13,7 @@ This page explains why a Raspberry Pi 5 that carries an Acorn is set up as [the 
 
 The serial pair is a null-modem crossover. The FPGA's transmitter (K2) lands on the Pi's receiver (GPIO15 / RXD0), and the FPGA's receiver (J2) lands on the Pi's transmitter (GPIO14 / TXD0). This is the Raspberry Pi header convention that `/dev/ttyAMA0` uses, and the one the NeTV2 boards use ([NeTV2 primary UART](/boards/netv2/setup/wiring.md#primary-uart)).
 
-The RP1 chip of a Pi 5 offers its hardware UART0 only as GPIO14 = `TXD0` and GPIO15 = `RXD0`. Raspberry Pi's device tree for the RP1 ([`rp1.dtsi`](https://github.com/raspberrypi/linux/blob/73f9ff1d14b6/arch/arm64/boot/dts/broadcom/rp1.dtsi)) has no UART0 pin group where they swap. The RP1's PIO block (`/dev/pio0`, the `rp1_pio` module) could run a UART on any pin. The test scripts have no driver for that (not sourced). So the fleet uses the crossover everywhere, and one cable design works on every host.
+On GPIO14 and GPIO15, a Pi 5's RP1 offers its hardware UART0 only as `TXD0` on 14 and `RXD0` on 15 (`pinctrl funcs 14,15` at welland). Raspberry Pi's device tree for the RP1 ([`rp1.dtsi`](https://github.com/raspberrypi/linux/blob/73f9ff1d14b6/arch/arm64/boot/dts/broadcom/rp1.dtsi)) has no UART0 pin group where they swap. The RP1's PIO block (`/dev/pio0`, the `rp1_pio` module) could run a UART on any pin. fpgas.online-test-designs has no driver for that: its `verify`, `designs` and `packaging` hold none. So the fleet uses the crossover everywhere, and one cable design works on every host.
 
 ## The overlay
 

@@ -2,7 +2,7 @@
 type: reference
 owner: documentation maintainers
 reader: someone whose install of the fpgas.online images on an Acorn stopped
-review: 2026-11-10
+review: 2027-06-28
 ---
 
 # Acorn image install faults
