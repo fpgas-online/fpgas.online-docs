@@ -30,4 +30,4 @@ Each half is then used at the length it has. The exception is the wires that are
 6. [How to check the cables on the bench (Compute Blade)](/boards/acorn/setup/compute-blade/bench-check.md): both cables checked on the host before power, the card out of its slot.
 7. [How to fit the cables and the card (Compute Blade)](/boards/acorn/setup/compute-blade/fitting.md): the plugs, the card and the housings go in. Then the check is run on the host, as in [How to run the Acorn check on a Compute Blade](/boards/acorn/checks/compute-blade.md). A failing line is followed to its wire in [A failing Acorn test on a Compute Blade](/boards/acorn/troubleshooting/compute-blade-failing-test.md).
 
-Photos: Uptime Lab (Compute Blade), RHS Research (LiteFury underside; the Acorn is the same PCB).
+Photos: Uptime Lab (Compute Blade), RHS Research (a LiteFury's underside, standing in for the Acorn).

@@ -30,4 +30,4 @@ Each half is then used at the length it has. The exception is the wires that are
 6. [How to check the cables on the bench (Raspberry Pi 5)](/boards/acorn/setup/rpi-5/bench-check.md): both cables checked on the host before power, the card out of its slot.
 7. [How to fit the cables and the card (Raspberry Pi 5)](/boards/acorn/setup/rpi-5/fitting.md): the plugs, the card and the housings go in. Then the check is run on the host, as in [How to run the Acorn check on a Raspberry Pi 5](/boards/acorn/checks/rpi-5.md). A failing line is followed to its wire in [A failing Acorn test on a Raspberry Pi 5](/boards/acorn/troubleshooting/rpi-5-failing-test.md).
 
-Photos: Waveshare (PoE M.2 HAT+ (B)), RHS Research (LiteFury underside; the Acorn is the same PCB).
+Photos: Waveshare (PoE M.2 HAT+ (B)), RHS Research (a LiteFury's underside, standing in for the Acorn).
