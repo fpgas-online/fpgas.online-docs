@@ -23,7 +23,7 @@ Everyone on the page drives the same board, so a design you run replaces the one
 ```{figure} ../screenshots/tt-board-page.png
 :alt: The top of a board's page: three buttons under its name, the camera on the left, and the Commander and Linux shell tabs on the right
 
-The top of the page "TT FPGA emulation board 1", 27 Dec 2026, running the bundled Tiny Tapeout Factory Test. Under
+The top of the page "TT FPGA emulation board 1", 28 Dec 2026, running the bundled Tiny Tapeout Factory Test. Under
 the board's name are **Power-cycle board**, **Reset video** and **Ping**. The camera is on the left, and the
 **Commander** and **Linux shell** tabs are on the right. **Designs on this board** and its **Run** buttons are below
 this part of the page.
