@@ -58,6 +58,8 @@ These steps are for the day one is. The Pi 5 steps are still waiting for their f
    ```{include} ../../../boards/acorn/inc/gpiochip0.inc
    ```
 
+   This page's commands keep `sudo`, which works for a user outside `plugdev` too.
+
 4. Load the design into SRAM. The pin order is `TDI:TDO:TCK:TMS`.
 
    ```console
