@@ -42,6 +42,8 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
    ```{include} ../../acorn/inc/gpiochip0.inc
    ```
 
+   This page's commands keep `sudo`, which works for a user outside `plugdev` too.
+
 4. On the Pi, run `sudo openFPGALoader --cable libgpiod --pins 27:22:4:17 design.bit` to load the bitstream.
 5. On the Pi, put the JTAG pins back to inputs.
 

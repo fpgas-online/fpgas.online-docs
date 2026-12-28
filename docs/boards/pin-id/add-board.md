@@ -11,7 +11,7 @@ review: 2027-06-28
 
 The build targets work only for a Xilinx 7-series board today. Each target passes `--toolchain openxc7` or `vivado`
 ([`mk/three-flows.mk`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783c2c222bbba09252c6addbb1fa0a82f640/mk/three-flows.mk#L61-L63)), so an iCE40 board stops at step 6 with `ValueError: Unknown toolchain openxc7`
-([test-designs issue #435](https://github.com/fpgas-online/fpgas.online-test-designs/issues/435)). A board of another family needs its own flow first.
+([test-designs issue #435](https://github.com/fpgas-online/fpgas.online-test-designs/issues/435)). The Tiny Tapeout FPGA and Fomu designs, both iCE40, have their own build outside these targets: `pmod_pin_id_tt.py --build` and `pmod_pin_id_fomu.py --build`, as test-designs' `.github/workflows/pmod-pin-id-build.yml` runs them. A board of another family needs its own flow first.
 
 Nobody has carried out this procedure ([test-designs issue #262](https://github.com/fpgas-online/fpgas.online-test-designs/issues/262)).
 
