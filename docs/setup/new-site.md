@@ -30,7 +30,7 @@ Each row is a thing to buy or borrow, and how many a site takes. The sections be
 | Thing | How many |
 |---|---|
 | PC for the gateway, with two network ports | 1 |
-| Managed PoE switch, of a model [named below](#the-switch) | 1, and up to 3, the aim of infra's draft design of welland's network |
+| Managed PoE switch, of a model [named below](#the-switch) | 1 or more: welland runs 2, and infra's draft design for welland aims at up to 3 |
 | Raspberry Pi | 1 for each board |
 | PoE HAT that fits that Pi, or a [PoE splitter](#power-for-each-pi) | 1 for each Pi |
 | Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi), if you do not use a splitter |
@@ -60,13 +60,13 @@ The switch does three jobs: it powers the Pis, keeps them apart, and lets the si
 | Power over Ethernet, IEEE 802.3at (PoE+) | A Pi 5 needs it. A port of the older 802.3af kind is enough for most other Pis. |
 | A VLAN of its own for each port | Each Pi is [alone in its VLAN](network.md#why-per-port), so one visitor's Pi cannot reach another's. |
 | SNMP version 2c, with a community that may write | The gateway sets the VLANs and the power this way. |
-| Frames with a VLAN tag, between the gateway and the Pis | The gateway's own port allows [1504 bytes](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/vlan_ports/templates/eth-local.network.j2) of payload for them. At welland no switch port is raised from its default maximum frame size: 1518 bytes on one switch, 1500 on the other. Every Pi starts through those switches (the switch read of 22 Dec 2026, recorded on docs issue 254). |
+| Frames with a VLAN tag, between the gateway and the Pis | On the two models below, leave the maximum frame size at its default. The gateway's own port allows [1504 bytes](https://github.com/fpgas-online/fpgas.online-infra/blob/main/ansible/roles/vlan_ports/templates/eth-local.network.j2) of payload for them. At welland neither switch's maximum was raised: 1518 bytes on one and 1500 on the other, as each reports it. Every Pi starts through them (the switch read of 22 Dec 2026, recorded on docs issue 254). |
 
 Two models are known to work, and both have 48 PoE ports. The power is the total for all ports together, and the names link to the data sheets.
 
 | Model | 802.3at ports (PoE+) | Power |
 |---|---|---|
-| Netgear GSM7252PS | all 48: the switch reports a maximum of 32 W on each port. At welland ports 9 to 48 have a configured limit of 15.4 W. Ports 1 to 8 have no limit set (the switch read of 22 Dec 2026) | [384 W](https://github.com/fpgas-online/fpgas.online-poe/blob/main/tests/fixtures/welland-switch1.walk#L1848) |
+| Netgear GSM7252PS | all 48. The switch reports a maximum of 32 W for each port; plan with the 30 W of 802.3at, as under **Power** below. At welland ports 9 to 48 have a configured limit of 15.4 W. Ports 1 to 8 have no limit set (the switch read of 22 Dec 2026) | [384 W](https://github.com/fpgas-online/fpgas.online-poe/blob/main/tests/fixtures/welland-switch1.walk#L1848) |
 | [Netgear S3300-52X-PoE+](https://www.downloads.netgear.com/files/GDC/datasheet/en/S3300_GS728TX_GS728TXP_GS752TX_GS752TXP.pdf) | all 48, "48 PoE+-capable Gigabit copper ports" (data sheet page 3) | 390 W (data sheet page 3) |
 
 On a GSM7252PS the limit is a setting of each port, not of the hardware. Raise it on the port of each Pi 5 and each Pi with an Arty A7. The GSM7252PS figures were read from the welland switches on 22 Dec 2026 ([in a comment on docs issue 254](https://github.com/fpgas-online/fpgas.online-docs/issues/254) that records it). For what this page sets up, the software controls Netgear PoE switches only, over SNMP (poe's `README.md`, line 7, and `src/snmp_switch/switches.py`, lines 7 and 235). The small Netgear "Plus" models are said to have no SNMP (not sourced), so choose a model that has it.
