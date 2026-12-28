@@ -99,5 +99,5 @@ A loopback test cannot arbitrate bit order, because driving and reading use the 
 
 - **Shared GPIOs**: the PMOD HAT shares GPIO9, GPIO10 and GPIO11 between ports JA and JB (the SPI bus). With cables on both Arty JA and JB, these GPIOs see bus contention and read the stronger driver's signal, typically JB. Pins 2-4 of JA cannot be independently verified while JB is also connected.
 - **I2C EEPROM GPIOs**: GPIO0 and GPIO1 on the Raspberry Pi serve the HAT's I2C EEPROM and are not routed to any PMOD port. They always show "no signal".
-- **Baud rate and label length**: shorter labels (2-3 characters for FPGA names like `G13`) repeat faster than longer ones (4 characters like `JA01`). They give more decode attempts in the same time. The two scans of 17 March 2026 used one length each and agreed (test-designs' `docs/hardware/arty-a7-pin-mapping.md`, line 170).
+- **Baud rate and label length**: shorter labels (2-3 characters for FPGA names like `G13`) repeat faster than longer ones (4 characters like `JA01`). They give more decode attempts in the same time. The two scans used one length each and agreed (test-designs' `docs/hardware/arty-a7-pin-mapping.md`, line 170).
 - **32 simultaneous UART TX modules**: it is a dedicated diagnostic bitstream, not a test overlay, so it cannot be combined with other gateware.
