@@ -54,7 +54,7 @@ Each row gives a letter of the drawing, the part it marks and what the part is f
 | S | LEDs 4 and 5 | Driven by the design, one red and one green. |
 | T | Serial port pins | **3V**, **RX**, **TX** and **GND**. **RX** and **TX** are named from the FPGA's side. They are the same wires as the Pi's pins 8 and 10. The header is not fitted, so a board may have only its holes. |
 | U | Pins **GND**, **HAX7** and **HAX8** | The [second serial port](../setup/wiring.md#secondary-uart-on-the-pcie-hax-pins). The header is not fitted, so a board may have only its holes. |
-| V | Two 3-pin headers, **SNOOP** and **SOURCE** | One for the clock and one for the data of output 0's display data channel (DDC). Set both alike. A jumper from the middle pin to the square one joins output 0 to input 0 (**SNOOP**). One from the middle pin to the other joins it to the FPGA (**SOURCE**). Both start at **SNOOP**. |
+| V | Two 3-pin headers, **SNOOP** and **SOURCE** | One for the clock and one for the data of output 0's display data channel (DDC). Set both alike. A jumper on the two pins next to the printed word **SNOOP** joins output 0 to input 0. One on the two pins next to **SOURCE** joins it to the FPGA. Both start at **SNOOP**. |
 | W | Jumper **JTAG MODE** | With it fitted, the FPGA does not load from its flash and waits for JTAG. The header is not fitted, so a board may need two pins soldered in. |
 | X | Fan plug, **FAN (12V)** | A fan that the FPGA switches from pin L14. It gets the voltage of the power socket. |
 | Y | LED **PWR** | Lit while the board has its 5 V supply. |
@@ -66,7 +66,7 @@ The words in bold are in the layout, `netv2mvp-pvt1b.PCBDOC` at commit 3ec104d. 
 - **M:** sheet 1 says "12W, 12V power supply with 2.1mm x 5.5mm plug" and "Will work with ~6-18V range".
 - **P:** the button SW10C on sheet 2 pulls PROGRAM_B to ground. AMD's UG470 v1.17, Table 2-4: "When PROGRAM_B is pulsed Low, the FPGA configuration is cleared and a new configuration sequence is initiated."
 - **T, U and W:** sheet 2 marks P10C and sheet 5 marks P15H "DNP", not fitted. Sheet 3 marks P10F "DNP", the header that takes the jumper **JTAG MODE**.
-- **V:** sheet 5 shows P11H for the clock and P14H for the data. Pin 2 goes to output 0, pin 1 to input 0 and pin 3 to the FPGA. The note says "Both default in 1-2 position". That pin 1 is the square pad, and which printed name is at which end, are not sourced.
+- **V:** sheet 5 shows P11H for the clock and P14H for the data. Pin 2 goes to output 0, pin 1 to input 0 and pin 3 to the FPGA. The note says "Both default in 1-2 position". In the layout, **SNOOP** is printed across pins 1 and 2 of each header, and **SOURCE** across pins 2 and 3. `tools/test_netv2_board_figure.py` checks that against the layout.
 - **W:** on sheet 3, M0 is tied high, M1 low, and M2 is low unless P10F joins it to 3.3 V. UG470 Table 2-1 gives M[2:0] 001 as Master SPI and 101 as JTAG.
 
 ## What is on the board
@@ -85,4 +85,4 @@ The board carries these parts, each with its pins on [NeTV2 specifications](spec
 
 The NeTV2 connects to the Raspberry Pi through the 40-pin GPIO header, and optionally through a PCIe link. JTAG and the serial port are direct GPIO connections, with no USB serial adapter anywhere in the path.
 
-A Raspberry Pi 3B+ has no PCIe interface, so a NeTV2 on one is driven entirely over GPIO JTAG and a GPIO UART. A Raspberry Pi 5 adds a PCIe Gen2 x1 link through its PCIe connector, and a second UART on the PCIe "hax" pins (not sourced). The board's Ethernet PHY has its own network connection, independent of the Raspberry Pi's network.
+A Raspberry Pi 3B+ has no PCIe interface, so a NeTV2 on one is driven entirely over GPIO JTAG and a GPIO UART. A Raspberry Pi 5 adds a PCIe Gen2 x1 link through its PCIe connector. The board's second serial port is on the pins **HAX7** and **HAX8** of a header, U in the drawing. The board's Ethernet PHY has its own network connection, independent of the Raspberry Pi's network.

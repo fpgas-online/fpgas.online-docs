@@ -172,8 +172,8 @@ class Netv2BoardFigure(unittest.TestCase):
             (square,) = [label for label, *_, shape, _ in self.figure.PARTS[part] if shape == 2]
             self.assertEqual(square, "1")
         self.assertIn(self.part("V"), ("P11H", "P14H"))
-        self.assertIn("from the middle pin to the square one joins output 0 to input 0 (**SNOOP**)", self.key["V"])
-        self.assertIn("the other joins it to the FPGA (**SOURCE**)", self.key["V"])
+        self.assertIn("on the two pins next to the printed word **SNOOP** joins output 0 to input 0", self.key["V"])
+        self.assertIn("on the two pins next to **SOURCE** joins it to the FPGA", self.key["V"])
 
     def test_the_jumper_jtag_mode_sets_the_mode_of_the_fpga(self):
         self.assertEqual(self.part("W"), "P10F")
