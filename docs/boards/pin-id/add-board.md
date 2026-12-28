@@ -13,7 +13,7 @@ The build targets work only for a Xilinx 7-series board today. Each target passe
 ([`mk/three-flows.mk`](https://github.com/fpgas-online/fpgas.online-test-designs/blob/810c783c2c222bbba09252c6addbb1fa0a82f640/mk/three-flows.mk#L61-L63)), so an iCE40 board stops at step 6 with `ValueError: Unknown toolchain openxc7`
 ([test-designs issue #435](https://github.com/fpgas-online/fpgas.online-test-designs/issues/435)). A board of another family needs its own flow first.
 
-This procedure is waiting for its run: [test-designs issue #262](https://github.com/fpgas-online/fpgas.online-test-designs/issues/262).
+Nobody has carried out this procedure ([test-designs issue #262](https://github.com/fpgas-online/fpgas.online-test-designs/issues/262)).
 
 ## What you need
 
