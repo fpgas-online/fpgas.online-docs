@@ -13,7 +13,7 @@ This page is for a blade the site operator has taken out of service for it; on a
 
 Only K2 and J2 answer on a blade, because J5 and H5 are not connected. On a Raspberry Pi 5 the load differs: [How to run the pin ID test on an Acorn on a Raspberry Pi 5](pin-id.md).
 
-Nobody has carried out these steps as written ([test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237)). On 31 August 2026 the pin-ID design read one blade's serial pair, on a blade with no 470 Ω resistor in J2 (test-designs issue #241).
+Nobody has carried out these steps as written ([test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237)). On 31 August 2026 the pin-ID design read a blade's serial pair with no 470 Ω resistor in J2, against the warning below (test-designs issue #241). That record does not say whether it did harm.
 
 :::{warning}
 **Never load pin ID on a blade whose J2 wire has no 470 Ω resistor.**

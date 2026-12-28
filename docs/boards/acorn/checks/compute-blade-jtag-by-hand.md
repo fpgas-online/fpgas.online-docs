@@ -13,7 +13,7 @@ This page is for a blade the site operator has taken out of service for it; on a
 
 Which wire goes where is on [Acorn wiring on a Compute Blade](../setup/compute-blade/wiring.md). The line JTAG shares with the serial pair is on [The line JTAG and the serial port share on a Compute Blade](../setup/compute-blade/shared-line.md). On a Raspberry Pi 5 the commands differ: [How to run JTAG by hand on an Acorn on a Raspberry Pi 5](jtag-by-hand.md).
 
-Nobody has carried out these steps as written ([test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237)). Before the page, on 7 October 2026, a blade read its IDCODE and loaded a design over JTAG (test-designs issue #213).
+Nobody has carried out these steps as written ([test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237)). On 7 October 2026, outside these steps, a blade read its IDCODE and loaded a design over JTAG (test-designs issue #213).
 
 ## What you need
 
