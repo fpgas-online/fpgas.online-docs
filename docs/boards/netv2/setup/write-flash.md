@@ -74,7 +74,7 @@ To put the old bitstream back, run step 6, then step 7 with `backup.bin` in plac
 
 ## Check
 
-Step 7 prints no line with `failed` and no `Can't program SPI flash`. Read the output rather than the exit status: some openFPGALoader builds exit 0 after a failed write (not sourced). With the jumper **JTAG MODE** fitted, the FPGA does not load from its flash ([The NeTV2 board](../overview/board.md)). Take it off before you look for the design after a power cycle. That the FPGA starts the design from flash waits for this page's run (test-designs issue #249).
+Step 7 prints no line with `failed` and no `Can't program SPI flash`. Read the output rather than the exit status. With the jumper **JTAG MODE** fitted, the FPGA does not load from its flash ([The NeTV2 board](../overview/board.md)). Take it off before you look for the design after a power cycle. That the FPGA starts the design from flash waits for this page's run (test-designs issue #249).
 
 ## If it fails
 
