@@ -32,7 +32,7 @@ this part of the page.
 
 1. Under **Designs on this board**, choose a design. For a first time, take **7-Segment Hex Counter**: the board's display
    counts from 0 to F, and input 7 stops it. [The bundled designs](designs.md) says what each one does and which inputs it uses.
-2. Press its **Run** button. The page shows `Loading <design>…`, then `<design> is running, with a clock of <N> Hz`.
+2. Press its **Run** button, in the design's box under **Designs on this board**, not the Commander's **LOAD DESIGN** in the picture. The page shows `Loading <design>…`, then `<design> is running, with a clock of <N> Hz`.
 3. In the Commander, open the **Interact** tab and tick **ui_in**. The buttons 0 to 7 are the design's inputs `ui[0]` to `ui[7]`:
    press the ones the design uses.
 

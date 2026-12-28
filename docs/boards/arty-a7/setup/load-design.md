@@ -31,7 +31,7 @@ Nobody has recorded what a correct run prints ([test-designs issue #248](https:/
    $ openFPGALoader -b arty design.bit
    ```
 
-This needs no `sudo` if your user is in the group `plugdev`. A udev rule that comes with the fpgas.online openFPGALoader opens the Arty's USB chip to that group ([the rule](https://github.com/mithro/openFPGALoader/blob/2e5bcf3b2c853de075daf4ac4cb0bb7133008779/99-openfpgaloader.rules#L14)). On the fleet's Pis the user `pi` is in it, as `id` showed on 24 December 2026.
+This needs no `sudo` if your user is in the group `plugdev`. A udev rule that comes with the fpgas.online openFPGALoader opens the Arty's USB chip to that group ([the rule](https://github.com/mithro/openFPGALoader/blob/2e5bcf3b2c853de075daf4ac4cb0bb7133008779/99-openfpgaloader.rules#L14)). `id` lists your groups. After your user is added to `plugdev`, log out and in again for it to count. On the fleet's Pis the user `pi` is in it, as `id` showed on 24 December 2026.
 
 ## Check
 

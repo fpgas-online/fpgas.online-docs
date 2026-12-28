@@ -72,15 +72,15 @@ A line such as `GPIO8 (HAT JA pin 01) -> G13` means FPGA pin G13 is physically c
 
 ## If it fails
 
-Each row is a line the scanner prints for one GPIO.
+Each row is a line the scanner prints for one GPIO, except the last, which stops the whole scan.
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| `GPIO10 (HAT JB pin 02) -> (garbled: '????a????a')` | Two FPGA outputs drive one GPIO, as on the HAT's shared SPI pins JA2-4 and JB2-4 | None on this page: pins 2-4 of JA cannot be verified independently while JB is also connected |
-| `GPIO10 (HAT JB pin 02) -> (garbled: '????a????a')` | A kernel driver (SPI, I2C, UART) is driving the GPIO | Run without `--no-unload`, so the scanner unloads the SPI modules |
+| `GPIO10 (HAT JB pin 02) -> (garbled: '????a????a')` | Still garbled in a run without `--no-unload`: two FPGA outputs drive one GPIO, as on the HAT's shared SPI pins JA2-4 and JB2-4 | None on this page: pins 2-4 of JA cannot be verified independently while JB is also connected |
+| `GPIO10 (HAT JB pin 02) -> (garbled: '????a????a')` | You passed `--no-unload`, so the SPI driver may hold the pin | Run without `--no-unload`, so the scanner unloads the SPI modules |
 | `GPIO3 (HAT JB pin 09) -> (no signal)` | The GPIO routes to no FPGA pin. GPIO0 and GPIO1 (the HAT's I2C EEPROM) show this when `--gpios` names them; the default scan leaves them out | None: they always show no signal |
 | `GPIO3 (HAT JB pin 09) -> (no signal)` | The PMOD cable for this port is not plugged in | Plug the cable into this port |
-| `GPIO3 (HAT JB pin 09) -> (no signal)` | A different GPIO chip on a Raspberry Pi 5 (`pinctrl-rp1`, not `pinctrl-bcm2711`) | None: the scanner detects the chip itself |
+| `Cannot find GPIO chip with a known label. Is this a Raspberry Pi?` | No GPIO chip that the scanner may open is labelled `pinctrl-rp1` (Pi 5), `pinctrl-bcm2711` (Pi 4) or `pinctrl-bcm2835` (Pi 3). It skips a chip it may not open | Run the scan on the Raspberry Pi the HAT is on. Your user must be in the group that owns `/dev/gpiochip*`: `plugdev` where the fpgas.online openFPGALoader is installed, otherwise `gpio` |
 
 A garbled line means start bits arrived but the UART frames did not decode cleanly. A "no signal" line means the GPIO stayed high (idle).
 
