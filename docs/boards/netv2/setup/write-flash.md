@@ -43,6 +43,8 @@ On a Raspberry Pi 5, loading openFPGALoader's SPI bridge, as steps 5 and 7 do, w
    ```{include} ../../acorn/inc/gpiochip0.inc
    ```
 
+   This page's commands keep `sudo`, which works for a user outside `plugdev` too.
+
 4. On the Pi, find which FPGA your board has. The `idcode` line reads `0x362d093` on an XC7A35T and `0x3631093` on an XC7A100T ([FPGA device variants](../overview/specifications.md#fpga-device-variants)).
 
    ```console
