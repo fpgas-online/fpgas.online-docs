@@ -11,7 +11,7 @@ review: 2026-11-10
 
 **Both steps stop the design that is running.** To reach the flash, openFPGALoader first loads a design of its own into the FPGA. The write changes the on-board SPI flash, so step 1 keeps a copy of the bitstream region first. A load that is only run is on [How to load a design onto an Arty A7](load-design.md).
 
-What a correct run prints is waiting for a run: [test-designs issue #248](https://github.com/fpgas-online/fpgas.online-test-designs/issues/248).
+Nobody has recorded what a correct run prints ([test-designs issue #248](https://github.com/fpgas-online/fpgas.online-test-designs/issues/248)).
 
 ## What you need
 
