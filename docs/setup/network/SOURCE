@@ -2,4 +2,4 @@ These files are copied from https://github.com/fpgas-online/fpgas.online-infra
 by tools/sync_repos.py. Do not edit them here: change them in infra.
 
 ref: main
-commit: 714ddb42470e0dee39f26f5d7249242464cecc46
+commit: bccf8378e31dfc733d758003424a332fb2f8eb15
