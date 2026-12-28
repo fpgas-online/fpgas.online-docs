@@ -20,14 +20,10 @@ Nobody has carried out the whole procedure ([test-designs issue #237](https://gi
 - An Acorn in the M.2 slot of a Compute Blade with a CM4 or a CM5.
 - The JTAG wiring of [Acorn wiring on a Compute Blade](../setup/compute-blade/wiring.md), and `openFPGALoader` with the `libgpiod` cable.
 - The header's chip as `gpiochip0`, as in [How to run JTAG by hand on an Acorn on a Compute Blade](compute-blade-jtag-by-hand.md).
-- The header's serial port off in this boot:
-
-  ```{include} ../inc/blade-jtag-serial-off.inc
+- ```{include} ../inc/blade-jtag-serial-off.inc
   ```
 
-- The card's PCI address in `BDF`:
-
-  ```{include} ../inc/blade-first.inc
+- ```{include} ../inc/blade-first.inc
   ```
 
 - The fpgas.online Acorn design's `.bit` file in `SOC`:
@@ -91,9 +87,17 @@ Nobody has carried out the whole procedure ([test-designs issue #237](https://gi
    $ lspci -nn -d 10ee:
    ```
 
+   :::{note}
+   The one run of steps 2 to 6 on a Compute Blade, on 7 October 2026, did not bring the endpoint back. If the card is not listed, see **If it fails** below.
+   :::
+
 ## Check
 
 Step 7 shows the fpgas.online design's ID.
+
+:::{note}
+The one run of steps 2 to 6 on a Compute Blade, on 7 October 2026, did not bring the endpoint back.
+:::
 
 ```text
 Xilinx Corporation Device [10ee:7021]

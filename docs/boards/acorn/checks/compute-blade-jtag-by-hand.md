@@ -20,14 +20,10 @@ Nobody has carried out these steps as written ([test-designs issue #237](https:/
 - An Acorn wired as on [Acorn wiring on a Compute Blade](../setup/compute-blade/wiring.md), on a blade with a CM4 or a CM5.
 - The pin order `2:3:4:14` for `--pins`: TDI (GPIO2), TDO (GPIO3), TCK (GPIO4), TMS (GPIO14).
 - `openFPGALoader` with the `libgpiod` cable; version 0.13.1 has `--read-dna`, `--read-xadc` and `--read-register`, all read-only.
-- The header's serial port off in this boot:
-
-  ```{include} ../inc/blade-jtag-serial-off.inc
+- ```{include} ../inc/blade-jtag-serial-off.inc
   ```
 
-- The card's PCI address in `BDF`:
-
-  ```{include} ../inc/blade-first.inc
+- ```{include} ../inc/blade-first.inc
   ```
 
 - The fpgas.online Acorn design's `.bit` file in `SOC`:
