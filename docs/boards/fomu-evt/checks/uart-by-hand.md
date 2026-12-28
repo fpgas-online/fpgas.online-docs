@@ -11,7 +11,7 @@ review: 2027-06-20
 
 The test loads a design that sends back what it receives, and talks to it on `/dev/serial0` at 115200 baud. The wires are on [Fomu EVT wiring to a Raspberry Pi](../setup/wiring.md#serial-uart-on-the-gpio-header).
 
-This procedure is waiting for its run: [test-designs issue #482](https://github.com/fpgas-online/fpgas.online-test-designs/issues/482). The boot check runs the same UART test (`uart`).
+Nobody has carried out this procedure ([test-designs issue #482](https://github.com/fpgas-online/fpgas.online-test-designs/issues/482)). The boot check runs the same UART test (`uart`).
 
 :::{warning}
 **The test replaces the design in the Fomu's flash.** The load writes the test design over your own one, as [every load does](../setup/load-design.md).

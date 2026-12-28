@@ -13,7 +13,7 @@ This page is for a blade the site operator has taken out of service for it; on a
 
 The boot check reads the link by itself (`pcie-link`). On a blade it does not run `pcie-bar0`, because the card there is not converted: [Acorn tests and their wires on a Compute Blade](compute-blade-tests.md). The design is built for the CLE-215+, the CLE-215 and the CLE-101. On a Raspberry Pi 5 the addresses and the way back differ. That page is [How to check an Acorn's PCIe link by hand on a Raspberry Pi 5](pcie-by-hand.md).
 
-This procedure is waiting for its run: [test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237).
+Nobody has carried out the whole procedure ([test-designs issue #237](https://github.com/fpgas-online/fpgas.online-test-designs/issues/237)). Steps 2 to 6 ran once, on 7 October 2026, and the endpoint did not come back (the note under step 3).
 
 ## What you need
 

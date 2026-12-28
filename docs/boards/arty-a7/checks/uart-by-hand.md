@@ -11,7 +11,7 @@ review: 2026-11-10
 
 The UART reaches the Pi through channel B of the FTDI chip, as `/dev/ttyUSB1` at 115200 baud with no flow control. The test passes when the LiteX BIOS banner arrives and printable ASCII echoes back.
 
-This procedure is waiting for its run: [test-designs issue #248](https://github.com/fpgas-online/fpgas.online-test-designs/issues/248).
+Nobody has carried out this procedure ([test-designs issue #248](https://github.com/fpgas-online/fpgas.online-test-designs/issues/248)).
 
 ## What you need
 

@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You want to load a bitstream into a NeTV2's FPGA on a Raspberry Pi 5, over GPIO JTAG with openFPGALoader.**
 
-The load goes to the FPGA's SRAM and is lost at power-off. A NeTV2 on a Raspberry Pi 3B+ is on [its own page](load-pi-3b-plus.md). This procedure is waiting for its run: [test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246).
+The load goes to the FPGA's SRAM and is lost at power-off. A NeTV2 on a Raspberry Pi 3B+ is on [its own page](load-pi-3b-plus.md). Nobody has carried out this procedure ([test-designs issue #246](https://github.com/fpgas-online/fpgas.online-test-designs/issues/246)).
 
 :::{warning}
 Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surprise removal, and it crashes the BCM2712 root complex. That crash is recorded with the Acorn, on [JTAG loads and the PCIe endpoint](../../acorn/checks/jtag-and-the-pcie-endpoint.md); for the NeTV2 it is not sourced. Step 2 detaches it.
@@ -53,7 +53,7 @@ Reconfiguring the FPGA over JTAG while its PCIe endpoint is enumerated is a surp
 
    On an Acorn openFPGALoader left three of the four driven ([test-designs issue 120](https://github.com/fpgas-online/fpgas.online-test-designs/issues/120#issuecomment-7973609757)). On a NeTV2 that is not measured, so this step is a precaution.
 
-6. On the Pi, run `echo 1 | sudo tee /sys/bus/pci/rescan` to bring the endpoint back. If `ls /sys/bus/platform/drivers/brcm-pcie/` lists no `1000110000.pcie`, the host bridge removed itself at boot, with no link. Bind it again, with no unbind first: `echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind`. Give the link a few seconds before the Check. This bind waits for its run on a Pi 5 (test-designs issue #246).
+6. On the Pi, run `echo 1 | sudo tee /sys/bus/pci/rescan` to bring the endpoint back. If `ls /sys/bus/platform/drivers/brcm-pcie/` lists no `1000110000.pcie`, the host bridge removed itself at boot, with no link. Bind it again, with no unbind first: `echo 1000110000.pcie | sudo tee /sys/bus/platform/drivers/brcm-pcie/bind`. Give the link a few seconds before the Check. Nobody has carried out this bind on a Pi 5 (test-designs issue #246).
 
 The same build's `rp1pio` cable drives JTAG through the RP1's PIO block instead. Its library, as shipped, was measured once on a NeTV2's Pi 5, on 22 September 2026: about 39 s for a 3.8 MB bitstream. `libgpiod` took about 75 s ([rp1-jtag's README](https://github.com/mithro/rp1-jtag#performance)). On 23 December 2026 it loaded 5 % of an Acorn's bitstream in 3 minutes on a Pi 5 ([rp1-jtag issue 34](https://github.com/mithro/rp1-jtag/issues/34)). These steps use `libgpiod` until a NeTV2 load is measured with fpga-tools post160 or later.
 

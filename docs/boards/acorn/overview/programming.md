@@ -99,4 +99,4 @@ be in place first.
 |---------------------------------|--------------------------------------------------|------------|--------------------------------------------------------------|
 | GPIO JTAG to SRAM               | 22.6 s (openFPGALoader, 2.3 MB)                  | No    | the P1 JTAG wiring, with the PCIe endpoint detached first    |
 | PCIe to SPI flash, `spi_flash.py` | 53 s to read 32 MiB; 17.9 s to write the 2.3 MB operational image | Yes      | the fpgas.online Acorn design running, from flash or loaded into SRAM over JTAG |
-| PCIe to SPI flash, `litepcie_util` | waits for its run: [test-designs issue #220](https://github.com/fpgas-online/fpgas.online-test-designs/issues/220) | Yes | a LiteX PCIe design and the `litepcie` kernel module |
+| PCIe to SPI flash, `litepcie_util` | not run: [test-designs issue #220](https://github.com/fpgas-online/fpgas.online-test-designs/issues/220) | Yes | a LiteX PCIe design and the `litepcie` kernel module |
