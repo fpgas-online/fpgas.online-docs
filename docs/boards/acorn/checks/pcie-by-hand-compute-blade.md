@@ -52,7 +52,7 @@ Nobody has carried out the whole procedure ([test-designs issue #237](https://gi
    :::{warning}
    The one run of steps 2 to 6 on a Compute Blade, on 7 October 2026, did not bring the endpoint back.
    It ran under kernel 6.18, read that morning. The run was in a later boot, from the 14:22 reboot, where it was not read again ([the kernel record](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213#issuecomment-8077748842)).
-   From 15:52, after the load, the blade restarted every few minutes for about two hours; the cause is not known: [test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213).
+   From 15:52, after the load, the blade restarted every few minutes for about two hours; the cause is not known (test-designs issue #213).
    :::
 
    ```console
@@ -110,7 +110,7 @@ Xilinx Corporation Device [10ee:7021]
 - **`gpiod_line_request_set_values_subset: Assertion 'request' failed` in step 3:** the serial port was on. Ask the site operator, then boot with it off.
 - **`bind` fails with `No such device`:** the link was down, so the root port is gone. Load a design that links (or `openFPGALoader --reset`), then `bind` again.
 - **The card still does not link:** check that the build's I/O report has the lane on B10 and B6.
-- **The blade restarts every few minutes after the load:** on 7 October 2026 it restarted every 2 to 3 minutes from 15:52. It stopped at about 18:09 ([test-designs issue #213](https://github.com/fpgas-online/fpgas.online-test-designs/issues/213)). No power cycle was run, and the cause is not known. Stop, load nothing more on the blade, and ask the site operator.
+- **The blade restarts every few minutes after the load:** on 7 October 2026 it restarted every 2 to 3 minutes from 15:52. It stopped at about 18:09 (test-designs issue #213). No power cycle was run, and the cause is not known. Stop, load nothing more on the blade, and ask the site operator.
 
 ## Next
 
