@@ -60,10 +60,11 @@ outputs change as you set the inputs.
 | no picture from the camera | the board's Pi sends none | you can go on without it: the **uo_out** row shows the outputs. Or [see what the camera does](../camera.md) |
 | a line that starts `Could not reach the Pi` | your browser's connection to the site failed | check your connection, then reload the page |
 
+No Reset of a Tiny Tapeout host has been timed since its power-off became about 10 s.
+
 The `Pi unreachable` row comes from fpgas.online-site `ttsite/src/ttsite/daemon.py` and `views.py`. Its times, two minutes and three more, are the
 site's own words ([`boards.py`](https://github.com/fpgas-online/fpgas.online-site/blob/b2d07083d16fed4ce446c9ac8446778fc28fecf3/ttsite/src/ttsite/boards.py#L146)).
 The welland page's link comes from fpgas.online-site `pibfpgas/src/pibfpgas/templates/fpga.html`.
-No Reset of a Tiny Tapeout host has been timed since its power-off became about 10 s.
 
 ## Next
 

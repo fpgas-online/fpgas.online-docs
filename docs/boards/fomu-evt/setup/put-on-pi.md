@@ -7,7 +7,7 @@ review: 2026-11-10
 
 # How to put a Fomu EVT on its Raspberry Pi
 
-**You have a Fomu EVT and a Raspberry Pi 3B+, and want the board on the Pi's 40-pin header and on its USB.** It covers fit and power. The wires it makes are on [Fomu EVT wiring to a Raspberry Pi](wiring.md). The parts of the board are on [The Fomu EVT board](../overview/board.md).
+**You have a Fomu EVT and a Raspberry Pi 3B+, and want the board on the Pi's 40-pin header and on its USB.** This page covers fit and power. The wires it makes are on [Fomu EVT wiring to a Raspberry Pi](wiring.md). The parts of the board are on [The Fomu EVT board](../overview/board.md).
 
 ```{figure} on-pi-figure/fomu-evt-on-pi.svg
 :figclass: only-light
