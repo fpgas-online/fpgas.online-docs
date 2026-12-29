@@ -9,7 +9,7 @@ review: 2026-11-10
 
 **You want the Pi's header serial port free for a Fomu EVT.** Do this before the board is on the Pi. A Fomu with power starts the bootloader in its flash, which can start the design there.
 
-The page covers a Raspberry Pi 3B+ that starts from an SD card. On a Raspberry Pi 5, step 1 does not give the header its serial port. A Pi that starts from a site's network has these settings already.
+The page covers a Raspberry Pi 3B+ that starts from an SD card. At welland the Fomu EVT is on a Pi 3B+ ([the Fomu EVT](../../../user/boards/fomu-evt/about.md)). Nobody has recorded a Fomu EVT on a Raspberry Pi 5, and there step 1 does not give the header its serial port. So use a Pi 3B+. A Pi that starts from a site's network has these settings already.
 
 :::{warning}
 The Fomu's serial lines are the Pi's GPIO 14 and GPIO 15. A design that drives them while the kernel console is on that port sends it garbage. Some of that is SysRq commands that reboot the Pi ([the kernel console on the FPGA UART](../../acorn/setup/rpi-5/pi-settings.md#kernel-console-on-the-fpga-uart)).

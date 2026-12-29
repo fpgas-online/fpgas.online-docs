@@ -30,7 +30,7 @@ Each row is a thing to buy or borrow, and how many a site takes. The sections be
 | Thing | How many |
 |---|---|
 | PC for the gateway, with two network ports | 1 |
-| Managed PoE switch, of a model [named below](#the-switch) | 1 or more: welland runs 2, and infra's draft design for welland aims at up to 3 |
+| Managed PoE switch, of a model [named below](#the-switch) | 1 or more. More than one works: welland runs 2, and infra's draft design for welland aims at up to 3 |
 | Raspberry Pi | 1 for each board |
 | PoE HAT that fits that Pi, or a [PoE splitter](#power-for-each-pi) | 1 for each Pi |
 | Extra-tall header for that HAT, 40 pins and 4 pins | 1 for each Pi whose header [a board or a PMOD HAT uses](#power-for-each-pi), if you do not use a splitter |
@@ -79,13 +79,15 @@ For what this page sets up, the software controls Netgear PoE switches only, ove
 
 ## The Raspberry Pis
 
-Each row is a Pi model. Boards names boards that the project runs on it, from each board's pages; the Tiny Tapeout chip board's are from test-designs' `docs/hardware/site-welland.md`. [The Pi models](pi/models.md) gives each model's serial ports and consoles. PoE is [what its network jack takes](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc), as Raspberry Pi's documentation gives it.
+Each row is a Pi model. Boards names boards that the project runs on it, from each board's pages. [The Pi models](pi/models.md) gives each model's serial ports and consoles. PoE is [what its network jack takes](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc), as Raspberry Pi's documentation gives it.
 
 | Model | Boards | PoE |
 |---|---|---|
 | Pi 3B+ | NeTV2, Fomu EVT, Arty A7, Tiny Tapeout chip board | 802.3af |
 | Pi 4 | Arty A7, both Tiny Tapeout boards | 802.3af |
 | Pi 5 | Acorn, NeTV2 | 802.3at |
+
+The Tiny Tapeout chip board's entries are from test-designs' `docs/hardware/site-welland.md`.
 
 **Start from the network.** The Pis have no SD card, so each must look for its system on the network:
 
