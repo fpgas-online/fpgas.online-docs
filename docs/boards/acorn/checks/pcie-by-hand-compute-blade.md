@@ -110,7 +110,7 @@ Xilinx Corporation Device [10ee:7021]
 - **`gpiod_line_request_set_values_subset: Assertion 'request' failed` in step 3:** the serial port was on. Ask the site operator, then boot with it off.
 - **`bind` fails with `No such device`:** the link was down, so the root port is gone. Load a design that links (or `openFPGALoader --reset`), then `bind` again.
 - **The card still does not link:** check that the build's I/O report has the lane on B10 and B6.
-- **The blade restarts every few minutes after the load:** on 7 October 2026 it restarted every 2 to 3 minutes from 15:52. It stopped at about 18:09 (test-designs issue #213). No power cycle was run, and the cause is not known. Stop, load nothing more on the blade, and ask the site operator.
+- **The blade restarts every few minutes after the load:** on 7 October 2026 a blade restarted every 2 to 3 minutes from 15:52. It stopped at about 18:09 (test-designs issue #213). No power cycle was run, and the cause is not known. Stop, load nothing more on the blade, and ask the site operator.
 
 ## Next
 
