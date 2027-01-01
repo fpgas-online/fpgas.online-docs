@@ -125,16 +125,82 @@ run skips: the Reset, which cuts the power for 9 to 20 s and leaves the board go
 `load.md`'s volatile load and never the flash (fpgas.online-e2e-tests issue 96). Nothing else on a schedule tests
 them: a site change of 12 Dec 2026 broke the Reset test, and nothing noticed until a run by hand on 24 Dec.
 
-- **Which board.** The first idle one of the list in `e2e/daily_boards.toml`, by label: acorn-olive
-  0x0054e48664b04854, then acorn-willow 0x0054b48664b04854. Only Acorn hosts at welland are on it: never a protected
-  board, a Tiny Tapeout board, the Fomu, or an Arty or NeTV2 host. A unit test holds the list to that.
-- **A visitor first.** The suite's in-use check decides each time. A board with a visitor on its terminal is passed
-  over, never Reset, and the next on the list is tried. A board that is absent from welland's registry stops the run:
-  absent is not idle. That is the rule visitors already live with when someone runs the suite.
+- **Which board.** The first idle one of the list in `e2e/daily_boards.toml`, by label, in this order:
+  acorn-olive 0x0054e48664b04854, acorn-willow 0x0054b48664b04854, acorn-linden 0x0044a48664b0485c and
+  acorn-sycamore 0x0058cc8664b04854. At most one of them is disrupted a day. Only Acorn hosts at welland are on it:
+  never a protected board, a Tiny Tapeout board, the Fomu, or an Arty or NeTV2 host. A unit test holds the list to
+  that.
+- **A visitor first.** Before it runs anything on a board, the run asks whether someone is using it, by the same
+  definition as the agents' tool (`e2e/inuse.py`, fpgas.online-e2e-tests issue 145). It runs the tool's own script,
+  vendored byte for byte as `e2e/data/in_use.sh`, over the visitor's ssh login, as a plain command with no terminal,
+  and judges its output by the tool's rules. Any of these means in use: a tmux client active in the last 300 s, an
+  ssh terminal used in that time, a change in `~/Uploads` in that time, a command running for another login, or a
+  program running in a tmux window. A check that could not be made means
+  unknown, and unknown counts as in use. A board in use is passed over, never Reset, and the summary names it with
+  the kind and age of what decided it, nothing of the visitor's. If no board is idle, the day is not tested:
+  `not tested: every board of the list in use`. The suite's own check of the terminal still applies after that. A
+  board that is absent from welland's registry stops the run: absent is not idle. The script cannot see someone who
+  only watches the page or the camera.
+  Since the tool's fpgas.online-mcp PR 53 the script leaves setup-pi's help window out of the ssh terminals: the
+  pane a login makes after a boot, which tmux records as a terminal. It then prints a line saying so. That line
+  decides nothing; the summary shows it beside the verdict, in brackets, with only the count of panes:
+  `[left out of ssh terminals: setup-pi's help window, 1 pane]`.
+- **And again just before each press.** A visitor can come in the minutes between that first check and a press, so
+  each press asks again, immediately before it (`e2e/presscheck.py`, fpgas.online-e2e-tests issue 146): the Reset's
+  click, the load's first step (before anything is typed) and its detach, and the plain upload of a board that is not
+  an Acorn. Idle: the press is made. In use or unknown: it is not, and the test skips
+  `in use by a visitor before the <press>: <verdict>`, as for a visitor at the terminal, so the daily run treats it
+  the same way. A Reset refused this way records none of the claims that place the power cut (below): with no
+  press there is no cut, and those claims would turn the skip into a failure (daily full run 52645716661). Once the
+  click may have been made, they are always recorded, so a Reset with its cut unread still fails. A load refused at
+  its detach still deletes the file it uploaded. What the run itself did on the board
+  is left out only by what the agents' tool defines, never by a rule of the run's own:
+  - its web terminal, by the tool's nonce (fpgas.online-mcp PR 54): the run types a fresh one on its own pane, and
+    the script leaves that terminal out only when everything about it agrees;
+  - its own changes to `~/Uploads`, by the tool's own-window rule (fpgas.online-mcp issues 58 and 61,
+    fpgas.online-e2e-tests issue 154). The run makes two: its upload (from just before the POST to the site's answer)
+    and the delete of that file afterwards (from just before the `rm` to its prompt back). It states each to every
+    later check as its own window, oldest first. The script lists the age of every change in `~/Uploads` in the last
+    300 s, and the check takes them as the run's only when every one is inside one of those windows, within 5 s either
+    side. Any other change, older, younger or in between, by anyone, reads in use, and so does any doubt about the list
+    (none, `?`, cut, two, or one that disagrees with the newest change). Before the run has changed anything, nothing
+    is stated and every change counts. Windows the tool would refuse fail the test before anything is typed: one longer
+    than 120 s, ending before it starts or in the future, or starting before the run began; windows out of order or
+    overlapping; more than 4; or windows that together cover more than 120 s, counting 10 s for each after the first.
+    A visitor's change inside one of the run's own windows (the upload's request, the delete's command) cannot be told
+    from the run's; each check's line gives the windows.
+    `scripts/inuse_drift.py` holds this rule, the unknown markers and the verdict's patterns to the tool's own source
+    lines; when the tool's script moves, its parser is read again.
+- **What the summary says of each press.** Each check before a press is a line, just before that press's own line
+  with its time:
+  `<label>: checked: <board>: before the Reset: in use? idle (checked …) [your upload windows at the check: 1:
+  285-301 s ago (±5 s); 2: 82-86 s ago (±5 s)] [left out as yours: ~/Uploads change(s) 84 s ago: window 2, 290 s ago:
+  window 1, each inside one of your upload windows] [left out as ours: the run's web terminal]`, the first two
+  brackets in the tool's words. With one window (before the detach, only the upload) they read `[your upload window
+  at the check: 49-64 s ago (±5 s)] [left out as yours: ~/Uploads change(s) 52 s ago, inside your upload window]`.
+  Before any change of the run's, the line ends `[~/Uploads: no change of the run's to state, so every change
+  counts]`. A change outside the windows is said, with its age only: `in use (checked …): ~/Uploads change, 84 s ago;
+  ~/Uploads change(s) 180 s ago are outside your upload windows`.
+  When the script did not leave the run's terminal out, it says why, and that is passed on word for word, in
+  brackets: `[yours: nothing left out (its session has 2 clients)]`. That is how a refusal caused by the run's own
+  leftover (a window kept after a failed command, or two clients during a reconnect) is told from a visitor; the run
+  adds no judgement of its own.
 - **What counts as tested.** The first board not passed over decides, and no board after it is run. The day passes
   only when both the Reset and the load ran and passed there. If either skipped because a visitor came or a deploy
   began, or every board had a visitor, the job's step `The Reset and the load did not both run: not tested` says so.
   A skip for any other reason fails the day.
+- **A card off the bus at the start.** A visitor's own design loaded on an Acorn takes the card off the PCIe bus
+  until the next Reset, and the load's check before it then finds no card and skips. The suite runs the load
+  before the Reset, so when that skip is all that kept the day from passing, and the Reset passed, the load is run
+  once more on the same board, on the card the Reset brought back; the Reset is not repeated. The summary says
+  `card absent at start: Reset first`, and the second load's result is the day's (fpgas.online-e2e-tests issue
+  143). The in-use check is asked again before that load, every 30 s for up to 360 s, and the load runs at the
+  first read of idle (fpgas.online-e2e-tests issue 146). Just after a Reset the board can read in use for a few
+  minutes with nobody on it: the first login after boot, the Reset test's own, makes tmux's help window, which reads
+  as an ssh terminal for 5 minutes (fpgas.online-mcp issue 36). Each check is a login with no terminal, so it cannot
+  keep the board in use itself. A visitor who logs in during those minutes still stops the load, as nothing is
+  taken for ours. If no check reads idle, the day is not tested, and the summary lists every check and the last
+  one's deciding kind.
 - **When.** At 18:17 UTC, 04:47 in Adelaide in summer: a quiet hour at welland, so that a visitor is least likely to
   meet the board gone. Not on the hour, where GitHub drops most slots.
 - **Apart from the scheduled `e2e` run.** It is its own workflow, so its failure never turns an `e2e` run red, and the
@@ -148,7 +214,9 @@ them: a site change of 12 Dec 2026 broke the Reset test, and nothing noticed unt
 
 ## What opens and closes an alarm
 
-A second workflow, `alarm.yml`, runs on its own hourly cron and keeps these issues true. It reads the runs of
+A second workflow, `alarm.yml`, keeps these issues true. It runs on its own hourly cron, and also as soon as a run
+of `e2e.yml` or `daily-full.yml` on `main` completes, since GitHub drops most hourly slots (fpgas.online-e2e-tests
+issue 87). The cron is what catches a run that never started. It reads the runs of
 `e2e.yml` on `main`, and for its last two rows those of `daily-full.yml`; runs of other branches never count. The
 48-hour alarm is quiet in the daily workflow's first 48 hours.
 
@@ -228,6 +296,8 @@ That is the threshold of the three 24-hour alarms in the table above. Of the gap
   the packages to install.
 - To see what the alarm would do without changing any issue, with `gh` logged in:
   `GITHUB_REPOSITORY=fpgas-online/fpgas.online-e2e-tests uv run python -m e2e.run_alarm --dry-run`.
+  Its report, in the log and the step summary, ends with the requests it made to GitHub's API: `GitHub API requests
+  this run: N (R reads, W writes; each page of a list counted)` (fpgas.online-e2e-tests issue 161).
 
 Run the suite only by hand against a site you may test: it uses the live boards that visitors share.
 
@@ -288,6 +358,17 @@ deploy holds welland, and by nothing else.
     between two reads is not seen, so a pass cannot show that such an offer never happened: the site's own unit tests
     are the guard for that race; this checks that the two readers agree on a real Reset (fpgas.online-e2e-tests issue
     108).
+  - on a board the run would load, an Acorn CLE-215+ only, that the card is back on the PCIe bus. Once the terminal
+    works again, it waits up to `REGISTRY_BACK_WAIT` for the registry to show the board's new boot checked: operational,
+    offered, check "pass", its check dated after the second the gateway's off line names. Then the board's in-use check,
+    as before a press, and then one command in the run's own terminal, the load page's own listing
+    (`e2e.acorn.IDENTIFY`). The listing must show the design on a CLE-215+, as before a load (`e2e.acorn.identify`). It
+    is typed once; besides it only the in-use check's own marker and its exit-status read are typed, as before a press:
+    no load, no rescan, no write. A card not listed, or not the design, fails the Reset; so does a registry that does
+    not show the new boot in time, and then nothing is typed; so does a terminal no longer in the run's own window, with
+    nothing typed, as everywhere in the suite. A board in use at the check, or a busy shell line, types no listing: that
+    is said in the log and the day's summary, with no result either way (fpgas.online-e2e-tests issue 168). Every other
+    board types nothing more.
 - **The release of a board's address lease at a Reset.** The browser test does not see it. The gateway's own tests in
   fpgas.online-poe cover it: `tests/test_snmp_switch.py` and `tests/test_leave_off.py` for the release a power
   cycle makes, and `tests/test_release.py` for the release command.
